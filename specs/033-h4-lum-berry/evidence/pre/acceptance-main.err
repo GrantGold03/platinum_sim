@@ -1,0 +1,4 @@
+acceptance: optimize -> b2-main
+acceptance: evaluate ref -> ident-main/ref
+acceptance: evaluate b2main -> ident-main/b2main
+acceptance: snapshot: 36 member variants -> candidates-main.json
