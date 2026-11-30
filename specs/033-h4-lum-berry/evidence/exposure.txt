@@ -1,0 +1,7 @@
+exposure: 200 gauntlets (996 battles), 191 cleared, 20.4 s, master 033-expose, shift, sim_code_hash sha256:d305a55582d8a59722f853216eb8e82489d7cf924f3a14c218656671425f7e4a
+  GARCHOMP: 80  brn 12, frz 18, par 8, slp 41, tox 1
+  STARAPTOR: 29  brn 1, frz 27, psn 1
+  WEAVILE: 22  slp 22
+  INFERNAPE: 12  frz 6, psn 2, slp 2, tox 2
+  ROTOM: 9  frz 8, psn 1
+  FLOATZEL: 8  frz 2, par 1, psn 1, slp 4

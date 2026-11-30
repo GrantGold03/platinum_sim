@@ -21,7 +21,7 @@ into `tail`/`head`; push every commit touching `sim/`, `src/` or `tests/`; attri
 - [X] T002 Run the pre-feature side alone: `uv run python specs/033-h4-lum-berry/scripts/acceptance.py --side main --workers 16 >
       runs/033-evidence/acceptance-main.txt 2> runs/033-evidence/acceptance-main.err; echo exit=$?`; copy outputs and the 36-member
       snapshot to `specs/033-h4-lum-berry/evidence/`; log; Commit 1 `docs(033): pre-feature evidence and scripts`; push
-- [ ] T003 Exposed member (R6), on `main`'s code, alone: `uv run python specs/033-h4-lum-berry/scripts/exposure.py --runs 200 --master
+- [X] T003 Exposed member (R6), on `main`'s code, alone: `uv run python specs/033-h4-lum-berry/scripts/exposure.py --runs 200 --master
       033-expose --workers 16` (200 gauntlets of the B2 winner under Shift, full logs); count `|-status|p1a: <member>|` lines per member and per status; the
       most-statused member (ties to the earlier party slot) holds Lum in the player check; record the counts in the validation log and
       `specs/033-h4-lum-berry/evidence/exposure.txt`; then build `runs/033-evidence/teams/b2-lum.json` (the B2 winner with Lum on that
@@ -30,7 +30,7 @@ into `tail`/`head`; push every commit touching `sim/`, `src/` or `tests/`; attri
 
 ## Phase 2: Foundational (engine against game)
 
-- [ ] T004 Engine-versus-game checks (FR-005, R1, R2) in `sim/test/lum_berry.test.mjs` part 1 (029's pattern: constructed Showdown
+- [X] T004 Engine-versus-game checks (FR-005, R1, R2) in `sim/test/lum_berry.test.mjs` part 1 (029's pattern: constructed Showdown
       battles): a Lum holder hit by Will-O-Wisp and by Toxic is cured in the same turn and takes no end-of-turn burn or poison damage;
       Rest with Lum: full HP, awake, berry gone, in the same action; Yawn: the sleep that lands at the end of the next turn is cured
       before the holder's next move; a damaging move's side-effect status (Zap Cannon, 100% paralysis, on seeds where it hits) is
@@ -38,25 +38,25 @@ into `tail`/`head`; push every commit touching `sim/`, `src/` or `tests/`; attri
       Compare each with the decomp rule (research R1: cure after the move's effects, `battle_controller_player.c:3745`; end of turn after
       the Yawn step, `:1683`/`:1701`). Every difference: a ledger entry in `data/divergences.json` with its League impact (Yawn, Will-O-Wisp,
       Toxic); none expected
-- [ ] T005 Run `sim/test/lum_berry.test.mjs` (exit kept); record the per-case results and any ledger entry in the validation log
+- [X] T005 Run `sim/test/lum_berry.test.mjs` (exit kept); record the per-case results and any ledger entry in the validation log
 
 ## Phase 3: User Story 1 - The battle player knows Lum cures a status once (Priority: P1)
 
 **Goal**: the v4 player cures a modelled status on a Lum holder at once and drops the berry. **Independent Test**: the model cases in
 `sim/test/lum_berry.test.mjs` part 2; replay byte-identical.
 
-- [ ] T006 [US1] `sim/policy/expectimax2.mjs`: add `lumCure(X, m)`: when `X.opts.lum !== false`, `m.status` is set, `m.item` is set and
+- [X] T006 [US1] `sim/policy/expectimax2.mjs`: add `lumCure(X, m)`: when `X.opts.lum !== false`, `m.status` is set, `m.item` is set and
       `holdEffect(X, m.item) === 'HOLD_EFFECT_STATUS_RESTORE'`: `m.status = ''; m.slp = 0; m.tox = 0; m.item = ''`. Call it (a) in
       `statusMove` after the status is written to `tt` (the landed branch only, not the `FOE_DROPS` or Yawn-drowsiness branches), (b) in
       the Rest branch after `u.hp = u.maxhp; u.status = 'slp'`, (c) in `endOfTurn` after Yawn sets `m.status = 'slp'`. Update the header
       comment's modelled-items list ("Lum Berry (033): cures a modelled status once; side-effect statuses and confusion not modelled")
-- [ ] T007 [US1] `sim/gauntlet.mjs`: `CANDIDATE_KEYS.lum: (v) => (v === '0' ? false : v === '1' ? true : undefined)` with the comment
+- [X] T007 [US1] `sim/gauntlet.mjs`: `CANDIDATE_KEYS.lum: (v) => (v === '0' ? false : v === '1' ? true : undefined)` with the comment
       `// 033: the reference arm of the player check`
-- [ ] T008 [US1] `sim/test/lum_berry.test.mjs` part 2 (via `_internal`): Will-O-Wisp and Toxic on a Lum holder: no status, no item;
+- [X] T008 [US1] `sim/test/lum_berry.test.mjs` part 2 (via `_internal`): Will-O-Wisp and Toxic on a Lum holder: no status, no item;
       Rest: full HP, no status, no item; Yawn reaching sleep: cured, no item; a status that does not land (Fire type vs Will-O-Wisp,
       Steel vs Toxic, already statused): item kept; a second status after consumption sticks; `lum=0`: status sticks and item kept;
       `expectimax2-v4?lum=0` and `?lum=1` parse, `?lum=2` is `invalid_policy`
-- [ ] T009 [US1] Run `sim/test/lum_berry.test.mjs`, `sim/test/replay.test.mjs` and `sim/test/expectimax2.test.mjs` (exit kept; replay
+- [X] T009 [US1] Run `sim/test/lum_berry.test.mjs`, `sim/test/replay.test.mjs` and `sim/test/expectimax2.test.mjs` (exit kept; replay
       byte-identical; the V4_OPTS pin unchanged); switch-off check at battle level (SC-001): replay T003's saved Lum-team gauntlet with `expectimax2-v4?lum=0` on
       the branch, same seed: log identical to `main`'s apart from `|t:|` lines; confirm greedy needs no change (it scores its own moves; FR-006) and record it; Commit 2
       `feat(033): the player models Lum Berry (knob lum)`; push

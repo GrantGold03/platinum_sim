@@ -1,0 +1,46 @@
+{
+ "runs": 200,
+ "battles": 996,
+ "cleared": 191,
+ "master": "033-expose",
+ "battle_style": "shift",
+ "policy": "expectimax2-v4",
+ "sim_code_hash": "sha256:d305a55582d8a59722f853216eb8e82489d7cf924f3a14c218656671425f7e4a",
+ "party_order": [
+  "garchomp",
+  "infernape",
+  "staraptor",
+  "rotom",
+  "floatzel",
+  "weavile"
+ ],
+ "per_member": {
+  "GARCHOMP": 80,
+  "INFERNAPE": 12,
+  "STARAPTOR": 29,
+  "ROTOM": 9,
+  "WEAVILE": 22,
+  "FLOATZEL": 8
+ },
+ "per_member_status": {
+  "GARCHOMP|slp": 41,
+  "INFERNAPE|slp": 2,
+  "INFERNAPE|frz": 6,
+  "STARAPTOR|frz": 27,
+  "ROTOM|frz": 8,
+  "WEAVILE|slp": 22,
+  "GARCHOMP|frz": 18,
+  "ROTOM|psn": 1,
+  "GARCHOMP|brn": 12,
+  "INFERNAPE|tox": 2,
+  "FLOATZEL|frz": 2,
+  "INFERNAPE|psn": 2,
+  "GARCHOMP|par": 8,
+  "FLOATZEL|slp": 4,
+  "GARCHOMP|tox": 1,
+  "STARAPTOR|psn": 1,
+  "FLOATZEL|par": 1,
+  "STARAPTOR|brn": 1,
+  "FLOATZEL|psn": 1
+ }
+}

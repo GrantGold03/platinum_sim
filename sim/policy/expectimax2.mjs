@@ -142,7 +142,9 @@
 //   held items: Sitrus Berry (effect_param % at <= 1/2 HP), Leftovers 1/16, Focus Sash, Life Orb, Shell Bell (028: damage
 //   dealt / effect_param, at least 1, holder hurt and standing; battle_controller_player.c:4738), resist berries (029: the
 //   first super-effective hit of the berry's type, any Normal hit for Chilan, halved and the berry used up; only where the hit
-//   lands: switch-in and threat judgements read unhalved damage).
+//   lands: switch-in and threat judgements read unhalved damage), Lum Berry (033: a status the model sets, from a status
+//   move, Rest or Yawn's sleep, is cured at once and the berry used up; side-effect statuses and confusion are not modelled,
+//   so those cures are not foreseen; knob `lum=0` turns the model off).
 //   residual: burn and poison 1/8 (subscript_burn_damage.s, subscript_poison_damage.s), toxic n/16,
 //   sandstorm / hail 1/16.
 //   Intimidate on a modelled switch-in.
@@ -719,6 +721,14 @@ function doSwitch(X, S, side, idx) {
   }
 }
 
+// 033: Lum Berry cures a major status the moment the model sets it (the game cures after the move's effects and in the
+// end-of-turn pass after Yawn: battle_controller_player.c:3745, :1683/:1701) and is used up. Confusion and side-effect
+// statuses are not modelled, so those uses of the berry are not foreseen.
+function lumCure(X, m) {
+  if (X.opts.lum === false || !m.status || !m.item || holdEffect(X, m.item) !== 'HOLD_EFFECT_STATUS_RESTORE') return;
+  m.status = ''; m.slp = 0; m.tox = 0; m.item = '';
+}
+
 const statusImmune = (X, t, status) => {
   const info = staticInfo(X, t);
   const types = info.types;
@@ -881,7 +891,7 @@ function statusMove(X, br, side, act, e, protectOk, foeMovesLater) {
   }
   if (HEAL_HALF.has(e)) { u.hp = Math.min(u.maxhp, u.hp + Math.floor(u.maxhp / 2)); return [br]; }
   if (e === 'REST') {
-    if (u.hp < u.maxhp && staticInfo(X, u).ability !== 'ABILITY_INSOMNIA') { u.hp = u.maxhp; u.status = 'slp'; u.slp = 3; u.tox = 0; }
+    if (u.hp < u.maxhp && staticInfo(X, u).ability !== 'ABILITY_INSOMNIA') { u.hp = u.maxhp; u.status = 'slp'; u.slp = 3; u.tox = 0; lumCure(X, u); }
     return [br];
   }
   if (e === 'SET_REFLECT') { if (!S.sides[side].sc.reflect) S.sides[side].sc.reflect = 5; return [br]; }
@@ -907,6 +917,7 @@ function statusMove(X, br, side, act, e, protectOk, foeMovesLater) {
     tt.status = status;
     if (status === 'slp') tt.slp = 3;
     if (status === 'tox') tt.tox = 0;
+    lumCure(X, tt); // 033
   }
   if (hc >= 1) return [hitBr];
   br.p *= 1 - hc;
@@ -940,7 +951,7 @@ function endOfTurn(X, S) {
     afterHpLoss(X, m);
     if (m.yawn) {
       m.yawn--;
-      if (m.yawn === 0 && !m.status && m.hp > 0) { m.status = 'slp'; m.slp = 3; }
+      if (m.yawn === 0 && !m.status && m.hp > 0) { m.status = 'slp'; m.slp = 3; lumCure(X, m); }
     }
     m.protecting = false;
     m.flinched = false; // 030: flinch lasts the turn (battle_lib.c:2234)
