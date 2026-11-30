@@ -90,13 +90,13 @@ the 36-member snapshot differs from `main` only by the appended Lum.
 
 **Goal**: the acceptance table on both codes. **Independent Test**: the acceptance script's output and the merge rule.
 
-- [ ] T014 [US3] Branch side alone: `uv run python specs/033-h4-lum-berry/scripts/acceptance.py --side branch --workers 16 --runs 2000 >
+- [X] T014 [US3] Branch side alone: `uv run python specs/033-h4-lum-berry/scripts/acceptance.py --side branch --workers 16 --runs 2000 >
       runs/033-evidence/acceptance.txt 2> runs/033-evidence/acceptance.err; echo exit=$?`; expect more teams screened than 029/031 (Lum adds one item option per set for nearly every member): record the
       screened-team count and wall time against `main`'s side; copy evidence; equal levels (2,000 pairs, 024
       rule) and attribution (0 defects) as part of it or by `equal_levels.py` / `attribution.py`
-- [ ] T015 [US3] Merge rule (FR-010): a supported equal-level loss, a level difference above 1.0, an attribution defect or a
+- [X] T015 [US3] Merge rule (FR-010): a supported equal-level loss, a level difference above 1.0, an attribution defect or a
       non-identical identity row: no merge, record and stop at the report; otherwise record which members took Lum
-- [ ] T016 [US3] Docs: validation log; `README.md` (033 block: the item, the offer rule, what the player foresees and does not (it does not foresee a side-effect
+- [X] T016 [US3] Docs: validation log; `README.md` (033 block: the item, the offer rule, what the player foresees and does not (it does not foresee a side-effect
       or confusion cure within its search; the next decision sees the berry gone), the
       player check result, the measurement change per Principle VII; test counts); `FUTURE-FEATURES.md` section 0 (Lum done; H4 left:
       Metronome, Choice items); `RUN-STATE.md` START HERE

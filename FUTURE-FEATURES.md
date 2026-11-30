@@ -11,7 +11,8 @@ layer, short acceptance runs). Ordered roughly by priority; the order is a propo
 3. **Done: 024 variable-power moves** (section 1 slice 3; merged to `main` 2026-11-09: Return, Grass Knot, Low Kick, Gyro Ball offered
    additively; on B2 quick offered, not chosen). Section 6's Magnitude group stays open (needs a player that computes them).
 4. **H4+ item groups** (section 0; the dominance assessment's rules apply: Lum only among status-cure berries, identical items
-   as one option, the `dominates` ride-along), Choice items last (player model change). **Next up (user, 2026-11-13).**
+   as one option, the `dominates` ride-along), Choice items last (player model change). **Next up (user, 2026-11-13).** Left after
+   033: Metronome, then the Choice items.
 5. **v4 near-threshold retune** (section 7 follow-up (a)): deferred until after the last model change above, so the ladder runs once
    on the settled model (every model change moves where the deficit shows, and every player change breaks checkpoints); the ladder
    must include a threshold team. Until then `--player-policy expectimax2-v2` is the workaround for runs whose levels must be right.
@@ -82,10 +83,14 @@ Built from the decomp and `main`, not from the 007-010 archive.
   appended for sets with an affected move; a multi-hit extra set (same-type swap) only where the multi-hit move is live, so only
   Torterra's Bullet Seed on the standing teams; engine equal to the game (per-hit rolls). Offered and not chosen on B2; on B5
   Torterra's Bullet Seed set: 0.8185 with King's Rock vs 0.8080 with Sitrus (p 0.41). Multi-hit King's Rock sets in general wait on
-  the v4 retune (the player valuing its own flinches). Remaining H4 groups: Metronome, Lum Berry, the Choice items.
+  the v4 retune (the player valuing its own flinches). Remaining H4 groups: Metronome, the Choice items.
+- **H4 Lum Berry** (feature 033, 2026-11-30): done. The player cures a status it models (status move, Rest, Yawn's sleep) at once on a
+  holder; Lum appended last for every member a League status move can affect (all species); single-status berries not offered.
+  Engine equal to the game in 7 cases. Player check: no supported difference (pooled 64/82, p 0.16). Offered, not chosen on B2.
+  Not foreseen by the player: side-effect statuses and confusion (part of the v4 retune if wanted).
 - **H4+** One item group per feature, with the player learning each group where needed. Remaining groups
   (out of scope in H3): Choice Band / Specs / Scarf (the player must model choice lock first), Metronome,
-  King's Rock / Razor Fang, then Lum Berry (resist berries done in 029). Life Orb has no
+  King's Rock / Razor Fang, then Lum Berry (resist berries done in 029; King's Rock 031 and Lum 033 done since). Life Orb has no
   pre-Champion copy. Reusable checks: `specs/014-damage-boost-items/scripts/` (B1-B5 candidate snapshot, B2
   equal-levels comparison), plus feature 024's candidate snapshot and prefix test (`specs/024-variable-power-moves/`)
   and its acceptance protocol (B2 quick on both codes, equal levels, identity evaluations). **Rules from the dominance

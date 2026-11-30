@@ -35,7 +35,8 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
   battle state; it looks two turns ahead, choosing moves and switches on expected damage with the
   game's own trainer AI sampled for the opponent's replies; it takes the Shift free switch after a KO
   when a bench member is better placed; it expects a faster foe's flinch moves to cost it a turn
-  (feature 030). What it does not model: payoffs past two turns (weather, Wish, Taunt, Substitute
+  (feature 030); it knows a Lum Berry cures the first status a League status move, Rest or Yawn puts on
+  its holder (feature 033). What it does not model: payoffs past two turns (weather, Wish, Taunt, Substitute
   setups), its own moves' chance to flinch the foe (features 030 and 031: it chooses moves by damage,
   so it does not steer toward flinch moves or King's Rock, though the battles apply every flinch),
   Hidden Power, Magnitude and the other moves listed under feature 024, and the opponent's random draws (it never reads them; a human cannot either). A change to its
@@ -117,7 +118,8 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
     Passho, Wacan, Rindo, Yache, Chople, Kebia, Shuca, Coba, Payapa, Tanga, Charti, Kasib, Haban, Colbur, Babiri and Chilan;
     unlimited copies; the battle player models them) for any set with an attack (029), then **King's Rock** (Razor Fang is the same
     item: one option with 2 copies; a second holder gets the Razor Fang, and Gliscor's evolution uses it) for any set with a move it
-    affects (031). Items are picked by hold effect from the decomp. A held
+    affects (031), then **Lum Berry** (unlimited copies; the battle player models it) for every set of a member that a League
+    status move can affect (033: today every species). Items are picked by hold effect from the decomp. A held
     item the battle uses up when it triggers is never offered unless it is a berry (013; today Focus Sash,
     White Herb, Mental Herb, Power Herb, Berry Juice).
   - **Candidate move sets** (026): each member's ten-move pool is built by marginal coverage (each next move is the one
@@ -723,7 +725,7 @@ measured 0.9565 with the model against 0.9515 without over 2,000 paired gauntlet
 `expectimax2-v4`. **Acceptance**: on B2 quick Shell Bell was offered and screened (32 more teams beyond the cap) and not chosen;
 the winner is the identical team on both codes. Remaining item groups as of 028, each needing more player work: King's Rock /
 Razor Fang (flinch odds), Metronome (consecutive use), Lum and the resist berries (single-use triggers), the Choice items (move
-locking); since done: the resist berries (029), flinch (030) and King's Rock / Razor Fang (031).
+locking); since done: the resist berries (029), flinch (030), King's Rock / Razor Fang (031) and Lum Berry (033).
 
 Feature 029 (2026-11-23, `specs/029-h4-resist-berries/`): **resist berries**. Each of the 16 type berries halves the first
 super-effective hit of its type and is used up; Chilan Berry does the same for any Normal hit. **The player now models them**
@@ -773,6 +775,24 @@ team clears more often with it; the player does not steer toward it (that waits 
 against 0.8080 with its Sitrus Berry over 2,000 paired gauntlets (p 0.41, no supported difference). **Acceptance**: on B2 quick
 King's Rock was offered (32 more teams screened) and not chosen; the winner is identical on both codes; at equal levels both clear
 0.9410.
+
+Feature 033 (2026-11-30, `specs/033-h4-lum-berry/`): **Lum Berry**. It cures its holder's first status problem (sleep, poison, bad
+poison, burn, freeze, paralysis) or confusion, once, then is used up; it does everything each single-status berry does (Cheri,
+Chesto, Pecha, Rawst, Aspear, Persim), so those are never offered. Unlimited copies before the Champion (the berry patch on Route
+212 North). The engine was checked against the game in seven cases (Will-O-Wisp and Toxic cured in the same turn with no burn or
+poison damage, Rest then Lum wakes at full HP, Yawn's sleep cured at the end of the turn it lands, a damaging move's paralysis,
+confusion, and a status with confusion together): no difference. **The player now models it** for the statuses it models: a status
+move (the League has three: Bertha's Hippowdon's Yawn, Flint's Flareon's Will-O-Wisp, Cynthia's Roserade's Toxic), Rest and Yawn's
+sleep are cured at once on a holder and the berry is gone. It does not foresee the berry being used by a status from a damaging
+move's side effect (Ice Beam's freeze, Thunderbolt's paralysis) or by confusion; the battles apply those cures, and the next
+decision sees the berry gone. On the B2 team, 200 gauntlets showed Garchomp statused most (80 times, 41 of them sleep). **What the
+optimizer offers**: Lum, last, for every set of a member that at least one of those League status moves can affect, by type and
+ability (no species is immune to all three). **What this changes in the measurement** (constitution Principle VII): nothing for a
+team without Lum (the replay test and both identity evaluations are identical); for a holder, the B2 team with Lum on Garchomp
+measured 0.9290 with the model against 0.9370 without over 2,000 paired gauntlets on fresh seeds (28 against 44 differing, p 0.076)
+and 0.9385 against 0.9395 on a second fresh set (36 against 38, p 0.91): pooled 64 against 82, p 0.16, no supported difference.
+The policy keeps the name `expectimax2-v4`. **Acceptance**: on B2 quick Lum was offered (32 more teams screened) and not chosen;
+the winner is identical on both codes; at equal levels both clear 0.9375.
 
 Measured run times:
 

@@ -106,3 +106,26 @@ Conditions control: identical arms on a team without Lum, as required.
 - T013: hand check: all six B2 species offered Lum, last in every set (6/6, 6/6, 5/5, 3/3, 6/6, 6/6); dead moves in B2
   extras 16 (= 031); member candidates 1.8 s; full team build 6.8 s (at most 10 s). Fast suite (1:50:09 to 2:01:28 PM EST):
   exit 0, **655 passed, 32 deselected, 4 xfailed** (650 + the 5 new tests).
+
+## T014, T015 Acceptance on the branch (2:01:52 to 2:20:23 PM EST, alone, exit 0)
+
+- B2 quick (`--seed 014-b2`): the **identical winner** to `main`'s (Garchomp, Infernape, Staraptor, Rotom, Floatzel, Weavile at
+  52/50/51/50/50/53, clear 0.9280); **Lum holders: none** (offered, not chosen). Screen: `main` 301 teams, branch 333 (32 more;
+  item deviations 206); overlap 301 of 301. So the screen grew by 32 teams, as many as 031's King's Rock added, fewer than
+  029's 64; wall time 628 s vs 627 s on `main`.
+- Identity evaluations (ref, b2main): identical apart from the volatile provenance fields.
+- Attribution over the 36 snapshot members: every difference is `appended` (Lum last), **0 defects**; extras 272 -> 272; dead
+  moves in extras 56 -> 56, none without a reason. Members with one appended set (Chatot B3, Milotic B4, Magnezone B5) have
+  a single set with an item list (checked by recomputing them).
+- Equal levels at [52, 50, 51, 50, 50, 53], 2,000 pairs: branch 0.9375, `main` 0.9375, 0 / 0 discordant, p 1; expected
+  average final level 51.69 on both (diff +0.00).
+- Candidate generation 1.6 s; full team build 7.0 s.
+
+**T015 merge rule (FR-010): pass** (no supported loss at equal levels, level difference 0.00, no defect, identity identical).
+
+## T016 Docs (2:21 PM EST)
+
+README: the player description (Lum foreseen), the item list (Lum last, 033), the "since done" line, the 033 block (rule,
+engine checks, what the player foresees and does not, the offer rule, the player check with both fresh sets, acceptance).
+FUTURE-FEATURES: H4 Lum done; remaining H4 groups Metronome then the Choice items. RUN-STATE START HERE: the 033 block.
+Test counts in the README are updated after the T017 gates.
