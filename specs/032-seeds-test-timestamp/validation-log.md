@@ -28,3 +28,21 @@ Times are US Eastern, read from `date`.
     only `|t:|1796058435` vs `|t:|1796058436` lines. The new test under the same shift (`new_seeds.test.mjs`): **exit 0**,
     3/3 pass. This confirms the cause (R1) and that the fix removes it.
   - The real file: `node --test test/seeds.test.mjs` exit 0, 3 tests, 3 pass, 0 fail.
+
+## T008 Scope and hashes (12:08 PM EST)
+
+- `git diff main --stat -- sim src pyproject.toml`: only `sim/test/seeds.test.mjs` (20 insertions, 1 deletion). Engine diff
+  empty (FR-006).
+- `sim_code_hash` sha256:d305a555…f7e4a, `platsim_code_hash` sha256:1ba2df1f…bc74: both equal the T001 values (SC-004).
+
+## T006, T007 Gates (12:07:53 PM to 12:32:22 PM EST, alone; `evidence/gates/`)
+
+- T006 Node `npm test`, five runs in a row: each exit 0, `# tests 418`, `# pass 418`, `# fail 0` (417 baseline + the new
+  self-check), 2 m 30 s to 2 m 40 s each (SC-002). No `not ok` line in any run log.
+- T007 fast pytest `uv run pytest -m "not battle_sim" -q`: exit 0, **650 passed, 32 deselected, 4 xfailed** in 687 s (SC-003).
+  650 + 32 = 682, equal to 031's full run. Under the owner's new rule this is the merge gate (the battle worker is not affected).
+
+## T009 Docs (12:33 PM EST)
+
+README (Node command `npm test`, merge rule rewritten, fast-mode and Node counts, battle set 32, flake note replaced),
+FUTURE-FEATURES item 7 marked done, RUN-STATE START HERE rewritten for 032 and the new gate rule; the flake trap dropped.

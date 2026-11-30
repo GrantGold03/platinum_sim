@@ -880,8 +880,8 @@ uv run pytest -q -m "not battle_sim"                       # fast mode: every te
 uv run pytest -q -m battle_sim                             # only the tests that start the battle worker
 uv run pytest -q -m browser tests/browser/                 # web page in the system Chrome (about 1 min)
 uv run pytest -q --ignore=tests/integration/test_policy_strength.py -k "not v7"   # skips the two long ones
-(cd sim && node --test test/*.test.mjs)                    # Node suites (418 tests, about 3 min)
-uv run pytest -q --durations=25                            # full suite with the 25 slowest tests listed (the merge gate)
+(cd sim && npm test)                                       # Node suites (418 tests, about 3 min)
+uv run pytest -q --durations=25                            # full suite with the 25 slowest tests listed (merge gate when the battle worker is affected)
 ```
 
 The full pytest run includes long tests: the policy-strength benchmark (2,000 paired gauntlets ×
@@ -898,26 +898,31 @@ gauntlets) and two `quick` optimizes.
   caches `repo_commit`, so a commit mid-run fails `test_web_process_determinism.py` (seen on 2026-10-26). The 4
   xfails are strict, documented story-rank controls. See `specs/018-expectimax2-v4/validation-log.md`
   (T037) and `specs/012-fast-test-mode/validation-log.md`.
-- **Merge rule:** the full pytest suite (`uv run pytest -q`) and the Node suite both pass before every merge.
-  The fast mode and the battle set are for iterating only; neither is enough for a merge.
+- **Merge rule** (owner, 2026-11-30, feature 032; replaces feature 012's FR-007): the Node suite and the fast mode
+  (`uv run pytest -q -m "not battle_sim"`) pass before every merge. The full pytest suite (`uv run pytest -q`) is also
+  required when the change affects the battle worker: it alters `sim_code_hash` (any hashed file under `sim/`, that is
+  outside `sim/test/` and `sim/spikes/`) or touches `src/platsim/sim/` (the Python side that starts and talks to the
+  worker). Owner: "The full suite should still run anytime a change affects the battle worker, so I am okay with the
+  risk of skipping the full suite for small changes."
 - **Fast mode** (feature 012): `battle_sim` marks every test that starts the battle worker
   (`node sim/worker.mjs`), directly, through a fixture, or in a child process. The split is checked in every
   run: a stand-in `node` (`tests/node_shim/node`, put first on `PATH` by `tests/_battle_split.py`) logs each
   worker start, an unmarked test that starts the worker fails at its teardown, and an unmarked test using a
   fixture that started it, a start outside any test, or a marked test that never reached the worker fail the
   session. The "battle split" section at the end of each run lists the counts and each marked test's route.
-  On 2026-11-24 the fast mode gave 649 passed, 32 deselected, 4 xfailed in 660 s (11 min; 583 on 2026-11-04, 535 on 2026-11-02,
+  On 2026-11-30 the fast mode gave 650 passed, 32 deselected, 4 xfailed in 687 s (11 min; feature 032's gate; 649 on 2026-11-24, 583 on 2026-11-04, 535 on 2026-11-02,
   528 before feature 018); its slowest test
-  is `test_extract.py::test_extract_twice_identical_check_and_corruption` (220 s). The battle set is 28 tests
-  (26 before features 015 and 016 added the bench tests).
+  is `test_extract.py::test_extract_twice_identical_check_and_corruption` (220 s). The battle set is 32 tests
+  (counted 2026-11-30; 26 before features 015 and 016 added the bench tests).
 - **Browser tests** need Google Chrome installed (`google-chrome` on `PATH`) and skip with a reason
   otherwise. Playwright drives it with `channel="chrome"`, so no Playwright browser download is needed.
-- **Node suite:** on 2026-11-24 it gave **418 pass, 0 fail, exit 0** (feature 031's gate; 351 on 2026-11-02, 347 before feature 018, 334
+- **Node suite:** on 2026-11-30 `npm test` gave **418 pass, 0 fail, exit 0**, five runs in a row (feature 032's gate);
+  on 2026-11-24 it gave 418 as well, but that count came from a bare `node --test`, which also counts the helper module
+  `test/ai_fixtures.mjs` as a test file: the same code had 417 real tests (032 validation log, T001). (351 on 2026-11-02, 347 before feature 018, 334
   before 017, 314 before 015 and 016; the replay test now covers three policies, 120 gauntlets, 20-45 s on 16 worker
-  threads). Known flake, not a regression:
-  `sim/test/seeds.test.mjs` compares two raw battle logs including their `|t:|` timestamp lines and fails when
-  the two battles straddle a second boundary (seen on 2026-10-31, 2026-11-23 and 2026-11-24; a rerun passes; a fix that strips
-  the timestamp lines is listed in FUTURE-FEATURES). With
+  threads). The former flake in `sim/test/seeds.test.mjs` (raw logs compared with their `|t:|` timestamp lines, failing
+  when two replays straddled a second boundary; seen 2026-10-31, 2026-11-23, 2026-11-24) is fixed by feature 032: the
+  logs are compared without timestamp lines, and a self-check proves nothing else is dropped. With
   `PLATSIM_AI_FREEZE=1` the cached AI structs are frozen and `PLATSIM_AI_CHECK=1` recomputes every memoised AI
   value, including (since 017) the shared battler and field structs and the speed pair (`sim/ai/INTERFACE.md`); both
   runs are recorded in the 015/016/017 validation logs.
