@@ -103,10 +103,10 @@ the 36-member snapshot differs from `main` only by the appended Lum.
 
 ## Phase 6: Polish & Gates
 
-- [ ] T017 Gates, nothing else running: engine diff empty; `sim` diff = `expectimax2.mjs`, `gauntlet.mjs`, the new test; hashes and
+- [X] T017 Gates, nothing else running: engine diff empty; `sim` diff = `expectimax2.mjs`, `gauntlet.mjs`, the new test; hashes and
       ledger version recorded; Node `(cd sim && npm test)` exit 0; full `uv run pytest -q --durations=25` exit 0 (the battle worker is
       affected: owner's rule 2026-11-30); record in the validation log and `evidence/gates.txt`
-- [ ] T018 Closing commit `docs(033): gates recorded; feature closed on its branch`; push; report to the owner with the merge command;
+- [X] T018 Closing commit `docs(033): gates recorded; feature closed on its branch`; push; report to the owner with the merge command;
       merge only on the owner's go
 
 ## Dependencies & Execution Order

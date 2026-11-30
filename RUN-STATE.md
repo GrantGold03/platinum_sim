@@ -1,10 +1,10 @@
-# START HERE (updated 2026-11-30 2:21 PM EST; 033 built on its branch, full-suite gate running, then the owner's merge go)
+# START HERE (updated 2026-11-30 2:21 PM EST; 033 closed on its branch, gates green, waiting for the owner's merge go)
 - **Feature 033 `033-h4-lum-berry` (branch from `main` cf36585): Lum Berry.** Commits 3a404f6 (pre-feature evidence), 1bb697b
   (player models Lum, knob `lum`), e423cea (Lum offered last). Engine = game in 7 cases (no ledger entry). Player check on fresh
   seeds, B2 with Lum on Garchomp (the most-statused member, `exposure.py`): fresh1 28/44 p 0.076 (leaned against), fresh2 36/38
   p 0.91, pooled 64/82 p 0.16: no supported difference. Acceptance (2:01 to 2:20 PM EST): winner identical, Lum offered (32 more
-  teams screened) and not chosen, equal levels 0.9375 both, 0 defects. Fast suite 655 passed. **Next: T017 gates (Node `npm
-  test` + full pytest, the battle worker is affected), closing commit, then the owner's merge go.** Evidence
+  teams screened) and not chosen, equal levels 0.9375 both, 0 defects. Fast suite 655 passed. Gates (2:22 to 4:10 PM EST): Node 431 pass;
+  full pytest 687 passed + 4 xfailed (1 h 46 min). **Feature closed on its branch; merge on the owner's go.** Evidence
   `runs/033-evidence/`, log `specs/033-h4-lum-berry/validation-log.md`.
 - **Feature 032 `032-seeds-test-timestamp` (branch from `main` 5013374): seeds-test timestamp flake fixed.** Only
   `sim/test/seeds.test.mjs` changed: logs compared after `stripTimestamps`; self-check added. Proof: `main`'s test fails with

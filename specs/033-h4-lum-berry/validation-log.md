@@ -129,3 +129,11 @@ README: the player description (Lum foreseen), the item list (Lum last, 033), th
 engine checks, what the player foresees and does not, the offer rule, the player check with both fresh sets, acceptance).
 FUTURE-FEATURES: H4 Lum done; remaining H4 groups Metronome then the Choice items. RUN-STATE START HERE: the 033 block.
 Test counts in the README are updated after the T017 gates.
+
+## T017 Gates (2:22:07 PM to 4:10:45 PM EST, alone; `evidence/gates.txt`)
+
+Vendored engine diff against `main`: empty. `sim` diff: `gauntlet.mjs` (1 line), `expectimax2.mjs` (17), the new
+`test/lum_berry.test.mjs`. `src` diff: `candidates.py` only. Hashes: `sim_code_hash` sha256:1e88b8f5…f630, `platsim_code_hash`
+sha256:f9581685…bf38 (both changed, as expected). Ledger version unchanged at sha256:821f33356f6a61bb (no entry).
+Node `npm test`: exit 0, **431 pass, 0 fail** (418 + 13). Full pytest (`--durations=25`): exit 0, **687 passed, 4 xfailed** in
+6,358 s (1 h 46 min; 682 + 5). README test counts updated.
