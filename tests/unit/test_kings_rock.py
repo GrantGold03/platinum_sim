@@ -3,6 +3,7 @@ multi-hit extra set where the multi-hit move is live (spec FR-002 to FR-004; res
 
 from __future__ import annotations
 
+import dataclasses
 import importlib.util
 import json
 import sys
@@ -41,13 +42,19 @@ def test_affected_moves_and_the_fifteen_multi_hit_moves():
     assert len(multi) == 15 and "MOVE_BONE_RUSH" in multi and "MOVE_TRIPLE_KICK" not in multi
 
 
+def _without_033(items):
+    """033 appends Lum Berry after King's Rock; this feature's checks ignore it (checked in test_lum_berry.py)."""
+    return [i for i in items if i != "lum_berry"]
+
+
 def test_appended_last_only_for_sets_with_an_affected_move(led):
-    assert C.extra_item_candidates("SPECIES_GARCHOMP", ("MOVE_EARTHQUAKE", "MOVE_DRAGON_CLAW"), led)[-1] == "kings_rock"
+    assert _without_033(C.extra_item_candidates("SPECIES_GARCHOMP", ("MOVE_EARTHQUAKE", "MOVE_DRAGON_CLAW"), led))[-1] == "kings_rock"
     assert "kings_rock" not in C.extra_item_candidates("SPECIES_GARCHOMP", ("MOVE_SWORDS_DANCE", "MOVE_PROTECT"), led)
     consts = C.resolve_species(B2, led)
     for c in consts:
         mc = C.member_candidates(c, C.variants(c, led)[0], 48, led, team=tuple(consts))
         for ms, extra in mc.items_extra.items():
+            extra = _without_033(extra)
             assert (extra[-1:] == ["kings_rock"]) == any(C.kings_rock_affected(m) for m in ms), (c, ms, extra)
 
 
@@ -102,7 +109,9 @@ def test_only_appended_items_and_flinch_extras_change_over_the_36_members(led):
     snap = json.loads(SNAPSHOT.read_text())
     assert len(snap) == 36
     for key, rec in snap.items():
-        recs = A.attribute(rec, A.recompute(rec, led))
+        mc = A.recompute(rec, led)
+        mc = dataclasses.replace(mc, items_extra={k: _without_033(v) for k, v in mc.items_extra.items()})  # 033's Lum checked in its own test
+        recs = A.attribute(rec, mc)
         assert all(r["cause"] in ("appended", "appended_extra") for r in recs), (key, recs)
 
 

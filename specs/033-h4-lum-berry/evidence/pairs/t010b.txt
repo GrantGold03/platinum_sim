@@ -1,0 +1,3 @@
+start 1:38:18 PM EST
+file:runs/033-evidence/teams/b2-lum.json: n 2000  A expectimax2-v4 0.9385 [0.9271, 0.9482]  B expectimax2-v4?lum=0 0.9395 [0.9282, 0.9491]  only A 36 / only B 38  p 0.908  verdict indistinguishable  speed A 14.63 B 15.25 gauntlets/s
+exit=0 end 1:43:27 PM EST

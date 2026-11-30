@@ -969,12 +969,62 @@ def resist_berry_ranking(const_member: str, level: int, led) -> list[tuple[str, 
     return sorted(out, key=lambda kv: (-kv[1], kv[0]))
 
 
+# 033: Lum Berry (HOLD_EFFECT_STATUS_RESTORE, battle_lib.c:5052): cures the holder's first major status or confusion once.
+# Offered (last) to a member that at least one League status move the battle player models can affect (research R4); the
+# single-status berries are never offered (dominated by Lum: the dominance assessment, 2026-11-13).
+LUM_EFFECT = "HOLD_EFFECT_STATUS_RESTORE"
+_LEAGUE_STATUS_EFFECTS = {
+    "BATTLE_EFFECT_STATUS_SLEEP": "slp", "BATTLE_EFFECT_STATUS_PARALYZE": "par", "BATTLE_EFFECT_STATUS_POISON": "psn",
+    "BATTLE_EFFECT_STATUS_BADLY_POISON": "tox", "BATTLE_EFFECT_STATUS_BURN": "brn", "BATTLE_EFFECT_STATUS_SLEEP_NEXT_TURN": "slp",
+}
+# Abilities that block a status in Platinum (the battle player's statusImmune, sim/policy/expectimax2.mjs); counted only when
+# every ability the species can have blocks it (029's convention).
+_STATUS_IMMUNE_ABILITIES = {
+    "slp": {"ABILITY_INSOMNIA", "ABILITY_VITAL_SPIRIT"}, "par": {"ABILITY_LIMBER"},
+    "psn": {"ABILITY_IMMUNITY"}, "tox": {"ABILITY_IMMUNITY"}, "brn": {"ABILITY_WATER_VEIL"},
+}
+
+
+@cache
+def league_status_moves() -> tuple[tuple[str, str], ...]:
+    """033: (move, status) for each League party move whose effect the battle player models as setting a status."""
+    mv = load_moves()
+    by_key = {t["key"]: t for t in json.loads(TRAINERS_JSON.read_text())["trainers"]}
+    found = set()
+    for k in GAUNTLET_KEYS:
+        for mon in by_key[k]["party"]:
+            for m in mon.get("moves") or []:
+                rec = mv.get(m)
+                if rec is not None and rec.effect in _LEAGUE_STATUS_EFFECTS:
+                    found.add((m, _LEAGUE_STATUS_EFFECTS[rec.effect]))
+    return tuple(sorted(found))
+
+
+def _status_can_land(me, move: str, status: str) -> bool:
+    types = set(me.types)
+    if status in ("psn", "tox") and types & {"TYPE_POISON", "TYPE_STEEL"}:
+        return False
+    if status == "brn" and "TYPE_FIRE" in types:
+        return False
+    if status == "par" and load_moves()[move].type == "TYPE_ELECTRIC" and "TYPE_GROUND" in types:
+        return False
+    abilities = [a for a in me.abilities if a]
+    return not (abilities and all(a in _STATUS_IMMUNE_ABILITIES[status] for a in abilities))
+
+
+def lum_offered(const_member: str) -> bool:
+    """033 (FR-007): at least one League status move the player models can affect the member (type and ability immunities)."""
+    me = MS.by_constant()[const_member]
+    return any(_status_can_land(me, m, st) for m, st in league_status_moves())
+
+
 def extra_item_candidates(const_member: str, moveset: tuple[str, ...], led) -> list[str]:
     """025 (H4): items appended after today's candidates for a moveset: the ACCURACY_UP item when any attack can miss
     (0 < accuracy < 100), then the CRITRATE_UP item when the set has an attack; each only with a pre-Champion copy.
     028: then the HP_RESTORE_ON_DMG item (Shell Bell) when the set has an attack; it heals in proportion to damage dealt,
     so it re-ranks no move and gets no item-conditioned extra sets. 029: then the member's top two resist berries
-    (`resist_berry_ranking`); defensive, so they re-rank no move either."""
+    (`resist_berry_ranking`); defensive, so they re-rank no move either. 031: King's Rock for a set with
+    an affected move. 033: then Lum Berry, last, for a member a League status move can affect (`lum_offered`), whatever the set."""
     mv = load_moves()
     attacks = [m for m in moveset if is_attack(mv[m]) or m in OFFERED_VARIABLE]
     out: list[str] = []
@@ -994,6 +1044,11 @@ def extra_item_candidates(const_member: str, moveset: tuple[str, ...], led) -> l
     # 031: the flinch item, last, for a set with a move it affects (it adds a 10% flinch per hit; re-ranks no move)
     if any(kings_rock_affected(m) for m in moveset) and _item_copies(led, "ITEM_KINGS_ROCK") != 0:
         out.append(FLINCH_ITEM)
+    # 033: Lum Berry, last, for a member a League status move the player models can affect
+    if lum_offered(const_member):
+        it = _item_for_effect(LUM_EFFECT, led)
+        if it:
+            out.append(it)
     return out
 
 

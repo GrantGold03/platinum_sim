@@ -71,3 +71,38 @@ No difference found: no ledger entry; `divergence_ledger_version` stays sha256:8
   the state-level tests above are the evidence for the switch. Greedy: unchanged (it scores damage only; models neither
   status nor items, `sim/policy/greedy.mjs:30`).
 - `sim_code_hash` now sha256:1e88b8f59e89b391550015c4f3e42a53bc1f81037dd3d679ae40eb5bdb42f630 (was d305a555…).
+
+## T010 Player check (1:24:52 to 1:43:27 PM EST, alone; Shift; fresh seeds)
+
+`paired_policies.py`, `expectimax2-v4` (A, model on) vs `expectimax2-v4?lum=0` (B), 2,000 pairs, `evidence/b2-lum.json`
+(Lum on Garchomp):
+
+| Run | Team | A | B | only A / only B | exact McNemar p |
+|---|---|---|---|---|---|
+| pairing control (`--self`, `033-fresh1`) | b2-lum | 0.9290 | 0.9290 | 0 / 0 | 1 |
+| check (`033-fresh1`) | b2-lum | 0.9290 | 0.9370 | 28 / 44 | 0.076 |
+| conditions control (`033-fresh1`) | ref (no Lum) | 0.9780 | 0.9780 | 0 / 0 | 1 |
+| replication (`033-fresh2`) | b2-lum | 0.9385 | 0.9395 | 36 / 38 | 0.908 |
+| pooled | b2-lum | | | 64 / 82 | 0.159 |
+
+No supported loss (FR-008): the gate passes and the model stays on. The first set leaned against the model (0.8 points, p
+0.076), so a second fresh set was run before going on (not in the task list; added because 030's flinch model showed a
+similar lean that proved real); it did not repeat (36 / 38). No gain either: the model is about neutral on this team.
+Conditions control: identical arms on a team without Lum, as required.
+
+## T011 to T013 The optimizer offers Lum (1:44 to 2:01 PM EST)
+
+- T011: `candidates.py`: `LUM_EFFECT`, `league_status_moves()` (read from the League parties: Toxic tox, Will-O-Wisp brn,
+  Yawn slp), `lum_offered()` (type immunities; ability immunities only when every ability is immune), Lum appended last in
+  `extra_item_candidates`, whatever the set. Over all 493 species, **0** are excluded (each can be hit by at least one of the
+  three); the exclusion path is covered by a constructed case in the unit test.
+- T012: `tests/unit/test_lum_berry.py` (5 tests: the reader's positive control; appended last, also to a set with no attack;
+  not offered to a constructed Fire/Steel Insomnia member, offered once one ability is not immune; type immunities; the
+  36-member snapshot gains only a trailing `lum_berry`, 0 defects, no single-status berry). Pins updated to ignore the trailing
+  Lum: `test_kings_rock.py` (`_without_033`), `test_h4_items.py` (the fixed list ends with `lum_berry`; a no-attack set now
+  gets `["lum_berry"]`, as research R5 intends), `test_resist_berries.py` (031's and 033's appended items stripped).
+  `test_shell_bell.py` needed no change (its filter drops every `_berry`). Run with `test_optimizer_candidates.py`: 50 passed,
+  then the fixed file 12 passed.
+- T013: hand check: all six B2 species offered Lum, last in every set (6/6, 6/6, 5/5, 3/3, 6/6, 6/6); dead moves in B2
+  extras 16 (= 031); member candidates 1.8 s; full team build 6.8 s (at most 10 s). Fast suite (1:50:09 to 2:01:28 PM EST):
+  exit 0, **655 passed, 32 deselected, 4 xfailed** (650 + the 5 new tests).

@@ -60,7 +60,7 @@ into `tail`/`head`; push every commit touching `sim/`, `src/` or `tests/`; attri
       byte-identical; the V4_OPTS pin unchanged); switch-off check at battle level (SC-001): replay T003's saved Lum-team gauntlet with `expectimax2-v4?lum=0` on
       the branch, same seed: log identical to `main`'s apart from `|t:|` lines; confirm greedy needs no change (it scores its own moves; FR-006) and record it; Commit 2
       `feat(033): the player models Lum Berry (knob lum)`; push
-- [ ] T010 [US1] Player check, alone (FR-008, R6), on `runs/033-evidence/teams/b2-lum.json` (built in T003); `paired_policies.py --battle-style shift --master-suffix <fresh, e.g. 033-fresh1> --a expectimax2-v4 --b
+- [X] T010 [US1] Player check, alone (FR-008, R6), on `runs/033-evidence/teams/b2-lum.json` (built in T003); `paired_policies.py --battle-style shift --master-suffix <fresh, e.g. 033-fresh1> --a expectimax2-v4 --b
       'expectimax2-v4?lum=0' --teams file:runs/033-evidence/teams/b2-lum.json --runs 2000 --workers 16 --out runs/033-evidence/pairs`;
       the conditions control on the identity team (it holds no Lum, so both arms must agree exactly: a
       non-zero discordant count is a defect that stops the check); record clear rates, discordant counts,
@@ -71,19 +71,19 @@ into `tail`/`head`; push every commit touching `sim/`, `src/` or `tests/`; attri
 **Goal**: Lum appended last for every member a modelled League status move can affect. **Independent Test**: `tests/unit/test_lum_berry.py`;
 the 36-member snapshot differs from `main` only by the appended Lum.
 
-- [ ] T011 [US2] `src/platsim/optimizer/candidates.py`: `LUM_EFFECT = "HOLD_EFFECT_STATUS_RESTORE"`; `league_status_moves()` (cached):
+- [X] T011 [US2] `src/platsim/optimizer/candidates.py`: `LUM_EFFECT = "HOLD_EFFECT_STATUS_RESTORE"`; `league_status_moves()` (cached):
       the League party moves (`GAUNTLET_KEYS` trainers) whose effect is one of `BATTLE_EFFECT_STATUS_SLEEP`, `_PARALYZE`, `_POISON`,
       `_BADLY_POISON`, `_BURN`, `_SLEEP_NEXT_TURN`, as (move, status); `lum_offered(const_member) -> bool` per research R4 (types:
       Poison/Steel vs poison, Fire vs burn, Ground vs Electric status moves; abilities only when every ability the species can have is
       immune: Immunity, Water Veil, Insomnia, Vital Spirit, Limber); in `extra_item_candidates`, after the King's Rock append:
       `if lum_offered(const_member): it = _item_for_effect(LUM_EFFECT, led); if it: out.append(it)`; extend the docstring (033)
-- [ ] T012 [US2] `tests/unit/test_lum_berry.py`: `league_status_moves()` equals {Yawn: sleep, Will-O-Wisp: burn, Toxic: tox} (positive
+- [X] T012 [US2] `tests/unit/test_lum_berry.py`: `league_status_moves()` equals {Yawn: sleep, Will-O-Wisp: burn, Toxic: tox} (positive
       control on the reader); Lum appended last for a normal member and for a set with no attack; not offered for a constructed fully
       immune case (monkeypatched species data) with the others unchanged; no single-status berry in any of the 36 snapshot members'
       lists; the 36-member snapshot equals `main`'s except for a trailing `lum_berry`. Update the whole-list pins in
       `tests/unit/test_h4_items.py`, `test_shell_bell.py`, `test_resist_berries.py`, `test_kings_rock.py` (strip a trailing `lum_berry`
       before comparing, as 029 and 031 did with their `_without_*` helpers); run them with the candidate and resources tests (exit kept)
-- [ ] T013 [US2] Hand check (`hand_check.py`) and the fast suite (`uv run pytest -q -m "not battle_sim" > runs/033-evidence/fast.log
+- [X] T013 [US2] Hand check (`hand_check.py`) and the fast suite (`uv run pytest -q -m "not battle_sim" > runs/033-evidence/fast.log
       2>&1; echo exit=$?`); log; Commit 3 `feat(033): Lum Berry offered (appended last)`; push
 
 ## Phase 5: User Story 3 - Measured on both codes (Priority: P3)

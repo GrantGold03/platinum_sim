@@ -1,0 +1,110 @@
+[
+ {
+  "team": "file:runs/033-evidence/teams/b2-lum.json",
+  "a": "expectimax2-v4",
+  "b": "expectimax2-v4",
+  "n": 2000,
+  "a_cleared": 1858,
+  "b_cleared": 1858,
+  "a_rate": 0.929,
+  "b_rate": 0.929,
+  "a_ci95": [
+   0.9169,
+   0.9395
+  ],
+  "b_ci95": [
+   0.9169,
+   0.9395
+  ],
+  "a_only": 0,
+  "b_only": 0,
+  "p_value": 1.0,
+  "verdict": "indistinguishable",
+  "a_gauntlets_per_s": 14.6324,
+  "b_gauntlets_per_s": 14.7839,
+  "master": "018-pairs|file:runs/033-evidence/teams/b2-lum.json|033-fresh1",
+  "sim_code_hash": "sha256:1e88b8f59e89b391550015c4f3e42a53bc1f81037dd3d679ae40eb5bdb42f630",
+  "date": "2026-11-30T13:30:04"
+ },
+ {
+  "team": "file:runs/033-evidence/teams/b2-lum.json",
+  "a": "expectimax2-v4",
+  "b": "expectimax2-v4?lum=0",
+  "n": 2000,
+  "a_cleared": 1858,
+  "b_cleared": 1874,
+  "a_rate": 0.929,
+  "b_rate": 0.937,
+  "a_ci95": [
+   0.9169,
+   0.9395
+  ],
+  "b_ci95": [
+   0.9255,
+   0.9468
+  ],
+  "a_only": 28,
+  "b_only": 44,
+  "p_value": 0.07636915467183139,
+  "verdict": "indistinguishable",
+  "a_gauntlets_per_s": 14.6324,
+  "b_gauntlets_per_s": 13.0727,
+  "master": "018-pairs|file:runs/033-evidence/teams/b2-lum.json|033-fresh1",
+  "sim_code_hash": "sha256:1e88b8f59e89b391550015c4f3e42a53bc1f81037dd3d679ae40eb5bdb42f630",
+  "date": "2026-11-30T13:33:19"
+ },
+ {
+  "team": "ref",
+  "a": "expectimax2-v4",
+  "b": "expectimax2-v4?lum=0",
+  "n": 2000,
+  "a_cleared": 1956,
+  "b_cleared": 1956,
+  "a_rate": 0.978,
+  "b_rate": 0.978,
+  "a_ci95": [
+   0.9706,
+   0.9836
+  ],
+  "b_ci95": [
+   0.9706,
+   0.9836
+  ],
+  "a_only": 0,
+  "b_only": 0,
+  "p_value": 1.0,
+  "verdict": "indistinguishable",
+  "a_gauntlets_per_s": 13.6032,
+  "b_gauntlets_per_s": 14.9574,
+  "master": "018-pairs|ref|033-fresh1",
+  "sim_code_hash": "sha256:1e88b8f59e89b391550015c4f3e42a53bc1f81037dd3d679ae40eb5bdb42f630",
+  "date": "2026-11-30T13:38:00"
+ },
+ {
+  "team": "file:runs/033-evidence/teams/b2-lum.json",
+  "a": "expectimax2-v4",
+  "b": "expectimax2-v4?lum=0",
+  "n": 2000,
+  "a_cleared": 1877,
+  "b_cleared": 1879,
+  "a_rate": 0.9385,
+  "b_rate": 0.9395,
+  "a_ci95": [
+   0.9271,
+   0.9482
+  ],
+  "b_ci95": [
+   0.9282,
+   0.9491
+  ],
+  "a_only": 36,
+  "b_only": 38,
+  "p_value": 0.9075606176124987,
+  "verdict": "indistinguishable",
+  "a_gauntlets_per_s": 14.6274,
+  "b_gauntlets_per_s": 15.2535,
+  "master": "018-pairs|file:runs/033-evidence/teams/b2-lum.json|033-fresh2",
+  "sim_code_hash": "sha256:1e88b8f59e89b391550015c4f3e42a53bc1f81037dd3d679ae40eb5bdb42f630",
+  "date": "2026-11-30T13:43:25"
+ }
+]
