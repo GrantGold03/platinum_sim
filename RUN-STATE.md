@@ -1,4 +1,23 @@
-# START HERE (updated 2026-11-30 5:08 PM EST; 033 merged to `main`; next feature: the owner's choice)
+# START HERE (updated 2026-11-30 5:09 PM EST, end of session; 032 and 033 merged to `main`; next feature: the owner's choice)
+- **RESUME (end of session 2026-11-30).** `main` (684bd33 plus this save) is checked out in the main checkout, in sync with
+  origin; clean apart from the owner's untracked files (`.specify/assessments/`, `.specify/extensions*`,
+  `.claude/skills/speckit-assess-*`, `held_items.md`, the deleted `.claude/scheduled_tasks.lock`). Nothing is running; no stash.
+  Merged today: 032 seeds-test timestamp fix (12:40 PM EST) and 033 Lum Berry (5:08 PM EST). The session scratchpad is copied to
+  `runs/033-evidence/session-scratchpad-2026-11-30/` (21 files, sha256 manifest verified).
+  **Next, the owner's choice**: the remaining H4 groups (Metronome, then the Choice items last: the player must model move
+  locking), the speedups before the next long run, the v4 retune (own-flinch valuation, second-ply samples, the move-hit record
+  on sleep/paralysis/freeze turns, and now Lum's side-effect and confusion cures). Start a feature with `git checkout -b
+  034-<name>` from `main`, then `/speckit-specify`. Hand checks before starting: `git status -sb` shows `main...origin/main`;
+  `pgrep -a -x node` and `pgrep -a pytest` empty.
+  **Merge gate (owner's rule, 2026-11-30, README "Merge rule")**: Node `npm test` + fast pytest (`-m "not battle_sim"`) before
+  every merge; the full pytest as well when a change affects the battle worker (alters `sim_code_hash` or touches
+  `src/platsim/sim/`). Current counts: Node 431, fast 655 passed, full 687 passed + 4 xfailed (1 h 46 min).
+  Standing traps: read the clock with `date`, never estimate times; decisions on fresh seeds (`--master-suffix`) when seeds were
+  examined; the paired script compares policies (an equal-levels script with its own master compares teams); never pipe a gating
+  command into tail; never amend or force-push; stage only the files meant (a `git commit -a` swept in the lock-file deletion
+  once on 2026-11-30; reverted in a new commit); measurements alone; never edit `src/` or `sim/` while an acceptance, check or
+  suite runs; a new extra kind must be added to `run.EXTRA_KINDS`; never key a cache on `id()` alone; use 033's copies of the
+  acceptance scripts (`specs/033-h4-lum-berry/scripts/`, with `exposure.py` and `one_gauntlet.py` for full-log runs).
 - **Feature 033 `033-h4-lum-berry` (branch from `main` cf36585): Lum Berry.** Commits 3a404f6 (pre-feature evidence), 1bb697b
   (player models Lum, knob `lum`), e423cea (Lum offered last). Engine = game in 7 cases (no ledger entry). Player check on fresh
   seeds, B2 with Lum on Garchomp (the most-statused member, `exposure.py`): fresh1 28/44 p 0.076 (leaned against), fresh2 36/38
