@@ -1,9 +1,9 @@
-# START HERE (updated 2026-11-30 12:33 PM EST; 032 built on its branch, waiting for the owner's merge go)
+# START HERE (updated 2026-11-30 12:40 PM EST; 032 merged to `main`; next feature: the owner's choice)
 - **Feature 032 `032-seeds-test-timestamp` (branch from `main` 5013374): seeds-test timestamp flake fixed.** Only
   `sim/test/seeds.test.mjs` changed: logs compared after `stripTimestamps`; self-check added. Proof: `main`'s test fails with
   `Date.now` shifted 1 s between replays, the new one passes. Gates (12:07 to 12:32 PM EST): Node `npm test` 418/418 five runs
-  in a row; fast pytest 650 passed, 32 deselected, 4 xfailed; both hashes equal `main`'s. **Not merged yet: merge on the
-  owner's go** (fast-forward from the main checkout, then push).
+  in a row; fast pytest 650 passed, 32 deselected, 4 xfailed; both hashes equal `main`'s. **Merged to `main` 2026-11-30 12:40 PM EST on the
+  owner's go (fast-forward to f7d0c56, pushed).**
   **New merge-gate rule (owner, 2026-11-30, replaces 012 FR-007):** Node suite + fast pytest (`-m "not battle_sim"`) before
   every merge; the full suite as well when a change affects the battle worker (alters `sim_code_hash` or touches
   `src/platsim/sim/`). Count note: `npm test` gives 417 real tests on 031's code; the 418 recorded before also counted the
