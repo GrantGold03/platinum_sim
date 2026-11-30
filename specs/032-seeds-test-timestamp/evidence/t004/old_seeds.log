@@ -1,0 +1,495 @@
+TAP version 13
+# Subtest: known vector and format
+ok 1 - known vector and format
+  ---
+  duration_ms: 2.305688
+  type: 'test'
+  ...
+# Subtest: Showdown accepts a derived seed and replays identically
+not ok 2 - Showdown accepts a derived seed and replays identically
+  ---
+  duration_ms: 54.192529
+  type: 'test'
+  location: '/tmp/claude-1000/-home-grant-Desktop-platinum-sim/550e51a5-e363-4f21-886d-b7ff2d151788/scratchpad/t004/old_seeds.test.mjs:34:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    ... Skipped lines
+    
+    + '|t:|1796058435\n' +
+    - '|t:|1796058436\n' +
+        '|gametype|singles\n' +
+        '|player|p1|A||\n' +
+        '|player|p2|B||\n' +
+        '|gen|4\n' +
+        '|tier|[Gen 4] Custom Game\n' +
+        '|\n' +
+    +   '|t:|1796058435\n' +
+    -   '|t:|1796058436\n' +
+        '|teamsize|p1|6\n' +
+        '|teamsize|p2|6\n' +
+        '|start\n' +
+        '|split|p1\n' +
+        '|switch|p1a: Shiftry|Shiftry, L88, M|302/302\n' +
+    ...
+        '|\n' +
+    +   '|t:|1796058435\n' +
+    -   '|t:|1796058436\n' +
+        '|move|p1a: Shiftry|Low Kick|p2a: Tyranitar\n' +
+        '|debug|BP: 120\n' +
+        '|-supereffective|p2a: Tyranitar\n' +
+        '|split|p2\n' +
+        '|-damage|p2a: Tyranitar|0 fnt\n' +
+    ...
+        '|\n' +
+    +   '|t:|1796058435\n' +
+    -   '|t:|1796058436\n' +
+        '|split|p2\n' +
+        '|switch|p2a: Zapdos|Zapdos, L75|259/259\n' +
+        '|switch|p2a: Zapdos|Zapdos, L75|259/259\n' +
+        '|-ability|p2a: Zapdos|Pressure\n' +
+        '|turn|2\n' +
+        '|\n' +
+    +   '|t:|1796058435\n' +
+    -   '|t:|1796058436\n' +
+        '|move|p2a: Zapdos|Hidden Power|p1a: Shiftry\n' +
+        '|debug|BP: 70\n' +
+        '|-supereffective|p1a: Shiftry\n' +
+        '|split|p1\n' +
+        '|-damage|p1a: Shiftry|136/302\n' +
+    ...
+        '|\n' +
+    +   '|t:|1796058435\n' +
+    -   '|t:|1796058436\n' +
+        '|move|p2a: Zapdos|Hidden Power|p1a: Shiftry\n' +
+        '|debug|BP: 70\n' +
+        '|-supereffective|p1a: Shiftry\n' +
+        '|split|p1\n' +
+        '|-damage|p1a: Shiftry|0 fnt\n' +
+    ...
+        '|\n' +
+    +   '|t:|1796058435\n' +
+    -   '|t:|1796058436\n' +
+        '|split|p1\n' +
+        '|switch|p1a: Azumarill|Azumarill, L83, F|302/302\n' +
+        '|switch|p1a: Azumarill|Azumarill, L83, F|302/302\n' +
+        '|turn|4\n' +
+        '|\n' +
+    +   '|t:|1796058435\n' +
+    -   '|t:|1796058436\n' +
+        '|move|p2a: Zapdos|Hidden Power|p1a: Azumarill\n' +
+        '|debug|BP: 70\n' +
+        '|-resisted|p1a: Azumarill\n' +
+        '|split|p1\n' +
+        '|-damage|p1a: Azumarill|275/302\n' +
+    ...
+        '|\n' +
+    +   '|t:|1796058435\n' +
+    -   '|t:|1796058436\n' +
+        '|split|p2\n' +
+        '|switch|p2a: Forretress|Forretress, L79, F|248/248\n' +
+        '|switch|p2a: Forretress|Forretress, L79, F|248/248\n' +
+        '|turn|5\n' +
+        '|\n' +
+    +   '|t:|1796058435\n' +
+    -   '|t:|1796058436\n' +
+        '|move|p1a: Azumarill|Waterfall|p2a: Forretress\n' +
+        '|split|p2\n' +
+        '|-damage|p2a: Forretress|136/248\n' +
+        '|-damage|p2a: Forretress|136/248\n' +
+        '|cant|p2a: Forretress|flinch\n' +
+    ...
+        '|\n' +
+    +   '|t:|1796058435\n' +
+    -   '|t:|1796058436\n' +
+        '|move|p1a: Azumarill|Waterfall|p2a: Forretress\n' +
+        '|split|p2\n' +
+        '|-damage|p2a: Forretress|34/248\n' +
+        '|-damage|p2a: Forretress|34/248\n' +
+        '|move|p2a: Forretress|Spikes|p1a: Azumarill\n' +
+    ...
+        '|\n' +
+    +   '|t:|1796058435\n' +
+    -   '|t:|1796058436\n' +
+        '|move|p1a: Azumarill|Waterfall|p2a: Forretress\n' +
+        '|split|p2\n' +
+        '|-damage|p2a: Forretress|0 fnt\n' +
+        '|-damage|p2a: Forretress|0 fnt\n' +
+        '|faint|p2a: Forretress\n' +
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    |t:|1796058436
+    |gametype|singles
+    |player|p1|A||
+    |player|p2|B||
+    |gen|4
+    |tier|[Gen 4] Custom Game
+    |
+    |t:|1796058436
+    |teamsize|p1|6
+    |teamsize|p2|6
+    |start
+    |split|p1
+    |switch|p1a: Shiftry|Shiftry, L88, M|302/302
+    |switch|p1a: Shiftry|Shiftry, L88, M|302/302
+    |split|p2
+    |switch|p2a: Tyranitar|Tyranitar, L75, M|274/274
+    |switch|p2a: Tyranitar|Tyranitar, L75, M|274/274
+    |-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+    |turn|1
+    |
+    |t:|1796058436
+    |move|p1a: Shiftry|Low Kick|p2a: Tyranitar
+    |debug|BP: 120
+    |-supereffective|p2a: Tyranitar
+    |split|p2
+    |-damage|p2a: Tyranitar|0 fnt
+    |-damage|p2a: Tyranitar|0 fnt
+    |faint|p2a: Tyranitar
+    |split|p1
+    |-damage|p1a: Shiftry|272/302|[from] item: Life Orb
+    |-damage|p1a: Shiftry|272/302|[from] item: Life Orb
+    |
+    |-weather|Sandstorm|[upkeep]
+    |split|p1
+    |-damage|p1a: Shiftry|254/302|[from] Sandstorm
+    |-damage|p1a: Shiftry|254/302|[from] Sandstorm
+    |upkeep
+    |
+    |t:|1796058436
+    |split|p2
+    |switch|p2a: Zapdos|Zapdos, L75|259/259
+    |switch|p2a: Zapdos|Zapdos, L75|259/259
+    |-ability|p2a: Zapdos|Pressure
+    |turn|2
+    |
+    |t:|1796058436
+    |move|p2a: Zapdos|Hidden Power|p1a: Shiftry
+    |debug|BP: 70
+    |-supereffective|p1a: Shiftry
+    |split|p1
+    |-damage|p1a: Shiftry|136/302
+    |-damage|p1a: Shiftry|136/302
+    |move|p1a: Shiftry|Low Kick|p2a: Zapdos
+    |debug|BP: 80
+    |-resisted|p2a: Zapdos
+    |split|p2
+    |-damage|p2a: Zapdos|214/259
+    |-damage|p2a: Zapdos|214/259
+    |split|p1
+    |-damage|p1a: Shiftry|106/302|[from] item: Life Orb
+    |-damage|p1a: Shiftry|106/302|[from] item: Life Orb
+    |
+    |-weather|Sandstorm|[upkeep]
+    |split|p2
+    |-damage|p2a: Zapdos|198/259|[from] Sandstorm
+    |-damage|p2a: Zapdos|198/259|[from] Sandstorm
+    |split|p1
+    |-damage|p1a: Shiftry|88/302|[from] Sandstorm
+    |-damage|p1a: Shiftry|88/302|[from] Sandstorm
+    |split|p2
+    |-heal|p2a: Zapdos|214/259|[from] item: Leftovers
+    |-heal|p2a: Zapdos|214/259|[from] item: Leftovers
+    |upkeep
+    |turn|3
+    |
+    |t:|1796058436
+    |move|p2a: Zapdos|Hidden Power|p1a: Shiftry
+    |debug|BP: 70
+    |-supereffective|p1a: Shiftry
+    |split|p1
+    |-damage|p1a: Shiftry|0 fnt
+    |-damage|p1a: Shiftry|0 fnt
+    |faint|p1a: Shiftry
+    |
+    |-weather|Sandstorm|[upkeep]
+    |split|p2
+    |-damage|p2a: Zapdos|198/259|[from] Sandstorm
+    |-damage|p2a: Zapdos|198/259|[from] Sandstorm
+    |split|p2
+    |-heal|p2a: Zapdos|214/259|[from] item: Leftovers
+    |-heal|p2a: Zapdos|214/259|[from] item: Leftovers
+    |upkeep
+    |
+    |t:|1796058436
+    |split|p1
+    |switch|p1a: Azumarill|Azumarill, L83, F|302/302
+    |switch|p1a: Azumarill|Azumarill, L83, F|302/302
+    |turn|4
+    |
+    |t:|1796058436
+    |move|p2a: Zapdos|Hidden Power|p1a: Azumarill
+    |debug|BP: 70
+    |-resisted|p1a: Azumarill
+    |split|p1
+    |-damage|p1a: Azumarill|275/302
+    |-damage|p1a: Azumarill|275/302
+    |move|p1a: Azumarill|Waterfall|p2a: Zapdos
+    |-crit|p2a: Zapdos
+    |split|p2
+    |-damage|p2a: Zapdos|0 fnt
+    |-damage|p2a: Zapdos|0 fnt
+    |faint|p2a: Zapdos
+    |
+    |-weather|Sandstorm|[upkeep]
+    |split|p1
+    |-damage|p1a: Azumarill|257/302|[from] Sandstorm
+    |-damage|p1a: Azumarill|257/302|[from] Sandstorm
+    |upkeep
+    |
+    |t:|1796058436
+    |split|p2
+    |switch|p2a: Forretress|Forretress, L79, F|248/248
+    |switch|p2a: Forretress|Forretress, L79, F|248/248
+    |turn|5
+    |
+    |t:|1796058436
+    |move|p1a: Azumarill|Waterfall|p2a: Forretress
+    |split|p2
+    |-damage|p2a: Forretress|136/248
+    |-damage|p2a: Forretress|136/248
+    |cant|p2a: Forretress|flinch
+    |
+    |-weather|Sandstorm|[upkeep]
+    |split|p1
+    |-damage|p1a: Azumarill|239/302|[from] Sandstorm
+    |-damage|p1a: Azumarill|239/302|[from] Sandstorm
+    |debug|natural status immunity
+    |debug|weather immunity
+    |split|p2
+    |-heal|p2a: Forretress|151/248|[from] item: Leftovers
+    |-heal|p2a: Forretress|151/248|[from] item: Leftovers
+    |upkeep
+    |turn|6
+    |
+    |t:|1796058436
+    |move|p1a: Azumarill|Waterfall|p2a: Forretress
+    |split|p2
+    |-damage|p2a: Forretress|34/248
+    |-damage|p2a: Forretress|34/248
+    |move|p2a: Forretress|Spikes|p1a: Azumarill
+    |-sidestart|p1: A|Spikes
+    |
+    |-weather|Sandstorm|[upkeep]
+    |split|p1
+    |-damage|p1a: Azumarill|221/302|[from] Sandstorm
+    |-damage|p1a: Azumarill|221/302|[from] Sandstorm
+    |debug|natural status immunity
+    |debug|weather immunity
+    |split|p2
+    |-heal|p2a: Forretress|49/248|[from] item: Leftovers
+    |-heal|p2a: Forretress|49/248|[from] item: Leftovers
+    |upkeep
+    |turn|7
+    |
+    |t:|1796058436
+    |move|p1a: Azumarill|Waterfall|p2a: Forretress
+    |split|p2
+    |-damage|p2a: Forretress|0 fnt
+    |-damage|p2a: Forretress|0 fnt
+    |faint|p2a: Forretress
+    |
+    |-weather|Sandstorm|[upkeep]
+    |split|p1
+    |-damage|p1a: Azumarill|203/302|[from] Sandstorm
+    |-damage|p1a: Azumarill|203/302|[from] Sandstorm
+    |upkeep
+  actual: |-
+    |t:|1796058435
+    |gametype|singles
+    |player|p1|A||
+    |player|p2|B||
+    |gen|4
+    |tier|[Gen 4] Custom Game
+    |
+    |t:|1796058435
+    |teamsize|p1|6
+    |teamsize|p2|6
+    |start
+    |split|p1
+    |switch|p1a: Shiftry|Shiftry, L88, M|302/302
+    |switch|p1a: Shiftry|Shiftry, L88, M|302/302
+    |split|p2
+    |switch|p2a: Tyranitar|Tyranitar, L75, M|274/274
+    |switch|p2a: Tyranitar|Tyranitar, L75, M|274/274
+    |-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+    |turn|1
+    |
+    |t:|1796058435
+    |move|p1a: Shiftry|Low Kick|p2a: Tyranitar
+    |debug|BP: 120
+    |-supereffective|p2a: Tyranitar
+    |split|p2
+    |-damage|p2a: Tyranitar|0 fnt
+    |-damage|p2a: Tyranitar|0 fnt
+    |faint|p2a: Tyranitar
+    |split|p1
+    |-damage|p1a: Shiftry|272/302|[from] item: Life Orb
+    |-damage|p1a: Shiftry|272/302|[from] item: Life Orb
+    |
+    |-weather|Sandstorm|[upkeep]
+    |split|p1
+    |-damage|p1a: Shiftry|254/302|[from] Sandstorm
+    |-damage|p1a: Shiftry|254/302|[from] Sandstorm
+    |upkeep
+    |
+    |t:|1796058435
+    |split|p2
+    |switch|p2a: Zapdos|Zapdos, L75|259/259
+    |switch|p2a: Zapdos|Zapdos, L75|259/259
+    |-ability|p2a: Zapdos|Pressure
+    |turn|2
+    |
+    |t:|1796058435
+    |move|p2a: Zapdos|Hidden Power|p1a: Shiftry
+    |debug|BP: 70
+    |-supereffective|p1a: Shiftry
+    |split|p1
+    |-damage|p1a: Shiftry|136/302
+    |-damage|p1a: Shiftry|136/302
+    |move|p1a: Shiftry|Low Kick|p2a: Zapdos
+    |debug|BP: 80
+    |-resisted|p2a: Zapdos
+    |split|p2
+    |-damage|p2a: Zapdos|214/259
+    |-damage|p2a: Zapdos|214/259
+    |split|p1
+    |-damage|p1a: Shiftry|106/302|[from] item: Life Orb
+    |-damage|p1a: Shiftry|106/302|[from] item: Life Orb
+    |
+    |-weather|Sandstorm|[upkeep]
+    |split|p2
+    |-damage|p2a: Zapdos|198/259|[from] Sandstorm
+    |-damage|p2a: Zapdos|198/259|[from] Sandstorm
+    |split|p1
+    |-damage|p1a: Shiftry|88/302|[from] Sandstorm
+    |-damage|p1a: Shiftry|88/302|[from] Sandstorm
+    |split|p2
+    |-heal|p2a: Zapdos|214/259|[from] item: Leftovers
+    |-heal|p2a: Zapdos|214/259|[from] item: Leftovers
+    |upkeep
+    |turn|3
+    |
+    |t:|1796058435
+    |move|p2a: Zapdos|Hidden Power|p1a: Shiftry
+    |debug|BP: 70
+    |-supereffective|p1a: Shiftry
+    |split|p1
+    |-damage|p1a: Shiftry|0 fnt
+    |-damage|p1a: Shiftry|0 fnt
+    |faint|p1a: Shiftry
+    |
+    |-weather|Sandstorm|[upkeep]
+    |split|p2
+    |-damage|p2a: Zapdos|198/259|[from] Sandstorm
+    |-damage|p2a: Zapdos|198/259|[from] Sandstorm
+    |split|p2
+    |-heal|p2a: Zapdos|214/259|[from] item: Leftovers
+    |-heal|p2a: Zapdos|214/259|[from] item: Leftovers
+    |upkeep
+    |
+    |t:|1796058435
+    |split|p1
+    |switch|p1a: Azumarill|Azumarill, L83, F|302/302
+    |switch|p1a: Azumarill|Azumarill, L83, F|302/302
+    |turn|4
+    |
+    |t:|1796058435
+    |move|p2a: Zapdos|Hidden Power|p1a: Azumarill
+    |debug|BP: 70
+    |-resisted|p1a: Azumarill
+    |split|p1
+    |-damage|p1a: Azumarill|275/302
+    |-damage|p1a: Azumarill|275/302
+    |move|p1a: Azumarill|Waterfall|p2a: Zapdos
+    |-crit|p2a: Zapdos
+    |split|p2
+    |-damage|p2a: Zapdos|0 fnt
+    |-damage|p2a: Zapdos|0 fnt
+    |faint|p2a: Zapdos
+    |
+    |-weather|Sandstorm|[upkeep]
+    |split|p1
+    |-damage|p1a: Azumarill|257/302|[from] Sandstorm
+    |-damage|p1a: Azumarill|257/302|[from] Sandstorm
+    |upkeep
+    |
+    |t:|1796058435
+    |split|p2
+    |switch|p2a: Forretress|Forretress, L79, F|248/248
+    |switch|p2a: Forretress|Forretress, L79, F|248/248
+    |turn|5
+    |
+    |t:|1796058435
+    |move|p1a: Azumarill|Waterfall|p2a: Forretress
+    |split|p2
+    |-damage|p2a: Forretress|136/248
+    |-damage|p2a: Forretress|136/248
+    |cant|p2a: Forretress|flinch
+    |
+    |-weather|Sandstorm|[upkeep]
+    |split|p1
+    |-damage|p1a: Azumarill|239/302|[from] Sandstorm
+    |-damage|p1a: Azumarill|239/302|[from] Sandstorm
+    |debug|natural status immunity
+    |debug|weather immunity
+    |split|p2
+    |-heal|p2a: Forretress|151/248|[from] item: Leftovers
+    |-heal|p2a: Forretress|151/248|[from] item: Leftovers
+    |upkeep
+    |turn|6
+    |
+    |t:|1796058435
+    |move|p1a: Azumarill|Waterfall|p2a: Forretress
+    |split|p2
+    |-damage|p2a: Forretress|34/248
+    |-damage|p2a: Forretress|34/248
+    |move|p2a: Forretress|Spikes|p1a: Azumarill
+    |-sidestart|p1: A|Spikes
+    |
+    |-weather|Sandstorm|[upkeep]
+    |split|p1
+    |-damage|p1a: Azumarill|221/302|[from] Sandstorm
+    |-damage|p1a: Azumarill|221/302|[from] Sandstorm
+    |debug|natural status immunity
+    |debug|weather immunity
+    |split|p2
+    |-heal|p2a: Forretress|49/248|[from] item: Leftovers
+    |-heal|p2a: Forretress|49/248|[from] item: Leftovers
+    |upkeep
+    |turn|7
+    |
+    |t:|1796058435
+    |move|p1a: Azumarill|Waterfall|p2a: Forretress
+    |split|p2
+    |-damage|p2a: Forretress|0 fnt
+    |-damage|p2a: Forretress|0 fnt
+    |faint|p2a: Forretress
+    |
+    |-weather|Sandstorm|[upkeep]
+    |split|p1
+    |-damage|p1a: Azumarill|203/302|[from] Sandstorm
+    |-damage|p1a: Azumarill|203/302|[from] Sandstorm
+    |upkeep
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/claude-1000/-home-grant-Desktop-platinum-sim/550e51a5-e363-4f21-886d-b7ff2d151788/scratchpad/t004/old_seeds.test.mjs:42:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 629.378224

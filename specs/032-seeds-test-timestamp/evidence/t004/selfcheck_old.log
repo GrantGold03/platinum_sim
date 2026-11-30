@@ -1,0 +1,57 @@
+TAP version 13
+# Subtest: self-check under the old raw comparison
+not ok 1 - self-check under the old raw comparison
+  ---
+  duration_ms: 3.325617
+  type: 'test'
+  location: '/tmp/claude-1000/-home-grant-Desktop-platinum-sim/550e51a5-e363-4f21-886d-b7ff2d151788/scratchpad/t004/selfcheck_old.test.mjs:3:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+      '|\n' +
+    +   '|t:|100\n' +
+    -   '|t:|101\n' +
+        '|gametype|singles\n' +
+        '|-message|see |t:|5\n' +
+        '|turn|1\n' +
+    +   '|t:|100\n' +
+    -   '|t:|102\n' +
+        '|move|p1a: X|Tackle|p2a: Y'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    |
+    |t:|101
+    |gametype|singles
+    |-message|see |t:|5
+    |turn|1
+    |t:|102
+    |move|p1a: X|Tackle|p2a: Y
+  actual: |-
+    |
+    |t:|100
+    |gametype|singles
+    |-message|see |t:|5
+    |turn|1
+    |t:|100
+    |move|p1a: X|Tackle|p2a: Y
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/claude-1000/-home-grant-Desktop-platinum-sim/550e51a5-e363-4f21-886d-b7ff2d151788/scratchpad/t004/selfcheck_old.test.mjs:6:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 137.787366

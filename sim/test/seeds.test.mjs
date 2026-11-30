@@ -2,10 +2,14 @@
 // derived seed is deterministic (same seed -> identical log; different seed -> different log).
 // Teams come from Showdown's own gen4 random-team generator with a fixed seed, so no game data is
 // involved; this checks the seed plumbing only, not game fidelity.
+// Logs are compared without Showdown's `|t:|<Unix seconds>` lines (feature 032): those carry wall-clock
+// time, not seed-determined content, and made the same-seed comparison fail whenever two replays fell
+// in different seconds. Every other line must still match, in order.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Battle, Teams, PRNG } from '../showdown.mjs';
 import { deriveSeed } from '../seeds.mjs';
+import { stripTimestamps } from '../gauntlet.mjs';
 
 test('known vector and format', () => {
   // Expected = sha256("master|0|0")[:32], computed independently with
@@ -28,7 +32,7 @@ function play(seed, turns = 10) {
     p2: { name: 'B', team: teams[1] },
   });
   for (let i = 0; i < turns && !battle.ended; i++) battle.makeChoices('default', 'default');
-  return { log: battle.log.join('\n'), startingSeed: battle.prng.startingSeed };
+  return { log: stripTimestamps(battle.log).join('\n'), startingSeed: battle.prng.startingSeed };
 }
 
 test('Showdown accepts a derived seed and replays identically', () => {
@@ -41,4 +45,19 @@ test('Showdown accepts a derived seed and replays identically', () => {
   // Positive control: a different derived seed changes the log.
   const c = play(deriveSeed('determinism', 1, 3));
   assert.notEqual(a.log, c.log);
+});
+
+// 032: a timing-free proof that the comparison ignores the timestamp lines and nothing else. Under the
+// old raw comparison, logs A and B below differ; after stripping they are equal.
+test('timestamp lines are the only lines the comparison ignores', () => {
+  const A = ['|', '|t:|100', '|gametype|singles', '|-message|see |t:|5', '|turn|1', '|t:|100', '|move|p1a: X|Tackle|p2a: Y'];
+  const B = ['|', '|t:|101', '|gametype|singles', '|-message|see |t:|5', '|turn|1', '|t:|102', '|move|p1a: X|Tackle|p2a: Y'];
+  assert.notEqual(A.join('\n'), B.join('\n'), 'raw logs differ (the old comparison fails here)');
+  assert.equal(stripTimestamps(A).join('\n'), stripTimestamps(B).join('\n'));
+  // Removes exactly the lines starting with `|t:|`, keeps the rest unchanged and in order,
+  // including a line with `|t:|` other than at its start.
+  assert.deepEqual(stripTimestamps(A), ['|', '|gametype|singles', '|-message|see |t:|5', '|turn|1', '|move|p1a: X|Tackle|p2a: Y']);
+  // A log with no timestamp lines comes back unchanged.
+  const C = ['|', '|gametype|singles', '|turn|1'];
+  assert.deepEqual(stripTimestamps(C), C);
 });
