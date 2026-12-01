@@ -33,6 +33,13 @@ player the lock, offers Specs, and measures it. It is the last held-item group o
 - Q: Should the optimizer also build an extra moveset for a Specs holder (its best four special attacks, held with Specs)? → A: B, yes: one extra set per member whose strongest attack is special.
 - Q: Should Choice Band and Choice Scarf be offered when the "post-game items" legality option is on? → A: B, yes: under that option,
   Band for sets whose strongest attack is physical, Scarf for every set with an attack (appended; no extra sets for them).
+- Q (at implementation, T010): the player check found a supported loss with the lock modelled (pooled over two fresh seed sets 17
+  against 32 differing, p 0.044, Specs on Rotom); how should 034 proceed? → A: diagnose, then decide. Hypothesis (untested): the
+  look-ahead's second turn offers moves only, so a locked holder looks stuck with no way out, while a real player would switch.
+  Test it by letting a locked holder's second turn also switch out, and re-run the player check on new fresh seeds; if it passes,
+  keep the lock model; if not, stop and report to the owner, who decides.
+- Q: If the new player check still finds a loss, fall back automatically or stop and report? → A: B, stop and report to the owner
+  with the evidence; the owner decides the next step.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -128,6 +135,10 @@ The owner reads a player check (with and without the lock model on a team holdin
 
 - **FR-001**: The battle player MUST, in its look-ahead, restrict a Choice-item holder that has used a move to that move on every later
   turn until it leaves the field; on both sides. A switch or a faint MUST end the lock.
+- **FR-001a**: In the look-ahead's second turn, a Choice holder that is locked MUST also be able to switch to each healthy bench member
+  (the player's options as a competent player sees them: the locked move or a switch); a holder that is not locked, and every other
+  Pokemon, keeps today's second-turn options (moves only), so play without a Choice item is unchanged (owner's decision 2026-12-01,
+  after the player check).
 - **FR-002**: The lock MUST start after any move the holder uses, including a status move, a move that misses and a move that fails, as
   the game does (checked under FR-005).
 - **FR-003**: The player's starting state MUST carry a lock that already exists in the live battle.
@@ -155,7 +166,9 @@ The owner reads a player check (with and without the lock model on a team holdin
   Choice Specs, following feature 025's pattern; not offered when it equals an existing set, or when one of its moves is dead under
   feature 027's rule (the reason recorded, as feature 031 does). The new extra kind MUST be known to the screen (the screen's list of
   extra kinds; feature 031's guard test).
-- **FR-010**: A reference-first player check MUST run before the optimizer change: 2,000 paired gauntlets under Shift on fresh seeds,
+- **FR-010**: A reference-first player check MUST run before the optimizer change (after FR-001a, on fresh seeds not used before:
+  `034-fresh3`, a second set if the first leans against at p < 0.2, decided on that set or pooled over the new sets only; if it fails,
+  the feature stops at a report to the owner, who decides): 2,000 paired gauntlets under Shift on fresh seeds,
   with and without the model, on the B2 team with Specs on its special attacker, plus a conditions control on a known team; a supported
   loss (alpha 0.05) blocks the feature; a gain is reported, not required.
 - **FR-011**: Acceptance MUST follow feature 033's protocol on both codes (pre-feature side before any code change, B2 quick, the
@@ -183,7 +196,8 @@ The owner reads a player check (with and without the lock model on a team holdin
   carried; Struggle with no PP; a status move, a miss and a failure lock; no Choice item, no lock; the switch off restores today's
   behaviour).
 - **SC-002**: The replay test's teams and the identity evaluation teams get byte-identical decisions and results.
-- **SC-003**: With the model, the player clears the Specs-holding team at least as often as without (no supported loss over 2,000 pairs).
+- **SC-003**: With the model (lock plus the locked holder's second-turn switch), the player clears the Specs-holding team at least as
+  often as without (no supported loss over 2,000 pairs on new fresh seeds); otherwise the feature stops for the owner's decision.
 - **SC-004**: Over the 36 benchmark members, base sets, existing extra sets and existing item candidates are unchanged; every set whose
   strongest attack is special is offered Specs exactly once, last; no other set is; each member gains at most one Specs extra set, and
   each member eligible under FR-014 either gains it or records why not.

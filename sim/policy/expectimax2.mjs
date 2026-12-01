@@ -146,7 +146,8 @@
 //   move, Rest or Yawn's sleep, is cured at once and the berry used up; side-effect statuses and confusion are not modelled,
 //   so those cures are not foreseen; knob `lum=0` turns the model off), Choice items (034: Specs and Band in the damage,
 //   Scarf in the turn order; the lock is modelled in the look-ahead: a holder that used a move offers only that move on the
-//   second ply, Struggle without PP; knob `choiceLock=0`; Struggle's recoil is not modelled).
+//   second ply, Struggle without PP, and may switch out on that ply (FR-001a; every other Pokemon has moves only there); knob
+//   `choiceLock=0`; Struggle's recoil is not modelled).
 //   residual: burn and poison 1/8 (subscript_burn_damage.s, subscript_poison_damage.s), toxic n/16,
 //   sandstorm / hail 1/16.
 //   Intimidate on a modelled switch-in.
@@ -1203,6 +1204,16 @@ function playerMoveActs(X, S) {
   return acts.length ? acts : [{ kind: 'none' }];
 }
 
+// 034 (FR-001a, research R4b): the second ply's options. A locked Choice holder may also switch to each healthy bench member
+// (a human player would rather than stay stuck); every other Pokemon keeps moves only, as before.
+function ply2Acts(X, S) {
+  const acts = playerMoveActs(X, S);
+  const m = activeOf(S, 0);
+  if (!m || m.hp <= 0 || !(m.choiceSlot >= 0)) return acts;
+  S.sides[0].mons.forEach((b, i) => { if (i !== S.sides[0].active && b.hp > 0) acts.push({ kind: 'switch', idx: i }); });
+  return acts;
+}
+
 // Best expected damage fraction race: used to pick our replacement inside the search.
 function matchupScore(X, S, m) {
   const foe = activeOf(S, 1);
@@ -1260,7 +1271,7 @@ function valuePly2(X, S) {
   let sp;
   const speedOf = () => (sp ??= speedInfo(X, S)); // 017: once per state
   let best = -Infinity;
-  for (const a of playerMoveActs(X, S)) {
+  for (const a of ply2Acts(X, S)) {
     let q = 0;
     for (const { p, act } of opp) {
       for (const br of resolveTurn(X, S, a, act, speedOf)) q += p * br.p * leafValue(X, br.S);
@@ -1294,7 +1305,11 @@ function rootState(X) {
     active: side.active[0] ? side.pokemon.indexOf(side.active[0]) : -1,
     sc: { reflect: side.sideConditions.reflect ? (side.sideConditions.reflect.duration ?? 5) : 0,
       lightscreen: side.sideConditions.lightscreen ? (side.sideConditions.lightscreen.duration ?? 5) : 0 },
-    mons: side.pokemon.map((p, i) => monFromReal(p, si, i)),
+    mons: side.pokemon.map((p, i) => {
+      const m = monFromReal(p, si, i);
+      if (X.opts.choiceLock === false) m.choiceSlot = -1; // 034: the knob off ignores a live lock too (the player as before 034)
+      return m;
+    }),
   }));
   return {
     turn: battle.turn, weather: WEATHER[battle.field.weather] ?? '',
@@ -1396,7 +1411,7 @@ export function scoreShift(ctx, opts, name, foeIdx) {
 }
 
 // Internals exported for sim/test/expectimax2.test.mjs (read-only use).
-export const _internal = { playerMoveActs, speedInfo, damageTable, cloneState, viewOf, aiDecide, predictOpponent, resolveTurn, signature, shadowBattle, doSwitch, valuePly2, rootState, applyHit, damageOutcomes, flinchChance, moveAct };
+export const _internal = { playerMoveActs, ply2Acts, leafValue, speedInfo, damageTable, cloneState, viewOf, aiDecide, predictOpponent, resolveTurn, signature, shadowBattle, doSwitch, valuePly2, rootState, applyHit, damageOutcomes, flinchChance, moveAct };
 
 /** A player policy object for one version: `name` also seeds its private AI sample streams. */
 export function makeExpectimax2(name, opts) {

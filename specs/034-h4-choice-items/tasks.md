@@ -143,3 +143,13 @@ option. **Independent Test**: `tests/unit/test_choice_items.py`; the 36-member s
 MVP = US1 (the player knows the lock, checked not worse). Then the offer and the extra set (US2), then the acceptance (US3). If the
 feature runs long, FR-015 (Band and Scarf under the post-game option: the second half of T011 and its T013 cases) moves to a
 follow-up feature.
+
+## Phase 7: Convergence
+
+- [X] T020 In `sim/policy/expectimax2.mjs` `valuePly2`, when the player's active Pokemon is locked (`choiceSlot >= 0`), also evaluate a switch to each healthy bench member (`{ kind: 'switch', idx }`, through `resolveTurn` against the same predicted opponent actions) and take the best of moves and switches; an unlocked Pokemon and every non-holder keep moves only (so play without a Choice item is unchanged); keep the knob `choiceLock=0` covering it (no lock, so no switch); update the header comment per FR-001a (missing)
+- [X] T021 In `sim/test/choice_items.test.mjs` part 2, add: a locked holder's second-ply options include each healthy bench member's switch (export what is needed in `_internal`), and in a constructed state where the locked move is useless (Thunderbolt locked against a Ground-type foe, e.g. Bertha's
+  Hippowdon or Whiscash led) the best second-ply value comes from a switch, strictly above the locked move's value (so the test
+  shows switches are evaluated); an unlocked holder and a non-holder get no second-ply switch (`valuePly2` equal to the moves-only maximum) per FR-001a, SC-001 (missing)
+- [X] T022 Re-run `sim/test/choice_items.test.mjs`, `sim/test/replay.test.mjs` (byte-identical), `sim/test/expectimax2.test.mjs`, and the switch-off check (T003's gauntlet with `expectimax2-v4?choiceLock=0`: log identical to `main`'s apart from `|t:|`); record; commit `feat(034): a locked holder may switch on the look-ahead's second turn`; push per FR-007 (partial)
+- [ ] T023 Player check on new fresh seeds per FR-010, SC-003, alone: `paired_policies.py --battle-style shift --master-suffix 034-fresh3` (`--self` first, then `--a expectimax2-v4 --b 'expectimax2-v4?choiceLock=0' --teams file:runs/034-evidence/teams/b2-specs.json,ref --runs 2000`); `ref` must agree exactly; if the Specs team leans against at p < 0.2, a second set `034-fresh4` and the pooled result over the new sets only; a supported loss stops the feature at a report to the owner (no automatic fallback); record both arms' gauntlets per second
+  (the slowdown when a holder is locked) in `specs/034-h4-choice-items/validation-log.md`, and only on a pass mark T010 done and go on to T011 (partial)

@@ -75,3 +75,26 @@ foe's HP); knockouts are now skipped and Garchomp is Lv 30.
 
 Pooled, the model loses at alpha 0.05 (FR-010; T010's rule counts the pooled result). The feature stops at a report to the owner;
 US2 is not started. The controls are clean (pairing and conditions 0 / 0), so the difference is the lock model's.
+
+## Owner's decision and convergence (2026-12-01, after T010)
+
+The owner chose "diagnose, then decide" (spec Clarifications; FR-001a; FR-010 and SC-003 amended: new fresh seeds, a loss stops
+at a report). `/speckit-clarify` (1 question: stop and report, not fall back), `/speckit-converge` (T020 to T023 appended),
+`/speckit-analyze` (3 findings, applied: research R4b, the plan's performance line, a test where the switch must win).
+
+## T020 to T022 The locked holder's second-ply switch (1:03 PM EST)
+
+- T020: `ply2Acts` in `valuePly2`: a locked player Pokemon also gets a switch to each healthy bench member; everyone else
+  keeps moves only.
+- T021: tests: Rotom locked to Thunderbolt against Bertha's Hippowdon at 30% HP: the second ply offers Thunderbolt and the
+  switch; the switch's value is strictly above the useless locked move's and `valuePly2` equals the larger (so switches are
+  evaluated); an unlocked holder and a non-holder get moves only.
+- T022: **a defect found by the switch-off check and fixed**: with `choiceLock=0` the log no longer matched `main`'s, because the
+  root state read the live `choicelock` whatever the knob (so a holder locked in the live battle was restricted on the second
+  ply, and its lock entered the signature that seeds the AI samples). The knob now clears the live lock at the root too; a test
+  pins it (it fails with the line removed, checked, then restored). **This leak was present in T010's reference arm**: the
+  `choiceLock=0` player there was not exactly today's player (a live lock still restricted its second ply), so the 17 / 32 loss
+  compared the model against a partly modelled reference. The new check (T023) uses the fixed knob.
+  After the fix: `choice_items.test.mjs` + `expectimax2.test.mjs` 25/25, `replay.test.mjs` byte-identical; switch-off:
+  `choiceLock=0` identical to `main`'s apart from `|t:|`; **and the model-on log now differs from `main`'s on this seed**
+  (757 lines vs 784), so the check discriminates here (it did not before).

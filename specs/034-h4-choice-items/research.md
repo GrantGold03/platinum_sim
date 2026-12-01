@@ -38,6 +38,17 @@
   the foe side is not exercised; `choiceSlot` is set for both sides for consistency.
 - **Alternatives considered**: restricting via the shadow battle's request (heavier; the model state is the search's source of truth).
 
+## R4b The locked holder's second-ply switches (owner's decision 2026-12-01, after the player check)
+
+- **Decision**: in `valuePly2`, a locked player Pokemon (`choiceSlot >= 0`) also evaluates a switch to each healthy bench member,
+  against the same predicted opponent actions; the value is the best of the locked move and the switches. Unlocked Pokemon and
+  non-holders keep moves only, so play without a Choice item, and the replay, are unchanged.
+- **Rationale**: the first player check lost pooled (17 / 32, p 0.044). The hypothesis: with moves only on the second ply, a locked
+  holder looks stuck (one move, no way out), while a competent player would switch; the model then undervalues using a Choice
+  holder at all. The fix gives the locked holder the option a human has. Cost: up to five more actions per locked second ply.
+- **Alternatives considered**: second-ply switches for every Pokemon (a much larger change to the search and the replay; out of
+  scope); shipping the lock model off (the owner's fallback only after a report).
+
 ## R5 The knob
 
 - **Decision**: `choiceLock=0|1` in `CANDIDATE_KEYS`; `X.opts.choiceLock === false` disables setting the lock; default on; the V4_OPTS

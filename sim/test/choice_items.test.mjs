@@ -196,6 +196,13 @@ test('player: a lock in the live battle reaches the root', () => {
   assert.deepEqual(_internal.playerMoveActs(c.X, c.T).map((a) => a.id), ['shadowball']);
 });
 
+test('player: with the knob off, a live lock is ignored too (the player as before 034)', () => {
+  const c = ctx([ROTOM(), BENCH()], { ...V4_OPTS, choiceLock: false }, (x) => turn(x, `move ${slotOf(x.p1.active[0], 'shadowball')}`, 'sunnyday'));
+  assert.ok(c.x.p1.active[0].volatiles.choicelock, 'the live battle is locked');
+  assert.equal(c.me.choiceSlot, -1);
+  assert.equal(_internal.playerMoveActs(c.X, c.T).length, 4);
+});
+
 test('player: no PP on the locked move gives Struggle, which the model can carry out', () => {
   const c = ctx([ROTOM(), BENCH()]);
   const slot = c.me.ref.moveSlots.findIndex((s) => s.id === 'thunderbolt');
@@ -214,6 +221,36 @@ test('player: a turn lost to sleep does not lock', () => {
   c.me.status = 'slp'; c.me.slp = 3;
   const out = _internal.resolveTurn(c.X, c.T, act(c.X, c.me, 'thunderbolt'), act(c.X, c.foe, 'sunnyday'));
   for (const b of out) assert.equal(meOf(b.S).choiceSlot, -1);
+});
+
+// 034 FR-001a (research R4b): a locked holder may switch on the second ply; nobody else gets a second-ply switch.
+function qOf(X, S, a) { // one second-ply action's value, as valuePly2 computes it
+  const opp = _internal.predictOpponent(X, S, 'p2', X.opts.kPly2);
+  let q = 0;
+  for (const { p, act: o } of opp) for (const br of _internal.resolveTurn(X, S, a, o)) q += p * br.p * _internal.leafValue(X, br.S);
+  return q;
+}
+test('player: a locked holder may switch on the second ply, and a switch wins when the locked move is useless', () => {
+  // Rotom locked to Thunderbolt against Bertha's Hippowdon (Ground: Thunderbolt does nothing; Crunch hits Rotom super-effectively)
+  const x = battleVs('elite_four_bertha', 'SPECIES_HIPPOWDON', [ROTOM(), BENCH()]);
+  const X = makeContext({ gd, battle: x.battle, side: x.p1, trainer: x.trainer }, V4_OPTS);
+  const S = _internal.cloneState(X.root);
+  const rotom = meOf(S);
+  rotom.choiceSlot = rotom.ref.moveSlots.findIndex((s) => s.id === 'thunderbolt');
+  rotom.hp = Math.floor(rotom.maxhp * 0.3);
+  const acts = _internal.ply2Acts(X, S);
+  assert.deepEqual(acts.map((a) => a.kind === 'switch' ? `switch ${a.idx}` : a.id), ['thunderbolt', 'switch 1']);
+  const locked = qOf(X, S, acts[0]), sw = qOf(X, S, acts[1]);
+  const v = _internal.valuePly2(X, _internal.cloneState(S));
+  assert.ok(sw > locked, `the switch (${sw}) beats the useless locked move (${locked})`);
+  assert.ok(Math.abs(v - Math.max(locked, sw)) < 1e-9, `valuePly2 ${v} is the best of the two`);
+});
+test('player: an unlocked holder and a non-holder get no second-ply switch', () => {
+  const c = ctx([ROTOM(), BENCH()]);
+  assert.ok(_internal.ply2Acts(c.X, c.T).every((a) => a.kind === 'move'), 'unlocked Specs holder: moves only');
+  const plain = ctx([ROTOM(null), BENCH()]);
+  const S = _internal.resolveTurn(plain.X, plain.T, act(plain.X, plain.me, 'thunderbolt'), act(plain.X, plain.foe, 'sunnyday'))[0].S;
+  assert.ok(_internal.ply2Acts(plain.X, S).every((a) => a.kind === 'move'), 'non-holder after a move: moves only');
 });
 
 test('player: the knob parses (choiceLock=0, choiceLock=1) and rejects other values', () => {

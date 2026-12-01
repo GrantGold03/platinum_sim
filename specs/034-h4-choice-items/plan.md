@@ -10,7 +10,8 @@ The player (`sim/policy/expectimax2.mjs`) gains a per-Pokemon `choiceSlot` (the 
 when the user holds a Choice item (hold effect `HOLD_EFFECT_CHOICE_ATK|SPATK|SPEED`), the model is on, and the move is not Struggle;
 that is exactly the game's rule, which locks once the move is announced (research R1), so a miss or a failure locks and a sleep,
 full-paralysis or flinch turn does not (those return before `execMove`). `doSwitch` clears it. `playerMoveActs` (the second-ply
-action list) offers only the locked slot, or Struggle when it has no PP. The root state reads Showdown's live `choicelock` volatile.
+action list) offers only the locked slot, or Struggle when it has no PP, and `valuePly2` also lets a locked holder switch to each
+healthy bench member (research R4b, after the first player check). The root state reads Showdown's live `choicelock` volatile.
 `signature` includes the lock. A `choiceLock=0|1` knob on the v4 candidate syntax gives the reference arm. The optimizer
 (`candidates.py`) appends Choice Specs last for sets whose strongest attack is special (014's measure), Band (physical) and Scarf (any
 attack) after it only when the ledger has a copy (post-game items option), and builds one `choice_item` extra set per special
@@ -37,7 +38,8 @@ item pins of 025/028/029/031/033 strip a trailing Specs; 031's guard test covers
 
 **Project Type**: CLI/library (worker + optimizer)
 
-**Performance Goals**: player speed unchanged within noise (one field per Pokemon; the locked holder's second ply has fewer actions);
+**Performance Goals**: player speed unchanged within noise for teams without a Choice item; a locked holder's second ply plays one
+move plus up to five switches (measured in T023 from the paired script's gauntlets per second);
 the screen gains one item deviation per special set plus the Specs extra sets
 
 **Constraints**: replay byte-identical; engine untouched; `sim_code_hash` and `platsim_code_hash` change; ledger version changes
