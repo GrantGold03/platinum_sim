@@ -1,0 +1,7 @@
+repeats: 200 gauntlets (996 battles), 192 cleared, 17.4 s, master 035-repeats, shift, sim_code_hash sha256:67dacb44404511fa1b0d975b757fb88f4a5c7586040365e09600512d3f5e42f5
+  GARCHOMP: 1302 repeats of 3755 uses
+  INFERNAPE: 557 repeats of 1555 uses
+  WEAVILE: 521 repeats of 1485 uses
+  FLOATZEL: 113 repeats of 613 uses
+  ROTOM: 99 repeats of 334 uses
+  STARAPTOR: 75 repeats of 450 uses

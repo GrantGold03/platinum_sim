@@ -1,0 +1,5 @@
+start 2026-12-01 4:17:58 PM EST side main
+b2-main: ['garchomp', 'infernape', 'staraptor', 'rotom', 'floatzel', 'weavile'] levels [52, 50, 51, 50, 50, 53] clear 0.9280 [0.9019, 0.9475] n 500 attempts 2 wall 637.7 s; Metronome holders {}
+candidate generation, six B2 species at Lv 47: 1.9 s (SC-006)
+full team build with the allocation, B2 at Lv 47: 7.1 s (SC-006, at most 10 s)
+end 2026-12-01 4:31:27 PM EST
