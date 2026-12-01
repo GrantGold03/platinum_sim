@@ -48,19 +48,19 @@ signature or cache-key field only when set (signatures seed the AI samples).
 **Goal**: the v4 look-ahead updates the count. **Independent Test**: part 2 of `sim/test/metronome.test.mjs`; replay byte-identical; the
 switch-off log check.
 
-- [ ] T006 [US1] `sim/policy/expectimax2.mjs` (research R4): `metMove`/`metCount` in `monFromReal` (from `p.volatiles.metronome` for a
+- [X] T006 [US1] `sim/policy/expectimax2.mjs` (research R4): `metMove`/`metCount` in `monFromReal` (from `p.volatiles.metronome` for a
       Metronome holder, count capped at 10; both cleared at the root when
       `X.opts.metronome === false`, so the option off keeps today's signatures and AI seeds: 034's lesson); `cloneMon` copies them (primitives); `execMove` updates them for a holder with the model on
       (`X.opts.metronome !== false`), restoring the previous count on a miss branch and on a no-effect result (an immune target) of the remembered move; `doSwitch`
       clears them; the damage input sets `bt.metronomeTurns = m.metCount` for a holder with the model on, else unchanged; the
       `damageTable` cache key and `signature` gain the count only when a holder has a remembered move; header comment updated
-- [ ] T007 [US1] `sim/gauntlet.mjs`: `CANDIDATE_KEYS.metronome: (v) => (v === '0' ? false : v === '1' ? true : undefined)` (comment `// 035`)
-- [ ] T008 [US1] `sim/test/metronome.test.mjs` part 2: after a holder repeats a move in `resolveTurn`, `metCount` rises and the next
+- [X] T007 [US1] `sim/gauntlet.mjs`: `CANDIDATE_KEYS.metronome: (v) => (v === '0' ? false : v === '1' ? true : undefined)` (comment `// 035`)
+- [X] T008 [US1] `sim/test/metronome.test.mjs` part 2: after a holder repeats a move in `resolveTurn`, `metCount` rises and the next
       damage table equals the game's with that count (strictly above the count-0 table: the control); a different move resets; a switch
       resets; a miss branch and an immune target keep the count; the live count reaches the root; a non-holder never counts; `metronome: false` gives today's
       tables and no state change; the knob parses (`metronome=0|1`; `metronome=2` is `invalid_policy`); a test pinning that the knob off
       ignores the live state the way today's player does
-- [ ] T009 [US1] Run `sim/test/metronome.test.mjs`, `sim/test/replay.test.mjs`, `sim/test/expectimax2.test.mjs` (exit kept; replay
+- [X] T009 [US1] Run `sim/test/metronome.test.mjs`, `sim/test/replay.test.mjs`, `sim/test/expectimax2.test.mjs` (exit kept; replay
       byte-identical); switch-off: T003's gauntlet with `expectimax2-v4?metronome=0` on the branch: log identical to `main`'s apart from
       `|t:|` (if T005 patched the engine, the reference is re-recorded on the branch with the patch and plain v4 before T006, and that is
       recorded); record whether plain `expectimax2-v4` differs on that seed; greedy unchanged (recorded); Commit 2 `feat(035): the player

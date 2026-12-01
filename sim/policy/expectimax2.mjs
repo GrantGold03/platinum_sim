@@ -147,7 +147,9 @@
 //   so those cures are not foreseen; knob `lum=0` turns the model off), Choice items (034: Specs and Band in the damage,
 //   Scarf in the turn order; the lock is modelled in the look-ahead: a holder that used a move offers only that move on the
 //   second ply, Struggle without PP, and may switch out on that ply (FR-001a; every other Pokemon has moves only there); knob
-//   `choiceLock=0`; Struggle's recoil is not modelled).
+//   `choiceLock=0`; Struggle's recoil is not modelled), Metronome (035: the count of consecutive uses, 0 to 10, from the live
+//   battle and updated in the look-ahead as the game does: +1 on the same move, 0 on another, a miss or immunity takes the rise
+//   back, a switch resets; damage x(10 + count)/10; knob `metronome=0` = the live count unchanged, as before).
 //   residual: burn and poison 1/8 (subscript_burn_damage.s, subscript_poison_damage.s), toxic n/16,
 //   sandstorm / hail 1/16.
 //   Intimidate on a modelled switch-in.
@@ -303,6 +305,9 @@ function monFromReal(p, side, idx) {
     activeTurns: p.activeTurns,
     // 034: the slot a Choice holder is locked to in the live battle (Showdown's choicelock volatile), else -1
     choiceSlot: v.choicelock ? p.moveSlots.findIndex((s) => s.id === v.choicelock.move) : -1,
+    // 035: a Metronome holder's remembered move and count (0 to 10) from the live battle
+    metMove: p.item === 'metronome' && v.metronome?.lastMove ? v.metronome.lastMove : null,
+    metCount: p.item === 'metronome' && v.metronome ? Math.min(10, v.metronome.numConsecutive ?? 0) : 0,
   };
 }
 
@@ -328,6 +333,7 @@ function signature(S) {
     for (const m of side.mons) {
       s += `;${m.hp},${m.status},${m.slp},${m.tox},${m.item},${m.recharge ? 1 : 0},${m.charging},${m.yawn}`;
       if (m.choiceSlot >= 0) s += `,c${m.choiceSlot}`; // 034: only when locked (signatures seed the AI samples)
+      if (m.metMove) s += `,n${m.metMove}:${m.metCount}`; // 035: only for a Metronome holder with a remembered move
       if (m.idx === side.active) s += `,${BOOST_KEYS.map((k) => m.boosts[k]).join('.')},${m.lastMoveId}`;
     }
   }
@@ -518,7 +524,7 @@ function damageTable(X, S, u, t, rec) {
   const sInfo = staticInfo(X, u);
   const tInfo = staticInfo(X, t);
   const pinch = u.hp * 3 <= u.maxhp ? 1 : 0;
-  const key = `${u.side}${u.idx}>${t.side}${t.idx}:${rec.key}:${BOOST_KEYS.slice(0, 5).map((k) => u.boosts[k]).join('.')}/${BOOST_KEYS.slice(0, 5).map((k) => t.boosts[k]).join('.')}:${u.status}:${t.status}:${pinch}:${u.item}:${t.item}:${S.sides[t.side].sc.reflect ? 1 : 0}${S.sides[t.side].sc.lightscreen ? 1 : 0}:${u.fresh ? 1 : 0}${t.fresh ? 1 : 0}`;
+  const key = `${u.side}${u.idx}>${t.side}${t.idx}:${rec.key}:${BOOST_KEYS.slice(0, 5).map((k) => u.boosts[k]).join('.')}/${BOOST_KEYS.slice(0, 5).map((k) => t.boosts[k]).join('.')}:${u.status}:${t.status}:${pinch}:${u.item}:${t.item}:${S.sides[t.side].sc.reflect ? 1 : 0}${S.sides[t.side].sc.lightscreen ? 1 : 0}:${u.fresh ? 1 : 0}${t.fresh ? 1 : 0}${u.metMove ? `:n${u.metCount}` : ''}`;
   let d = X.dmg.get(key);
   if (d !== undefined) return d;
   d = null;
@@ -553,6 +559,7 @@ function damageTable(X, S, u, t, rec) {
   };
   fix(base.attacker, u, sInfo);
   fix(base.defender, t, tInfo);
+  if (u.metMove) base.attacker.metronomeTurns = u.metCount; // 035: the model's count (battle_script.c:1350)
   const sc = S.sides[t.side].sc;
   base.field.defenderSide = { ...base.field.defenderSide, reflect: !!sc.reflect, lightScreen: !!sc.lightscreen };
   const fieldAb = (bt) => (bt.abilitySuppressed ? 'ABILITY_NONE' : bt.ability);
@@ -716,10 +723,12 @@ function doSwitch(X, S, side, idx) {
     if (old.status === 'tox') old.tox = 0;
     old.lastMoveId = null;
     old.choiceSlot = -1; // 034: leaving the field ends a Choice lock
+    old.metMove = null; old.metCount = 0; // 035: a switch forgets the Metronome move
   }
   sd.active = idx;
   const m = sd.mons[idx];
   m.choiceSlot = -1;
+  m.metMove = null; m.metCount = 0;
   m.fresh = true; m.activeTurns = 0; m.lastMoveId = null; m.lastMoveOk = true;
   m.boosts = { atk: 0, def: 0, spa: 0, spd: 0, spe: 0, accuracy: 0, evasion: 0 };
   S.moveHit[side === 0 ? 0 : 1] = 0;
@@ -801,6 +810,9 @@ function execMove(X, br, side, act, foeAct, foeMovesLater) {
   // 034: a Choice holder is locked to an announced move (a miss or a failure counts; sleep, freeze, flinch and full
   // paralysis return before this point; Struggle, slot -1, never locks)
   if (X.opts.choiceLock !== false && act.slot >= 0 && u.item && CHOICE_EFFECTS.has(holdEffect(X, u.item))) u.choiceSlot = act.slot;
+  // 035: a Metronome holder's count: +1 (at most 10) on the same move as last time, else 0 and the move remembered
+  const met = X.opts.metronome !== false && u.item && holdEffect(X, u.item) === 'HOLD_EFFECT_BOOST_REPEATED';
+  if (met) { u.metCount = u.metMove === act.id ? Math.min(10, u.metCount + 1) : 0; u.metMove = act.id; }
   const wasProtecting = u.protectOk;
   if (e !== 'PROTECT') u.protectOk = 1;
   // charge turn
@@ -826,12 +838,17 @@ function execMove(X, br, side, act, foeAct, foeMovesLater) {
   } else {
     outcomes = damageOutcomes(X, S, u, t, rec);
   }
-  if (!outcomes) { u.lastMoveOk = false; return selfKO(X, br, side, e); }
+  if (!outcomes) { // an immunity: no effect
+    u.lastMoveOk = false;
+    if (met && u.metCount > 0) u.metCount--; // 035: the game takes back this turn's rise (battle_lib.c:6181)
+    return selfKO(X, br, side, e);
+  }
   const hc = hitChance(X, S, u, t, rec);
   const out = [];
   if (hc < 1) {
     const miss = { p: br.p * (1 - hc), S: cloneState(S) };
     activeOf(miss.S, side).lastMoveOk = false;
+    if (met && activeOf(miss.S, side).metCount > 0) activeOf(miss.S, side).metCount--; // 035: a miss takes back the rise
     out.push(...selfKO(X, miss, side, e));
   }
   outcomes.forEach((o, i) => {
@@ -1308,6 +1325,7 @@ function rootState(X) {
     mons: side.pokemon.map((p, i) => {
       const m = monFromReal(p, si, i);
       if (X.opts.choiceLock === false) m.choiceSlot = -1; // 034: the knob off ignores a live lock too (the player as before 034)
+      if (X.opts.metronome === false) { m.metMove = null; m.metCount = 0; } // 035: the knob off: today's player (live count only)
       return m;
     }),
   }));

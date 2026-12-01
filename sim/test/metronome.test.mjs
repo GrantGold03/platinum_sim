@@ -107,6 +107,7 @@ test('engine: the damage of the 2nd and 4th repeat is one of the game\'s rolls a
     const x = vsMilotic([CHOMP(), BENCH()], { seed: seedN(n) });
     use(x, 'dragonclaw');
     for (const k of [1, 2, 3]) {
+      for (const m of [x.p1.active[0], x.p2.active[0]]) if (m && m.hp > 0) m.sethp(m.maxhp); // heal first, then read
       const X = makeContext({ gd, battle: x.battle, side: x.p1, trainer: x.trainer }, V4_OPTS);
       const T = _internal.cloneState(X.root);
       const me = T.sides[0].mons[T.sides[0].active], foe = T.sides[1].mons[T.sides[1].active];
@@ -116,7 +117,7 @@ test('engine: the damage of the 2nd and 4th repeat is one of the game\'s rolls a
       me.metCount = 0;
       const plain = new Set(_internal.damageTable(X, T, me, foe, rec).rolls);
       const before = x.p2.active[0].hp;
-      const lines = use(x, 'dragonclaw');
+      const lines = turn(x, `move ${slotOf(x.p1.active[0], 'dragonclaw')}`, 'mirrorcoat');
       if (x.p2.active[0].hp === 0 || lines.some((l) => l.startsWith('|-crit|') || l.startsWith('|faint|p2a'))) break;
       if (k !== 1 && k !== 3) continue;
       const dealt = before - x.p2.active[0].hp;

@@ -49,3 +49,18 @@ corrected), the ledger regenerated with `platsim divergences`: 78 entries, versi
 (they failed before the patch: the control). `replay.test.mjs` 3/3 with the patch (teams without Metronome unaffected). The
 switch-off reference re-recorded on the patched engine (`evidence/switchoff-patched.json`): identical to `main`'s (no missed repeat
 in that gauntlet). The damage-step check (part 1's last case) needs T006's code and runs there.
+
+## T006 to T009 The player models the count (4:40 PM EST)
+
+- T006: `metMove`/`metCount` per Pokemon (root: the live `metronome` volatile of a holder, cleared when the option is off);
+  `execMove`: +1 up to 10 on the remembered move, else 0 and remembered; a miss branch and an immunity take the rise back;
+  `doSwitch` clears; the damage input uses the model's count; the damage-cache key and the signature gain the count only for a
+  holder with a remembered move. T007: `CANDIDATE_KEYS.metronome`.
+- T008: part 2, **10/10 pass** for the whole file (repeats give 0, 1, 2 and a count-2 table above count 0; another move resets; a
+  miss keeps the count, a hit raises it; a switch resets; a live count reaches the root; a non-holder never counts; the option off
+  leaves no state and nothing in the signature; the option parses). Part 1's damage-step case now runs: the engine's damage on the 2nd
+  and 4th repeats is one of the game's rolls at counts 1 and 3, and outside the count-0 rolls at least once (the control); the
+  multiplier's step and rounding match. A test error on the way: the check read the foe's HP before the helper healed it (fixed).
+- T009: `replay` + `expectimax2` + `choice_items` 28/28 (replay byte-identical). Switch-off: `metronome=0` identical to the
+  patched-engine reference (T005); the model-on log differs on this seed (843 lines vs 794), so the check discriminates. Greedy:
+  no code change (its damage reads the live count as before).
