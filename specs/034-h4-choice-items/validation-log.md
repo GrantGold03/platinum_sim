@@ -59,3 +59,19 @@ foe's HP); knockouts are now skipped and Garchomp is Lv 30.
   master `034-switchoff`: log identical to `main`'s apart from `|t:|`. **Weak on this seed**, as in 033: the model-on player also
   gives an identical log there. Greedy: unchanged (it scores the request's list and skips disabled moves,
   `sim/policy/greedy.mjs:6`). `sim_code_hash` now sha256:4ceea73c…3c02.
+
+## T010 Player check (10:53:28 to 11:10:33 AM EST, alone; Shift; fresh seeds) — **stopped: supported loss pooled**
+
+`paired_policies.py`, `expectimax2-v4` (A, lock modelled) vs `expectimax2-v4?choiceLock=0` (B), 2,000 pairs,
+`evidence/b2-specs.json` (Specs on Rotom):
+
+| Run | Team | A | B | only A / only B | exact McNemar p |
+|---|---|---|---|---|---|
+| pairing control (`--self`, `034-fresh1`) | b2-specs | 0.9550 | 0.9550 | 0 / 0 | 1 |
+| check (`034-fresh1`) | b2-specs | 0.9550 | 0.9590 | 8 / 16 | 0.152 |
+| conditions control (`034-fresh1`) | ref (no Choice item) | 0.9715 | 0.9715 | 0 / 0 | 1 |
+| second set (`034-fresh2`, run because the first leaned against at p < 0.2) | b2-specs | 0.9485 | 0.9520 | 9 / 16 | 0.23 |
+| **pooled** | b2-specs | | | **17 / 32** | **0.044** |
+
+Pooled, the model loses at alpha 0.05 (FR-010; T010's rule counts the pooled result). The feature stops at a report to the owner;
+US2 is not started. The controls are clean (pairing and conditions 0 / 0), so the difference is the lock model's.

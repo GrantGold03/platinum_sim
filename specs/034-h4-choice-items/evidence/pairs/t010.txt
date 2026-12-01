@@ -1,0 +1,9 @@
+self start 10:53:28 AM EST
+file:runs/034-evidence/teams/b2-specs.json: n 2000  A expectimax2-v4 0.9550 [0.9450, 0.9632]  B expectimax2-v4 0.9550 [0.9450, 0.9632]  only A 0 / only B 0  p 1  verdict indistinguishable  speed A 15.47 B 16.75 gauntlets/s
+pairing control: 0 discordant pairs, OK
+self exit=0
+check start 10:58:19 AM EST
+file:runs/034-evidence/teams/b2-specs.json: n 2000  A expectimax2-v4 0.9550 [0.9450, 0.9632]  B expectimax2-v4?choiceLock=0 0.9590 [0.9494, 0.9668]  only A 8 / only B 16  p 0.152  verdict indistinguishable  speed A 15.47 B 15.46 gauntlets/s
+ref: n 2000  A expectimax2-v4 0.9715 [0.9633, 0.9779]  B expectimax2-v4?choiceLock=0 0.9715 [0.9633, 0.9779]  only A 0 / only B 0  p 1  verdict indistinguishable  speed A 15.28 B 15.51 gauntlets/s
+check exit=0
+end 11:05:30 AM EST
