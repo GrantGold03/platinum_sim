@@ -29,3 +29,33 @@ team build 6.8 s. Copies in `evidence/pre/`.
 `evidence/b2-specs.json`: the B2 winner with Rotom's Wise Glasses replaced by Choice Specs (passes validation). One full-log
 gauntlet of it with plain `expectimax2-v4`, master `034-switchoff`: cleared, 5 battles, 784 lines, Rotom moves 4 times; saved as
 `evidence/switchoff-main.json`.
+
+## T004, T005 Engine against game (10:53 AM EST)
+
+`sim/test/choice_items.test.mjs` part 1: **9/9 pass**. The six lock checks ran first, against `main`'s player code, all pass: the
+first announced move locks and disables the other three; a status move (Thunder Wave) locks; a miss locks (Zap Cannon, a missing
+seed found by looping); a full-paralysis turn does not lock; switching out ends it; a locked move without PP leaves only
+Struggle. Boosts: the engine's damage is one of the game's 16 non-crit rolls (`damageTable`, the port of the game's formula) for
+Specs (Shadow Ball) and Band (Earthquake), and at least one hit falls outside the no-item rolls (positive control: the check sees
+the boost). Scarf: over Lv 30 to 70 the engine's turn order and the player's `speedInfo` agree with and without Scarf, and Scarf
+flips the order at some levels (positive control). No difference: no ledger entry.
+
+Test errors on the way, fixed before any measurement: the first boost check compared against `damageOutcomes`, which buckets the
+rolls into averages (so an exact engine number could not match; Band passing then was a coincidence); it now uses the raw rolls,
+which needed `damageTable` (and `speedInfo`, `playerMoveActs`) exported in `_internal`, so the boost and Scarf cases ran after
+T006 was applied (they touch only the game ports, not the lock code). The Band case then hit knockouts (HP lost capped at the
+foe's HP); knockouts are now skipped and Garchomp is Lv 30.
+
+## T006 to T009 The player models the lock (10:53 AM EST)
+
+- T006: `choiceSlot` per Pokemon (from the live `choicelock` at the root; set in `execMove` for an announced move of a Choice
+  holder, not for Struggle; cleared in `doSwitch`); `playerMoveActs` offers only the locked slot, or Struggle without PP;
+  `signature` gains the lock **only when set**: signatures seed the trainer AI's samples, so adding a field to every state would
+  have changed every seed and the replay. T007: `CANDIDATE_KEYS.choiceLock`.
+- T008: part 2, **15/15 pass** for the whole file (the second ply offers only the used move; a switch frees it; a non-holder never
+  locks; the knob off never locks and leaves the four moves (the control); a live lock reaches the root; no PP: Struggle, which a
+  turn can carry out (damage dealt; the lock stays); a sleep turn does not lock; the knob parses).
+- T009: `replay.test.mjs` + `expectimax2.test.mjs` 10/10 (replay byte-identical). Switch-off: `choiceLock=0` on the branch,
+  master `034-switchoff`: log identical to `main`'s apart from `|t:|`. **Weak on this seed**, as in 033: the model-on player also
+  gives an identical log there. Greedy: unchanged (it scores the request's list and skips disabled moves,
+  `sim/policy/greedy.mjs:6`). `sim_code_hash` now sha256:4ceea73c…3c02.

@@ -144,7 +144,9 @@
 //   first super-effective hit of the berry's type, any Normal hit for Chilan, halved and the berry used up; only where the hit
 //   lands: switch-in and threat judgements read unhalved damage), Lum Berry (033: a status the model sets, from a status
 //   move, Rest or Yawn's sleep, is cured at once and the berry used up; side-effect statuses and confusion are not modelled,
-//   so those cures are not foreseen; knob `lum=0` turns the model off).
+//   so those cures are not foreseen; knob `lum=0` turns the model off), Choice items (034: Specs and Band in the damage,
+//   Scarf in the turn order; the lock is modelled in the look-ahead: a holder that used a move offers only that move on the
+//   second ply, Struggle without PP; knob `choiceLock=0`; Struggle's recoil is not modelled).
 //   residual: burn and poison 1/8 (subscript_burn_damage.s, subscript_poison_damage.s), toxic n/16,
 //   sandstorm / hail 1/16.
 //   Intimidate on a modelled switch-in.
@@ -298,6 +300,8 @@ function monFromReal(p, side, idx) {
     lastMoveId: p.lastMove ? p.lastMove.id : null,
     lastMoveOk: p.moveLastTurnResult !== false,
     activeTurns: p.activeTurns,
+    // 034: the slot a Choice holder is locked to in the live battle (Showdown's choicelock volatile), else -1
+    choiceSlot: v.choicelock ? p.moveSlots.findIndex((s) => s.id === v.choicelock.move) : -1,
   };
 }
 
@@ -322,6 +326,7 @@ function signature(S) {
     s += `|${side.active}:${side.sc.reflect ?? 0},${side.sc.lightscreen ?? 0}`;
     for (const m of side.mons) {
       s += `;${m.hp},${m.status},${m.slp},${m.tox},${m.item},${m.recharge ? 1 : 0},${m.charging},${m.yawn}`;
+      if (m.choiceSlot >= 0) s += `,c${m.choiceSlot}`; // 034: only when locked (signatures seed the AI samples)
       if (m.idx === side.active) s += `,${BOOST_KEYS.map((k) => m.boosts[k]).join('.')},${m.lastMoveId}`;
     }
   }
@@ -709,9 +714,11 @@ function doSwitch(X, S, side, idx) {
     old.fresh = true; old.recharge = false; old.charging = -1; old.yawn = 0; old.protectOk = 1;
     if (old.status === 'tox') old.tox = 0;
     old.lastMoveId = null;
+    old.choiceSlot = -1; // 034: leaving the field ends a Choice lock
   }
   sd.active = idx;
   const m = sd.mons[idx];
+  m.choiceSlot = -1;
   m.fresh = true; m.activeTurns = 0; m.lastMoveId = null; m.lastMoveOk = true;
   m.boosts = { atk: 0, def: 0, spa: 0, spd: 0, spe: 0, accuracy: 0, evasion: 0 };
   S.moveHit[side === 0 ? 0 : 1] = 0;
@@ -724,6 +731,9 @@ function doSwitch(X, S, side, idx) {
 // 033: Lum Berry cures a major status the moment the model sets it (the game cures after the move's effects and in the
 // end-of-turn pass after Yawn: battle_controller_player.c:3745, :1683/:1701) and is used up. Confusion and side-effect
 // statuses are not modelled, so those uses of the berry are not foreseen.
+// 034: the Choice items' hold effects (battle_lib.c:2307); each locks its holder to the first move it uses.
+const CHOICE_EFFECTS = new Set(['HOLD_EFFECT_CHOICE_ATK', 'HOLD_EFFECT_CHOICE_SPATK', 'HOLD_EFFECT_CHOICE_SPEED']);
+
 function lumCure(X, m) {
   if (X.opts.lum === false || !m.status || !m.item || holdEffect(X, m.item) !== 'HOLD_EFFECT_STATUS_RESTORE') return;
   m.status = ''; m.slp = 0; m.tox = 0; m.item = '';
@@ -787,6 +797,9 @@ function execMove(X, br, side, act, foeAct, foeMovesLater) {
   }
   u.lastMoveId = act.id;
   u.lastMoveOk = true;
+  // 034: a Choice holder is locked to an announced move (a miss or a failure counts; sleep, freeze, flinch and full
+  // paralysis return before this point; Struggle, slot -1, never locks)
+  if (X.opts.choiceLock !== false && act.slot >= 0 && u.item && CHOICE_EFFECTS.has(holdEffect(X, u.item))) u.choiceSlot = act.slot;
   const wasProtecting = u.protectOk;
   if (e !== 'PROTECT') u.protectOk = 1;
   // charge turn
@@ -1182,6 +1195,9 @@ function playerMoveActs(X, S) {
   if (!m || m.hp <= 0) return [];
   if (m.recharge) return [{ kind: 'none' }];
   if (m.charging >= 0) return [moveAct(X, m, m.charging)];
+  if (m.choiceSlot >= 0) { // 034: locked: that move while it has PP, else Struggle
+    return [m.pp[m.choiceSlot] > 0 ? moveAct(X, m, m.choiceSlot) : { kind: 'move', slot: -1, id: 'struggle', rec: moveInfo(X.gd, 'struggle') }];
+  }
   const acts = [];
   m.ref.moveSlots.forEach((s, i) => { if (m.pp[i] > 0 && i < 4) acts.push(moveAct(X, m, i)); });
   return acts.length ? acts : [{ kind: 'none' }];
@@ -1380,7 +1396,7 @@ export function scoreShift(ctx, opts, name, foeIdx) {
 }
 
 // Internals exported for sim/test/expectimax2.test.mjs (read-only use).
-export const _internal = { cloneState, viewOf, aiDecide, predictOpponent, resolveTurn, signature, shadowBattle, doSwitch, valuePly2, rootState, applyHit, damageOutcomes, flinchChance, moveAct };
+export const _internal = { playerMoveActs, speedInfo, damageTable, cloneState, viewOf, aiDecide, predictOpponent, resolveTurn, signature, shadowBattle, doSwitch, valuePly2, rootState, applyHit, damageOutcomes, flinchChance, moveAct };
 
 /** A player policy object for one version: `name` also seeds its private AI sample streams. */
 export function makeExpectimax2(name, opts) {

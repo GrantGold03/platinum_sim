@@ -28,14 +28,14 @@ attribution line on every commit.
 
 ## Phase 2: Foundational (engine against game)
 
-- [ ] T004 Engine-versus-game checks (FR-005, FR-015, research R1 to R3) in `sim/test/choice_items.test.mjs` part 1 (033's pattern:
+- [X] T004 Engine-versus-game checks (FR-005, FR-015, research R1 to R3) in `sim/test/choice_items.test.mjs` part 1 (033's pattern:
       constructed League battles with the party reordered): the Choice lock starts on the first announced move (a hit; a miss, found by
       looping seeds up to 40 as 033's tests did, failing with a message if none misses; a status move) and disables the other moves; a full-paralysis turn does not lock; switching out ends it;
       a locked move with no PP leads to Struggle, and Struggle does not lock; Specs' Special Attack and Band's Attack: damage with the
       item vs without on the same seed, compared with the game's stat x150/100 (integer) through `sim/damage.mjs`'s ranges; Scarf:
       on a speed pair the x1.5 flips, the holder moves first, and the player's `speedInfo` (`sim/ai/cmds/battler.mjs:116`) agrees.
       Every difference: a ledger entry in `data/divergences.json` with its League impact; none expected beyond possible boost rounding
-- [ ] T005 Run `sim/test/choice_items.test.mjs` part 1 alone (`--test-name-pattern=^engine`, exit kept); record each case and any
+- [X] T005 Run `sim/test/choice_items.test.mjs` part 1 alone (`--test-name-pattern=^engine`, exit kept); record each case and any
       ledger entry in the validation log
 
 ## Phase 3: User Story 1 - The battle player knows a Choice holder is locked (Priority: P1)
@@ -43,7 +43,7 @@ attribution line on every commit.
 **Goal**: the v4 look-ahead restricts a locked holder to its move. **Independent Test**: the model cases in
 `sim/test/choice_items.test.mjs` part 2; replay byte-identical; the switch-off log check.
 
-- [ ] T006 [US1] `sim/policy/expectimax2.mjs`: `CHOICE_EFFECTS = new Set(['HOLD_EFFECT_CHOICE_ATK', 'HOLD_EFFECT_CHOICE_SPATK',
+- [X] T006 [US1] `sim/policy/expectimax2.mjs`: `CHOICE_EFFECTS = new Set(['HOLD_EFFECT_CHOICE_ATK', 'HOLD_EFFECT_CHOICE_SPATK',
       'HOLD_EFFECT_CHOICE_SPEED'])`; model field `choiceSlot` (default -1) on every Pokemon in `rootState` (from
       `p.volatiles.choicelock?.move`: `p.moveSlots.findIndex((s) => s.id === move)`, else -1) and copied by `cloneState` /
       `shadowBattle` as the other per-mon fields are; included in `signature`; in `execMove`, after the PP and `lastMoveId` lines: `if
@@ -52,16 +52,16 @@ attribution line on every commit.
       that slot if `m.pp[slot] > 0`, else a Struggle act (`{ kind: 'move', slot: -1, id: 'struggle', rec: moveInfo(X.gd, 'struggle')
       }`); update the header comment's held-items list ("Choice items (034): the lock is modelled in the look-ahead; Specs/Band boost in
       the damage, Scarf in the turn order")
-- [ ] T007 [US1] `sim/gauntlet.mjs`: `CANDIDATE_KEYS.choiceLock: (v) => (v === '0' ? false : v === '1' ? true : undefined)` with the
+- [X] T007 [US1] `sim/gauntlet.mjs`: `CANDIDATE_KEYS.choiceLock: (v) => (v === '0' ? false : v === '1' ? true : undefined)` with the
       comment `// 034: the reference arm of the player check`
-- [ ] T008 [US1] `sim/test/choice_items.test.mjs` part 2 (via `_internal`): after a Specs holder's move in `resolveTurn`, the
+- [X] T008 [US1] `sim/test/choice_items.test.mjs` part 2 (via `_internal`): after a Specs holder's move in `resolveTurn`, the
       resulting state's `choiceSlot` is that slot and the second-ply action list (export `playerMoveActs` in `_internal`) holds only
       it; `doSwitch` frees it; a lock in the live battle (`choicelock` volatile set by playing one turn) reaches `X.root`; no PP on the
       locked move: the list is Struggle, and a `resolveTurn` with that Struggle action deals damage to the foe (the model can carry it
       out; Struggle's quarter-HP recoil is not modelled today, a known gap for the README); a holder asleep (status `slp`) gets no lock that turn; a non-holder never locks; with
       `choiceLock: false` no lock is ever set and the action list equals today's; `expectimax2-v4?choiceLock=0|1` parse, `?choiceLock=2`
       is `invalid_policy`
-- [ ] T009 [US1] Run `sim/test/choice_items.test.mjs`, `sim/test/replay.test.mjs`, `sim/test/expectimax2.test.mjs` (exit kept; replay
+- [X] T009 [US1] Run `sim/test/choice_items.test.mjs`, `sim/test/replay.test.mjs`, `sim/test/expectimax2.test.mjs` (exit kept; replay
       byte-identical; V4_OPTS pin unchanged); switch-off check: replay T003's gauntlet with `expectimax2-v4?choiceLock=0` on the branch,
       same master: log identical to `main`'s apart from `|t:|` lines, and record whether plain `expectimax2-v4` differs on that seed
       (033's lesson: a single seed may not discriminate); greedy unchanged (it picks from the request's move list; FR-008), recorded;
