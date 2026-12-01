@@ -66,7 +66,7 @@ attribution line on every commit.
       same master: log identical to `main`'s apart from `|t:|` lines, and record whether plain `expectimax2-v4` differs on that seed
       (033's lesson: a single seed may not discriminate); greedy unchanged (it picks from the request's move list; FR-008), recorded;
       Commit 2 `feat(034): the player models the Choice lock (knob choiceLock)`; push
-- [ ] T010 [US1] Player check, alone (FR-010, R8): `paired_policies.py --battle-style shift --master-suffix 034-fresh1`, first `--self`
+- [X] T010 [US1] Player check, alone (FR-010, R8): `paired_policies.py --battle-style shift --master-suffix 034-fresh1`, first `--self`
       on `file:runs/034-evidence/teams/b2-specs.json` (0 discordant), then `--a expectimax2-v4 --b 'expectimax2-v4?choiceLock=0'
       --teams file:runs/034-evidence/teams/b2-specs.json,ref --runs 2000 --workers 16 --out runs/034-evidence/pairs`; `ref` holds no
       Choice item, so its arms must agree exactly (non-zero discordant = defect, stop); record clear rates, discordant counts, exact
@@ -151,5 +151,5 @@ follow-up feature.
   Hippowdon or Whiscash led) the best second-ply value comes from a switch, strictly above the locked move's value (so the test
   shows switches are evaluated); an unlocked holder and a non-holder get no second-ply switch (`valuePly2` equal to the moves-only maximum) per FR-001a, SC-001 (missing)
 - [X] T022 Re-run `sim/test/choice_items.test.mjs`, `sim/test/replay.test.mjs` (byte-identical), `sim/test/expectimax2.test.mjs`, and the switch-off check (T003's gauntlet with `expectimax2-v4?choiceLock=0`: log identical to `main`'s apart from `|t:|`); record; commit `feat(034): a locked holder may switch on the look-ahead's second turn`; push per FR-007 (partial)
-- [ ] T023 Player check on new fresh seeds per FR-010, SC-003, alone: `paired_policies.py --battle-style shift --master-suffix 034-fresh3` (`--self` first, then `--a expectimax2-v4 --b 'expectimax2-v4?choiceLock=0' --teams file:runs/034-evidence/teams/b2-specs.json,ref --runs 2000`); `ref` must agree exactly; if the Specs team leans against at p < 0.2, a second set `034-fresh4` and the pooled result over the new sets only; a supported loss stops the feature at a report to the owner (no automatic fallback); record both arms' gauntlets per second
+- [X] T023 Player check on new fresh seeds per FR-010, SC-003, alone: `paired_policies.py --battle-style shift --master-suffix 034-fresh3` (`--self` first, then `--a expectimax2-v4 --b 'expectimax2-v4?choiceLock=0' --teams file:runs/034-evidence/teams/b2-specs.json,ref --runs 2000`); `ref` must agree exactly; if the Specs team leans against at p < 0.2, a second set `034-fresh4` and the pooled result over the new sets only; a supported loss stops the feature at a report to the owner (no automatic fallback); record both arms' gauntlets per second
   (the slowdown when a holder is locked) in `specs/034-h4-choice-items/validation-log.md`, and only on a pass mark T010 done and go on to T011 (partial)

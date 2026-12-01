@@ -1,0 +1,83 @@
+[
+ {
+  "team": "file:runs/034-evidence/teams/b2-specs.json",
+  "a": "expectimax2-v4",
+  "b": "expectimax2-v4",
+  "n": 2000,
+  "a_cleared": 1928,
+  "b_cleared": 1928,
+  "a_rate": 0.964,
+  "b_rate": 0.964,
+  "a_ci95": [
+   0.9549,
+   0.9713
+  ],
+  "b_ci95": [
+   0.9549,
+   0.9713
+  ],
+  "a_only": 0,
+  "b_only": 0,
+  "p_value": 1.0,
+  "verdict": "indistinguishable",
+  "a_gauntlets_per_s": 14.492,
+  "b_gauntlets_per_s": 15.2524,
+  "master": "018-pairs|file:runs/034-evidence/teams/b2-specs.json|034-fresh3",
+  "sim_code_hash": "sha256:67dacb44404511fa1b0d975b757fb88f4a5c7586040365e09600512d3f5e42f5",
+  "date": "2026-12-01T13:08:53"
+ },
+ {
+  "team": "file:runs/034-evidence/teams/b2-specs.json",
+  "a": "expectimax2-v4",
+  "b": "expectimax2-v4?choiceLock=0",
+  "n": 2000,
+  "a_cleared": 1928,
+  "b_cleared": 1924,
+  "a_rate": 0.964,
+  "b_rate": 0.962,
+  "a_ci95": [
+   0.9549,
+   0.9713
+  ],
+  "b_ci95": [
+   0.9527,
+   0.9695
+  ],
+  "a_only": 21,
+  "b_only": 17,
+  "p_value": 0.6271025701571489,
+  "verdict": "indistinguishable",
+  "a_gauntlets_per_s": 14.492,
+  "b_gauntlets_per_s": 13.8865,
+  "master": "018-pairs|file:runs/034-evidence/teams/b2-specs.json|034-fresh3",
+  "sim_code_hash": "sha256:67dacb44404511fa1b0d975b757fb88f4a5c7586040365e09600512d3f5e42f5",
+  "date": "2026-12-01T13:12:00"
+ },
+ {
+  "team": "ref",
+  "a": "expectimax2-v4",
+  "b": "expectimax2-v4?choiceLock=0",
+  "n": 2000,
+  "a_cleared": 1939,
+  "b_cleared": 1939,
+  "a_rate": 0.9695,
+  "b_rate": 0.9695,
+  "a_ci95": [
+   0.961,
+   0.9762
+  ],
+  "b_ci95": [
+   0.961,
+   0.9762
+  ],
+  "a_only": 0,
+  "b_only": 0,
+  "p_value": 1.0,
+  "verdict": "indistinguishable",
+  "a_gauntlets_per_s": 13.9134,
+  "b_gauntlets_per_s": 14.1847,
+  "master": "018-pairs|ref|034-fresh3",
+  "sim_code_hash": "sha256:67dacb44404511fa1b0d975b757fb88f4a5c7586040365e09600512d3f5e42f5",
+  "date": "2026-12-01T13:16:45"
+ }
+]

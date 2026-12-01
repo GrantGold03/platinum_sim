@@ -98,3 +98,15 @@ at a report). `/speckit-clarify` (1 question: stop and report, not fall back), `
   After the fix: `choice_items.test.mjs` + `expectimax2.test.mjs` 25/25, `replay.test.mjs` byte-identical; switch-off:
   `choiceLock=0` identical to `main`'s apart from `|t:|`; **and the model-on log now differs from `main`'s on this seed**
   (757 lines vs 784), so the check discriminates here (it did not before).
+
+## T023 Player check on new fresh seeds (1:03:43 to 1:16:47 PM EST, alone; Shift; `034-fresh3`; the fixed knob) — **pass**
+
+| Run | Team | A (lock + second-ply switch) | B (`choiceLock=0`) | only A / only B | exact McNemar p | gauntlets/s A / B |
+|---|---|---|---|---|---|---|
+| pairing control (`--self`) | b2-specs | 0.9640 | 0.9640 | 0 / 0 | 1 | 14.49 / 15.25 |
+| check | b2-specs | 0.9640 | 0.9620 | 21 / 17 | 0.627 | 14.49 / 13.89 |
+| conditions control | ref (no Choice item) | 0.9695 | 0.9695 | 0 / 0 | 1 | 13.91 / 14.18 |
+
+No supported loss (FR-010, SC-003); the set leans toward the model, so no second set (the p < 0.2 trigger is for a lean
+against). No measurable slowdown when a holder is locked (14.49 vs 13.89 gauntlets/s, within run-to-run noise). The lock model
+with the second-ply switch stays on by default. T010 is closed by this check; US2 starts.
