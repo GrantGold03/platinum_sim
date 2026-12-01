@@ -921,15 +921,15 @@ uv run pytest -q -m "not battle_sim"                       # fast mode: every te
 uv run pytest -q -m battle_sim                             # only the tests that start the battle worker
 uv run pytest -q -m browser tests/browser/                 # web page in the system Chrome (about 1 min)
 uv run pytest -q --ignore=tests/integration/test_policy_strength.py -k "not v7"   # skips the two long ones
-(cd sim && npm test)                                       # Node suites (431 tests, about 3 min)
+(cd sim && npm test)                                       # Node suites (449 tests, about 3 min)
 uv run pytest -q --durations=25                            # full suite with the 25 slowest tests listed (merge gate when the battle worker is affected)
 ```
 
 The full pytest run includes long tests: the policy-strength benchmark (2,000 paired gauntlets ×
 3 policies, plus 400 × 2 on the reversal team), the V7 evaluate determinism check (2 × 2,000
 gauntlets) and two `quick` optimizes.
-- **Full pytest:** the last full run was on 2026-11-30 (feature 033 merge gate): `uv run pytest -q --durations=25` gave
-  **687 passed, 4 xfailed in 6,358 s (1 h 46 min)** (031's gate 682 passed in 1 h 34 min, 030's gate 675 passed, 029's 669, both about 1 h 34 min). On 2026-11-04
+- **Full pytest:** the last full run was on 2026-12-01 (feature 034 merge gate): `uv run pytest -q --durations=25` gave
+  **691 passed, 4 xfailed in 6,198 s (1 h 43 min)** (033's gate 687 passed in 1 h 46 min, 031's gate 682 passed in 1 h 34 min, 030's gate 675 passed, 029's 669, both about 1 h 34 min). On 2026-11-04
   (feature 023 merge gate) it gave 614 passed, 4 xfailed in 4,936 s (1 h 22 min) plus 2 unit tests whose fake pool
   did not echo the battle style, fixed (test file only) and rerun green; 616 tests in all. Earlier: 2026-11-03 (018 gate)
   561 passed in 55 min plus 2 tests that pinned the old default player name, fixed and rerun green. The same suite took 2 h 09 min on 2026-10-30
@@ -951,13 +951,13 @@ gauntlets) and two `quick` optimizes.
   worker start, an unmarked test that starts the worker fails at its teardown, and an unmarked test using a
   fixture that started it, a start outside any test, or a marked test that never reached the worker fail the
   session. The "battle split" section at the end of each run lists the counts and each marked test's route.
-  On 2026-11-30 the fast mode gave 655 passed, 32 deselected, 4 xfailed in 679 s (11 min; feature 033; 650 at feature 032's gate, 649 on 2026-11-24, 583 on 2026-11-04, 535 on 2026-11-02,
+  On 2026-12-01 the fast mode gave 659 passed, 32 deselected, 4 xfailed in 729 s (12 min; feature 034; 655 at feature 033, 650 at feature 032's gate, 649 on 2026-11-24, 583 on 2026-11-04, 535 on 2026-11-02,
   528 before feature 018); its slowest test
   is `test_extract.py::test_extract_twice_identical_check_and_corruption` (220 s). The battle set is 32 tests
   (counted 2026-11-30; 26 before features 015 and 016 added the bench tests).
 - **Browser tests** need Google Chrome installed (`google-chrome` on `PATH`) and skip with a reason
   otherwise. Playwright drives it with `channel="chrome"`, so no Playwright browser download is needed.
-- **Node suite:** on 2026-11-30 `npm test` gave **431 pass, 0 fail, exit 0** (feature 033's gate; 418 five runs in a row at 032's);
+- **Node suite:** on 2026-12-01 `npm test` gave **449 pass, 0 fail, exit 0** (feature 034's gate; 431 at 033's; 418 five runs in a row at 032's);
   on 2026-11-24 it gave 418 as well, but that count came from a bare `node --test`, which also counts the helper module
   `test/ai_fixtures.mjs` as a test file: the same code had 417 real tests (032 validation log, T001). (351 on 2026-11-02, 347 before feature 018, 334
   before 017, 314 before 015 and 016; the replay test now covers three policies, 120 gauntlets, 20-45 s on 16 worker

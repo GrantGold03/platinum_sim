@@ -151,3 +151,11 @@ README: the player description (the lock), the item list (Specs; Band and Scarf 
 the 034 block (rule, engine checks, the lock and the second-ply switch, both player checks, the known Struggle-recoil gap, the offer
 rules and the Specs extra set, acceptance). FUTURE-FEATURES: H4 Choice items done; Metronome remains. RUN-STATE START HERE: the 034
 block. Test counts after T018.
+
+## T018 Gates (2:01:43 PM to 3:47:41 PM EST, alone; `evidence/gates.txt`)
+
+Vendored engine diff against `main`: empty. `sim` diff: `gauntlet.mjs` (1 line), `expectimax2.mjs` (39), the new
+`test/choice_items.test.mjs`. `src` diff: `candidates.py`, `run.py`. Hashes: `sim_code_hash` sha256:67dacb44…42f5, `platsim_code_hash`
+sha256:b4fafaf0…1f4b (both changed, as expected); ledger version unchanged at sha256:821f33356f6a61bb (no entry). Node `npm test`:
+exit 0, **449 pass, 0 fail** (431 + 18). Full pytest (`--durations=25`): exit 0, **691 passed, 4 xfailed** in 6,198 s (1 h 43 min;
+687 + 4). README test counts updated.

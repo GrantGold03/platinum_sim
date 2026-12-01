@@ -120,10 +120,10 @@ option. **Independent Test**: `tests/unit/test_choice_items.py`; the 36-member s
 
 ## Phase 6: Polish & Gates
 
-- [ ] T018 Gates, nothing else running: engine diff empty; `sim` diff = `expectimax2.mjs`, `gauntlet.mjs`, the new test; `src` diff =
+- [X] T018 Gates, nothing else running: engine diff empty; `sim` diff = `expectimax2.mjs`, `gauntlet.mjs`, the new test; `src` diff =
       `candidates.py`, `run.py`; hashes and ledger version recorded; Node `(cd sim && npm test)` exit 0; full `uv run pytest -q
       --durations=25` exit 0 (the battle worker is affected); record in the validation log and `evidence/gates.txt`; README counts
-- [ ] T019 Closing commit `docs(034): gates recorded; feature closed on its branch`; push; report to the owner with the merge command;
+- [X] T019 Closing commit `docs(034): gates recorded; feature closed on its branch`; push; report to the owner with the merge command;
       merge only on the owner's go
 
 ## Dependencies & Execution Order
