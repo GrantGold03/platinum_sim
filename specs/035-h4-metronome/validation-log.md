@@ -75,3 +75,13 @@ in that gauntlet). The damage-step check (part 1's last case) needs T006's code 
 
 The model clears the Metronome team more often, supported at alpha 0.05 (verdict A): the first supported gain from a player model in
 the H4 series. No second set needed (it does not lean against). No slowdown. The count model stays on by default.
+
+## T011 to T013 The optimizer offers Metronome (4:54 to 5:11 PM EST)
+
+- T011: `BOOST_REPEATED_EFFECT`; `extra_item_candidates` appends Metronome last (after the Choice items) for every set with an attack.
+- T012: `tests/unit/test_metronome.py` (2 tests: last for a set with an attack, after Specs on Rotom's set, absent without an attack; the
+  36-member snapshot gains only a trailing `metronome`, 0 defects). Pins updated to ignore it: `test_choice_items.py` (`_no_035`),
+  `test_lum_berry.py`, `test_kings_rock.py`, `test_shell_bell.py`, `test_resist_berries.py`, `test_h4_items.py`. 57 passed.
+- T013: hand check: Metronome last in every set with an attack (Garchomp 6/6, Infernape 6/6, Staraptor 5/5, Rotom 3/3, Floatzel 6/6,
+  Weavile 6/6); dead moves in B2 extras 18 (unchanged); team build 7.2 s. Fast suite (4:58:54 to 5:11:14 PM EST): exit 0, **661 passed,
+  32 deselected, 4 xfailed** (659 + 2).

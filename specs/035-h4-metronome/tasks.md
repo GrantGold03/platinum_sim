@@ -76,14 +76,14 @@ switch-off log check.
 **Goal**: Metronome appended last for every set with an attack. **Independent Test**: `tests/unit/test_metronome.py`; the snapshot differs
 from `main` only by a trailing `metronome`.
 
-- [ ] T011 [US2] `src/platsim/optimizer/candidates.py`: `BOOST_REPEATED_EFFECT = "HOLD_EFFECT_BOOST_REPEATED"`; in `extra_item_candidates`,
+- [X] T011 [US2] `src/platsim/optimizer/candidates.py`: `BOOST_REPEATED_EFFECT = "HOLD_EFFECT_BOOST_REPEATED"`; in `extra_item_candidates`,
       after the Choice items: when the set has an attack (`_strongest_attack(...) is not None`), `_item_for_effect(BOOST_REPEATED_EFFECT,
       led)`; docstring (035)
-- [ ] T012 [US2] `tests/unit/test_metronome.py`: Metronome last for a set with an attack, absent for a set without one; the 36-member
+- [X] T012 [US2] `tests/unit/test_metronome.py`: Metronome last for a set with an attack, absent for a set without one; the 36-member
       snapshot equals `main`'s except for a trailing `metronome` (`attribution.py`, 0 defects). Update the whole-list pins in
       `test_h4_items.py`, `test_shell_bell.py`, `test_resist_berries.py`, `test_kings_rock.py`, `test_lum_berry.py`, `test_choice_items.py`
       to ignore a trailing `metronome`; run them with `test_optimizer_candidates.py` (exit kept)
-- [ ] T013 [US2] Hand check (team build at most 10 s) and the fast suite (`runs/035-evidence/fast.log`, exit kept); log; Commit 3
+- [X] T013 [US2] Hand check (team build at most 10 s) and the fast suite (`runs/035-evidence/fast.log`, exit kept); log; Commit 3
       `feat(035): Metronome offered (appended last)`; push
 
 ## Phase 5: User Story 3 - Measured on both codes (Priority: P3)

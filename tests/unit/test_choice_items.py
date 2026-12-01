@@ -4,6 +4,7 @@ FR-015, SC-004, SC-007; research R6, R7)."""
 
 from __future__ import annotations
 
+import dataclasses
 import importlib.util
 import json
 import sys
@@ -46,8 +47,13 @@ def led_post():
     return _ledger(True)
 
 
+def _no_035(items):
+    """035 appends Metronome after the Choice items; these checks ignore it (checked in test_metronome.py)."""
+    return [i for i in items if i != "metronome"]
+
+
 def test_specs_last_for_a_special_set_only(led):
-    rotom = C.extra_item_candidates("SPECIES_ROTOM", ROTOM_SET, led, 50)
+    rotom = _no_035(C.extra_item_candidates("SPECIES_ROTOM", ROTOM_SET, led, 50))
     assert rotom[-1] == "choice_specs" and rotom.count("choice_specs") == 1
     chomp = C.extra_item_candidates("SPECIES_GARCHOMP", CHOMP_SET, led, 50)
     assert not CHOICE & set(chomp)
@@ -57,9 +63,9 @@ def test_specs_last_for_a_special_set_only(led):
 def test_band_and_scarf_only_under_the_post_game_option(led, led_post):
     # positive control on the option: the ledger has copies of Band and Scarf only with it on
     assert C._item_copies(led, "ITEM_CHOICE_BAND") == 0 and C._item_copies(led_post, "ITEM_CHOICE_BAND") != 0
-    chomp = C.extra_item_candidates("SPECIES_GARCHOMP", CHOMP_SET, led_post, 50)
+    chomp = _no_035(C.extra_item_candidates("SPECIES_GARCHOMP", CHOMP_SET, led_post, 50))
     assert chomp[-2:] == ["choice_band", "choice_scarf"]
-    rotom = C.extra_item_candidates("SPECIES_ROTOM", ROTOM_SET, led_post, 50)
+    rotom = _no_035(C.extra_item_candidates("SPECIES_ROTOM", ROTOM_SET, led_post, 50))
     assert rotom[-2:] == ["choice_specs", "choice_scarf"] and "choice_band" not in rotom
     assert not CHOICE & set(C.extra_item_candidates("SPECIES_GARCHOMP", ("MOVE_SWORDS_DANCE",), led_post, 50))
 
@@ -87,6 +93,7 @@ def test_no_choice_band_or_scarf_by_default_and_the_snapshot_only_gains_specs(le
         mc = A.recompute(rec, led)
         for items in list(mc.items_extra.values()) + list(mc.items.values()):
             assert not {"choice_band", "choice_scarf"} & set(i for i in items if i), key
+        mc = dataclasses.replace(mc, items_extra={k: _no_035(v) for k, v in mc.items_extra.items()})  # 035 checked in its own test
         recs = A.attribute(rec, mc)
         assert all(r["cause"] in ("appended", "appended_extra") for r in recs), (key, recs)
         appended += sum(1 for r in recs if r["cause"] == "appended")

@@ -1024,6 +1024,9 @@ CHOICE_SPATK_EFFECT = "HOLD_EFFECT_CHOICE_SPATK"
 CHOICE_ATK_EFFECT = "HOLD_EFFECT_CHOICE_ATK"
 CHOICE_SPEED_EFFECT = "HOLD_EFFECT_CHOICE_SPEED"
 CHOICE_SPECS = "choice_specs"
+# 035: Metronome (HOLD_EFFECT_BOOST_REPEATED, param 10): damage x(10 + count)/10 for consecutive uses of one move
+# (battle_script.c:1350, battle_lib.c:6160); unlimited copies before the Champion (Veilstone Game Corner).
+BOOST_REPEATED_EFFECT = "HOLD_EFFECT_BOOST_REPEATED"
 
 
 def _strongest_attack(const_member: str, moveset, level: int) -> str | None:
@@ -1039,7 +1042,8 @@ def extra_item_candidates(const_member: str, moveset: tuple[str, ...], led, leve
     so it re-ranks no move and gets no item-conditioned extra sets. 029: then the member's top two resist berries
     (`resist_berry_ranking`); defensive, so they re-rank no move either. 031: King's Rock for a set with
     an affected move. 033: then Lum Berry, last, for a member a League status move can affect (`lum_offered`), whatever the set.
-    034: then Choice Specs (strongest attack special) or Band (physical), then Scarf, each only with a copy."""
+    034: then Choice Specs (strongest attack special) or Band (physical), then Scarf, each only with a copy.
+    035: then Metronome, last, for any set with an attack."""
     mv = load_moves()
     attacks = [m for m in moveset if is_attack(mv[m]) or m in OFFERED_VARIABLE]
     out: list[str] = []
@@ -1073,6 +1077,10 @@ def extra_item_candidates(const_member: str, moveset: tuple[str, ...], led, leve
             it = _item_for_effect(eff, led)
             if it:
                 out.append(it)
+        # 035: then Metronome, last, for any set with an attack
+        it = _item_for_effect(BOOST_REPEATED_EFFECT, led)
+        if it:
+            out.append(it)
     return out
 
 
