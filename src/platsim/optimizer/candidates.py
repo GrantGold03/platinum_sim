@@ -1018,13 +1018,28 @@ def lum_offered(const_member: str) -> bool:
     return any(_status_can_land(me, m, st) for m, st in league_status_moves())
 
 
-def extra_item_candidates(const_member: str, moveset: tuple[str, ...], led) -> list[str]:
+# 034: the Choice items (battle_lib.c:6724 Attack / Special Attack x1.5, :1248 Speed x1.5; each locks its holder to the first
+# move it uses, :2307). Specs has one pre-Champion copy; Band and Scarf only after the Champion (the post-game items option).
+CHOICE_SPATK_EFFECT = "HOLD_EFFECT_CHOICE_SPATK"
+CHOICE_ATK_EFFECT = "HOLD_EFFECT_CHOICE_ATK"
+CHOICE_SPEED_EFFECT = "HOLD_EFFECT_CHOICE_SPEED"
+CHOICE_SPECS = "choice_specs"
+
+
+def _strongest_attack(const_member: str, moveset, level: int) -> str | None:
+    """014's measure: the set's attack (or offered variable-power move) with the largest summed move value; ties by key."""
+    attacks = [m for m in moveset if is_attack(load_moves()[m]) or m in OFFERED_VARIABLE]
+    return max(attacks, key=lambda m: (sum(move_value(const_member, m, level)), m)) if attacks else None
+
+
+def extra_item_candidates(const_member: str, moveset: tuple[str, ...], led, level: int = 100) -> list[str]:
     """025 (H4): items appended after today's candidates for a moveset: the ACCURACY_UP item when any attack can miss
     (0 < accuracy < 100), then the CRITRATE_UP item when the set has an attack; each only with a pre-Champion copy.
     028: then the HP_RESTORE_ON_DMG item (Shell Bell) when the set has an attack; it heals in proportion to damage dealt,
     so it re-ranks no move and gets no item-conditioned extra sets. 029: then the member's top two resist berries
     (`resist_berry_ranking`); defensive, so they re-rank no move either. 031: King's Rock for a set with
-    an affected move. 033: then Lum Berry, last, for a member a League status move can affect (`lum_offered`), whatever the set."""
+    an affected move. 033: then Lum Berry, last, for a member a League status move can affect (`lum_offered`), whatever the set.
+    034: then Choice Specs (strongest attack special) or Band (physical), then Scarf, each only with a copy."""
     mv = load_moves()
     attacks = [m for m in moveset if is_attack(mv[m]) or m in OFFERED_VARIABLE]
     out: list[str] = []
@@ -1049,6 +1064,15 @@ def extra_item_candidates(const_member: str, moveset: tuple[str, ...], led) -> l
         it = _item_for_effect(LUM_EFFECT, led)
         if it:
             out.append(it)
+    # 034: then the Choice items: Specs for a set whose strongest attack is special, Band when physical (014's measure), Scarf for
+    # any set with an attack; each only with a copy (Band and Scarf: the post-game items option)
+    best = _strongest_attack(const_member, moveset, level)
+    if best is not None:
+        cat = load_moves()[best].category
+        for eff in ((CHOICE_SPATK_EFFECT,) if cat == "CLASS_SPECIAL" else (CHOICE_ATK_EFFECT,) if cat == "CLASS_PHYSICAL" else ()) + (CHOICE_SPEED_EFFECT,):
+            it = _item_for_effect(eff, led)
+            if it:
+                out.append(it)
     return out
 
 
@@ -1071,7 +1095,7 @@ def held_item_candidates(const_member: str, moveset: tuple[str, ...], led,
         out.append(berries[0].key)
     attacks = [m for m in moveset if is_attack(load_moves()[m]) or m in OFFERED_VARIABLE]  # 024
     if attacks:
-        best = max(attacks, key=lambda m: (sum(move_value(const_member, m, level)), m))
+        best = _strongest_attack(const_member, moveset, level)  # 034: the shared 014 measure
         t = load_moves()[best].type
         effs = set(type_boost_items().get(t, []))
         boosts = [it for it in items.values() if it.hold_effect in effs and _item_copies(led, it.const) != 0
@@ -1236,6 +1260,38 @@ def member_candidates(const: str, variant: Variant, ref_level: int, led, k: int 
                 scores.setdefault(multi[0], sum(mvals[multi[0]]))
                 item_sets.append((c, FLINCH_ITEM, "flinch_item"))
                 extra_kind[c] = "flinch_item"
+    # 034 (FR-014, research R7, R7a): one choice_item extra set for a member whose strongest legal attack is special, built by the
+    # coverage rule (owner's decision 2026-12-01): its special attacks (from the full legal list, as 031 does, with 024's offered
+    # variable-power moves) through the optimizer's own pool, ranking and 026/027 set choice (dead moves repaired by a live special
+    # replacement where one exists), held with Choice Specs. Specs multiplies every special attack alike, so today's values rank them.
+    if size == 4 and chosen and _item_copies(led, "ITEM_CHOICE_SPECS") != 0:
+        lattacks = [m for m in legal if is_attack(load_moves()[m]) or m in OFFERED_VARIABLE]
+        svals = {m: (vals[m] if m in vals else move_value(const, m, level)) for m in lattacks}
+        top = max(lattacks, key=lambda m: (sum(svals[m]), m)) if lattacks else None
+        if top is not None and load_moves()[top].category == "CLASS_SPECIAL":
+            special = [m for m in lattacks if load_moves()[m].category == "CLASS_SPECIAL"]
+            if len(special) < 4:
+                dropped_extras["choice_item"] = {"offered": 0, "reason": "fewer than four special attacks"}
+            else:
+                sc_s = {m: sum(svals[m]) for m in special}
+                vals_s = {m: svals[m] for m in special}
+                pool_s = pool_by_marginal(special, vals_s, sc_s)
+                ranked_s = rank_sets(pool_s, vals_s, sc_s, 4)
+                existing_all = frozenset(tuple(sorted(x)) for x in list(chosen) + list(extras) + [x for x, _, _ in item_sets])
+                st = {}
+                picked, oa, why = choose_sets(ranked_s, 1, special, vals_s, sc_s, exclude=existing_all, stats=st)
+                extra_one_apart += oa
+                if not picked:
+                    dropped_extras["choice_item"] = {"offered": 0, "reason": (
+                        "only duplicates of offered sets remain" if st.get("excluded") else "no further set")}
+                for c in picked:
+                    extra_vals[c] = {**vals, **vals_s}
+                    if why and dead_moves(c, vals_s):
+                        extra_reason[c] = why
+                    for m in c:
+                        scores.setdefault(m, sc_s[m])
+                    item_sets.append((c, CHOICE_SPECS, "choice_item"))
+                    extra_kind[c] = "choice_item"
     # order each moveset by score (stable display; worker order does not matter for legality)
     chosen = [tuple(sorted(c, key=lambda m: (-scores.get(m, 0), m))) for c in chosen]
     extras = [tuple(sorted(c, key=lambda m: (-scores.get(m, 0), m))) for c in extras]
@@ -1259,7 +1315,7 @@ def member_candidates(const: str, variant: Variant, ref_level: int, led, k: int 
         usual = held_item_candidates(const, c, led, team, level)
         items[c] = [item] + [x for x in usual if x != item]
         item_extras[c] = item
-    items_extra = {ms: extra_item_candidates(const, ms, led) for ms in chosen + extras}
+    items_extra = {ms: extra_item_candidates(const, ms, led, level) for ms in chosen + extras}
     by_kind: dict[str, int] = {}
     for kind in extra_kind.values():
         by_kind[kind] = by_kind.get(kind, 0) + 1

@@ -38,6 +38,10 @@ player the lock, offers Specs, and measures it. It is the last held-item group o
   look-ahead's second turn offers moves only, so a locked holder looks stuck with no way out, while a real player would switch.
   Test it by letting a locked holder's second turn also switch out, and re-run the player check on new fresh seeds; if it passes,
   keep the lock model; if not, stop and report to the owner, who decides.
+- Q (at implementation, T012): the Specs extra set as specified (the four best-scoring special attacks) was dropped for every eligible
+  member on B2 and B5, because the top four by score hold two moves of one type and the weaker is dead; how should it be built? → A:
+  the coverage rule: the optimizer's own pool-and-ranking rule (marginal coverage of the League, cost-free moves first, the 026/027
+  set choice with dead-move repair), restricted to the member's special attacks; the dead-move rule still applies.
 - Q: If the new player check still finds a loss, fall back automatically or stop and report? → A: B, stop and report to the owner
   with the evidence; the owner decides the next step.
 
@@ -90,7 +94,7 @@ strongest attack is special; one Specs extra set per special attacker where it i
 4. **Given** any member, **When** its candidates are built with the default legality options, **Then** its base sets, existing extra
    sets and existing items equal today's; Choice Band and Choice Scarf are never offered.
 5. **Given** a member whose strongest attack is special and whose legal attacks include at least four special attacks, **When** its
-   candidates are built, **Then** one extra set appears: its four best special attacks, held with Choice Specs (as feature 025 does
+   candidates are built, **Then** one extra set appears: its best four special attacks by the coverage rule, held with Choice Specs (as feature 025 does
    for Razor Claw), unless that set equals an existing set or one of its moves is never the set's best attack against any League
    Pokemon (feature 027's dead-move rule), in which case the reason is recorded.
 6. **Given** a member with fewer than four legal special attacks, or whose strongest attack is physical, **When** built,
@@ -162,8 +166,9 @@ The owner reads a player check (with and without the lock model on a team holdin
   MUST also cover Band's Attack x1.5 and Scarf's Speed x1.5 (turn order, including the player's own turn-order prediction).
 - **FR-014**: For a member whose strongest attack is special and whose legal attacks (the full legal list, as feature 031 used, since
   the ten-move pool can leave special attacks out) include at least four special attacks, the
-  optimizer MUST offer one item-conditioned extra set (owner's decision 2026-12-01): its four best-scoring special attacks, held with
-  Choice Specs, following feature 025's pattern; not offered when it equals an existing set, or when one of its moves is dead under
+  optimizer MUST offer one item-conditioned extra set (owner's decisions 2026-12-01): the best four-move set of its special attacks by
+  the optimizer's own pool-and-ranking rule (marginal coverage of the League, cost-free moves first, the 026/027 set choice with
+  dead-move repair; the coverage rule), held with Choice Specs, following feature 025's pattern; not offered when it equals an existing set, or when one of its moves is dead under
   feature 027's rule (the reason recorded, as feature 031 does). The new extra kind MUST be known to the screen (the screen's list of
   extra kinds; feature 031's guard test).
 - **FR-010**: A reference-first player check MUST run before the optimizer change (after FR-001a, on fresh seeds not used before:

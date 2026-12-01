@@ -15,7 +15,7 @@ healthy bench member (research R4b, after the first player check). The root stat
 `signature` includes the lock. A `choiceLock=0|1` knob on the v4 candidate syntax gives the reference arm. The optimizer
 (`candidates.py`) appends Choice Specs last for sets whose strongest attack is special (014's measure), Band (physical) and Scarf (any
 attack) after it only when the ledger has a copy (post-game items option), and builds one `choice_item` extra set per special
-attacker: its four best special attacks held with Specs, dropped with a recorded reason when a move is dead or the set duplicates one
+attacker: its best four special attacks by the coverage rule (research R7a) held with Specs, dropped with a recorded reason when a move is dead or the set duplicates one
 offered (031's pattern). `run.EXTRA_KINDS` gains `choice_item`. Acceptance follows 033's protocol and scripts.
 
 ## Technical Context

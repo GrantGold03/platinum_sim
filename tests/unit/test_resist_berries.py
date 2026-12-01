@@ -32,14 +32,14 @@ def _helper():
 
 def _without_031(mc):
     """031 appends King's Rock and adds flinch_item extra sets; this feature's check ignores them."""
-    keep = [ms for ms in mc.movesets if mc.extra_kind.get(ms) != "flinch_item"]
+    keep = [ms for ms in mc.movesets if mc.extra_kind.get(ms) not in ("flinch_item", "choice_item")]  # 031, 034
     dropped = len(mc.movesets) - len(keep)
     return dataclasses.replace(
         mc, movesets=keep, extras=mc.extras - dropped,
         item_extras={k: v for k, v in mc.item_extras.items() if k in keep},
         extra_kind={k: v for k, v in mc.extra_kind.items() if k in keep},
-        extras_by_kind={k: v for k, v in mc.extras_by_kind.items() if k != "flinch_item"},
-        items_extra={k: [i for i in v if i not in ("kings_rock", "lum_berry")] for k, v in mc.items_extra.items()})  # 031, 033
+        extras_by_kind={k: v for k, v in mc.extras_by_kind.items() if k not in ("flinch_item", "choice_item")},
+        items_extra={k: [i for i in v if i not in ("kings_rock", "lum_berry", "choice_specs")] for k, v in mc.items_extra.items()})  # 031, 033, 034
 
 
 @pytest.fixture(scope="module")
@@ -104,7 +104,7 @@ def test_top_two_appended_last_after_shell_bell_on_b2(led):
         for ms, extra in mc.items_extra.items():
             has_attack = any(C.is_attack(C.load_moves()[m]) or m in C.OFFERED_VARIABLE for m in ms)
             if has_attack:
-                plain = [i for i in extra if i not in ("kings_rock", "lum_berry")]  # 031 King's Rock and 033 Lum come after the berries
+                plain = [i for i in extra if i not in ("kings_rock", "lum_berry", "choice_specs")]  # 031 King's Rock, 033 Lum, 034 Specs come after the berries
                 assert plain[-len(top) - 1:] == ["shell_bell", *top], (c, ms, extra)
             assert not BERRIES & set(mc.items[ms])  # never among the existing candidates
 

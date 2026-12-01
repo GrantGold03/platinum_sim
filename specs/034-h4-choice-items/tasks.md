@@ -79,19 +79,19 @@ attribution line on every commit.
 option. **Independent Test**: `tests/unit/test_choice_items.py`; the 36-member snapshot differs from `main` only by a trailing
 `choice_specs` and new `choice_item` extras.
 
-- [ ] T011 [US2] `src/platsim/optimizer/candidates.py`: constants `CHOICE_SPATK_EFFECT = "HOLD_EFFECT_CHOICE_SPATK"`,
+- [X] T011 [US2] `src/platsim/optimizer/candidates.py`: constants `CHOICE_SPATK_EFFECT = "HOLD_EFFECT_CHOICE_SPATK"`,
       `CHOICE_ATK_EFFECT = "HOLD_EFFECT_CHOICE_ATK"`, `CHOICE_SPEED_EFFECT = "HOLD_EFFECT_CHOICE_SPEED"`, `CHOICE_SPECS = "choice_specs"`;
       helper `_strongest_attack(const, moveset, level)` (014's measure, shared with `held_item_candidates`, which then calls it, no
       behaviour change); `extra_item_candidates(const_member, moveset, led, level=100)`: after the Lum append, when the set has an
       attack: the strongest attack's category picks Specs (special) or Band (physical) via `_item_for_effect`, then Scarf via
       `_item_for_effect`; the one caller in `member_candidates` passes `level`; docstring extended (034)
-- [ ] T012 [US2] `src/platsim/optimizer/candidates.py` `member_candidates`, after 031's block (research R7): when `size == 4`, Specs has
+- [X] T012 [US2] (build rule superseded by T024: the coverage rule, research R7a) `src/platsim/optimizer/candidates.py` `member_candidates`, after 031's block (research R7): when `size == 4`, Specs has
       a copy and the member's strongest legal attack is special: the four best special attacks of `legal` by `sum(move_value(const, m,
       level))` (ties by key); `dropped_extras["choice_item"]` with reason "fewer than four special attacks", "only duplicates of
       offered sets remain" or "<move> is dead in the League" (027's `dead_moves(c, vals_s)`); else `extra_vals[c] = vals_s`,
       `item_sets.append((c, CHOICE_SPECS, "choice_item"))`, `extra_kind[c] = "choice_item"`; `src/platsim/optimizer/run.py`:
       `EXTRA_KINDS` gains `"choice_item"` (comment `# 034`)
-- [ ] T013 [US2] `tests/unit/test_choice_items.py`: Specs appended last for a special set (e.g. Rotom's B2 set), not for a physical
+- [X] T013 [US2] `tests/unit/test_choice_items.py`: Specs appended last for a special set (e.g. Rotom's B2 set), not for a physical
       set or a no-attack set; with default options Band and Scarf never appear over the 36 snapshot members; with
       `LegalityOptions(allow_post_game_items=True)` Band appears for a physical set and Scarf for every set with an attack, Band before
       Scarf after Specs's place; the `choice_item` extra set for Rotom (or its recorded drop reason) and none for a physical attacker;
@@ -99,7 +99,7 @@ option. **Independent Test**: `tests/unit/test_choice_items.py`; the 36-member s
       `choice_item` extras (`attribution.py`, 0 defects). Update the whole-list pins in `tests/unit/test_h4_items.py`,
       `test_shell_bell.py`, `test_resist_berries.py`, `test_kings_rock.py`, `test_lum_berry.py` to ignore a trailing `choice_specs`
       and `choice_item` extras (the `_without_*` helpers, as 033 did); run them with `test_optimizer_candidates.py` (exit kept)
-- [ ] T014 [US2] Hand check (`hand_check.py`, team build at most 10 s) and the fast suite (`uv run pytest -q -m "not battle_sim" >
+- [X] T014 [US2] Hand check (`hand_check.py`, team build at most 10 s) and the fast suite (`uv run pytest -q -m "not battle_sim" >
       runs/034-evidence/fast.log 2>&1; echo exit=$?`); log; Commit 3 `feat(034): Choice Specs offered (appended, Specs extra set; Band
       and Scarf under the post-game option)`; push
 
@@ -153,3 +153,7 @@ follow-up feature.
 - [X] T022 Re-run `sim/test/choice_items.test.mjs`, `sim/test/replay.test.mjs` (byte-identical), `sim/test/expectimax2.test.mjs`, and the switch-off check (T003's gauntlet with `expectimax2-v4?choiceLock=0`: log identical to `main`'s apart from `|t:|`); record; commit `feat(034): a locked holder may switch on the look-ahead's second turn`; push per FR-007 (partial)
 - [X] T023 Player check on new fresh seeds per FR-010, SC-003, alone: `paired_policies.py --battle-style shift --master-suffix 034-fresh3` (`--self` first, then `--a expectimax2-v4 --b 'expectimax2-v4?choiceLock=0' --teams file:runs/034-evidence/teams/b2-specs.json,ref --runs 2000`); `ref` must agree exactly; if the Specs team leans against at p < 0.2, a second set `034-fresh4` and the pooled result over the new sets only; a supported loss stops the feature at a report to the owner (no automatic fallback); record both arms' gauntlets per second
   (the slowdown when a holder is locked) in `specs/034-h4-choice-items/validation-log.md`, and only on a pass mark T010 done and go on to T011 (partial)
+
+## Phase 8: Convergence
+
+- [X] T024 In `src/platsim/optimizer/candidates.py` `member_candidates` (the 034 `choice_item` block), build the Specs set with the coverage rule per FR-014, research R7a: the member's special attacks of `legal` (plus 024's offered variable-power special moves) through `pool_by_marginal`, `rank_sets(pool, vals, scores, 4)` and `choose_sets(ranked, 1, special, vals, scores, exclude=offered sets, stats=st)`; drop with the reason from `st` / `why` as 025 does ("fewer than four special attacks", "only duplicates of offered sets remain", a filler reason kept as `extra_reason`); then re-run the B2 and B5 spot check and record which members gain a Specs set (contradicts)

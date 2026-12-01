@@ -92,7 +92,7 @@ def test_member_candidates_and_full_team_validate(led):
     for mc in cands:
         # 024: today's sets (at most K) first, then up to K appended sets carrying a variable-power move; 025: up to K more
         # per conditioning item (lens, claw), each appended set with a kind
-        assert 1 <= len(mc.movesets) - mc.extras <= C.K_MOVESETS and len(mc.movesets) <= 4 * C.K_MOVESETS and mc.ranked
+        assert 1 <= len(mc.movesets) - mc.extras <= C.K_MOVESETS and len(mc.movesets) <= 4 * C.K_MOVESETS + 2 and mc.ranked  # + one flinch_item (031) and one choice_item (034) set
         assert sum(mc.extras_by_kind.values()) == mc.extras and all(ms in mc.extra_kind for ms in mc.movesets[len(mc.movesets) - mc.extras:])
         for ms in mc.movesets:
             assert len(ms) <= 4 and all(C.is_attack(C.load_moves()[m]) or m in C.OFFERED_VARIABLE for m in ms)

@@ -110,3 +110,24 @@ at a report). `/speckit-clarify` (1 question: stop and report, not fall back), `
 No supported loss (FR-010, SC-003); the set leans toward the model, so no second set (the p < 0.2 trigger is for a lean
 against). No measurable slowdown when a holder is locked (14.49 vs 13.89 gauntlets/s, within run-to-run noise). The lock model
 with the second-ply switch stays on by default. T010 is closed by this check; US2 starts.
+
+## T011 to T014, T024 The optimizer offers Choice Specs (1:17 to 1:40 PM EST)
+
+- T011: `_strongest_attack` (014's measure, now shared with `held_item_candidates`); `extra_item_candidates(..., level)` appends,
+  after Lum, Specs (strongest attack special) or Band (physical), then Scarf, each only with a copy; the caller passes the level.
+  Rotom's B2 set ends `..., lum_berry, choice_specs`; Garchomp's physical set gets no Choice item.
+- T012 / T024: the `choice_item` extra set. The first build (top four special attacks by score) was dropped for every eligible member
+  on B2 and B5 (Fire Blast + Flamethrower and the like: the weaker is dead). **Owner's decision: the coverage rule** (spec
+  Clarifications; research R7a), applied after `/speckit-converge` (T024) and `/speckit-analyze` (3 fixes applied): the special
+  attacks (with 024's variable-power moves; Grass Knot had been left out at first, an inconsistency fixed) through the pool, ranking
+  and 026/027 set choice. Now offered for Infernape (Fire Blast / Focus Blast / Grass Knot / Solar Beam, no dead move), Rotom
+  (Thunderbolt / Shadow Ball / Thunder / Charge Beam; Thunder and Charge Beam dead with the filler reason "its two strongest moves
+  cover every League opponent"), Magnezone, Clefable, Lumineon, Spiritomb. `run.EXTRA_KINDS` gains `choice_item`.
+- T013: `tests/unit/test_choice_items.py` (4 tests: Specs last for a special set only; Band and Scarf only under the post-game option,
+  with the option's copy count as a positive control; the Rotom Specs set and none for Garchomp; no Band or Scarf by default and the
+  36-member snapshot gains only a trailing Specs and `choice_item` extras, 0 defects). Pins updated to ignore 034's additions:
+  `test_kings_rock.py`, `test_lum_berry.py`, `test_shell_bell.py`, `test_resist_berries.py`, `test_h4_items.py`; the moveset cap in
+  `test_optimizer_candidates.py` grows by the two single extra sets (031's, 034's). 55 passed.
+- T014: hand check: Specs last in every special set (Infernape 6/6, Rotom 3/3, Floatzel 1/6); dead moves in B2 extras 18 (16 + Rotom's
+  two filler moves); member candidates 1.9 s; team build 7.1 s. Fast suite (1:28:21 to 1:40:32 PM EST): exit 0, **659 passed, 32
+  deselected, 4 xfailed** (655 + 4).

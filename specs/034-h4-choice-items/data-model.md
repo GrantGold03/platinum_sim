@@ -14,7 +14,8 @@
 - **Item list** for a moveset: today's list (ending with Lum), then `choice_specs` when the set's strongest attack is special and a
   copy exists, `choice_band` when physical and a copy exists, `choice_scarf` when the set has an attack and a copy exists (copies:
   Specs 1; Band and Scarf 0 by default, unlimited under the post-game items option).
-- **Specs extra set** (kind `choice_item`): the member's four best special attacks, held with `choice_specs`; at most one per member;
+- **Specs extra set** (kind `choice_item`): the member's best four special attacks by the coverage rule (the optimizer's pool and
+  ranking over its special attacks, with the 026/027 set choice), held with `choice_specs`; at most one per member;
   dropped with a reason (fewer than four special attacks; a duplicate; a dead move).
 
 ## Player check

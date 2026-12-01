@@ -68,11 +68,23 @@ def test_type_immunities_per_status():
     assert real["SPECIES_GARCHOMP"]  # the table is the real one
 
 
+def _without_034(mc):
+    """034 appends Choice Specs and adds choice_item extra sets; this feature's snapshot check ignores them."""
+    keep = [ms for ms in mc.movesets if mc.extra_kind.get(ms) != "choice_item"]
+    dropped = len(mc.movesets) - len(keep)
+    return dataclasses.replace(
+        mc, movesets=keep, extras=mc.extras - dropped,
+        item_extras={k: v for k, v in mc.item_extras.items() if k in keep},
+        extra_kind={k: v for k, v in mc.extra_kind.items() if k in keep},
+        extras_by_kind={k: v for k, v in mc.extras_by_kind.items() if k != "choice_item"},
+        items_extra={k: [i for i in v if i != "choice_specs"] for k, v in mc.items_extra.items()})
+
+
 def test_snapshot_only_gains_a_trailing_lum_and_no_single_status_berry(led):
     A = _helper()
     snap = json.loads(SNAPSHOT.read_text())
     assert len(snap) == 36
-    diff = A.attribute_snapshot(snap)
+    diff = {k: A.attribute(rec, _without_034(A.recompute(rec, led))) for k, rec in snap.items()}  # 034 checked in its own test
     defects = {k: [r for r in v if r["cause"] == "defect"] for k, v in diff.items()}
     assert all(not v for v in defects.values()), {k: v for k, v in defects.items() if v}
     appended = sum(1 for v in diff.values() for r in v if r["cause"] == "appended")

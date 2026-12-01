@@ -72,6 +72,14 @@
 - **Alternatives considered**: re-valuing under Specs (025's pattern): Specs multiplies every special attack by the same factor, so
   the ranking among special attacks is unchanged; not needed.
 
+## R7a The coverage rule for the Specs set (owner's decision 2026-12-01, at T012)
+
+- **Decision**: the special attacks of the legal list (with 024's offered variable-power moves) go through `pool_by_marginal`,
+  `rank_sets(pool, vals, scores, 4)` and `choose_sets(ranked, 1, special, vals, scores, exclude=offered sets)` (the 026/027 rule:
+  dead moves repaired by a live special replacement where one exists; a set kept with a dead move only with a filler reason).
+- **Rationale**: the first build (top four by score) always paired same-type moves (Fire Blast + Flamethrower) and lost every set to
+  the dead-move rule on B2 and B5.
+
 ## R7b The dead-move filter on an all-special set
 
 - **Decision**: keep 027's rule as is; a special attack that is never the set's best against any League Pokemon makes the extra set

@@ -43,8 +43,19 @@ def test_affected_moves_and_the_fifteen_multi_hit_moves():
 
 
 def _without_033(items):
-    """033 appends Lum Berry after King's Rock; this feature's checks ignore it (checked in test_lum_berry.py)."""
-    return [i for i in items if i != "lum_berry"]
+    """033 appends Lum Berry and 034 Choice Specs after King's Rock; this feature's checks ignore them (checked in their own tests)."""
+    return [i for i in items if i not in ("lum_berry", "choice_specs")]
+
+
+def _without_034_extras(mc):
+    """034 adds choice_item extra sets; this feature's snapshot check ignores them (checked in test_choice_items.py)."""
+    keep = [ms for ms in mc.movesets if mc.extra_kind.get(ms) != "choice_item"]
+    dropped = len(mc.movesets) - len(keep)
+    return dataclasses.replace(
+        mc, movesets=keep, extras=mc.extras - dropped,
+        item_extras={k: v for k, v in mc.item_extras.items() if k in keep},
+        extra_kind={k: v for k, v in mc.extra_kind.items() if k in keep},
+        extras_by_kind={k: v for k, v in mc.extras_by_kind.items() if k != "choice_item"})
 
 
 def test_appended_last_only_for_sets_with_an_affected_move(led):
@@ -110,7 +121,7 @@ def test_only_appended_items_and_flinch_extras_change_over_the_36_members(led):
     assert len(snap) == 36
     for key, rec in snap.items():
         mc = A.recompute(rec, led)
-        mc = dataclasses.replace(mc, items_extra={k: _without_033(v) for k, v in mc.items_extra.items()})  # 033's Lum checked in its own test
+        mc = _without_034_extras(dataclasses.replace(mc, items_extra={k: _without_033(v) for k, v in mc.items_extra.items()}))  # 033, 034 checked in their own tests
         recs = A.attribute(rec, mc)
         assert all(r["cause"] in ("appended", "appended_extra") for r in recs), (key, recs)
 
