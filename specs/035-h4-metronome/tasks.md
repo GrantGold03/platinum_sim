@@ -29,14 +29,14 @@ signature or cache-key field only when set (signatures seed the AI samples).
 
 ## Phase 2: Foundational (engine against game)
 
-- [ ] T004 Engine-versus-game checks (FR-005, research R1 to R3) in `sim/test/metronome.test.mjs` part 1 (constructed League battles with
+- [X] T004 Engine-versus-game checks (FR-005, research R1 to R3) in `sim/test/metronome.test.mjs` part 1 (constructed League battles with
       the party reordered, 034's pattern): the damage of the second, third and fifth consecutive use against the game's rolls for count
       1, 2, 4 (`damageTable` with the count set; knockouts and crits skipped; a no-item positive control); a different move resets; a
       switch resets; after a miss on the repeated move (loop seeds up to 40), the next use: the game keeps the count, record what the
       engine does; a status move in between resets; no cap at 10 in the engine (count 11 reachable on a long constructed battle, or
       read the condition): record. Each difference: a `data/divergences.json` entry; if it can occur in League play, mark it
       `corrected` and continue with T005, else `accepted` with its impact
-- [ ] T005 Only if T004 found a League-relevant difference: a load-time patch of the `metronome` item condition implementing the game's
+- [X] T005 Only if T004 found a League-relevant difference: a load-time patch of the `metronome` item condition implementing the game's
       count rule (R1, R3), registered in `sim/gamedata.mjs` `prepareDex` next to `applyAiDexPatches` (the vendored engine untouched);
       rerun part 1: the engine now follows the game; a non-holder's full gauntlet log is unchanged by the patch (one gauntlet before and
       after, logs equal apart from `|t:|`); record the patch, the ledger entries and the new ledger version in the validation log; then, still before T006, re-record the

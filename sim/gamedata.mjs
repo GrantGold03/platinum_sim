@@ -19,6 +19,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Dex } from './showdown.mjs';
 import { applyAiDexPatches, FULL_RESTORE_MOVE as AI_FULL_RESTORE_MOVE } from './ai/patches.mjs';
+import { applyItemDexPatches } from './item_patches.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = join(here, '..');
@@ -97,6 +98,7 @@ export function prepareDex(divergencesPath = DIVERGENCES_PATH) {
   // T047 (sim/ai/patches.mjs): run the item in beforeTurnCallback and cancel the move action, so
   // Taunt/Encore/sleep/paralysis/confusion/Pressure/lastMove cannot touch it.
   result.aiPatches = applyAiDexPatches(data);
+  result.itemPatches = applyItemDexPatches(data); // 035: the game's Metronome count (sim/item_patches.mjs)
   prepared = result;
   return result;
 }

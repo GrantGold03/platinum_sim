@@ -1,5 +1,5 @@
 {
- "version": "sha256:821f33356f6a61bb",
+ "version": "sha256:4e4ef950762e7d6d",
  "entries": [
   {
    "id": "data-move-assist-target",
@@ -814,6 +814,16 @@
    "resolution": "accepted",
    "impact": "None in the League gauntlet: no Elite Four or Champion Pokemon knows Substitute (data/generated/trainers.json), and the player's model does not model Substitute; Shell Bell itself is offered from feature 028 on.",
    "test_id": "sim/test/shell_bell.test.mjs (engine: damage to a substitute; the engine heals nothing)"
+  },
+  {
+   "id": "mech-metronome-count",
+   "area": "mechanics",
+   "description": "Metronome (held item) count. Game: when a holder uses a move (not during Thrash or Uproar, not on the executing turn of a two-turn move, not while move-locked) the count rises by 1 up to 10 if the move is the remembered one, else becomes 0 and the move is remembered; if the move then had no effect (a miss, an immunity) the rise is taken back; damage x(10 + count)/10. Showdown's gen4 rule counts only when the previous use succeeded (so a miss resets the next use to 0) and has no cap at 10.",
+   "decomp_ref": "pokeplatinum/src/battle/battle_lib.c:6160-6178 (BattleSystem_UpdateMetronomeCount), :6181-6197 (BattleSystem_VerifyMetronomeCount), :2134 and :2212 (a switch forgets the move); pokeplatinum/src/battle/battle_script.c:1350-1352 (the damage)",
+   "showdown_ref": "pokemon-showdown/data/mods/gen4/items.ts:320-340 (metronome: numConsecutive++ only when moveLastTurnResult, no cap)",
+   "resolution": "corrected",
+   "impact": "A missed repeat (Stone Edge 80%, Focus Blast 70%, ...) reset a holder's streak in the battles; the game keeps it. Corrected at load by sim/item_patches.mjs (the vendored engine untouched; feature 035, owner's decision to correct League-relevant differences); the cap at 10 comes with the same rule (a streak past 10 needs 11 repeats of one move in one battle). Only Metronome holders are affected; no League trainer holds one.",
+   "test_id": "sim/test/metronome.test.mjs (engine part: repeats, a different move, a switch, a miss, the cap; before the patch the miss and cap cases gave 2 then 0, and 12)"
   }
  ]
 }

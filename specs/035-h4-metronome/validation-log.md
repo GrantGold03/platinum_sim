@@ -33,3 +33,19 @@ identical to 034's winner. Identity evaluations and the 36-member snapshot as in
 member's previous move: **Garchomp 1,302 of 3,755 uses**, Infernape 557 / 1,555, Weavile 521 / 1,485, Floatzel 113 / 613, Rotom 99 /
 334, Staraptor 75 / 450. Garchomp holds Metronome in place of its Sitrus Berry (`evidence/b2-metronome.json`, validates). Switch-off
 reference: one full-log gauntlet of it with plain `expectimax2-v4`, master `035-switchoff`, saved as `evidence/switchoff-main.json`.
+
+## T004, T005 Engine against game; the correction (4:37 PM EST)
+
+`sim/test/metronome.test.mjs` part 1 on Showdown as vendored (first run: a test-setup error, Garchomp knocked out by Milotic's Ice
+Beam before the count built; fixed: both sides healed before each use, the foe replies with Mirror Coat). Same as the game: the count
+0, 1, 2 on repeats; a different move or a status move in between resets; a switch resets. **Different**: after a miss on the repeated
+move the engine gave 2 then 0 (the game: 1, then 2); after 13 repeats the engine gave 12 (the game: 10).
+
+The miss case can occur in League play, so (owner's decision) it is **corrected**: `sim/item_patches.mjs` replaces the `metronome`
+condition's count rule with the game's at load (registered in `prepareDex` next to the AI patches; the vendored engine untouched);
+the cap comes with the same rule. Ledger entry `mech-metronome-count` (`src/platsim/divergence/mechanics.py`, resolution
+corrected), the ledger regenerated with `platsim divergences`: 78 entries, version **sha256:4e4ef950762e7d6d** (was 821f3335…);
+`tests/integration/test_divergences.py` 5 passed. After the patch: the miss case gives 1 then 2 and the cap 10, both now asserted
+(they failed before the patch: the control). `replay.test.mjs` 3/3 with the patch (teams without Metronome unaffected). The
+switch-off reference re-recorded on the patched engine (`evidence/switchoff-patched.json`): identical to `main`'s (no missed repeat
+in that gauntlet). The damage-step check (part 1's last case) needs T006's code and runs there.
