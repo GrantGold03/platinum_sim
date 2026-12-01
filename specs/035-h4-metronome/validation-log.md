@@ -85,3 +85,21 @@ the H4 series. No second set needed (it does not lean against). No slowdown. The
 - T013: hand check: Metronome last in every set with an attack (Garchomp 6/6, Infernape 6/6, Staraptor 5/5, Rotom 3/3, Floatzel 6/6,
   Weavile 6/6); dead moves in B2 extras 18 (unchanged); team build 7.2 s. Fast suite (4:58:54 to 5:11:14 PM EST): exit 0, **661 passed,
   32 deselected, 4 xfailed** (659 + 2).
+
+## T014, T015 Acceptance on the branch (5:11:28 to 5:31:11 PM EST, alone, exit 0)
+
+- B2 quick: the **identical winner** to `main`'s (52/50/51/50/50/53, clear 0.9280); **Metronome holders: none** (offered, not chosen).
+  Screen: `main` 345 teams, branch 377 (32 more; item deviations 248); overlap 345 of 345; wall 693 s vs 638 s on `main`.
+- Identity evaluations: identical apart from the volatile provenance fields (teams without Metronome: the engine patch does not
+  touch them).
+- Attribution over the 36 snapshot members: every difference `appended` (Metronome last); **0 defects**; extras 287 -> 287; dead moves
+  67 -> 67.
+- Equal levels at [52, 50, 51, 50, 50, 53], 2,000 pairs: both 0.9450, 0 / 0, p 1; level difference +0.00. Team build 7.4 s.
+
+**T015 merge rule: pass.** No member took Metronome.
+
+## T016 Docs (5:31 PM EST)
+
+README: the player description (the Metronome count), the item list (Metronome, 035), "the H4 series is done", the 035 block.
+FUTURE-FEATURES: H4 Metronome done, the series complete, one observation (a Metronome Garchomp team cleared 0.957 in the player check
+while B2 quick kept Sitrus; not like for like). RUN-STATE START HERE: the 035 block. Test counts after T017.

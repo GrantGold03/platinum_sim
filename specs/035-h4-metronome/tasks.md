@@ -88,11 +88,11 @@ from `main` only by a trailing `metronome`.
 
 ## Phase 5: User Story 3 - Measured on both codes (Priority: P3)
 
-- [ ] T014 [US3] Branch side alone: `acceptance.py --side branch --workers 16 --runs 2000` (outputs to `runs/035-evidence/`); record the
+- [X] T014 [US3] Branch side alone: `acceptance.py --side branch --workers 16 --runs 2000` (outputs to `runs/035-evidence/`); record the
       screened-team count and wall time against `main`'s; copy evidence
-- [ ] T015 [US3] Merge rule (FR-011): a supported equal-level loss, a level difference above 1.0, an attribution defect or a non-identical
+- [X] T015 [US3] Merge rule (FR-011): a supported equal-level loss, a level difference above 1.0, an attribution defect or a non-identical
       identity row: no merge, record and stop at the report; otherwise record which member took Metronome
-- [ ] T016 [US3] Docs: validation log; `README.md` (035 block: copies, the count rule, the engine corrections and accepted differences, what
+- [X] T016 [US3] Docs: validation log; `README.md` (035 block: copies, the count rule, the engine corrections and accepted differences, what
       the player models, the player check, the measurement change per Principle VII; the item list; the player description; test
       counts); `FUTURE-FEATURES.md` section 0 (H4 series done); `RUN-STATE.md` START HERE
 

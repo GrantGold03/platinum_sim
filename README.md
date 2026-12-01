@@ -37,7 +37,8 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
   when a bench member is better placed; it expects a faster foe's flinch moves to cost it a turn
   (feature 030); it knows a Lum Berry cures the first status a League status move, Rest or Yawn puts on
   its holder (feature 033); it knows a Choice item locks its holder into the move it used, and looks
-  ahead with that lock (a locked holder may still switch out; feature 034). What it does not model: payoffs past two turns (weather, Wish, Taunt, Substitute
+  ahead with that lock (a locked holder may still switch out; feature 034); it counts a Metronome holder's streak
+  of repeats and expects the extra damage (feature 035). What it does not model: payoffs past two turns (weather, Wish, Taunt, Substitute
   setups), its own moves' chance to flinch the foe (features 030 and 031: it chooses moves by damage,
   so it does not steer toward flinch moves or King's Rock, though the battles apply every flinch),
   Hidden Power, Magnitude and the other moves listed under feature 024, and the opponent's random draws (it never reads them; a human cannot either). A change to its
@@ -123,7 +124,9 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
     status move can affect (033: today every species), then **Choice Specs** (Special Attack x1.5, locks its holder into one move;
     1 copy, a morning gift in a Celestic Town house; the battle player models the lock) for every set whose strongest attack is
     special (034); Choice Band and Choice Scarf have no copy before the Champion and appear only with the post-game items
-    option (Band for physical sets, Scarf for any attacking set). Items are picked by hold effect from the decomp. A held
+    option (Band for physical sets, Scarf for any attacking set), then **Metronome** (+10% damage per consecutive use of one move,
+    up to double; unlimited copies, Veilstone Game Corner; the battle player models it) for any set with an attack (035). Items are
+    picked by hold effect from the decomp. A held
     item the battle uses up when it triggers is never offered unless it is a berry (013; today Focus Sash,
     White Herb, Mental Herb, Power Herb, Berry Juice).
   - **Candidate move sets** (026): each member's ten-move pool is built by marginal coverage (each next move is the one
@@ -729,7 +732,7 @@ measured 0.9565 with the model against 0.9515 without over 2,000 paired gauntlet
 `expectimax2-v4`. **Acceptance**: on B2 quick Shell Bell was offered and screened (32 more teams beyond the cap) and not chosen;
 the winner is the identical team on both codes. Remaining item groups as of 028, each needing more player work: King's Rock /
 Razor Fang (flinch odds), Metronome (consecutive use), Lum and the resist berries (single-use triggers), the Choice items (move
-locking); since done: the resist berries (029), flinch (030), King's Rock / Razor Fang (031), Lum Berry (033) and the Choice items (034).
+locking); since done: the resist berries (029), flinch (030), King's Rock / Razor Fang (031), Lum Berry (033), the Choice items (034) and Metronome (035): the H4 series is done.
 
 Feature 029 (2026-11-23, `specs/029-h4-resist-berries/`): **resist berries**. Each of the 16 type berries halves the first
 super-effective hit of its type and is used up; Chilan Berry does the same for any Normal hit. **The player now models them**
@@ -814,6 +817,20 @@ Beam). Choice Band and Choice Scarf only with the post-game items option. **What
 Principle VII): nothing for a team without a Choice item (the replay test and both identity evaluations are identical). **Acceptance**:
 on B2 quick Specs was offered (12 more teams screened) and not chosen; the winner is identical on both codes; at equal levels both clear
 0.9430.
+
+Feature 035 (2026-12-01, `specs/035-h4-metronome/`): **Metronome** (the held item). Each consecutive use of the same move adds a tenth to
+its damage, up to double after ten repeats; another move or a switch starts over. Unlimited copies before the Champion (the Veilstone
+Game Corner). **The battles now follow the game's count**: the engine reset a holder's streak after a missed repeat and had no cap,
+while the game keeps the streak (the miss takes back its own rise) and stops at 10; a load-time correction (`sim/item_patches.mjs`,
+ledger entry `mech-metronome-count`, the vendored engine untouched) applies the game's rule. The engine's damage with a streak was
+checked against the game's damage rolls: no difference. **The player now models the count**: it reads the live streak and updates it
+in its look-ahead as the game does, so it sees a streak grow and reset. On the B2 team with Metronome on Garchomp (the member that
+repeats a move most: 1,302 repeats in 3,755 uses over 200 gauntlets), the player with the model cleared 0.9570 against 0.9425 without
+over 2,000 paired gauntlets on fresh seeds (51 against 22 differing, p 0.0009): the first player model in the H4 series with a
+supported gain, at no cost in speed. **What the optimizer offers**: Metronome, last, for every set with an attack. **What this changes in
+the measurement** (constitution Principle VII): nothing for a team without Metronome (the replay test and both identity evaluations are
+identical; the engine correction touches only holders). **Acceptance**: on B2 quick Metronome was offered (32 more teams screened) and
+not chosen; the winner is identical on both codes; at equal levels both clear 0.9450.
 
 Measured run times:
 

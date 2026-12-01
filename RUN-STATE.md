@@ -1,4 +1,11 @@
-# START HERE (updated 2026-12-01 4:12 PM EST; 034 merged to `main`; next feature: the owner's choice)
+# START HERE (updated 2026-12-01 5:31 PM EST; 035 built on its branch, full-suite gate running, then the owner's merge go)
+- **Feature 035 `035-h4-metronome` (branch from `main` 81a5fe5): Metronome, the last H4 group.** Commits de73329 (pre-feature
+  evidence), f06be1c (the battles follow the game's count: load-time patch `sim/item_patches.mjs`, ledger entry
+  `mech-metronome-count` corrected, ledger version sha256:4e4ef950762e7d6d), 0baf11a (the player models the count, knob `metronome`),
+  069ee39 (Metronome offered last). Owner's decision: correct League-relevant engine differences, accept the rest. Player check on
+  `035-fresh1`: **a supported gain** 0.9570 vs 0.9425 (51/22, p 0.0009), Metronome on Garchomp. Acceptance (5:11 to 5:31 PM EST):
+  winner identical, Metronome offered (32 more teams) and not chosen, equal levels 0.9450 both, 0 defects. Fast suite 661 passed.
+  **Next: T017 gates (Node + full pytest), closing commit, then the owner's merge go.**
 - **Feature 034 `034-h4-choice-items` (branch from `main` df14184): Choice items.** Commits 450510f (pre-feature evidence),
   44e2339 (lock model), 2a6f6e7 (first player check: loss pooled 17/32, stopped), a261496 (second-ply switch for a locked holder;
   the knob now also ignores a live lock: the first check's reference arm had leaked it), 82a49f7 (player check on fresh3 passes,
