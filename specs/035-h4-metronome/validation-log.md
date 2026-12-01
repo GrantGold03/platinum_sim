@@ -64,3 +64,14 @@ in that gauntlet). The damage-step check (part 1's last case) needs T006's code 
 - T009: `replay` + `expectimax2` + `choice_items` 28/28 (replay byte-identical). Switch-off: `metronome=0` identical to the
   patched-engine reference (T005); the model-on log differs on this seed (843 lines vs 794), so the check discriminates. Greedy:
   no code change (its damage reads the live count as before).
+
+## T010 Player check (4:40:33 to 4:53:47 PM EST, alone; Shift; `035-fresh1`; the patched engine) — **pass, a supported gain**
+
+| Run | Team | A (count model) | B (`metronome=0`) | only A / only B | exact McNemar p | gauntlets/s A / B |
+|---|---|---|---|---|---|---|
+| pairing control (`--self`) | b2-metronome | 0.9570 | 0.9570 | 0 / 0 | 1 | 14.06 / 14.62 |
+| check | b2-metronome | 0.9570 | 0.9425 | **51 / 22** | **0.0009** | 14.06 / 13.48 |
+| conditions control | ref (no Metronome) | 0.9780 | 0.9780 | 0 / 0 | 1 | 14.04 / 14.25 |
+
+The model clears the Metronome team more often, supported at alpha 0.05 (verdict A): the first supported gain from a player model in
+the H4 series. No second set needed (it does not lean against). No slowdown. The count model stays on by default.

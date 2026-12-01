@@ -65,7 +65,7 @@ switch-off log check.
       `|t:|` (if T005 patched the engine, the reference is re-recorded on the branch with the patch and plain v4 before T006, and that is
       recorded); record whether plain `expectimax2-v4` differs on that seed; greedy unchanged (recorded); Commit 2 `feat(035): the player
       models the Metronome count (knob metronome)`; push
-- [ ] T010 [US1] Player check, alone (FR-009, R7): `paired_policies.py --battle-style shift --master-suffix 035-fresh1`, `--self` first on
+- [X] T010 [US1] Player check, alone (FR-009, R7): `paired_policies.py --battle-style shift --master-suffix 035-fresh1`, `--self` first on
       `file:runs/035-evidence/teams/b2-metronome.json`, then `--a expectimax2-v4 --b 'expectimax2-v4?metronome=0' --teams
       file:runs/035-evidence/teams/b2-metronome.json,ref --runs 2000 --workers 16 --out runs/035-evidence/pairs`; `ref` must agree exactly;
       a second set `035-fresh2` if the team leans against at p < 0.2, pooled; record clear rates, discordant counts, exact McNemar p,

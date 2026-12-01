@@ -1,0 +1,9 @@
+self start 4:40:33 PM EST
+file:runs/035-evidence/teams/b2-metronome.json: n 2000  A expectimax2-v4 0.9570 [0.9472, 0.9650]  B expectimax2-v4 0.9570 [0.9472, 0.9650]  only A 0 / only B 0  p 1  verdict indistinguishable  speed A 14.06 B 14.62 gauntlets/s
+pairing control: 0 discordant pairs, OK
+self exit=0
+check start 4:45:54 PM EST
+file:runs/035-evidence/teams/b2-metronome.json: n 2000  A expectimax2-v4 0.9570 [0.9472, 0.9650]  B expectimax2-v4?metronome=0 0.9425 [0.9314, 0.9519]  only A 51 / only B 22  p 0.000914  verdict A  speed A 14.06 B 13.48 gauntlets/s
+ref: n 2000  A expectimax2-v4 0.9780 [0.9706, 0.9836]  B expectimax2-v4?metronome=0 0.9780 [0.9706, 0.9836]  only A 0 / only B 0  p 1  verdict indistinguishable  speed A 14.04 B 14.25 gauntlets/s
+check exit=0
+end 4:53:47 PM EST
