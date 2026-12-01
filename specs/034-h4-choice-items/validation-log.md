@@ -131,3 +131,23 @@ with the second-ply switch stays on by default. T010 is closed by this check; US
 - T014: hand check: Specs last in every special set (Infernape 6/6, Rotom 3/3, Floatzel 1/6); dead moves in B2 extras 18 (16 + Rotom's
   two filler moves); member candidates 1.9 s; team build 7.1 s. Fast suite (1:28:21 to 1:40:32 PM EST): exit 0, **659 passed, 32
   deselected, 4 xfailed** (655 + 4).
+
+## T015, T016 Acceptance on the branch (1:40:55 to 2:00:46 PM EST, alone, exit 0)
+
+- B2 quick: the **identical winner** to `main`'s (52/50/51/50/50/53, clear 0.9280); **Choice holders: none** (Specs offered, not
+  chosen). Screen: `main` 333 teams, branch 345 (12 more: item deviations 216, 2 `choice_item` extras); overlap 333 of 333; wall
+  688 s vs 659 s on `main`.
+- Identity evaluations (ref, b2main): identical apart from the volatile provenance fields.
+- Attribution over the 36 snapshot members: every difference is `appended` (Specs last) or `appended_extra` (a `choice_item` set);
+  **0 defects**; extras 272 -> 287; dead moves in extras 56 -> 67, every one with a filler reason (0 without).
+- Equal levels at [52, 50, 51, 50, 50, 53], 2,000 pairs: branch 0.9430, `main` 0.9430, 0 / 0, p 1; expected average final level
+  51.69 on both (diff +0.00). Candidate generation 1.7 s; team build 7.4 s.
+
+**T016 merge rule (FR-012): pass.** No member took Specs; the Specs extra set was not chosen either.
+
+## T017 Docs (2:01 PM EST)
+
+README: the player description (the lock), the item list (Specs; Band and Scarf under the post-game option), the "since done" line,
+the 034 block (rule, engine checks, the lock and the second-ply switch, both player checks, the known Struggle-recoil gap, the offer
+rules and the Specs extra set, acceptance). FUTURE-FEATURES: H4 Choice items done; Metronome remains. RUN-STATE START HERE: the 034
+block. Test counts after T018.

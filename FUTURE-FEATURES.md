@@ -12,7 +12,7 @@ layer, short acceptance runs). Ordered roughly by priority; the order is a propo
    additively; on B2 quick offered, not chosen). Section 6's Magnitude group stays open (needs a player that computes them).
 4. **H4+ item groups** (section 0; the dominance assessment's rules apply: Lum only among status-cure berries, identical items
    as one option, the `dominates` ride-along), Choice items last (player model change). **Next up (user, 2026-11-13).** Left after
-   033: Metronome, then the Choice items.
+   033: Metronome, then the Choice items. Left after 034: Metronome.
 5. **v4 near-threshold retune** (section 7 follow-up (a)): deferred until after the last model change above, so the ladder runs once
    on the settled model (every model change moves where the deficit shows, and every player change breaks checkpoints); the ladder
    must include a threshold team. Until then `--player-policy expectimax2-v2` is the workaround for runs whose levels must be right.
@@ -88,6 +88,12 @@ Built from the decomp and `main`, not from the 007-010 archive.
   holder; Lum appended last for every member a League status move can affect (all species); single-status berries not offered.
   Engine equal to the game in 7 cases. Player check: no supported difference (pooled 64/82, p 0.16). Offered, not chosen on B2.
   Not foreseen by the player: side-effect statuses and confusion (part of the v4 retune if wanted).
+- **H4 Choice items** (feature 034, 2026-12-01): done. The player models the lock (a locked holder repeats its move or switches out on
+  the look-ahead's second turn); Choice Specs (1 copy) appended for sets whose strongest attack is special, plus one Specs extra set
+  per special attacker by the coverage rule; Band and Scarf only under the post-game items option. Player check passed on fresh seeds
+  (21/17, p 0.63) after the second-ply switch was added (the version without it lost, 17/32). Offered, not chosen on B2. Open: the
+  look-ahead's second turn still offers switches only to a locked holder (a wider second-ply switch belongs to the v4 retune);
+  Struggle's recoil is not modelled. Remaining H4 group: Metronome.
 - **H4+** One item group per feature, with the player learning each group where needed. Remaining groups
   (out of scope in H3): Choice Band / Specs / Scarf (the player must model choice lock first), Metronome,
   King's Rock / Razor Fang, then Lum Berry (resist berries done in 029; King's Rock 031 and Lum 033 done since). Life Orb has no

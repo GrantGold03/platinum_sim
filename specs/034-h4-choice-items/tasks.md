@@ -107,13 +107,13 @@ option. **Independent Test**: `tests/unit/test_choice_items.py`; the 36-member s
 
 **Goal**: the acceptance table on both codes. **Independent Test**: the acceptance output and the merge rule.
 
-- [ ] T015 [US3] Branch side alone: `uv run python specs/034-h4-choice-items/scripts/acceptance.py --side branch --workers 16 --runs
+- [X] T015 [US3] Branch side alone: `uv run python specs/034-h4-choice-items/scripts/acceptance.py --side branch --workers 16 --runs
       2000 > runs/034-evidence/acceptance.txt 2> runs/034-evidence/acceptance.err; echo exit=$?`; record the screened-team count and
       wall time against `main`'s (Specs on special sets plus the extra sets); copy evidence
-- [ ] T016 [US3] Merge rule (FR-012): a supported equal-level loss, a level difference above 1.0, an attribution defect or a
+- [X] T016 [US3] Merge rule (FR-012): a supported equal-level loss, a level difference above 1.0, an attribution defect or a
       non-identical identity row: no merge, record and stop at the report; otherwise record which member took Specs (and whether the
       Specs extra set was chosen)
-- [ ] T017 [US3] Docs: validation log; `README.md` (034 block: the copies, the offer rules including the post-game option, the Specs
+- [X] T017 [US3] Docs: validation log; `README.md` (034 block: the copies, the offer rules including the post-game option, the Specs
       extra set, the lock the player models and its known gap (Struggle's recoil after the locked move runs out of PP), the player
       check result, the measurement change per Principle VII; the item list and the
       player description; test counts); `FUTURE-FEATURES.md` section 0 (Choice items done; H4 left: Metronome); `RUN-STATE.md` START HERE

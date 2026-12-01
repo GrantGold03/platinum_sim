@@ -1,4 +1,13 @@
-# START HERE (updated 2026-11-30 5:09 PM EST, end of session; 032 and 033 merged to `main`; next feature: the owner's choice)
+# START HERE (updated 2026-12-01 2:01 PM EST; 034 built on its branch, full-suite gate running, then the owner's merge go)
+- **Feature 034 `034-h4-choice-items` (branch from `main` df14184): Choice items.** Commits 450510f (pre-feature evidence),
+  44e2339 (lock model), 2a6f6e7 (first player check: loss pooled 17/32, stopped), a261496 (second-ply switch for a locked holder;
+  the knob now also ignores a live lock: the first check's reference arm had leaked it), 82a49f7 (player check on fresh3 passes,
+  21/17 p 0.63), 9dc23ad (Specs offered; Specs extra set by the coverage rule; Band/Scarf under the post-game option). Owner's
+  decisions 2026-12-01: Wise Glasses rule for Specs; a Specs extra set (coverage rule); Band and Scarf under the post-game option;
+  diagnose then decide; stop-and-report on a loss. Acceptance (1:40 to 2:00 PM EST): winner identical, Specs offered (12 more
+  teams) and not chosen, equal levels 0.9430 both, 0 defects. Fast suite 659 passed. **Next: T018 gates (Node + full pytest),
+  closing commit, then the owner's merge go.** New rules today: Claude runs the /speckit stages itself; the owner answers questions
+  and decides; clarify and analyze always run; analyze's recommendations are applied without asking.
 - **RESUME (end of session 2026-11-30).** `main` (684bd33 plus this save) is checked out in the main checkout, in sync with
   origin; clean apart from the owner's untracked files (`.specify/assessments/`, `.specify/extensions*`,
   `.claude/skills/speckit-assess-*`, `held_items.md`, the deleted `.claude/scheduled_tasks.lock`). Nothing is running; no stash.

@@ -36,7 +36,8 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
   game's own trainer AI sampled for the opponent's replies; it takes the Shift free switch after a KO
   when a bench member is better placed; it expects a faster foe's flinch moves to cost it a turn
   (feature 030); it knows a Lum Berry cures the first status a League status move, Rest or Yawn puts on
-  its holder (feature 033). What it does not model: payoffs past two turns (weather, Wish, Taunt, Substitute
+  its holder (feature 033); it knows a Choice item locks its holder into the move it used, and looks
+  ahead with that lock (a locked holder may still switch out; feature 034). What it does not model: payoffs past two turns (weather, Wish, Taunt, Substitute
   setups), its own moves' chance to flinch the foe (features 030 and 031: it chooses moves by damage,
   so it does not steer toward flinch moves or King's Rock, though the battles apply every flinch),
   Hidden Power, Magnitude and the other moves listed under feature 024, and the opponent's random draws (it never reads them; a human cannot either). A change to its
@@ -119,7 +120,10 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
     unlimited copies; the battle player models them) for any set with an attack (029), then **King's Rock** (Razor Fang is the same
     item: one option with 2 copies; a second holder gets the Razor Fang, and Gliscor's evolution uses it) for any set with a move it
     affects (031), then **Lum Berry** (unlimited copies; the battle player models it) for every set of a member that a League
-    status move can affect (033: today every species). Items are picked by hold effect from the decomp. A held
+    status move can affect (033: today every species), then **Choice Specs** (Special Attack x1.5, locks its holder into one move;
+    1 copy, a morning gift in a Celestic Town house; the battle player models the lock) for every set whose strongest attack is
+    special (034); Choice Band and Choice Scarf have no copy before the Champion and appear only with the post-game items
+    option (Band for physical sets, Scarf for any attacking set). Items are picked by hold effect from the decomp. A held
     item the battle uses up when it triggers is never offered unless it is a berry (013; today Focus Sash,
     White Herb, Mental Herb, Power Herb, Berry Juice).
   - **Candidate move sets** (026): each member's ten-move pool is built by marginal coverage (each next move is the one
@@ -725,7 +729,7 @@ measured 0.9565 with the model against 0.9515 without over 2,000 paired gauntlet
 `expectimax2-v4`. **Acceptance**: on B2 quick Shell Bell was offered and screened (32 more teams beyond the cap) and not chosen;
 the winner is the identical team on both codes. Remaining item groups as of 028, each needing more player work: King's Rock /
 Razor Fang (flinch odds), Metronome (consecutive use), Lum and the resist berries (single-use triggers), the Choice items (move
-locking); since done: the resist berries (029), flinch (030), King's Rock / Razor Fang (031) and Lum Berry (033).
+locking); since done: the resist berries (029), flinch (030), King's Rock / Razor Fang (031), Lum Berry (033) and the Choice items (034).
 
 Feature 029 (2026-11-23, `specs/029-h4-resist-berries/`): **resist berries**. Each of the 16 type berries halves the first
 super-effective hit of its type and is used up; Chilan Berry does the same for any Normal hit. **The player now models them**
@@ -793,6 +797,23 @@ measured 0.9290 with the model against 0.9370 without over 2,000 paired gauntlet
 and 0.9385 against 0.9395 on a second fresh set (36 against 38, p 0.91): pooled 64 against 82, p 0.16, no supported difference.
 The policy keeps the name `expectimax2-v4`. **Acceptance**: on B2 quick Lum was offered (32 more teams screened) and not chosen;
 the winner is identical on both codes; at equal levels both clear 0.9375.
+
+Feature 034 (2026-12-01, `specs/034-h4-choice-items/`): **Choice items**. A Choice item raises one stat by half (Choice Band: Attack;
+Choice Specs: Special Attack; Choice Scarf: Speed) but locks its holder into the first move it uses until it switches out. Only
+**Choice Specs** can be had before the Champion (one copy, a morning gift in a Celestic Town house; the same house gives the Wise
+Glasses and Black Glasses at other hours). The engine was checked against the game: the lock starts once the move is announced (a miss,
+a failed move and a status move lock; a turn lost to full paralysis does not), switching out ends it, a locked move without PP leaves
+only Struggle, and the engine's damage with Specs or Band is one of the game's damage rolls; Scarf's Speed flips the turn order as the
+game does: no difference. **The player now models the lock**: looking two turns ahead, a holder that used a move can only repeat it,
+or switch out (a competent player would). Without that switch the first version lost a player check (17 against 32 differing over
+two fresh seed sets); with it the check passed (0.9640 against 0.9620 over 2,000 paired gauntlets on fresh seeds, 21 against 17,
+p 0.63), at no measurable cost in speed. Known gap: Struggle's recoil after the locked move runs out of PP is not modelled. **What the
+optimizer offers**: Specs, last, for every set whose strongest attack is special; and one extra set per special attacker built for
+Specs by the optimizer's own coverage rule over its special attacks (for example Infernape: Fire Blast, Focus Blast, Grass Knot, Solar
+Beam). Choice Band and Choice Scarf only with the post-game items option. **What this changes in the measurement** (constitution
+Principle VII): nothing for a team without a Choice item (the replay test and both identity evaluations are identical). **Acceptance**:
+on B2 quick Specs was offered (12 more teams screened) and not chosen; the winner is identical on both codes; at equal levels both clear
+0.9430.
 
 Measured run times:
 
