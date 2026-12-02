@@ -553,6 +553,26 @@ replay-fixture entry (`node sim/bench.mjs --policy expectimax2-v4` prints `diges
 seed, and beats `greedy-v1` on the benchmark team (p 2.7e-70 at 400 paired). v1 and v2 are byte-identical to before.
 `platsim optimize` gained `--player-policy`; a checkpoint made with another strong player is never resumed.
 
+Feature 038 (2026-12-02, exact, decisions byte-identical; same fixed set and tool; `main`'s code and the branch interleaved in one
+session, five pairs, alone):
+
+| Setup | `main` ec8b49f (after 037) | after 038 | ratio |
+|---|---|---|---|
+| `expectimax2-v4`, single process (median of 5) | 1.833 gauntlets/s, 6.21 ms/decision | 2.082 gauntlets/s, 5.29 ms/decision | 1.13x (pairs 1.12 to 1.16) |
+| `expectimax2-v4`, 16 workers (40 jobs, tail-bound) | 5.55 gauntlets/s (7.2 s) | 6.02 gauntlets/s (6.6 s) | 1.09x |
+| `expectimax2-v4`, single process, Shift (profile harness) | 1.882 gauntlets/s | 2.140 gauntlets/s | 1.14x |
+| `expectimax2-v2`, single process | 1.157 gauntlets/s | 1.303 gauntlets/s | 1.13x |
+
+Two changes, each measured on its own commit; both run under the `PLATSIM_X2_CHECK=1` control mode, which compares every use with
+the old computation:
+- **The turn merge** builds the full state signature only for branches whose cheap key (turn, both actives' index, HP and status)
+  repeats in the turn. That is 7% of branches. It gave 1.076x.
+- **The damage table's cache key** is an exact packed integer plus a short string, in nested maps. It gave 1.030x in an
+  interleaved A/B.
+
+A per-decision cache of damage outcomes was measured at 1.000x and dropped. Details:
+`specs/038-exact-policy-speedups/validation-log.md`.
+
 Feature 019 (2026-11-03, `specs/019-e4-sampling-spike/`, measurement only, no behaviour change): a spike on adaptive Elite Four
 sampling (run full gauntlets until every Elite Four member's pass rate is proven, then Cynthia-only battles from banked post-Lucian
 states, clear rate = Elite Four pass rate x Cynthia's conditional rate). Measured on the pool with stop-on-loss: the Elite Four

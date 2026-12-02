@@ -377,6 +377,15 @@ replay test (`sim/test/replay.test.mjs`) green if exact, or be a new policy name
 - **Killed by the 015 profile (do not retry without new evidence).** Cloning / copy-on-write (0.7% of time);
   better prediction-cache keys (0.35% hit rate; coarse-key bound 11.6% of ply-2 calls); the end-state merge
   (collapses 0.5% of branches).
+- **Done in feature 038 (2026-12-02, exact, v4 1.13x single process, 1.09x pool; `specs/038-exact-policy-speedups/`).** It
+  started from the v4 profile, `specs/038-exact-policy-speedups/evidence/profile-REPORT5.md`.
+  - F, the bucketed end-state merge: 1.076x.
+  - The compact damage-table key (new in that profile as I): 1.030x, interleaved A/B.
+  - **E, the damageOutcomes memo, killed**: 0.9999x. The key and the lookups cost what the bucketing saves. Do not retry without new
+    evidence.
+  - **Left for feature 039, the trainer AI**:
+    - D, resolving `Constants.get` once (4.6% self in that profile);
+    - H, per-decision memos for the adapter's reads (`moveEffectsMask`, `sideOfBattler`, `battlerAbility`, `memo`; about 5%).
 - **Feature 018 = `expectimax2-v4` (done 2026-11-02/03; `specs/018-expectimax2-v4/`).** The ladder (each knob alone,
   then the combination; 2,000 paired gauntlets vs v2 on four fixed teams, McNemar exact): switch beam 1 worse on the 014
   B2 main team (p 0.0065), dropped; kRoot 4, kPly2 1, floor 0.02 and 0.05 passed alone; the combination 4 / 1 / 2 / 0.05

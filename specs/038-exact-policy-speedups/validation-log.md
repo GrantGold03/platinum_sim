@@ -82,3 +82,29 @@ The diff against `main` (`sim src data`) is empty. Before-values:
   - the child-process control on one Aaron battle per policy has `keyChecks > 0`.
 
   Replay passes 3 of 3 on the final code.
+
+## T014 Final measurement, interleaved against `main`'s code (5:20:03 to 5:26:04 PM EST, alone; `evidence/bench/final.sh`)
+
+Method: the two changed `sim` files were swapped between `main`'s version and the branch's version for each run. The batch restored
+the branch's files and `cmp` verified them.
+
+| Run | `main` | 038 | Ratio |
+|---|---|---|---|
+| v4 single process, 5 pairs | 1.8531, 1.8332, 1.8251, 1.8378, 1.8305 (median **1.8332**, 6.21 ms per decision) | 2.0797, 2.0774, 2.1206, 2.0822, 2.1041 (median **2.0822**, 5.29 ms per decision) | pairs 1.1223, 1.1332, 1.1619, 1.1330, 1.1495; **median 1.1332** |
+| v2 single process | 1.1572 | 1.3030 | 1.126 |
+| v4 pool, 16 workers | 7.211 s, 5.547 gauntlets/s | 6.640 s, 6.024 gauntlets/s | 1.086 |
+| v4 under Shift (profile harness) | 1.8816 | 2.1399 | 1.137 |
+
+- **Digests**: v4 `3c589a27…` and v2 `db6d20cf…` on both sides, equal to the fixture. The pool's log digest `a54ad5b8…` equals the
+  single-process one. Under Shift the digest is `ebf93dca…` on both sides.
+- **Control mode**: `PLATSIM_X2_CHECK=1`, v4 on the full set: mergeChecks 187,421, keyChecks 414,735, **mismatches 0**. The digest is
+  unchanged.
+- **SC-003 met**: 1.133× against the bar of 1.05×, and the pool is faster.
+- **Gains by item**: F 1.076× and I 1.030×. Together they come to about 1.11×. The remaining 2% is session drift; the interleaved
+  pairs are the figure of record.
+
+## T015 Docs
+
+- README: the 038 table.
+- FUTURE-FEATURES section 7: 038 done, E killed, D and H left for 039.
+- RUN-STATE: START HERE.

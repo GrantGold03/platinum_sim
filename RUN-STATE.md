@@ -1,4 +1,13 @@
-# START HERE (updated 2026-12-02 2:17 PM EST; 037 Light Ball / Big Root merged to `main`; next: the speedups, then the status-move work, then the retune)
+# START HERE (updated 2026-12-02 5:30 PM EST; 038 exact battle-player speedups on branch `038-exact-policy-speedups`, gates running; next: 039 trainer-AI speedups (D, H), then the status-move work, then the retune)
+- **038 (2026-12-02, branch `038-exact-policy-speedups`).** Split by the owner: 038 is the battle player (F, E, I), 039 is the
+  trainer AI (D, H). One clarification: an item gaining under 1% is reverted.
+  - **F, the bucketed merge**: 1.076x, kept.
+  - **E, the outcome memo**: 0.9999x, dropped (patch in `evidence/`).
+  - **I, the compact damage-table key**: 1.030x on an interleaved A/B, kept.
+  - **Final** (interleaved against `main`'s code): v4 1.133x single process, pool 1.09x, Shift 1.14x, v2 1.13x.
+  - The digests are identical, and the control mode found 0 mismatches over 187k merges and 415k keys.
+
+  Next: the gates (T016), then the merge, then 039. Details are in `specs/038-exact-policy-speedups/validation-log.md`.
 - **037 (2026-12-02, branch `037-h5-light-ball-big-root`).** T001 to T016 are done. Highlights:
   - The engine equals the game on both items, so there is no ledger entry.
   - The player models Big Root (knob `bigRoot`). Its check gave 23 / 15 for the model, p 0.256.
