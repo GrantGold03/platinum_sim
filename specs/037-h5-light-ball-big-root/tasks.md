@@ -39,7 +39,9 @@
 - [ ] T004 Engine checks, part 1 of `sim/test/light_ball_big_root.test.mjs`. Use constructed League battles with the party reordered,
       and heal where needed.
       - **Light Ball**: a Pikachu holder's Thunderbolt (special) and Return (physical) engine damage over seeded turns always falls
-        inside `calcDamage`'s 16 rolls with the item. A Raichu holder matches `calcDamage` without the doubling.
+        inside `calcDamage`'s 16 rolls with the item. A Raichu holder matches `calcDamage` without the doubling. Compare per roll
+        against the exact 16-roll set, not a bucketed average. Compare critical hits against the critical-hit rolls, or exclude them.
+        Exclude KO-capped hits, or heal the target so no hit is capped (036's test-setup lessons).
       - **Big Root**: a holder's Giga Drain heal in the engine equals `floor(max(1, floor(d/2)) × 130/100)` for the observed damage `d`,
         and without the item the heal is `max(1, floor(d/2))`.
       - Leech Seed, Ingrain, Aqua Ring, Liquid Ooze and Heal Block are recorded as not occurring in League play (research R2).
@@ -52,7 +54,7 @@
 ## Phase 3: User Story 1 - The battle player knows both items (Priority: P1)
 
 - [ ] T006 [US1] `sim/policy/expectimax2.mjs`, at the drain heal (`:920`): when the attacker's item has `HOLD_EFFECT_LEECH_BOOST` and
-      `X.opts.bigRoot !== false`, the heal becomes `floor(heal × (100 + itemParam) / 100)` before the maximum-HP cap. Update the header
+      `X.opts.bigRoot !== false`, the heal becomes `floor(heal × (100 + itemParam) / 100)` before the maximum-HP cap. The knob defaults to on (`!== false`), per FR-003, once T010 passes. Update the header
       comment (Big Root; Light Ball already in the damage code since the port).
 - [ ] T007 [US1] `sim/gauntlet.mjs`: add `CANDIDATE_KEYS.bigRoot` (`0|1`, comment `// 037`).
 - [ ] T008 [US1] Part 2 of `sim/test/light_ball_big_root.test.mjs`:
@@ -103,7 +105,8 @@
       - an attribution defect;
       - a non-identical identity row.
 
-      Otherwise record which members took which item.
+      Otherwise record which members took which item. No B2 member has a Pikachu or a Big Root move, so an unchanged B2 winner with
+      no new offers is the expected result. The 36-member snapshot shows where the offers land.
 - [ ] T016 [US3] Docs:
       - the validation log;
       - `README.md`: a 037 block (the two items; that Light Ball was already applied; Big Root valued only on the draining attacks
