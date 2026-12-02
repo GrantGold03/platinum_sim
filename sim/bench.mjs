@@ -20,7 +20,7 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { DIVERGENCES_PATH, GENERATED_DIR, loadGameData } from './gamedata.mjs';
 import { OPPONENT_POLICIES, PLAYER_POLICIES, RequestError, playerPolicyFor, runGauntlet } from './gauntlet.mjs';
-import { STATS } from './policy/expectimax2.mjs';
+import { STATS, X2_CHECK_STATS } from './policy/expectimax2.mjs';
 import { DECOMP_AI, stateFor } from './ai/opponent.mjs';
 import { CHECK_STATS } from './ai/adapter.mjs';
 import { INTERP_STATS } from './ai/interp.mjs';
@@ -162,6 +162,7 @@ export function runBench(gd, { policy = 'expectimax2-v2', block = 'a', n = 20, t
   const reqs = benchRequests({ block, n, teams, trainers, policy });
   const teamOf = reqs.map((r) => r.seed.split('-')[2]);
   const s0 = statsSnapshot();
+  const x0 = { ...X2_CHECK_STATS }; // 038 control mode counters (PLATSIM_X2_CHECK=1), reported as deltas
   const c0 = { ...CHECK_STATS }; // 016 control mode counters (PLATSIM_AI_CHECK=1), reported as deltas
   const i0 = { ...INTERP_STATS }; // 017 interpreter step counters, reported as deltas
   const jsons = [], results = [], records = [];
@@ -190,6 +191,8 @@ export function runBench(gd, { policy = 'expectimax2-v2', block = 'a', n = 20, t
     interp_dispatches: INTERP_STATS.dispatches - i0.dispatches,
     check_stats: process.env.PLATSIM_AI_CHECK === '1'
       ? { checks: CHECK_STATS.checks - c0.checks, mismatches: CHECK_STATS.mismatches - c0.mismatches } : null,
+    x2_check_stats: process.env.PLATSIM_X2_CHECK === '1'
+      ? Object.fromEntries(Object.keys(X2_CHECK_STATS).map((k) => [k, X2_CHECK_STATS[k] - x0[k]])) : null,
     digest_full: digestFull(jsons),
     digest_logs: digestLogs(results, reqs.map((r) => r.seed)),
     stats,

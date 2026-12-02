@@ -331,6 +331,17 @@ function cloneState(S) {
 const activeOf = (S, side) => (S.sides[side].active >= 0 ? S.sides[side].mons[S.sides[side].active] : null);
 const aliveCount = (S, side) => S.sides[side].mons.reduce((n, m) => n + (m.hp > 0 ? 1 : 0), 0);
 
+// 038 control mode (PLATSIM_X2_CHECK=1): every new fast path (F: the bucketed merge; E: the damage-outcome memo; I: the compact
+// damage-table key) is checked against today's computation on every use; a difference throws. X2_CHECK_STATS aggregates the checks
+// across the process (bench.mjs reports deltas; tests read it). PLATSIM_AI_FREEZE=1 also deep-freezes the memoised outcome lists.
+const X2_CHECK = process.env.PLATSIM_X2_CHECK === '1';
+const X2_FREEZE = process.env.PLATSIM_AI_FREEZE === '1';
+export const X2_CHECK_STATS = { mergeChecks: 0, outcomeChecks: 0, keyChecks: 0, mismatches: 0 };
+function x2Mismatch(msg) {
+  X2_CHECK_STATS.mismatches++;
+  throw new Error(`x2 check: ${msg}`);
+}
+
 function signature(S) {
   let s = `${S.turn}`;
   for (const side of S.sides) {
@@ -1080,15 +1091,66 @@ function resolveTurn(X, S, pa, oa, speedOf = () => speedInfo(X, S)) {
     for (const b of branches) { endOfTurn(X, b.S); out.push(b); }
   });
   // merge identical end states
+  if (!X2_CHECK) return mergeBranches(out);
+  const ref = mergeReference(out); // before mergeBranches adds weights into the first branch of each group
+  const res = mergeBranches(out);
+  X2_CHECK_STATS.mergeChecks++;
+  if (res.length !== ref.length) x2Mismatch(`merge length ${res.length} vs ${ref.length}`);
+  for (let i = 0; i < res.length; i++) {
+    if (res[i] !== ref[i].b || res[i].p !== ref[i].p) x2Mismatch(`merge entry ${i}`);
+  }
+  return res;
+}
+
+// Today's merge (before 038), kept as the control mode's reference. It does not write: it returns each group's first branch and
+// the group's weight, summed in branch order exactly as the old code added them into the first branch.
+function mergeReference(out) {
   const merged = new Map();
   for (const b of out) {
     if (b.p <= 0) continue;
     const k = signature(b.S);
     const m = merged.get(k);
-    if (m) m.p += b.p; else merged.set(k, b);
+    if (m) m.p += b.p; else merged.set(k, { b, p: b.p });
   }
   return [...merged.values()];
 }
+
+// 038 F: equal full signatures imply equal pre-keys (the turn, each side's active index, and the active mons' HP and status are all
+// in signature()), so only branches whose pre-key repeats within this call can merge; the others pass through without building a
+// signature. The output order and the order in which weights are summed are today's: first appearance over the live branches.
+function preKey(S) {
+  let k = `${S.turn}`;
+  for (const side of S.sides) {
+    const m = side.active >= 0 ? side.mons[side.active] : null;
+    k += m ? `|${side.active},${m.hp},${m.status}` : `|${side.active}`;
+  }
+  return k;
+}
+function mergeBranches(out) {
+  let live = 0, only = null;
+  for (const b of out) if (b.p > 0) { live++; only = b; }
+  if (live <= 1) return live ? [only] : [];
+  const keys = new Array(out.length);
+  const count = new Map();
+  for (let i = 0; i < out.length; i++) {
+    if (out[i].p <= 0) continue;
+    const k = preKey(out[i].S);
+    keys[i] = k;
+    count.set(k, (count.get(k) ?? 0) + 1);
+  }
+  const res = [];
+  const full = new Map();
+  for (let i = 0; i < out.length; i++) {
+    const b = out[i];
+    if (b.p <= 0) continue;
+    if (count.get(keys[i]) === 1) { res.push(b); continue; }
+    const k = signature(b.S);
+    const m = full.get(k);
+    if (m) m.p += b.p; else { full.set(k, b); res.push(b); }
+  }
+  return res;
+}
+export const _mergeForTest = { mergeBranches, mergeReference, preKey, signature }; // 038 tests
 
 // ---------------------------------------------------------------------------------------------
 // Opponent prediction with the game's AI
