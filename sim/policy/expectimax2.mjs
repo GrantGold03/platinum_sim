@@ -149,7 +149,10 @@
 //   second ply, Struggle without PP, and may switch out on that ply (FR-001a; every other Pokemon has moves only there); knob
 //   `choiceLock=0`; Struggle's recoil is not modelled), Metronome (035: the count of consecutive uses, 0 to 10, from the live
 //   battle and updated in the look-ahead as the game does: +1 on the same move, 0 on another, a miss or immunity takes the rise
-//   back, a switch resets; damage x(10 + count)/10; knob `metronome=0` = the live count unchanged, as before).
+//   back, a switch resets; damage x(10 + count)/10; knob `metronome=0` = the live count unchanged, as before), Quick Claw (036: a
+//   20% chance to move first, weighted in the turn-order prediction; knob `quickClaw=0` = the earlier reading from the AI state's
+//   draw), Zoom Lens (036: x1.2 accuracy when moving after a target that used a move; `zoomLens=0`), Black Sludge (036: +1/16 for a
+//   Poison type below full HP, -1/8 for others without Magic Guard, at the end of the turn; `blackSludge=0`).
 //   residual: burn and poison 1/8 (subscript_burn_damage.s, subscript_poison_damage.s), toxic n/16,
 //   sandstorm / hail 1/16.
 //   Intimidate on a modelled switch-in.
@@ -188,7 +191,7 @@ import { AIRng, checkInvalidMoves, speedValuesNow, trainerAIMain } from '../ai/c
 import { createAIState, processLog, stateFor } from '../ai/opponent.mjs';
 import { replacementSlot } from '../ai/switch.mjs';
 import { pickCommand } from '../ai/items.mjs';
-import { compareBattlerSpeed } from '../ai/cmds/battler.mjs';
+import { compareBattlerSpeed, compareBattlerSpeedDirect } from '../ai/cmds/battler.mjs';
 import { frustrationPower, gyroBallPower, returnPower, speciesWeightHg, weightTierPower } from '../variable_power.mjs'; // 024: one source of truth
 
 export const EXPECTIMAX2 = 'expectimax2-v1';
@@ -479,9 +482,32 @@ function speedInfo(X, S) {
   let pFirst = 0.5;
   const a = activeOf(S, 0), o = activeOf(S, 1);
   if (a && o && a.hp > 0 && o.hp > 0) {
-    const r = compareBattlerSpeed({ ai: v.ai, mem, rand: () => 0 }, 0, 1);
-    pFirst = r === FASTER ? 1 : 0;
-    if (mem.monSpeedValues[0] === mem.monSpeedValues[1]) pFirst = 0.5;
+    const claw = (m) => X.opts.quickClaw !== false && !!m.item && holdEffect(X, m.item) === 'HOLD_EFFECT_SOMETIMES_PRIORITY';
+    if (claw(a) || claw(o)) {
+      // 036: a Quick Claw moves its holder first on a 20% draw (battle_lib.c:1278); the game's comparison runs once per claw outcome
+      // (speedRand 0 triggers, 1 does not) and the results are weighted; a speed tie counts 0.5 only when speed decides.
+      const saved = [X.speedRand[0], X.speedRand[1]];
+      const outs = (m) => (claw(m) ? [[true, 0.2], [false, 0.8]] : [[null, 1]]);
+      pFirst = 0;
+      for (const [ca, wa] of outs(a)) {
+        for (const [co, wo] of outs(o)) {
+          if (ca !== null) X.speedRand[0] = ca ? 0 : 1;
+          if (co !== null) X.speedRand[1] = co ? 0 : 1;
+          const m2 = { monSpeedValues: [0, 0, 0, 0] };
+          // the direct comparison: the per-decision speed-pair memo (017) would keep the first claw reading
+          const r = compareBattlerSpeedDirect({ ai: v.ai, mem: m2, rand: () => 0 }, 0, 1);
+          let p = r === FASTER ? 1 : 0;
+          if (!!ca === !!co && m2.monSpeedValues[0] === m2.monSpeedValues[1]) p = 0.5;
+          pFirst += wa * wo * p;
+          mem.monSpeedValues = m2.monSpeedValues;
+        }
+      }
+      [X.speedRand[0], X.speedRand[1]] = saved;
+    } else {
+      const r = compareBattlerSpeed({ ai: v.ai, mem, rand: () => 0 }, 0, 1);
+      pFirst = r === FASTER ? 1 : 0;
+      if (mem.monSpeedValues[0] === mem.monSpeedValues[1]) pFirst = 0.5;
+    }
   }
   v.speed = { pFirst, speeds: mem.monSpeedValues };
   return v.speed;
@@ -671,7 +697,7 @@ function damageOutcomes(X, S, u, t, rec) {
 }
 
 // battle_controller_player.c:2865-2960 BattleControllerPlayer_CheckMoveHitAccuracy, as P(hit).
-function hitChance(X, S, u, t, rec) {
+function hitChance(X, S, u, t, rec, targetMoved = false) {
   if (rec.accuracy === 0) return 1; // :2900-2903
   const e = eff(rec);
   if (e === 'BYPASS_ACCURACY' || e === 'PRIORITY_NEG_1_BYPASS_ACCURACY') return 1;
@@ -697,6 +723,9 @@ function hitChance(X, S, u, t, rec) {
   if (ua === 'ABILITY_HUSTLE' && rec.category === 'CLASS_PHYSICAL') hitRate = Math.floor(hitRate * 80 / 100);
   if (holdEffect(X, t.item) === 'HOLD_EFFECT_ACC_REDUCE') hitRate = Math.floor(hitRate * (100 - itemParam(X, t.item)) / 100);
   if (holdEffect(X, u.item) === 'HOLD_EFFECT_ACCURACY_UP') hitRate = Math.floor(hitRate * (100 + itemParam(X, u.item)) / 100);
+  if (targetMoved && X.opts.zoomLens !== false && holdEffect(X, u.item) === 'HOLD_EFFECT_ACCURACY_UP_SLOWER') {
+    hitRate = Math.floor(hitRate * (100 + itemParam(X, u.item)) / 100); // 036: Zoom Lens
+  }
   return Math.min(100, hitRate) / 100; // miss iff (rand % 100) + 1 > hitRate (:2949)
 }
 
@@ -824,7 +853,9 @@ function execMove(X, br, side, act, foeAct, foeMovesLater) {
   // 030: Fake Out works only on its user's first turn out (battle_lib.c:3558). Showdown counts activeTurns at the start of
   // each turn (a lead's first decision reads 1; a replacement reads 0 or 1), and endOfTurn here adds 1: more than 1 = a later turn.
   if (e === 'ALWAYS_FLINCH_FIRST_TURN_ONLY' && X.opts.flinch && u.activeTurns > 1) { u.lastMoveOk = false; return [br]; }
-  if (rec.category === 'CLASS_STATUS') return statusMove(X, br, side, act, e, wasProtecting, foeMovesLater);
+  // 036: the target already used its move this turn (we move second against a move), for Zoom Lens
+  const targetMoved = !foeMovesLater && foeAct && foeAct.kind === 'move';
+  if (rec.category === 'CLASS_STATUS') return statusMove(X, br, side, act, e, wasProtecting, foeMovesLater, targetMoved);
   if (!t || t.hp <= 0) { u.lastMoveOk = false; return [br]; }
   if (t.protecting && rec.flags.includes('MOVE_FLAG_CAN_PROTECT')) { u.lastMoveOk = false; return [br]; }
   if (e === 'HIT_FIRST_IF_TARGET_ATTACKING' && !(foeMovesLater && foeAct.kind === 'move' && foeAct.rec && foeAct.rec.category !== 'CLASS_STATUS')) {
@@ -843,7 +874,7 @@ function execMove(X, br, side, act, foeAct, foeMovesLater) {
     if (met && u.metCount > 0) u.metCount--; // 035: the game takes back this turn's rise (battle_lib.c:6181)
     return selfKO(X, br, side, e);
   }
-  const hc = hitChance(X, S, u, t, rec);
+  const hc = hitChance(X, S, u, t, rec, targetMoved);
   const out = [];
   if (hc < 1) {
     const miss = { p: br.p * (1 - hc), S: cloneState(S) };
@@ -902,7 +933,7 @@ function applyHit(X, S, side, rec, e, dmgIn, berry = false) {
   afterHpLoss(X, u);
 }
 
-function statusMove(X, br, side, act, e, protectOk, foeMovesLater) {
+function statusMove(X, br, side, act, e, protectOk, foeMovesLater, targetMoved = false) {
   const S = br.S;
   const u = activeOf(S, side), t = activeOf(S, 1 - side);
   const rec = act.rec;
@@ -939,7 +970,7 @@ function statusMove(X, br, side, act, e, protectOk, foeMovesLater) {
     // Thunder Wave and other Electric status moves do not affect Ground types (type chart).
     if (rec.type === 'TYPE_ELECTRIC' && staticInfo(X, t).types.includes('Ground')) { u.lastMoveOk = false; return [br]; }
   }
-  const hc = hitChance(X, S, u, t, rec);
+  const hc = hitChance(X, S, u, t, rec, targetMoved);
   const hitBr = hc < 1 ? { p: br.p * hc, S: cloneState(S) } : br;
   const tt = activeOf(hitBr.S, 1 - side);
   if (FOE_DROPS[e]) addBoosts(tt, FOE_DROPS[e]);
@@ -971,6 +1002,11 @@ function endOfTurn(X, S) {
       }
     }
     if (m.hp > 0 && m.item && holdEffect(X, m.item) === 'HOLD_EFFECT_HP_RESTORE_GRADUAL') m.hp = Math.min(m.maxhp, m.hp + Math.max(1, Math.floor(m.maxhp / 16)));
+    // 036: Black Sludge: a Poison type below full HP heals 1/16; any other type loses 1/8 unless Magic Guard (battle_lib.c:4939)
+    if (m.hp > 0 && m.item && X.opts.blackSludge !== false && holdEffect(X, m.item) === 'HOLD_EFFECT_HP_RESTORE_PSN_TYPE') {
+      if (info.types.includes('Poison')) { if (m.hp < m.maxhp) m.hp = Math.min(m.maxhp, m.hp + Math.max(1, Math.floor(m.maxhp / 16))); }
+      else if (!magicGuard) m.hp = Math.max(0, m.hp - Math.max(1, Math.floor(m.maxhp / 8)));
+    }
     if (m.hp > 0 && !magicGuard) {
       if (m.status === 'brn') m.hp = Math.max(0, m.hp - Math.max(1, Math.floor(m.maxhp / (info.ability === 'ABILITY_HEATPROOF' ? 16 : 8))));
       else if (m.status === 'psn' && info.ability !== 'ABILITY_POISON_HEAL') m.hp = Math.max(0, m.hp - Math.max(1, Math.floor(m.maxhp / 8)));
@@ -1429,7 +1465,7 @@ export function scoreShift(ctx, opts, name, foeIdx) {
 }
 
 // Internals exported for sim/test/expectimax2.test.mjs (read-only use).
-export const _internal = { playerMoveActs, ply2Acts, leafValue, speedInfo, damageTable, cloneState, viewOf, aiDecide, predictOpponent, resolveTurn, signature, shadowBattle, doSwitch, valuePly2, rootState, applyHit, damageOutcomes, flinchChance, moveAct };
+export const _internal = { hitChance, endOfTurn, playerMoveActs, ply2Acts, leafValue, speedInfo, damageTable, cloneState, viewOf, aiDecide, predictOpponent, resolveTurn, signature, shadowBattle, doSwitch, valuePly2, rootState, applyHit, damageOutcomes, flinchChance, moveAct };
 
 /** A player policy object for one version: `name` also seeds its private AI sample streams. */
 export function makeExpectimax2(name, opts) {

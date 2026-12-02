@@ -65,6 +65,9 @@ const CANDIDATE_KEYS = {
   lum: (v) => (v === '0' ? false : v === '1' ? true : undefined), // 033: the reference arm of the player check
   choiceLock: (v) => (v === '0' ? false : v === '1' ? true : undefined), // 034: the reference arm of the player check
   metronome: (v) => (v === '0' ? false : v === '1' ? true : undefined), // 035: the reference arm of the player check
+  quickClaw: (v) => (v === '0' ? false : v === '1' ? true : undefined), // 036
+  zoomLens: (v) => (v === '0' ? false : v === '1' ? true : undefined), // 036
+  blackSludge: (v) => (v === '0' ? false : v === '1' ? true : undefined), // 036
   flinchAtk: (v) => (/^(0(\.\d+)?|1(\.0+)?)$/.test(v) ? +v : undefined), // 030 diagnosis: weight on the player's own flinch odds
   crn: (v) => (v === '0' ? false : v === '1' ? true : undefined), // 030 diagnosis: common random numbers below the root
   flinch: (v) => (v === '0' ? false : v === '1' ? true : v === 'attack' || v === 'defend' ? v : undefined), // 030: reference arm; attack/defend: diagnosis

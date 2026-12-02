@@ -27,32 +27,32 @@ model-on run recorded).
 
 ## Phase 2: Foundational (engine against game)
 
-- [ ] T004 Engine checks in `sim/test/battle_items.test.mjs` part 1 (constructed League battles with the party reordered; both sides healed
+- [X] T004 Engine checks in `sim/test/battle_items.test.mjs` part 1 (constructed League battles with the party reordered; both sides healed
       before each turn where needed): Quick Claw: a slower holder moves first on about 20% of 200 seeded turns (binomial 95% band), a faster
       holder always; Zoom Lens: a slower holder's 80-accuracy move hits on about 96% of seeded turns (band), the same holder moving first on
       about 80%; the switch-in case recorded; Black Sludge: a Poison holder below full HP heals maxHP/16, at full HP nothing, a non-Poison
       holder loses maxHP/8. Each difference from the game: a ledger entry in `src/platsim/divergence/mechanics.py`; League-relevant ones
       corrected in `sim/item_patches.mjs` (035's rule), the ledger regenerated with `platsim divergences`, `tests/integration/test_divergences.py`
       green; then T003's switch-off references re-recorded on the patched engine
-- [ ] T005 Record part 1's results (per case, with the seeded rates) and any ledger entry in the validation log
+- [X] T005 Record part 1's results (per case, with the seeded rates) and any ledger entry in the validation log
 
 ## Phase 3: User Story 1 - The battle player knows the three items (Priority: P1)
 
-- [ ] T006 [US1] `sim/policy/expectimax2.mjs` `speedInfo` (R1): with `X.opts.quickClaw !== false` and a Quick Claw on either active
+- [X] T006 [US1] `sim/policy/expectimax2.mjs` `speedInfo` (R1): with `X.opts.quickClaw !== false` and a Quick Claw on either active
       Pokemon, evaluate the port once per claw outcome (each holder's `speedRand` forced to a triggering or a non-triggering value; confirm
       how the view supplies `speedRand` first) and weight 0.2 / 0.8 per holder; otherwise today's call unchanged
-- [ ] T007 [US1] `hitChance(X, S, u, t, rec, targetMoved = false)`: Zoom Lens x120/100 (integer, after Wide Lens) when `targetMoved` and
+- [X] T007 [US1] `hitChance(X, S, u, t, rec, targetMoved = false)`: Zoom Lens x120/100 (integer, after Wide Lens) when `targetMoved` and
       `X.opts.zoomLens !== false`; `execMove` passes `targetMoved` (the foe's action this turn was a move and ran before this one); every
       other caller unchanged
-- [ ] T008 [US1] `endOfTurn`: Black Sludge beside Leftovers (Poison below full: +max(1, floor(maxHP/16)); other types without Magic Guard:
+- [X] T008 [US1] `endOfTurn`: Black Sludge beside Leftovers (Poison below full: +max(1, floor(maxHP/16)); other types without Magic Guard:
       -max(1, floor(maxHP/8))) when `X.opts.blackSludge !== false`; header comment updated for all three
-- [ ] T009 [US1] `sim/gauntlet.mjs`: `CANDIDATE_KEYS.quickClaw`, `zoomLens`, `blackSludge` (`0|1`, comment `// 036`)
-- [ ] T010 [US1] `sim/test/battle_items.test.mjs` part 2: `speedInfo` pFirst 0.2 for a slower claw holder, 1 for a faster one, today's value
+- [X] T009 [US1] `sim/gauntlet.mjs`: `CANDIDATE_KEYS.quickClaw`, `zoomLens`, `blackSludge` (`0|1`, comment `// 036`)
+- [X] T010 [US1] `sim/test/battle_items.test.mjs` part 2: `speedInfo` pFirst 0.2 for a slower claw holder, 1 for a faster one, today's value
       without a claw and with `quickClaw: false` (today's reading from the AI state's draw, pinned); a foe's priority move (Quick Attack) against a claw
       holder's normal move goes first in `resolveTurn` whatever the claw; hit chance x1.2 for Zoom Lens only with `targetMoved`, and
       in `resolveTurn` only on the second-mover branch; Black Sludge's three cases in `resolveTurn`; each knob off: no change; the knobs
       parse, bad values are `invalid_policy`
-- [ ] T011 [US1] Run the new test, `replay.test.mjs` (byte-identical), `expectimax2.test.mjs`; switch-off per item (each knob off on its
+- [X] T011 [US1] Run the new test, `replay.test.mjs` (byte-identical), `expectimax2.test.mjs`; switch-off per item (each knob off on its
       team: log identical to T003's reference apart from `|t:|`; record whether the model-on log differs); greedy unchanged (recorded);
       Commit 2 `feat(036): the player models Quick Claw, Zoom Lens, Black Sludge (knobs)`; push
 - [ ] T012 [US1] Three player checks, alone (FR-010, R6), each: `--self` first, then `--a expectimax2-v4 --b 'expectimax2-v4?<knob>=0'` on

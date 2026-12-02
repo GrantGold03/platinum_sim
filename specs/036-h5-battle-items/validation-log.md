@@ -36,3 +36,27 @@ full-log gauntlet each with plain `expectimax2-v4` (masters `036-switchoff-qc`, 
 
 A correction made at implementation (spec and research updated): today's player does not "always trigger" a Quick Claw; it reads the
 claw from the trainer-AI state's per-turn draw (`X.speedRand`), which the real battle does not use, and treats it as certain.
+
+## T004, T005 Engine against game (7:52 PM EST)
+
+`sim/test/battle_items.test.mjs` part 1, **3/3 pass**, no difference (no ledger entry, no patch, the references stay valid):
+- Quick Claw: a slower Lv 40 Bronzong moved first on 39 of 200 seeded turns (20% expected), 0 of 200 without the claw (the control).
+- Zoom Lens: moving second, Hypnosis (60) hit 196 of 277 uses with the lens (game 72%) and 155 of 277 without (60%); counted per use
+  (a frozen Bronzong uses none).
+- Black Sludge: Roserade below full HP +maxHP/16; at full HP no change; Bronzong -maxHP/8.
+Test errors on the way, fixed: Milotic's Mirror Coat (priority -5) as the foe's reply made the holder always move first; counting Zoom
+Lens hits per turn instead of per use (Ice Beam's freezes) lowered both rates.
+
+## T006 to T011 The player models the three items (7:52 PM EST)
+
+- T006 Quick Claw: `speedInfo` weights the claw outcomes 0.2 / 0.8 per holder (speed ties 0.5 only when speed decides). A defect found
+  by the tests and fixed: forcing `speedRand` changed nothing, because `compareBattlerSpeed` keeps 017's per-decision speed-pair
+  memo (with the first claw reading); the claw branch now calls `compareBattlerSpeedDirect`. Without a claw, the cached call is
+  unchanged. T007 Zoom Lens: `hitChance(..., targetMoved)` x120/100 after Wide Lens; `execMove` and `statusMove` pass it. T008 Black
+  Sludge beside Leftovers. T009 knobs `quickClaw`, `zoomLens`, `blackSludge`.
+- T010 part 2: 5 tests (pFirst 0.2 for a slower holder, 1 for a faster one, 0 without a claw, and the knob off keeps today's reading
+  from the AI state's draw, pinned; a foe's Quick Attack hits the claw holder in every branch; Zoom Lens 0.6 vs 0.72 by
+  `targetMoved`, 0.72 in a turn moving second, knob off 0.6; Black Sludge's three cases and the knob off; the knobs parse).
+- T011: `battle_items` + `replay` + `expectimax2` + `metronome` + `choice_items`: **46/46** (replay byte-identical). Switch-off per
+  item: each knob off gives a log identical to `main`'s; the model-on log differs for Quick Claw and Black Sludge (discriminating),
+  not for Zoom Lens on its seed (weak there). Greedy: no code change.
