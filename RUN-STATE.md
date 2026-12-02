@@ -1,11 +1,12 @@
-# START HERE (updated 2026-12-01 9:07 PM EST; 036 closed on its branch, gates green, waiting for the owner's merge go)
+# START HERE (updated 2026-12-02 12:04 AM EST; 036 merged to `main`; next feature: the owner's choice)
 - **Feature 036 `036-h5-battle-items` (branch from `main` 7a214c3): Quick Claw, Zoom Lens, Black Sludge** (one feature by the
   owner's choice). Commits 7357e4e (pre-feature evidence), 5ee07cf (the player models all three; the Quick Claw reading corrected; a
   defect found and fixed: 017's speed-pair memo kept the first claw reading, so the claw branch calls the direct comparison), 1762106
   (offered). Engine equal to the game on all three. Player checks on fresh seeds: QC 63/57 p 0.65, ZL 17/25 p 0.28, BS 48/51 p 0.84.
   Acceptance (8:47 to 9:06 PM EST): winner identical, items offered (46 more teams) and none chosen, equal levels 0.9420 both, 0
-  defects. Fast suite 664 passed. Gates (9:07 to 10:57 PM EST): Node 467 pass; full pytest 696 passed + 4 xfailed (1 h 47 min). **Feature closed on its
-  branch; merge on the owner's go.**
+  defects. Fast suite 664 passed. Gates (9:07 to 10:57 PM EST): Node 467 pass; full pytest 696 passed + 4 xfailed (1 h 47 min). **Merged to `main` 2026-12-02 12:04 AM EST on
+  the owner's go (fast-forward to 019c5f9, pushed).** Remaining H5: Light Ball, Big Root, Leppa Berry; Light Clay and the weather
+  rocks wait for the status-move work.
 - **Feature 035 `035-h4-metronome` (branch from `main` 81a5fe5): Metronome, the last H4 group.** Commits de73329 (pre-feature
   evidence), f06be1c (the battles follow the game's count: load-time patch `sim/item_patches.mjs`, ledger entry
   `mech-metronome-count` corrected, ledger version sha256:4e4ef950762e7d6d), 0baf11a (the player models the count, knob `metronome`),
