@@ -1,0 +1,25 @@
+{
+ "runs": 200,
+ "battles": 998,
+ "cleared": 192,
+ "master": "036-order",
+ "battle_style": "shift",
+ "policy": "expectimax2-v4",
+ "sim_code_hash": "sha256:119de5d21b95c00a58890601867a99d2d249c21755c09173411269971b966b97",
+ "moved_second": {
+  "GARCHOMP": 633,
+  "STARAPTOR": 179,
+  "ROTOM": 271,
+  "INFERNAPE": 42,
+  "FLOATZEL": 9,
+  "WEAVILE": 17
+ },
+ "missable_second": {
+  "GARCHOMP": 18,
+  "STARAPTOR": 0,
+  "ROTOM": 2,
+  "INFERNAPE": 22,
+  "FLOATZEL": 1,
+  "WEAVILE": 0
+ }
+}

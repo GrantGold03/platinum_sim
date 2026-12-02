@@ -1,0 +1,7 @@
+order: 200 gauntlets (998 battles), 192 cleared, 17.4 s, master 036-order, shift, sim_code_hash sha256:119de5d21b95c00a58890601867a99d2d249c21755c09173411269971b966b97
+  GARCHOMP: moved second 633 times; a missable move 18 of those
+  ROTOM: moved second 271 times; a missable move 2 of those
+  STARAPTOR: moved second 179 times; a missable move 0 of those
+  INFERNAPE: moved second 42 times; a missable move 22 of those
+  WEAVILE: moved second 17 times; a missable move 0 of those
+  FLOATZEL: moved second 9 times; a missable move 1 of those
