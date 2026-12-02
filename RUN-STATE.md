@@ -14,6 +14,10 @@
   3. the v4 retune, on the settled model.
 
   See FUTURE-FEATURES, above the priority list.
+  **The v4 profile is done** (2026-12-02, 3:22 PM): `runs/038-evidence/prof5/REPORT5.md` (local; copy it into the 038 spec folder).
+  - Speed: 1.94 gauntlets/s single process under Shift.
+  - Candidates: D, F and H at 3-4% each, E about 2%, and a new I (the `damageTable` memo key) at 1-2%; about 12 to 16% together.
+  - Next: specify 038.
 
   Details are in `specs/037-h5-light-ball-big-root/validation-log.md`.
 - **RESUME (end of session 2026-12-01/02).** `main` (8a5364f plus this save) is checked out in the main checkout, in sync with
