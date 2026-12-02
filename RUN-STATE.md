@@ -1,4 +1,28 @@
-# START HERE (updated 2026-12-02 12:04 AM EST; 036 merged to `main`; next feature: the owner's choice)
+# START HERE (updated 2026-12-02 12:08 AM EST, end of session; 032 to 036 merged to `main`; next feature: the owner's choice)
+- **RESUME (end of session 2026-12-01/02).** `main` (8a5364f plus this save) is checked out in the main checkout, in sync with
+  origin; clean apart from the owner's untracked files (`.specify/assessments/`, `.specify/extensions*`,
+  `.claude/skills/speckit-assess-*`, `held_items.md`, the deleted `.claude/scheduled_tasks.lock`). Nothing is running; no stash.
+  Merged this session: 032 seeds-test fix, 033 Lum Berry, 034 Choice items, 035 Metronome (the H4 series complete), 036 Quick Claw /
+  Zoom Lens / Black Sludge (the first H5 batch). The session scratchpad is copied to
+  `runs/036-evidence/session-scratchpad-2026-12-01/` (38 files, sha256 manifest verified).
+  **Next, the owner's choice**: the rest of H5 (Light Ball, Big Root, Leppa Berry; Light Clay and the weather rocks wait for the
+  status-move work), the speedups, the v4 retune (own-flinch valuation, second-ply samples, second-ply switches for everyone, Struggle's
+  recoil, Lum's side-effect and confusion cures, the move-hit record on sleep/paralysis/freeze turns). Start with `git checkout -b
+  037-<name>` from `main`. Hand checks first: `git status -sb` shows `main...origin/main`; `pgrep -a -x node` and `pgrep -a pytest` empty.
+  **Working rules from the owner (2026-11-30 to 12-02)**: Claude runs the /speckit stages itself (specify, clarify, plan, tasks,
+  analyze, implement, converge); the owner answers clarify questions and decides scope; clarify and analyze always run; analyze's
+  recommended fixes are applied without asking; a feature whose full pytest passes (with the Node suite and its merge rule) is merged
+  and pushed without asking; a stopped feature (a supported loss, an open question) waits for the owner. Merge gate: Node + fast
+  pytest, plus the full pytest when the battle worker is affected (every player change).
+  **Counts now**: Node 467; fast 664 passed; full 696 passed + 4 xfailed (1 h 47 min). Ledger version sha256:4e4ef950762e7d6d (78
+  entries; `mech-metronome-count` corrected by `sim/item_patches.mjs`).
+  **Standing traps**: read the clock with `date`; decisions on fresh seeds; never pipe a gating command into tail; never amend or
+  force-push; stage only the files meant (no `git commit -a`); never edit `src/` or `sim/` (or tracked docs) while a run or suite is
+  going: stage in the scratchpad; new signature or cache-key content only when an item is held (signatures seed the AI samples); an
+  option set to off must also ignore live battle state (034's leak); `compareBattlerSpeed` caches the speed pair per decision (use
+  `compareBattlerSpeedDirect` to vary it); hand-written ledger entries live in `src/platsim/divergence/mechanics.py`, then
+  `platsim divergences` regenerates the ledger; a new extra kind goes into `run.EXTRA_KINDS`; each new trailing item breaks the
+  earlier features' whole-list pins (update their strip lists); the latest scripts are in `specs/036-h5-battle-items/scripts/`.
 - **Feature 036 `036-h5-battle-items` (branch from `main` 7a214c3): Quick Claw, Zoom Lens, Black Sludge** (one feature by the
   owner's choice). Commits 7357e4e (pre-feature evidence), 5ee07cf (the player models all three; the Quick Claw reading corrected; a
   defect found and fixed: 017's speed-pair memo kept the first claw reading, so the claw branch calls the direct comparison), 1762106

@@ -10,10 +10,9 @@ layer, short acceptance runs). Ordered roughly by priority; the order is a propo
 2. **Exact speedups D, F, E, then H** (section 7): worth an estimated 10 to 15% together; do them right before the next planned long run.
 3. **Done: 024 variable-power moves** (section 1 slice 3; merged to `main` 2026-11-09: Return, Grass Knot, Low Kick, Gyro Ball offered
    additively; on B2 quick offered, not chosen). Section 6's Magnitude group stays open (needs a player that computes them).
-4. **H4+ item groups** (section 0; the dominance assessment's rules apply: Lum only among status-cure berries, identical items
-   as one option, the `dominates` ride-along), Choice items last (player model change). **Next up (user, 2026-11-13).** Left after
-   033: Metronome, then the Choice items. Left after 034: Metronome. Done after 035: the H4 series is complete.
-   **Next item work: H5** (section 0, below): the battle items still never offered (owner, 2026-12-01).
+4. **Held items** (section 0). **H4 done** (features 025 to 035, the last on 2026-12-01). **H5 first batch done** (036: Quick Claw,
+   Zoom Lens, Black Sludge, 2026-12-02). **Remaining H5**: Light Ball, Big Root, Leppa Berry; Light Clay and the weather rocks wait
+   for the status-move work. The dominance rules still apply (Lum only among status-cure berries; identical items as one option).
 5. **v4 near-threshold retune** (section 7 follow-up (a)): deferred until after the last model change above, so the ladder runs once
    on the settled model (every model change moves where the deficit shows, and every player change breaks checkpoints); the ladder
    must include a threshold team. Until then `--player-policy expectimax2-v2` is the workaround for runs whose levels must be right.
