@@ -142,7 +142,7 @@ contribution measured on its own commit.
 **Acceptance Scenarios**:
 
 1. **Given** the fixed set as one process, **When** timed on `main` and after each story's commit, **Then** gauntlets/s and ms per
-   decision for v4 (and v2) are in the validation log, with the ratios.
+   decision for v4 are in the validation log, with the ratios. v2 is timed on `main` and on the final code.
 2. **Given** the same set on the 16-worker pool, **When** timed on both sides, **Then** wall time and gauntlets/s are recorded, and
    the pool digest equals the single-process digest on each side.
 3. **Given** the profile harness under Shift (as in the profile), **When** run before and after, **Then** the figures are recorded,
