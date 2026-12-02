@@ -4,7 +4,7 @@
 // runs in a child process on one battle per policy, as 016's CHECK mode test does.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { _mergeForTest } from '../policy/expectimax2.mjs';
+import { _dmgKeyForTest, _mergeForTest } from '../policy/expectimax2.mjs';
 
 const { mergeBranches, mergeReference, preKey, signature } = _mergeForTest;
 
@@ -58,6 +58,61 @@ test('038 F: random lists match the reference exactly (weights, objects, order)'
   }
 });
 
+// US3 (I): the compact damage-table key against today's string.
+const { dmgKey, dmgKeyRest, dmgKeyReference, dmgKeyCheck } = _dmgKeyForTest;
+const BO = { atk: 0, def: 0, spa: 0, spd: 0, spe: 0, accuracy: 0, evasion: 0 };
+const kmon = (side, idx, extra = {}) => ({ side, idx, hp: 100, maxhp: 100, status: '', item: '', fresh: false, metMove: '', metCount: 0, boosts: { ...BO }, ...extra });
+const kstate = () => ({ sides: [{ sc: {} }, { sc: {} }] });
+const full = (S, u, t, rec, pinch = 0) => `${dmgKey(S, u, t, rec, pinch)}#${dmgKeyRest(u, t, rec)}`;
+
+test('038 I: every part of today\'s key distinguishes the new key too (stages, statuses, items, screens, fresh, Metronome, slots)', () => {
+  const rec = { key: 'thunderbolt' }, S = kstate();
+  const base = () => [kmon(0, 0), kmon(1, 0)];
+  const variants = [
+    () => { const [u, t] = base(); return [S, u, t]; },
+    ...['atk', 'def', 'spa', 'spd', 'spe'].flatMap((k) => [-6, 6].flatMap((v) => [
+      () => { const [u, t] = base(); u.boosts[k] = v; return [S, u, t]; },
+      () => { const [u, t] = base(); t.boosts[k] = v; return [S, u, t]; }])),
+    () => { const [u, t] = base(); u.status = 'par'; return [S, u, t]; },
+    () => { const [u, t] = base(); t.status = 'par'; return [S, u, t]; },
+    () => { const [u, t] = base(); u.item = 'choice_specs'; return [S, u, t]; },
+    () => { const [u, t] = base(); t.item = 'chilan_berry'; return [S, u, t]; },
+    () => { const [u, t] = base(); u.fresh = true; return [S, u, t]; },
+    () => { const [u, t] = base(); t.fresh = true; return [S, u, t]; },
+    () => { const [u, t] = base(); u.metMove = 'thunderbolt'; u.metCount = 2; return [S, u, t]; },
+    () => { const [u, t] = base(); u.metMove = 'thunderbolt'; u.metCount = 3; return [S, u, t]; },
+    () => { const [u, t] = base(); return [{ sides: [{ sc: {} }, { sc: { reflect: 5 } }] }, u, t]; },
+    () => { const [u, t] = base(); return [{ sides: [{ sc: {} }, { sc: { lightscreen: 5 } }] }, u, t]; },
+    () => { const [, t] = base(); return [S, kmon(0, 3), t]; },
+    () => { const [u] = base(); return [S, u, kmon(1, 5)]; },
+    () => { const u = kmon(1, 0), t = kmon(0, 0); return [S, u, t]; },
+  ];
+  const X = {};
+  const keys = new Set(), refs = new Set();
+  for (const v of variants) {
+    const [S1, u, t] = v();
+    const k = full(S1, u, t, rec), r = dmgKeyReference(S1, u, t, rec, 0);
+    dmgKeyCheck(X, k, r);
+    keys.add(k); refs.add(r);
+  }
+  assert.equal(refs.size, variants.length);
+  assert.equal(keys.size, variants.length);
+  const [u, t] = base();
+  assert.notEqual(full(S, u, t, rec, 1), full(S, u, t, rec, 0), 'pinch');
+  assert.notEqual(full(S, u, t, { key: 'thunder' }), full(S, u, t, rec), 'move');
+  assert.ok(Number.isSafeInteger(dmgKey(S, kmon(1, 5, { boosts: { ...BO, atk: 6, def: 6, spa: 6, spd: 6, spe: 6 } }),
+    kmon(0, 5, { boosts: { ...BO, atk: 6, def: 6, spa: 6, spd: 6, spe: 6 }, fresh: true }), rec, 1)), 'the packed number stays exact');
+});
+
+test('038 I positive control: a key that drops the stages is caught by the one-to-one check', () => {
+  const rec = { key: 'thunderbolt' }, S = kstate();
+  const dropStages = (u, t) => dmgKeyRest(u, t, rec); // forgets the packed part
+  const X = {};
+  const u1 = kmon(0, 0), t1 = kmon(1, 0), u2 = kmon(0, 0, { boosts: { ...BO, atk: 2 } });
+  dmgKeyCheck(X, dropStages(u1, t1), dmgKeyReference(S, u1, t1, rec, 0));
+  assert.throws(() => dmgKeyCheck(X, dropStages(u2, t1), dmgKeyReference(S, u2, t1, rec, 0)), /x2 check: dmg key/);
+});
+
 async function runChild(script, env) {
   const { spawnSync } = await import('node:child_process');
   return spawnSync(process.execPath, ['--input-type=module', '-e', script], { env: { ...process.env, ...env }, encoding: 'utf8', timeout: 600000 });
@@ -80,5 +135,6 @@ test('038 control mode: one Aaron battle per policy checks every fast path again
   assert.equal(on.status, 0, on.stderr);
   const stats = JSON.parse(on.stdout.trim().split('\n').pop());
   assert.ok(stats.mergeChecks > 0, `mergeChecks ${stats.mergeChecks}`);
+  assert.ok(stats.keyChecks > 0, `keyChecks ${stats.keyChecks}`);
   assert.equal(stats.mismatches, 0);
 });

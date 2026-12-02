@@ -557,14 +557,49 @@ function hiddenPowerType(uRef) { // TAI:2973-2993 (type part)
   return ENUMS.types[type];
 }
 
+// 038 I: the damage-table memo key. Every part is listed here, once: the attacker and target slots, the move, both sides' five
+// stat stages (atk, def, spa, spd, spe; each -6..6), both statuses, the attacker's pinch state, both items, the target side's
+// Reflect and Light Screen, both fresh flags, and the Metronome count when the attacker remembers a move. The numeric parts
+// (stages base 13, one bit per flag, the two slots) are packed into one exact integer (dmgKey, below 2^53), and the rest is a short
+// string (dmgKeyRest): X.dmg maps the number to a Map from the string (measured: 3.0% faster than one long string, interleaved
+// A/B). PLATSIM_X2_CHECK=1 checks per decision that the pair makes exactly the distinctions of today's string (dmgKeyReference),
+// in both directions.
+function dmgKey(S, u, t, rec, pinch) {
+  const a = u.boosts, b = t.boosts, sc = S.sides[t.side].sc;
+  let n = (a.atk + 6) + 13 * ((a.def + 6) + 13 * ((a.spa + 6) + 13 * ((a.spd + 6) + 13 * (a.spe + 6))));
+  n = n * 371293 + ((b.atk + 6) + 13 * ((b.def + 6) + 13 * ((b.spa + 6) + 13 * ((b.spd + 6) + 13 * (b.spe + 6))))); // 371293 = 13^5
+  n = n * 32 + (pinch | (sc.reflect ? 2 : 0) | (sc.lightscreen ? 4 : 0) | (u.fresh ? 8 : 0) | (t.fresh ? 16 : 0));
+  return n * 144 + ((u.side * 6 + u.idx) * 12 + t.side * 6 + t.idx); // below 2^53: 13^10 x 32 x 144 is about 6.3e14
+}
+function dmgKeyRest(u, t, rec) {
+  return `${rec.key}|${u.status}|${t.status}|${u.item}|${t.item}${u.metMove ? `|${u.metCount}` : ''}`;
+}
+// Today's key (before 038), the control mode's reference.
+function dmgKeyReference(S, u, t, rec, pinch) {
+  return `${u.side}${u.idx}>${t.side}${t.idx}:${rec.key}:${BOOST_KEYS.slice(0, 5).map((k) => u.boosts[k]).join('.')}/${BOOST_KEYS.slice(0, 5).map((k) => t.boosts[k]).join('.')}:${u.status}:${t.status}:${pinch}:${u.item}:${t.item}:${S.sides[t.side].sc.reflect ? 1 : 0}${S.sides[t.side].sc.lightscreen ? 1 : 0}:${u.fresh ? 1 : 0}${t.fresh ? 1 : 0}${u.metMove ? `:n${u.metCount}` : ''}`;
+}
+function dmgKeyCheck(X, key, ref) {
+  X2_CHECK_STATS.keyChecks++;
+  X.keyFwd ??= new Map(); X.keyBack ??= new Map();
+  const r = X.keyFwd.get(key), k = X.keyBack.get(ref);
+  if (r !== undefined && r !== ref) x2Mismatch(`dmg key ${key} maps to ${r} and ${ref}`);
+  if (k !== undefined && k !== key) x2Mismatch(`dmg key ${ref} has ${k} and ${key}`);
+  X.keyFwd.set(key, ref); X.keyBack.set(ref, key);
+}
+export const _dmgKeyForTest = { dmgKey, dmgKeyRest, dmgKeyReference, dmgKeyCheck };
+
 // Damage table for u's move `slot` on t: {fixed} or {rolls, crolls, critP}; null if no damage.
 function damageTable(X, S, u, t, rec) {
   const e = eff(rec);
   const sInfo = staticInfo(X, u);
   const tInfo = staticInfo(X, t);
   const pinch = u.hp * 3 <= u.maxhp ? 1 : 0;
-  const key = `${u.side}${u.idx}>${t.side}${t.idx}:${rec.key}:${BOOST_KEYS.slice(0, 5).map((k) => u.boosts[k]).join('.')}/${BOOST_KEYS.slice(0, 5).map((k) => t.boosts[k]).join('.')}:${u.status}:${t.status}:${pinch}:${u.item}:${t.item}:${S.sides[t.side].sc.reflect ? 1 : 0}${S.sides[t.side].sc.lightscreen ? 1 : 0}:${u.fresh ? 1 : 0}${t.fresh ? 1 : 0}${u.metMove ? `:n${u.metCount}` : ''}`;
-  let d = X.dmg.get(key);
+  const knum = dmgKey(S, u, t, rec, pinch), rest = dmgKeyRest(u, t, rec);
+  if (X2_CHECK) dmgKeyCheck(X, `${knum}#${rest}`, dmgKeyReference(S, u, t, rec, pinch));
+  let memo = X.dmg.get(knum);
+  if (!memo) X.dmg.set(knum, (memo = new Map()));
+  const key = rest;
+  let d = memo.get(key);
   if (d !== undefined) return d;
   d = null;
   const num = rec.id;
@@ -576,7 +611,7 @@ function damageTable(X, S, u, t, rec) {
   let power, type;
   if (fixed === undefined && rec.power <= 1) {
     power = variablePower(X, S, u, t, rec, u.ref, t.ref);
-    if (power === undefined || power <= 0) { X.dmg.set(key, null); return null; }
+    if (power === undefined || power <= 0) { memo.set(key, null); return null; }
     if (e === 'RANDOM_POWER_BASED_ON_IVS') type = hiddenPowerType(u.ref);
   }
   // 017: the live-Pokemon conversions come from the root adapter's per-decision memo (015 damageInput, identical to
@@ -606,7 +641,7 @@ function damageTable(X, S, u, t, rec) {
   base.field.attackerSideAbilities = [fieldAb(base.attacker)];
   base.field.defenderSideAbilities = [fieldAb(base.defender)];
   const nc = calcDamage(base);
-  if (nc.immune) { X.dmg.set(key, null); return null; }
+  if (nc.immune) { memo.set(key, null); return null; }
   if (fixed !== undefined) {
     d = { fixed };
   } else {
@@ -616,7 +651,7 @@ function damageTable(X, S, u, t, rec) {
     const mtype = base.attacker.ability === 'ABILITY_NORMALIZE' ? 'TYPE_NORMAL' : (type ?? rec.type);
     d = { rolls: nc.rolls, crolls: cr.rolls, critP: critChance(base, stage), se: !!(nc.moveStatusMask & MOVE_STATUS.SUPER_EFFECTIVE), mtype };
   }
-  X.dmg.set(key, d);
+  memo.set(key, d);
   return d;
 }
 

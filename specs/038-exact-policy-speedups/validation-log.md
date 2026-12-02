@@ -47,3 +47,38 @@ The diff against `main` (`sim src data`) is empty. Before-values:
   unchanged.
 - **Timing**, five v4 runs: 2.1492, 2.101, 2.089, 2.0463, 2.0435 gauntlets/s; **median 2.089, 1.0761× the baseline's 1.9413**.
   Digest `3c589a27…`. **Kept**: the 1% bar is met. The gain is larger than the profile's 3 to 4% estimate.
+
+## T007 to T010, US2 E: the damage-outcome memo, **reverted** (5:06 to 5:10 PM EST)
+
+- **Callers checked (T007)**: `execMove` (line ~883) and `matchupScore`'s `best` (line ~1354) only read the list. `applyHit` gets
+  `o.dmg` and `o.berry` by value.
+- **Built**: `X.outcomes` per decision, keyed per table entry `d`, then by `t.hp|t.maxhp|eff|berry`; the fixed-damage path was left
+  uncached; deep-frozen under `PLATSIM_AI_FREEZE=1`; control mode and a corrupted-memo positive control.
+- **Checks**: the tests passed 7 of 7. Replay passed 3 of 3, and 3 of 3 again under `PLATSIM_AI_FREEZE=1`.
+- **Timing**, five v4 runs: 2.0929, 2.0919, 2.0887, 2.0628, 2.0632; **median 2.0887, 0.9999× US1's 2.089**. It is under the 1% bar,
+  so it is **reverted** (clarification). The code was never committed. The patch is kept as `evidence/us2-E-reverted.patch`.
+- **Why it doesn't pay**: building the four-part string key and the two Map lookups costs about as much as the 32-weight bucketing
+  it skips.
+
+## T011 to T013, US3 I: the damage-table key (5:10 to 5:18 PM EST)
+
+- **Form (a)**, one short string with the stages, flags and slots packed into one integer:
+  - control smoke: keyChecks 44,492, mismatches 0;
+  - five runs: median **2.0968, 1.0037× US1**, under the bar.
+- **Form (b)**, as the tasks prescribe when (a) misses: `X.dmg` maps the packed integer (stages base 13, five flag bits, both slots;
+  below 2^53) to a Map from the short rest string (move, statuses, items, Metronome count).
+  - Control: keyChecks 44,492, mismatches 0.
+  - Replay: 3 of 3.
+  - Five runs: median **2.1302, 1.0197× US1**, but spread over 6.7% (2.0481 to 2.1859).
+- **Interleaved A/B** (5:15 to 5:18 PM EST), to separate the gain from drift: five pairs alternating the US1 code and form (b).
+  - US1 median 2.0176; form (b) median 2.0699.
+  - Form (b) won **every pair**: 1.0297, 1.0368, 1.0412, 1.0175, 1.0099; **median ratio 1.0297**.
+  - **Kept**. US1's own figure also moved between sessions (2.089 at 5:04, 2.018 at 5:16), so pairs are the fairer test. The final
+    measurement (T014) uses interleaving against `main` as well.
+- **Tests**: `policy_speedups.test.mjs` passes 6 of 6, with the E tests removed:
+  - every part of today's key distinguishes the new key, across 30 variants, through the one-to-one check;
+  - the packed number stays a safe integer at its maxima;
+  - positive control: a key that drops the stages is caught;
+  - the child-process control on one Aaron battle per policy has `keyChecks > 0`.
+
+  Replay passes 3 of 3 on the final code.
