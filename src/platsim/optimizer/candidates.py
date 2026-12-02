@@ -1027,6 +1027,11 @@ CHOICE_SPECS = "choice_specs"
 # 035: Metronome (HOLD_EFFECT_BOOST_REPEATED, param 10): damage x(10 + count)/10 for consecutive uses of one move
 # (battle_script.c:1350, battle_lib.c:6160); unlimited copies before the Champion (Veilstone Game Corner).
 BOOST_REPEATED_EFFECT = "HOLD_EFFECT_BOOST_REPEATED"
+# 036 (H5): Zoom Lens (x1.2 accuracy when moving second, battle_controller_player.c:2963), Quick Claw (20% to move first,
+# battle_lib.c:1278), Black Sludge (Poison types heal 1/16, others lose 1/8, battle_lib.c:4939); unlimited copies.
+ZOOM_LENS_EFFECT = "HOLD_EFFECT_ACCURACY_UP_SLOWER"
+QUICK_CLAW_EFFECT = "HOLD_EFFECT_SOMETIMES_PRIORITY"
+BLACK_SLUDGE_EFFECT = "HOLD_EFFECT_HP_RESTORE_PSN_TYPE"
 
 
 def _strongest_attack(const_member: str, moveset, level: int) -> str | None:
@@ -1043,7 +1048,8 @@ def extra_item_candidates(const_member: str, moveset: tuple[str, ...], led, leve
     (`resist_berry_ranking`); defensive, so they re-rank no move either. 031: King's Rock for a set with
     an affected move. 033: then Lum Berry, last, for a member a League status move can affect (`lum_offered`), whatever the set.
     034: then Choice Specs (strongest attack special) or Band (physical), then Scarf, each only with a copy.
-    035: then Metronome, last, for any set with an attack."""
+    035: then Metronome, last, for any set with an attack. 036: then Zoom Lens (an attack that can miss), Quick Claw (an attack),
+    Black Sludge (a Poison-type member, any set)."""
     mv = load_moves()
     attacks = [m for m in moveset if is_attack(mv[m]) or m in OFFERED_VARIABLE]
     out: list[str] = []
@@ -1079,6 +1085,19 @@ def extra_item_candidates(const_member: str, moveset: tuple[str, ...], led, leve
                 out.append(it)
         # 035: then Metronome, last, for any set with an attack
         it = _item_for_effect(BOOST_REPEATED_EFFECT, led)
+        if it:
+            out.append(it)
+        # 036: Zoom Lens for a set with an attack that can miss (025's Wide Lens test), then Quick Claw for any set with an attack
+        if any(0 < mv[m].accuracy < 100 for m in attacks):
+            it = _item_for_effect(ZOOM_LENS_EFFECT, led)
+            if it:
+                out.append(it)
+        it = _item_for_effect(QUICK_CLAW_EFFECT, led)
+        if it:
+            out.append(it)
+    # 036: Black Sludge for every set of a Poison-type member (it would only hurt another type)
+    if "TYPE_POISON" in MS.by_constant()[const_member].types:
+        it = _item_for_effect(BLACK_SLUDGE_EFFECT, led)
         if it:
             out.append(it)
     return out

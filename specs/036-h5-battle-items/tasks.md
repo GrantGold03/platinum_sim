@@ -62,14 +62,14 @@ model-on run recorded).
 
 ## Phase 4: User Story 2 - The optimizer offers the three items (Priority: P2)
 
-- [ ] T013 [US2] `src/platsim/optimizer/candidates.py`: constants for the three hold effects; in `extra_item_candidates`, after Metronome:
+- [X] T013 [US2] `src/platsim/optimizer/candidates.py`: constants for the three hold effects; in `extra_item_candidates`, after Metronome:
       Zoom Lens (a missable attack), Quick Claw (an attack), Black Sludge (a Poison-type member, any set), each via `_item_for_effect`;
       docstring (036)
-- [ ] T014 [US2] `tests/unit/test_battle_items.py`: each rule on fixed sets (a missable attack, a sure-hit set, a no-attack set, a Poison and
+- [X] T014 [US2] `tests/unit/test_battle_items.py`: each rule on fixed sets (a missable attack, a sure-hit set, a no-attack set, a Poison and
       a non-Poison member); the 36-member snapshot gains only the trailing items (0 defects). Update the whole-list pins in
       `test_h4_items.py`, `test_shell_bell.py`, `test_resist_berries.py`, `test_kings_rock.py`, `test_lum_berry.py`, `test_choice_items.py`,
       `test_metronome.py` to ignore them; run with `test_optimizer_candidates.py` (exit kept)
-- [ ] T015 [US2] Hand check (team build at most 10 s) and the fast suite (exit kept); log; Commit 3 `feat(036): Quick Claw, Zoom Lens, Black
+- [X] T015 [US2] Hand check (team build at most 10 s) and the fast suite (exit kept); log; Commit 3 `feat(036): Quick Claw, Zoom Lens, Black
       Sludge offered`; push
 
 ## Phase 5: User Story 3 - Measured on both codes (Priority: P3)

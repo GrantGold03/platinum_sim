@@ -71,3 +71,15 @@ Lens hits per turn instead of per use (Ice Beam's freezes) lowered both rates.
 
 Pairing controls (`--self`) and conditions controls (`ref`, holding none of the items) all 0 / 0. No supported loss; none leans
 against its model below the p < 0.2 trigger, so no second sets. The three models stay on by default.
+
+## T013 to T015 The optimizer offers the three items (8:31 to 8:46 PM EST)
+
+- T013: after Metronome, Zoom Lens (a set with a missable attack), Quick Claw (a set with an attack), Black Sludge (a Poison-type member,
+  any set).
+- T014: `tests/unit/test_battle_items.py` (3 tests: the Zoom Lens / Quick Claw rules on fixed sets; Black Sludge only for Roserade,
+  also on a no-attack set; the 36-member snapshot gains only the trailing items, 0 defects). Pins updated to ignore them in
+  `test_metronome.py` (`_no_036`), `test_choice_items.py`, `test_lum_berry.py`, `test_kings_rock.py`, `test_shell_bell.py`,
+  `test_resist_berries.py`, `test_h4_items.py`. 60 passed.
+- T015: hand check: Zoom Lens exactly on the sets that also get Wide Lens (a missable attack), Quick Claw on every attacking set, no Black
+  Sludge on B2 (no Poison type); dead moves 18 (unchanged); team build 7.0 s. Fast suite (8:35:01 to 8:46:52 PM EST): exit 0, **664
+  passed, 32 deselected, 4 xfailed** (661 + 3).
