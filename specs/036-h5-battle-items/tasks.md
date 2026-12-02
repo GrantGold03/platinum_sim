@@ -55,7 +55,7 @@ model-on run recorded).
 - [X] T011 [US1] Run the new test, `replay.test.mjs` (byte-identical), `expectimax2.test.mjs`; switch-off per item (each knob off on its
       team: log identical to T003's reference apart from `|t:|`; record whether the model-on log differs); greedy unchanged (recorded);
       Commit 2 `feat(036): the player models Quick Claw, Zoom Lens, Black Sludge (knobs)`; push
-- [ ] T012 [US1] Three player checks, alone (FR-010, R6), each: `--self` first, then `--a expectimax2-v4 --b 'expectimax2-v4?<knob>=0'` on
+- [X] T012 [US1] Three player checks, alone (FR-010, R6), each: `--self` first, then `--a expectimax2-v4 --b 'expectimax2-v4?<knob>=0'` on
       its team plus `ref`, 2,000 pairs, Shift, its fresh seeds (`036-qc1`, `036-zl1`, `036-bs1`); `ref` must agree exactly; a second set if it
       leans against at p < 0.2, pooled; record rates, discordant counts, p, gauntlets per second; a supported loss stops the feature at a
       report to the owner

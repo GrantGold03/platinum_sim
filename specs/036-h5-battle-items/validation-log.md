@@ -60,3 +60,14 @@ Lens hits per turn instead of per use (Ice Beam's freezes) lowered both rates.
 - T011: `battle_items` + `replay` + `expectimax2` + `metronome` + `choice_items`: **46/46** (replay byte-identical). Switch-off per
   item: each knob off gives a log identical to `main`'s; the model-on log differs for Quick Claw and Black Sludge (discriminating),
   not for Zoom Lens on its seed (weak there). Greedy: no code change.
+
+## T012 Player checks (7:52:39 to 8:29:57 PM EST, alone; Shift; fresh seeds per item) — **all pass**
+
+| Item, team, seeds | A (model) | B (knob off) | only A / only B | exact McNemar p |
+|---|---|---|---|---|
+| Quick Claw on Garchomp, B2, `036-qc1` | 0.9450 | 0.9420 | 63 / 57 | 0.648 |
+| Zoom Lens on Infernape, B2, `036-zl1` | 0.9050 | 0.9090 | 17 / 25 | 0.28 |
+| Black Sludge on Roserade, B4, `036-bs1` | 0.8260 | 0.8275 | 48 / 51 | 0.841 |
+
+Pairing controls (`--self`) and conditions controls (`ref`, holding none of the items) all 0 / 0. No supported loss; none leans
+against its model below the p < 0.2 trigger, so no second sets. The three models stay on by default.

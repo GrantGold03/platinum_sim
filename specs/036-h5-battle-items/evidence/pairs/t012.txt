@@ -1,0 +1,25 @@
+== qc self start 7:52:39 PM EST
+file:runs/036-evidence/teams/b2-quickclaw.json: n 2000  A expectimax2-v4 0.9450 [0.9341, 0.9542]  B expectimax2-v4 0.9450 [0.9341, 0.9542]  only A 0 / only B 0  p 1  verdict indistinguishable  speed A 15.01 B 15.78 gauntlets/s
+pairing control: 0 discordant pairs, OK
+self exit=0
+== qc check start 7:57:40 PM EST
+file:runs/036-evidence/teams/b2-quickclaw.json: n 2000  A expectimax2-v4 0.9450 [0.9341, 0.9542]  B expectimax2-v4?quickClaw=0 0.9420 [0.9309, 0.9514]  only A 63 / only B 57  p 0.648  verdict indistinguishable  speed A 15.01 B 14.84 gauntlets/s
+ref: n 2000  A expectimax2-v4 0.9770 [0.9695, 0.9827]  B expectimax2-v4?quickClaw=0 0.9770 [0.9695, 0.9827]  only A 0 / only B 0  p 1  verdict indistinguishable  speed A 15.32 B 15.51 gauntlets/s
+check exit=0
+== zl self start 8:04:55 PM EST
+file:runs/036-evidence/teams/b2-zoomlens.json: n 2000  A expectimax2-v4 0.9050 [0.8914, 0.9171]  B expectimax2-v4 0.9050 [0.8914, 0.9171]  only A 0 / only B 0  p 1  verdict indistinguishable  speed A 14.95 B 15.85 gauntlets/s
+pairing control: 0 discordant pairs, OK
+self exit=0
+== zl check start 8:09:55 PM EST
+file:runs/036-evidence/teams/b2-zoomlens.json: n 2000  A expectimax2-v4 0.9050 [0.8914, 0.9171]  B expectimax2-v4?zoomLens=0 0.9090 [0.8956, 0.9208]  only A 17 / only B 25  p 0.28  verdict indistinguishable  speed A 14.95 B 14.93 gauntlets/s
+ref: n 2000  A expectimax2-v4 0.9720 [0.9638, 0.9784]  B expectimax2-v4?zoomLens=0 0.9720 [0.9638, 0.9784]  only A 0 / only B 0  p 1  verdict indistinguishable  speed A 15.34 B 15.54 gauntlets/s
+check exit=0
+== bs self start 8:17:09 PM EST
+file:runs/036-evidence/teams/b4-sludge.json: n 2000  A expectimax2-v4 0.8260 [0.8088, 0.8420]  B expectimax2-v4 0.8260 [0.8088, 0.8420]  only A 0 / only B 0  p 1  verdict indistinguishable  speed A 13.81 B 14.60 gauntlets/s
+pairing control: 0 discordant pairs, OK
+self exit=0
+== bs check start 8:22:32 PM EST
+file:runs/036-evidence/teams/b4-sludge.json: n 2000  A expectimax2-v4 0.8260 [0.8088, 0.8420]  B expectimax2-v4?blackSludge=0 0.8275 [0.8103, 0.8434]  only A 48 / only B 51  p 0.841  verdict indistinguishable  speed A 13.81 B 13.87 gauntlets/s
+ref: n 2000  A expectimax2-v4 0.9795 [0.9723, 0.9849]  B expectimax2-v4?blackSludge=0 0.9795 [0.9723, 0.9849]  only A 0 / only B 0  p 1  verdict indistinguishable  speed A 15.20 B 15.49 gauntlets/s
+check exit=0
+end 8:29:57 PM EST
