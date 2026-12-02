@@ -13,6 +13,7 @@ layer, short acceptance runs). Ordered roughly by priority; the order is a propo
 4. **H4+ item groups** (section 0; the dominance assessment's rules apply: Lum only among status-cure berries, identical items
    as one option, the `dominates` ride-along), Choice items last (player model change). **Next up (user, 2026-11-13).** Left after
    033: Metronome, then the Choice items. Left after 034: Metronome. Done after 035: the H4 series is complete.
+   **Next item work: H5** (section 0, below): the battle items still never offered (owner, 2026-12-01).
 5. **v4 near-threshold retune** (section 7 follow-up (a)): deferred until after the last model change above, so the ladder runs once
    on the settled model (every model change moves where the deficit shows, and every player change breaks checkpoints); the ladder
    must include a threshold team. Until then `--player-policy expectimax2-v2` is the workaround for runs whose levels must be right.
@@ -99,6 +100,27 @@ Built from the decomp and `main`, not from the 007-010 archive.
   look-ahead (player check: a supported gain, 51/22, p 0.0009, on B2 with Metronome on Garchomp); Metronome appended last for every
   set with an attack. Offered, not chosen on B2 quick. Worth a look later: a Metronome Garchomp team cleared 0.957 in the player check
   while B2 quick kept Sitrus (different seeds and a quick budget; not a like-for-like comparison).
+- **H5 Battle items still never offered** (owner, 2026-12-01; found by listing every holdable item with a pre-Champion copy against the
+  optimizer's offers after 035: 47 not offered, most on purpose). The battles already apply all of them; what is missing is the offer and,
+  for some, the player's model. Candidates, one small feature each or grouped as below; each follows the H4 protocol (engine against
+  game, the player's model with a knob and a reference-first check on fresh seeds, the offer, acceptance on both codes):
+  - **Quick Claw** (unlimited; `HOLD_EFFECT_SOMETIMES_PRIORITY`, 20% to move first): the turn-order port already reads it
+    (`sim/ai/cmds/battler.mjs`); the player's turn-order prediction must weigh the 20%; offer for attacking sets (a slow holder gains most).
+  - **Zoom Lens** (unlimited; `HOLD_EFFECT_ACCURACY_UP_SLOWER`, +20% accuracy when the holder moves after its target): beside Wide Lens
+    (025); the player's hit chance needs the turn order.
+  - **Black Sludge** (unlimited; `HOLD_EFFECT_HP_RESTORE_PSN_TYPE`: 1/16 healing for a Poison type, 1/8 damage to others): Leftovers is
+    limited to teams with Munchlax or Snorlax, so this is the only Leftovers-like item most Poison types can hold; offer to Poison types.
+  - **Light Clay and the weather rocks** (unlimited; Light Clay: Reflect / Light Screen last 8 turns; Damp, Heat, Smooth, Icy Rock: rain,
+    sun, sandstorm, hail last 8): tied to status moves; the player models Reflect / Light Screen but treats weather moves as no effect
+    and does not look past two turns, so these wait for the status-move / longer-horizon work (as noted under H4+).
+  - **Light Ball** (unlimited; `HOLD_EFFECT_PIKA_SPATK_UP`, Pikachu only): the damage code knows it; offer only for Pikachu.
+  - **Big Root** (1 copy; drain moves heal 30% more) and **Leppa Berry** (unlimited; restores 10 PP once): niche (few drain users; PP rarely
+    runs out in the League); last.
+  Excluded on purpose and not listed here: the single-status berries (dominated by Lum, 033), Oran and the flavour berries (smaller heals
+  than Sitrus; the flavour berries can confuse), Focus Sash and Mental Herb (single-use, 013); no battle effect (Cleanse Tag, Pure
+  Incense, Smoke Ball, Amulet Coin, Luck Incense, Soothe Bell, Everstone, the evolution items, Adamant / Lustrous Orb for Dialga /
+  Palkia only); harmful to the holder (Iron Ball, Lagging Tail, Full Incense, Sticky Barb, Macho Brace); no use in the League (Shed Shell,
+  Grip Claw: no trapping).
 - **H4+** One item group per feature, with the player learning each group where needed. Remaining groups
   (out of scope in H3): Choice Band / Specs / Scarf (the player must model choice lock first), Metronome,
   King's Rock / Razor Fang, then Lum Berry (resist berries done in 029; King's Rock 031 and Lum 033 done since). Life Orb has no
