@@ -84,9 +84,9 @@ model-on run recorded).
 
 ## Phase 6: Polish & Gates
 
-- [ ] T019 Gates alone: vendored engine diff empty; `sim`, `src`, `data` diffs as planned; hashes and ledger version; Node `npm test` exit 0;
+- [X] T019 Gates alone: vendored engine diff empty; `sim`, `src`, `data` diffs as planned; hashes and ledger version; Node `npm test` exit 0;
       full `uv run pytest -q --durations=25` exit 0; record in the validation log and `evidence/gates.txt`; README counts
-- [ ] T020 Closing commit `docs(036): gates recorded; feature closed on its branch`; push; report to the owner; merge only on the owner's go
+- [X] T020 Closing commit `docs(036): gates recorded; feature closed on its branch`; push; report to the owner; merge only on the owner's go
 
 ## Dependencies & Execution Order
 

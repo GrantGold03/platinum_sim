@@ -1,0 +1,19 @@
+start 9:07:27 PM EST
+== engine diff (vendored pokemon-showdown) vs main:
+== sim diff vs main:
+ sim/gauntlet.mjs               |   3 +
+ sim/policy/expectimax2.mjs     |  58 ++++++++++++---
+ sim/test/battle_items.test.mjs | 163 +++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 213 insertions(+), 11 deletions(-)
+== src diff vs main:
+ src/platsim/optimizer/candidates.py | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+== data diff vs main:
+== hashes:
+sha256:996a6b3a9d4e2f7f3d6d738633635e80e2b9806c43c8b49c0046bcad8e3945df sha256:93c0b606145fe321abe90b8297923452745865de98f431aa4fa752a3ef472539
+node exit=0 9:09:57 PM EST
+# tests 467
+# pass 467
+# fail 0
+pytest exit=0 10:57:10 PM EST
+696 passed, 4 xfailed, 1 warning in 6430.30s (1:47:10)

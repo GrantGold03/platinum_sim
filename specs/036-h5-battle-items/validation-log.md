@@ -96,3 +96,10 @@ levels at [52, 50, 51, 50, 50, 53]: both 0.9420, 0 / 0, p 1; level difference +0
 ## T018 Docs (9:07 PM EST)
 
 README (player description, item list, the 036 block), FUTURE-FEATURES (H5 first batch done; the rest of H5 remains), RUN-STATE.
+
+## T019 Gates (9:07:27 PM to 10:57:10 PM EST, alone; `evidence/gates.txt`)
+
+Vendored engine diff against `main`: empty. `sim` diff: `gauntlet.mjs`, `expectimax2.mjs`, the new test. `src` diff: `candidates.py`.
+`data` diff: none (no ledger entry). Hashes: `sim_code_hash` sha256:996a6b3a…45df, `platsim_code_hash` sha256:93c0b606…2539. Node
+`npm test`: exit 0, **467 pass, 0 fail** (459 + 8). Full pytest: exit 0, **696 passed, 4 xfailed** in 6,430 s (1 h 47 min; 693 + 3).
+README test counts updated.
