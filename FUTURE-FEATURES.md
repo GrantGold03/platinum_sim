@@ -4,9 +4,6 @@ Planned work, plus a record of items already built (marked **Done**). Each item 
 after the user's hands-on testing (keep features small: about 3 stories / 30 tasks at most, one major
 layer, short acceptance runs). Ordered roughly by priority; the order is a proposal, not a decision.
 
-**Suggested order as of 2026-11-04 (after 021 and 022 merged; user's decision 2026-11-04):**
-1. **Done: 023 Shift battle style** (section 3; merged to `main` 2026-11-04, Shift the default on the user's decision; the
-   acceptance table is in section 3 and the README).
 **Order decided by the owner (2026-12-02, after feature 037): the speedups, then the status-move work, then the v4 retune.** The
 reasons:
 - The speedups are exact (byte-identical decisions), so they survive the retune and make its long ladder cheaper.
@@ -15,6 +12,9 @@ reasons:
 The speedups start with a fresh profile of `expectimax2-v4`. The last one (`runs/017-evidence/scratchpad/prof4/REPORT4.md`,
 2026-11-02) profiled v2, before features 018 to 037.
 
+**Suggested order as of 2026-11-04 (after 021 and 022 merged; user's decision 2026-11-04):**
+1. **Done: 023 Shift battle style** (section 3; merged to `main` 2026-11-04, Shift the default on the user's decision; the
+   acceptance table is in section 3 and the README).
 2. **Exact speedups D, F, E, then H** (section 7): worth an estimated 10 to 15% together; do them right before the next planned long run.
 3. **Done: 024 variable-power moves** (section 1 slice 3; merged to `main` 2026-11-09: Return, Grass Knot, Low Kick, Gyro Ball offered
    additively; on B2 quick offered, not chosen). Section 6's Magnitude group stays open (needs a player that computes them).
