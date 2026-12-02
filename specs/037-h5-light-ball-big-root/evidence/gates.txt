@@ -1,0 +1,12 @@
+037 gates, 2026-12-02 (US Eastern), alone
+vendored engine diff vs main: empty
+ sim/gauntlet.mjs                      |   1 +
+ sim/policy/expectimax2.mjs            |  13 +++-
+ sim/test/light_ball_big_root.test.mjs | 141 ++++++++++++++++++++++++++++++++++
+ src/platsim/optimizer/candidates.py   |  19 ++++-
+ 4 files changed, 171 insertions(+), 3 deletions(-)
+sim_code_hash sha256:d68c96b8d10ac414a845578797afe32cf20834dd9806e7f8280848f6ea7858e7
+platsim_code_hash sha256:b32198e67915886ea8e2f4254200d7b5c53e436924bf2e788f56e46b463245d5
+divergence_ledger_version sha256:4e4ef950762e7d6d (unchanged, 78 entries)
+Node npm test 12:27:06-12:29:37 PM: exit 0, 472 pass, 0 fail
+full pytest 12:29:37 PM-2:16:54 PM: exit 0, 708 passed, 4 xfailed in 6434.72s (1:47:14)

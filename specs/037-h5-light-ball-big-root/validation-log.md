@@ -140,3 +140,21 @@ Copies are in `evidence/`.
 - `README.md`: a 037 block, the item list, and the player description. The counts follow the gates.
 - `FUTURE-FEATURES.md`: H5 recorded as done. Dream Eater (its heal and its sleep condition) and Big Root's value on Leech Seed,
   Ingrain and Aqua Ring are added to the status-move work.
+
+## T017 Gates (12:27 PM to 2:16:54 PM EST, alone)
+
+- **Vendored engine diff**: empty.
+- **`sim`, `src` and `data` diffs**, as planned:
+  - `sim/gauntlet.mjs` +1;
+  - `sim/policy/expectimax2.mjs` (Big Root, header);
+  - `sim/test/light_ball_big_root.test.mjs` (new);
+  - `src/platsim/optimizer/candidates.py`.
+
+  There is no `data` change.
+- **Hashes**: `sim_code_hash` sha256:d68c96b8…58e7 and `platsim_code_hash` sha256:b32198e6…45d5. The ledger version is unchanged,
+  sha256:4e4ef950762e7d6d.
+- **Node** `npm test`: **472 pass, 0 fail**, exit 0 (467 at 036's gate, plus 5 new).
+- **Full pytest** `uv run pytest -q --durations=25`: **708 passed, 4 xfailed in 6,435 s (1 h 47 min)**, exit 0 (696 at 036's gate,
+  plus 12 new).
+
+Copies are in `evidence/gates.txt`, `node-gate.txt` and `full-gate.txt`.

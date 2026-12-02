@@ -118,13 +118,13 @@
 
 ## Phase 6: Polish & Gates
 
-- [ ] T017 Run the gates alone and record them in the validation log and `evidence/gates.txt`, with the README counts:
+- [X] T017 Run the gates alone and record them in the validation log and `evidence/gates.txt`, with the README counts:
       - the vendored engine diff is empty;
       - the `sim`, `src` and `data` diffs are as planned;
       - the hashes and the ledger version;
       - Node `npm test` exits 0;
       - the full `uv run pytest -q --durations=25` exits 0.
-- [ ] T018 Make the closing commit `docs(037): gates recorded; feature closed on its branch`; push. Then, by the owner's rule (full
+- [X] T018 Make the closing commit `docs(037): gates recorded; feature closed on its branch`; push. Then, by the owner's rule (full
       pytest passed and the merge rule holds), fast-forward `main`, push, record the merge in `RUN-STATE.md` and report to the owner. A
       stopped feature waits for the owner.
 
