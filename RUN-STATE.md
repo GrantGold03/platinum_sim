@@ -1,12 +1,19 @@
-# START HERE (updated 2026-12-02 12:27 PM EST; feature 037 Light Ball / Big Root on its branch, gates next)
+# START HERE (updated 2026-12-02 2:17 PM EST; 037 Light Ball / Big Root merged to `main`; next feature: the owner's choice)
 - **037 (2026-12-02, branch `037-h5-light-ball-big-root`).** T001 to T016 are done. Highlights:
   - The engine equals the game on both items, so there is no ledger entry.
   - The player models Big Root (knob `bigRoot`). Its check gave 23 / 15 for the model, p 0.256.
   - Light Ball and Big Root are offered.
   - Acceptance passed: the B2 winner is identical, and equal levels gave 0 / 0.
 
-  Next: the gates (Node, full pytest), then the closing commit and the merge by the owner's rule. Details are in
-  `specs/037-h5-light-ball-big-root/validation-log.md`.
+  **Gates**: Node 472 pass; full pytest 708 passed and 4 xfailed in 1 h 47 min; fast 676 passed. The ledger version is unchanged,
+  sha256:4e4ef950762e7d6d.
+  **Merged** to `main` at de11973 (fast-forward, pushed, 2:17 PM) under the owner's rule.
+  **The held-item series is complete** apart from the status-move items. Next is the owner's choice:
+  - the speedups;
+  - the v4 retune;
+  - the status-move work (Light Clay, the weather rocks, Dream Eater, and Big Root's status heals).
+
+  Details are in `specs/037-h5-light-ball-big-root/validation-log.md`.
 - **RESUME (end of session 2026-12-01/02).** `main` (8a5364f plus this save) is checked out in the main checkout, in sync with
   origin; clean apart from the owner's untracked files (`.specify/assessments/`, `.specify/extensions*`,
   `.claude/skills/speckit-assess-*`, `held_items.md`, the deleted `.claude/scheduled_tasks.lock`). Nothing is running; no stash.
