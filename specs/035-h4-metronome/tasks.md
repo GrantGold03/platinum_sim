@@ -98,10 +98,10 @@ from `main` only by a trailing `metronome`.
 
 ## Phase 6: Polish & Gates
 
-- [ ] T017 Gates, nothing else running: vendored engine diff empty; `sim` and `src` diffs as planned; `data/divergences.json` entries
+- [X] T017 Gates, nothing else running: vendored engine diff empty; `sim` and `src` diffs as planned; `data/divergences.json` entries
       listed; hashes and ledger version recorded; Node `(cd sim && npm test)` exit 0; full `uv run pytest -q --durations=25` exit 0; record
       in the validation log and `evidence/gates.txt`; README counts
-- [ ] T018 Closing commit `docs(035): gates recorded; feature closed on its branch`; push; report to the owner; merge only on the owner's go
+- [X] T018 Closing commit `docs(035): gates recorded; feature closed on its branch`; push; report to the owner; merge only on the owner's go
 
 ## Dependencies & Execution Order
 

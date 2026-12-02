@@ -103,3 +103,11 @@ the H4 series. No second set needed (it does not lean against). No slowdown. The
 README: the player description (the Metronome count), the item list (Metronome, 035), "the H4 series is done", the 035 block.
 FUTURE-FEATURES: H4 Metronome done, the series complete, one observation (a Metronome Garchomp team cleared 0.957 in the player check
 while B2 quick kept Sitrus; not like for like). RUN-STATE START HERE: the 035 block. Test counts after T017.
+
+## T017 Gates (5:32:00 PM to 7:19:57 PM EST, alone; `evidence/gates.txt`)
+
+Vendored engine diff against `main`: empty. `sim` diff: `gamedata.mjs` (the patch registered), `gauntlet.mjs`, the new
+`item_patches.mjs`, `expectimax2.mjs`, the new test. `src` diff: `divergence/mechanics.py` (the ledger entry), `candidates.py`. `data`
+diff: `divergences.json` (the entry, the version). Hashes: `sim_code_hash` sha256:119de5d2…6b97, `platsim_code_hash` sha256:066fa892…5e28;
+ledger version sha256:4e4ef950762e7d6d. Node `npm test`: exit 0, **459 pass, 0 fail** (449 + 10). Full pytest: exit 0, **693 passed, 4
+xfailed** in 6,313 s (1 h 45 min; 691 + 2). README test counts updated.
