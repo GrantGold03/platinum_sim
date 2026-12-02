@@ -1,0 +1,99 @@
+{
+ "side": "main",
+ "start": "2026-12-02 11:06:55 AM EST",
+ "b2_wall_s": 740.8,
+ "b2": {
+  "dir": "b2-main",
+  "species": [
+   "garchomp",
+   "infernape",
+   "staraptor",
+   "rotom",
+   "floatzel",
+   "weavile"
+  ],
+  "moves": [
+   [
+    "earthquake",
+    "dragon_claw",
+    "rock_slide",
+    "crunch"
+   ],
+   [
+    "fire_blast",
+    "flamethrower",
+    "close_combat",
+    "grass_knot"
+   ],
+   [
+    "return",
+    "aerial_ace",
+    "pluck",
+    "close_combat"
+   ],
+   [
+    "thunderbolt",
+    "shadow_ball",
+    "charge_beam",
+    "thunder_shock"
+   ],
+   [
+    "waterfall",
+    "ice_punch",
+    "crunch",
+    "focus_blast"
+   ],
+   [
+    "ice_punch",
+    "night_slash",
+    "aerial_ace",
+    "brick_break"
+   ]
+  ],
+  "items": [
+   "sitrus_berry",
+   "expert_belt",
+   "sitrus_berry",
+   "wise_glasses",
+   "sitrus_berry",
+   "icicle_plate"
+  ],
+  "levels": [
+   52,
+   50,
+   51,
+   50,
+   50,
+   53
+  ],
+  "variable_members": [
+   "infernape",
+   "staraptor"
+  ],
+  "clear_rate": 0.928,
+  "clear_ci95": [
+   0.9019315959830375,
+   0.9475419685818739
+  ],
+  "n_runs": 500,
+  "qualified": false,
+  "borderline": false,
+  "expected_avg_final_level": 51.69324712643679,
+  "new_item_members": {},
+  "confirm_attempts": 2,
+  "sim_code_hash": "sha256:996a6b3a9d4e2f7f3d6d738633635e80e2b9806c43c8b49c0046bcad8e3945df",
+  "platsim_code_hash": "sha256:93c0b606145fe321abe90b8297923452745865de98f431aa4fa752a3ef472539",
+  "repo_commit": "48f6b4988c22ac43d0893c6297943ac79bccd498"
+ },
+ "identity_runs": {
+  "ref": {
+   "dir": "/home/grant/Desktop/platinum_sim/runs/037-evidence/ident-main/ref",
+   "wall_s": 61.0
+  },
+  "b2main": {
+   "dir": "/home/grant/Desktop/platinum_sim/runs/037-evidence/ident-main/b2main",
+   "wall_s": 62.0
+  }
+ },
+ "end": "2026-12-02 11:22:14 AM EST"
+}
