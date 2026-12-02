@@ -1,4 +1,10 @@
-# START HERE (updated 2026-12-01 7:20 PM EST; 035 merged to `main` (the H4 series done); next: H5 battle items)
+# START HERE (updated 2026-12-01 9:07 PM EST; 036 built on its branch, full-suite gate running, then the owner's merge go)
+- **Feature 036 `036-h5-battle-items` (branch from `main` 7a214c3): Quick Claw, Zoom Lens, Black Sludge** (one feature by the
+  owner's choice). Commits 7357e4e (pre-feature evidence), 5ee07cf (the player models all three; the Quick Claw reading corrected; a
+  defect found and fixed: 017's speed-pair memo kept the first claw reading, so the claw branch calls the direct comparison), 1762106
+  (offered). Engine equal to the game on all three. Player checks on fresh seeds: QC 63/57 p 0.65, ZL 17/25 p 0.28, BS 48/51 p 0.84.
+  Acceptance (8:47 to 9:06 PM EST): winner identical, items offered (46 more teams) and none chosen, equal levels 0.9420 both, 0
+  defects. Fast suite 664 passed. **Next: gates (Node + full pytest), closing commit, then the owner's merge go.**
 - **Feature 035 `035-h4-metronome` (branch from `main` 81a5fe5): Metronome, the last H4 group.** Commits de73329 (pre-feature
   evidence), f06be1c (the battles follow the game's count: load-time patch `sim/item_patches.mjs`, ledger entry
   `mech-metronome-count` corrected, ledger version sha256:4e4ef950762e7d6d), 0baf11a (the player models the count, knob `metronome`),

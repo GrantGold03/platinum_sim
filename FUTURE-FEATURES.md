@@ -121,6 +121,9 @@ Built from the decomp and `main`, not from the 007-010 archive.
   Incense, Smoke Ball, Amulet Coin, Luck Incense, Soothe Bell, Everstone, the evolution items, Adamant / Lustrous Orb for Dialga /
   Palkia only); harmful to the holder (Iron Ball, Lagging Tail, Full Incense, Sticky Barb, Macho Brace); no use in the League (Shed Shell,
   Grip Claw: no trapping).
+  **First batch done (feature 036, 2026-12-01): Quick Claw, Zoom Lens, Black Sludge** (player checks: no supported difference on
+  any; offered, none chosen on B2 quick; the player's earlier Quick Claw reading corrected). Remaining H5: Light Clay and the weather
+  rocks (wait for the status-move work), Light Ball, Big Root, Leppa Berry.
 - **H4+** One item group per feature, with the player learning each group where needed. Remaining groups
   (out of scope in H3): Choice Band / Specs / Scarf (the player must model choice lock first), Metronome,
   King's Rock / Razor Fang, then Lum Berry (resist berries done in 029; King's Rock 031 and Lum 033 done since). Life Orb has no

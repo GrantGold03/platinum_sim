@@ -74,11 +74,11 @@ model-on run recorded).
 
 ## Phase 5: User Story 3 - Measured on both codes (Priority: P3)
 
-- [ ] T016 [US3] Branch side alone: `acceptance.py --side branch --workers 16 --runs 2000`; record the screened-team count and wall time
+- [X] T016 [US3] Branch side alone: `acceptance.py --side branch --workers 16 --runs 2000`; record the screened-team count and wall time
       against `main`'s; copy evidence
-- [ ] T017 [US3] Merge rule (FR-011): a supported equal-level loss, a level difference above 1.0, an attribution defect or a non-identical
+- [X] T017 [US3] Merge rule (FR-011): a supported equal-level loss, a level difference above 1.0, an attribution defect or a non-identical
       identity row: no merge, record and stop; otherwise record which members took which item
-- [ ] T018 [US3] Docs: validation log; `README.md` (036 block: the three items, the Quick Claw correction, any engine correction, the three
+- [X] T018 [US3] Docs: validation log; `README.md` (036 block: the three items, the Quick Claw correction, any engine correction, the three
       player checks, the measurement change per Principle VII; the item list; the player description; counts); `FUTURE-FEATURES.md` (H5
       first batch done; the rest of H5 remains); `RUN-STATE.md` START HERE
 

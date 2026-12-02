@@ -38,7 +38,8 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
   (feature 030); it knows a Lum Berry cures the first status a League status move, Rest or Yawn puts on
   its holder (feature 033); it knows a Choice item locks its holder into the move it used, and looks
   ahead with that lock (a locked holder may still switch out; feature 034); it counts a Metronome holder's streak
-  of repeats and expects the extra damage (feature 035). What it does not model: payoffs past two turns (weather, Wish, Taunt, Substitute
+  of repeats and expects the extra damage (feature 035); it weighs a Quick Claw's 20% chance to move first, a Zoom
+  Lens's extra accuracy when moving second, and Black Sludge's end-of-turn effect (feature 036). What it does not model: payoffs past two turns (weather, Wish, Taunt, Substitute
   setups), its own moves' chance to flinch the foe (features 030 and 031: it chooses moves by damage,
   so it does not steer toward flinch moves or King's Rock, though the battles apply every flinch),
   Hidden Power, Magnitude and the other moves listed under feature 024, and the opponent's random draws (it never reads them; a human cannot either). A change to its
@@ -125,8 +126,9 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
     1 copy, a morning gift in a Celestic Town house; the battle player models the lock) for every set whose strongest attack is
     special (034); Choice Band and Choice Scarf have no copy before the Champion and appear only with the post-game items
     option (Band for physical sets, Scarf for any attacking set), then **Metronome** (+10% damage per consecutive use of one move,
-    up to double; unlimited copies, Veilstone Game Corner; the battle player models it) for any set with an attack (035). Items are
-    picked by hold effect from the decomp. A held
+    up to double; unlimited copies, Veilstone Game Corner; the battle player models it) for any set with an attack (035), then **Zoom
+    Lens** for a set with an attack that can miss, **Quick Claw** for any set with an attack, and **Black Sludge** for every set of a
+    Poison-type member (036; unlimited copies; the battle player models all three). Items are picked by hold effect from the decomp. A held
     item the battle uses up when it triggers is never offered unless it is a berry (013; today Focus Sash,
     White Herb, Mental Herb, Power Herb, Berry Juice).
   - **Candidate move sets** (026): each member's ten-move pool is built by marginal coverage (each next move is the one
@@ -831,6 +833,19 @@ supported gain, at no cost in speed. **What the optimizer offers**: Metronome, l
 the measurement** (constitution Principle VII): nothing for a team without Metronome (the replay test and both identity evaluations are
 identical; the engine correction touches only holders). **Acceptance**: on B2 quick Metronome was offered (32 more teams screened) and
 not chosen; the winner is identical on both codes; at equal levels both clear 0.9450.
+
+Feature 036 (2026-12-01, `specs/036-h5-battle-items/`): **Quick Claw, Zoom Lens, Black Sludge** (the first H5 batch: battle items that
+were never offered). Quick Claw gives a 20% chance to move first whatever the speeds; Zoom Lens raises accuracy by a fifth when the
+holder moves after its target; Black Sludge heals a Poison type 1/16 of its HP at the end of each turn (below full HP) and costs any
+other type 1/8. All three unlimited before the Champion. The engine was checked against the game on each: no difference. **The player
+now models all three.** A correction: it used to read a Quick Claw from a random number the trainer AI draws each turn, which the real
+battle does not use, and treated the result as certain; it now weighs the claw's 20% (nobody held one before, so no earlier result
+changes). Player checks, 2,000 paired gauntlets each on fresh seeds, model on against off: Quick Claw on B2's Garchomp 0.9450 against
+0.9420 (p 0.65); Zoom Lens on B2's Infernape 0.9050 against 0.9090 (p 0.28); Black Sludge on B4's Roserade 0.8260 against 0.8275 (p
+0.84): no supported difference. **What the optimizer offers**: Zoom Lens for a set with an attack that can miss, Quick Claw for any set
+with an attack, Black Sludge for every set of a Poison-type member. **What this changes in the measurement** (constitution Principle VII):
+nothing for a team without these items. **Acceptance**: on B2 quick the items were offered (46 more teams screened) and none was chosen;
+the winner is identical on both codes; at equal levels both clear 0.9420.
 
 Measured run times:
 

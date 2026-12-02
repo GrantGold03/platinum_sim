@@ -83,3 +83,16 @@ against its model below the p < 0.2 trigger, so no second sets. The three models
 - T015: hand check: Zoom Lens exactly on the sets that also get Wide Lens (a missable attack), Quick Claw on every attacking set, no Black
   Sludge on B2 (no Poison type); dead moves 18 (unchanged); team build 7.0 s. Fast suite (8:35:01 to 8:46:52 PM EST): exit 0, **664
   passed, 32 deselected, 4 xfailed** (661 + 3).
+
+## T016, T017 Acceptance on the branch (8:47:10 to 9:06:52 PM EST, alone, exit 0)
+
+B2 quick: the **identical winner** (52/50/51/50/50/53, clear 0.9280); **holders of the three items: none** (offered, not chosen).
+Screen: `main` 377 teams, branch 423 (46 more; item deviations 294); overlap 377 of 377; wall 703 s vs 671 s. Identity evaluations:
+identical. Attribution over the 36 members: every difference `appended`; **0 defects**; extras 287 -> 287; dead moves 67 -> 67. Equal
+levels at [52, 50, 51, 50, 50, 53]: both 0.9420, 0 / 0, p 1; level difference +0.00. Team build 7.2 s.
+
+**T017 merge rule: pass.** No member took any of the three items.
+
+## T018 Docs (9:07 PM EST)
+
+README (player description, item list, the 036 block), FUTURE-FEATURES (H5 first batch done; the rest of H5 remains), RUN-STATE.
