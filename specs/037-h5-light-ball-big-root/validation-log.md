@@ -49,3 +49,38 @@ Milotic 59, Bronzong 56, Lucario 59.
 The reference is one full-log gauntlet with plain `expectimax2-v4`, master `037-switchoff-br`: cleared, 5 battles, 825 lines, hash
 sha256:996a6b3a…45df. Roserade used Grass Knot 6 times and Giga Drain 0 times in it, so the model-on run is not expected to differ on
 this seed. Copies are in `evidence/`.
+
+## T004, T005 Engine against game (11:25 AM EST)
+
+`sim/test/light_ball_big_root.test.mjs` part 1: **2/2 pass**, no difference. There is no ledger entry and no patch, and T003's reference
+stays valid.
+
+- **Light Ball**: a Lv 50 Pikachu against Lucian's Bronzong (healed each turn; Bronzong replies with Calm Mind). Every engine hit
+  falls inside the player's exact 16 rolls, with critical hits checked against the 16 critical rolls:
+  - Thunderbolt (special): 120 hits, 8 of them critical, in 60 to 72; without the item 31 to 37;
+  - Thunder Punch (physical): 120 hits, 8 critical, in 46 to 55; without the item 24 to 28.
+
+  A Raichu holder's engine hits fall inside the undoubled rolls, which equal the player's rolls for Raichu without the item.
+- **Big Root**: a Giga Drain from a Roserade at 20 HP gave 60 drains with the root and 60 without, each heal exactly
+  `floor(max(1, floor(d/2)) × 130/100)` or `max(1, floor(d/2))`.
+- **Not occurring in League play** (research R2): Leech Seed, Ingrain, Aqua Ring, Liquid Ooze, Heal Block.
+
+A test-setup error was fixed along the way: build move keys use the data's form (`thunder_punch`), not Showdown's id.
+
+## T006 to T009 The player models Big Root (11:25 to 11:31 AM EST)
+
+- **Code**:
+  - `expectimax2.mjs`: the drain heal is ×(100 + param)/100, rounded down after the halving, when the attacker's item has
+    `HOLD_EFFECT_LEECH_BOOST` and `bigRoot` is not off; the header comment is updated.
+  - `gauntlet.mjs`: `CANDIDATE_KEYS.bigRoot`.
+  - No signature or cache-key change: the item is static data.
+- **Tests**: the new test passes 5/5 (two engine checks, the Light Ball pin, the Big Root heal with the root, without it and with
+  `bigRoot: false`, and the knob parsing). `replay.test.mjs`, `expectimax2.test.mjs` and `battle_items.test.mjs` pass 18/18, so the
+  replay is byte-identical.
+- **Switch-off check** (master `037-switchoff-br`): `bigRoot=0` on the branch gives a log identical to `main`'s reference apart from
+  `|t:|` (825 lines). The model-on log is identical as well, because Roserade uses no Giga Drain on that seed.
+- **Discriminating runs** (masters `037-switchoff-br2` to `-br8`, one gauntlet per arm): the model on differs from the knob off on 3 of
+  7 seeds (br3, br6, br8), the three where Giga Drain was used (3, 4 and 2 uses). It is identical on the 4 seeds without one. br6 is
+  saved in `evidence/`.
+- **Greedy**: `sim/policy/greedy.mjs` has no held-item heal at all. A search for Sitrus, Leftovers, Life Orb and `HP_DRAIN_ON_ATK` found
+  0 lines, and the file mentions items only in its state description. Nothing to change.

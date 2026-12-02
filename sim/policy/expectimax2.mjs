@@ -152,7 +152,9 @@
 //   back, a switch resets; damage x(10 + count)/10; knob `metronome=0` = the live count unchanged, as before), Quick Claw (036: a
 //   20% chance to move first, weighted in the turn-order prediction; knob `quickClaw=0` = the earlier reading from the AI state's
 //   draw), Zoom Lens (036: x1.2 accuracy when moving after a target that used a move; `zoomLens=0`), Black Sludge (036: +1/16 for a
-//   Poison type below full HP, -1/8 for others without Magic Guard, at the end of the turn; `blackSludge=0`).
+//   Poison type below full HP, -1/8 for others without Magic Guard, at the end of the turn; `blackSludge=0`), Big Root (037: a
+//   draining attack's heal x130/100 after the halving; `bigRoot=0`; its Leech Seed / Ingrain / Aqua Ring / Dream Eater boosts wait
+//   for those moves), Light Ball (Pikachu's power x2, in the shared damage code since the port; checked against the game in 037).
 //   residual: burn and poison 1/8 (subscript_burn_damage.s, subscript_poison_damage.s), toxic n/16,
 //   sandstorm / hail 1/16.
 //   Intimidate on a modelled switch-in.
@@ -917,7 +919,14 @@ function applyHit(X, S, side, rec, e, dmgIn, berry = false) {
   if (RECOIL[e] && dmg > 0 && ua !== 'ABILITY_ROCK_HEAD' && ua !== 'ABILITY_MAGIC_GUARD') {
     u.hp = Math.max(0, u.hp - Math.max(1, Math.floor(dmg / RECOIL[e])));
   }
-  if (e === 'RECOVER_HALF_DAMAGE_DEALT' && dmg > 0) u.hp = Math.min(u.maxhp, u.hp + Math.max(1, Math.floor(dmg / 2)));
+  if (e === 'RECOVER_HALF_DAMAGE_DEALT' && dmg > 0) {
+    let heal = Math.max(1, Math.floor(dmg / 2));
+    // 037: Big Root, heal x(100 + param)/100 rounded down after the halving (subscript_drain_half_damage_dealt.s; param 30)
+    if (u.item && X.opts.bigRoot !== false && holdEffect(X, u.item) === 'HOLD_EFFECT_LEECH_BOOST') {
+      heal = Math.floor((heal * (100 + itemParam(X, u.item))) / 100);
+    }
+    u.hp = Math.min(u.maxhp, u.hp + heal);
+  }
   if (dmg > 0 && u.item && holdEffect(X, u.item) === 'HOLD_EFFECT_HP_DRAIN_ON_ATK' && ua !== 'ABILITY_MAGIC_GUARD') {
     u.hp = Math.max(0, u.hp - Math.max(1, Math.floor(u.maxhp / 10)));
   }
