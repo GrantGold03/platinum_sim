@@ -116,3 +116,27 @@ Copies are in `evidence/check-br1*.txt`.
   Metronome and Quick Claw). Candidate generation for the six members took 1.9 s.
 - **Fast suite** (`-m "not battle_sim"`, alone, 11:54 AM to 12:05 PM): **676 passed**, 32 deselected, 4 xfailed, exit 0, 711 s. That
   is 664 before plus the 12 new tests.
+
+## T014, T015 Branch side and the merge rule (12:06:12 to 12:26:07 PM EST, alone, exit 0)
+
+- **B2 quick**: the same winner as `main`'s (garchomp, infernape, staraptor, rotom, floatzel, weavile at 52/50/51/50/50/53), clear
+  0.9280 [0.9019, 0.9475], n 500, 715 s. No member took either item; there are no H5 item holders.
+- **Identity rows**: `ref` and `b2main` are identical apart from the code-version fields.
+- **Screened teams**: 423 on `main` and 423 on the branch, all overlapping, with the same extras. No B2 species has a Pikachu or a Big
+  Root move.
+- **Equal levels** at the winner's levels: 2,000 pairs, 0.9445 on both, 0 / 0 discordant, p 1. Expected average final level 51.69 on
+  both (+0.00).
+- **Attribution**: 0 defects. The 36 members are identical apart from B4 Roserade (3 sets gain `big_root`) and B5 Torterra (1 set
+  gains it).
+- **Times**: candidate generation 1.9 s against 2.0 s; team build 7.0 s against 7.3 s; dead moves in extras 67 before and after (0
+  without a reason).
+- **Merge rule**: there is no supported equal-level loss, the level difference is 0.00, there are 0 attribution defects and the
+  identity rows are identical, so it passes. Which members took which item: none (the expected result, per T015's note).
+
+Copies are in `evidence/`.
+
+## T016 Docs (12:30 PM EST)
+
+- `README.md`: a 037 block, the item list, and the player description. The counts follow the gates.
+- `FUTURE-FEATURES.md`: H5 recorded as done. Dream Eater (its heal and its sleep condition) and Big Root's value on Leech Seed,
+  Ingrain and Aqua Ring are added to the status-move work.

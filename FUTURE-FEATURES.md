@@ -11,8 +11,8 @@ layer, short acceptance runs). Ordered roughly by priority; the order is a propo
 3. **Done: 024 variable-power moves** (section 1 slice 3; merged to `main` 2026-11-09: Return, Grass Knot, Low Kick, Gyro Ball offered
    additively; on B2 quick offered, not chosen). Section 6's Magnitude group stays open (needs a player that computes them).
 4. **Held items** (section 0). **H4 done** (features 025 to 035, the last on 2026-12-01). **H5 first batch done** (036: Quick Claw,
-   Zoom Lens, Black Sludge, 2026-12-02). **Remaining H5**: Light Ball, Big Root, Leppa Berry; Light Clay and the weather rocks wait
-   for the status-move work. The dominance rules still apply (Lum only among status-cure berries; identical items as one option).
+   Zoom Lens, Black Sludge, 2026-12-02). **H5 done** (037: Light Ball and Big Root, 2026-12-02; Leppa Berry dropped by the
+   owner: PP very likely never runs out in the League). Light Clay and the weather rocks wait for the status-move work. The dominance rules still apply (Lum only among status-cure berries; identical items as one option).
 5. **v4 near-threshold retune** (section 7 follow-up (a)): deferred until after the last model change above, so the ladder runs once
    on the settled model (every model change moves where the deficit shows, and every player change breaks checkpoints); the ladder
    must include a threshold team. Until then `--player-policy expectimax2-v2` is the workaround for runs whose levels must be right.
@@ -123,6 +123,14 @@ Built from the decomp and `main`, not from the 007-010 archive.
   **First batch done (feature 036, 2026-12-01): Quick Claw, Zoom Lens, Black Sludge** (player checks: no supported difference on
   any; offered, none chosen on B2 quick; the player's earlier Quick Claw reading corrected). Remaining H5: Light Clay and the weather
   rocks (wait for the status-move work), Light Ball, Big Root, Leppa Berry.
+  **H5 done (feature 037, 2026-12-02): Light Ball and Big Root.**
+  - Light Ball was already applied by the shared damage code (Pikachu's power doubled, the game's rule) and is checked against the game
+    and the engine. It is offered for every Pikachu set.
+  - The player now models Big Root on the draining attacks. The player check, 2,000 pairs, gave 23 / 15 for the model, p 0.256.
+  - Big Root is offered for every set with a move it boosts in the game (owner, 2026-12-02).
+  - Neither item was chosen on B2 quick. Leppa Berry was dropped by the owner (PP very likely never runs out in the League).
+  - What remains waits for the status-move work: Light Clay, the weather rocks, and Big Root's value on Leech Seed, Ingrain, Aqua
+    Ring and Dream Eater.
 - **H4+** One item group per feature, with the player learning each group where needed. Remaining groups
   (out of scope in H3): Choice Band / Specs / Scarf (the player must model choice lock first), Metronome,
   King's Rock / Razor Fang, then Lum Berry (resist berries done in 029; King's Rock 031 and Lum 033 done since). Life Orb has no
@@ -136,7 +144,11 @@ Built from the decomp and `main`, not from the 007-010 archive.
   test became an attributed comparison through `specs/025-h4-wide-lens-razor-claw/scripts/attribution.py`). Order within the
   remaining H4 groups by the player work each needs: Shell Bell (drain) touches no damage formula; Metronome and King's Rock /
   Razor Fang need the player to track consecutive use and flinch odds; the Choice items last. Items tied to status moves (Light Clay, weather
-  rocks, Chesto Berry) wait for the status-move work (007's version was reverted; not on `main`, no item yet).
+  rocks, Chesto Berry) wait for the status-move work (007's version was reverted; not on `main`, no item yet). That work also takes:
+  - **Dream Eater** (owner, 2026-12-02, feature 037's clarify): the battle player models neither its heal (half the damage dealt, and
+    ×1.3 with Big Root) nor, unverified, the rule that it fails unless the target is asleep;
+  - **Big Root's value on Leech Seed, Ingrain and Aqua Ring**: offered since 037 but valued at zero, because the player treats those
+    moves as having no effect.
 - Follow-up found in H1: objects hidden when a map loads and shown only by a gated script (Amity Square's
   walking partner) are treated as always visible; the partner condition is therefore not stated with the
   Amity sources. It never changes availability today (every starter qualifies).

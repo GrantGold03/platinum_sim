@@ -39,7 +39,8 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
   its holder (feature 033); it knows a Choice item locks its holder into the move it used, and looks
   ahead with that lock (a locked holder may still switch out; feature 034); it counts a Metronome holder's streak
   of repeats and expects the extra damage (feature 035); it weighs a Quick Claw's 20% chance to move first, a Zoom
-  Lens's extra accuracy when moving second, and Black Sludge's end-of-turn effect (feature 036). What it does not model: payoffs past two turns (weather, Wish, Taunt, Substitute
+  Lens's extra accuracy when moving second, and Black Sludge's end-of-turn effect (feature 036); it knows a Big Root raises its draining attacks' healing by 30%, and that a
+  Light Ball doubles a Pikachu's move power (feature 037). What it does not model: payoffs past two turns (weather, Wish, Taunt, Substitute
   setups), its own moves' chance to flinch the foe (features 030 and 031: it chooses moves by damage,
   so it does not steer toward flinch moves or King's Rock, though the battles apply every flinch),
   Hidden Power, Magnitude and the other moves listed under feature 024, and the opponent's random draws (it never reads them; a human cannot either). A change to its
@@ -128,7 +129,10 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
     option (Band for physical sets, Scarf for any attacking set), then **Metronome** (+10% damage per consecutive use of one move,
     up to double; unlimited copies, Veilstone Game Corner; the battle player models it) for any set with an attack (035), then **Zoom
     Lens** for a set with an attack that can miss, **Quick Claw** for any set with an attack, and **Black Sludge** for every set of a
-    Poison-type member (036; unlimited copies; the battle player models all three). Items are picked by hold effect from the decomp. A held
+    Poison-type member (036; unlimited copies; the battle player models all three), then **Light Ball** for every set of a Pikachu
+    (unlimited, held by wild Pikachu in the Trophy Garden) and **Big Root** for a set with Absorb, Mega Drain, Giga Drain, Leech Life,
+    Drain Punch, Dream Eater, Leech Seed, Ingrain or Aqua Ring (1 copy, Route 214; the battle player values it on the five draining
+    attacks only, until the status-move work) (037). Items are picked by hold effect from the decomp. A held
     item the battle uses up when it triggers is never offered unless it is a berry (013; today Focus Sash,
     White Herb, Mental Herb, Power Herb, Berry Juice).
   - **Candidate move sets** (026): each member's ten-move pool is built by marginal coverage (each next move is the one
@@ -846,6 +850,24 @@ changes). Player checks, 2,000 paired gauntlets each on fresh seeds, model on ag
 with an attack, Black Sludge for every set of a Poison-type member. **What this changes in the measurement** (constitution Principle VII):
 nothing for a team without these items. **Acceptance**: on B2 quick the items were offered (46 more teams screened) and none was chosen;
 the winner is identical on both codes; at equal levels both clear 0.9420.
+
+Feature 037 (2026-12-02, `specs/037-h5-light-ball-big-root/`): **Light Ball and Big Root**, the last H5 battle items. The owner dropped
+Leppa Berry: PP very likely never runs out in the League.
+
+- **Light Ball** doubles a Pikachu's move power, for physical and special moves alike. That is the game's rule; it is not the later
+  games' doubling of the Attack stats. The shared damage code already applied it, so the battle player was already right. The engine
+  matches the game on every hit checked.
+- **Big Root** raises the HP its holder drains by 30%, rounded down. The engine matches the game; there is no correction.
+- **The player now models Big Root** on the five draining attacks (Absorb, Mega Drain, Giga Drain, Leech Life, Drain Punch). Player
+  check, 2,000 paired gauntlets on fresh seeds, Big Root on B4's Roserade with Giga Drain: 0.8385 with the model against 0.8345 without
+  (23 / 15 discordant pairs, p 0.26). There is no supported difference.
+- **What the optimizer offers**:
+  - Light Ball, for every set of a Pikachu;
+  - Big Root, for every set with a move it boosts in the game: the draining attacks, Dream Eater, Leech Seed, Ingrain and Aqua Ring
+    (the owner's choice). On those last four the player gives it no value yet, because it does not model those moves' healing.
+- **What this changes in the measurement** (constitution Principle VII): nothing for a team without a Big Root.
+- **Acceptance**: no B2 member has a Pikachu or a Big Root move, so the B2 quick winner is identical on both codes and at equal levels
+  both clear 0.9445. Across the benchmark members, Big Root is offered on B4 Roserade's and B5 Torterra's draining sets.
 
 Measured run times:
 
