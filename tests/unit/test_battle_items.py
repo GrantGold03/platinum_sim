@@ -3,6 +3,7 @@ SC-004; research R5)."""
 
 from __future__ import annotations
 
+import dataclasses
 import importlib.util
 import json
 import sys
@@ -54,7 +55,10 @@ def test_the_snapshot_only_gains_the_trailing_h5_items(led):
     assert len(snap) == 36
     appended = 0
     for key, rec in snap.items():
-        recs = A.attribute(rec, A.recompute(rec, led))
+        mc = A.recompute(rec, led)
+        mc = dataclasses.replace(mc, items_extra={k: [i for i in v if i not in ("light_ball", "big_root")]
+                                                  for k, v in mc.items_extra.items()})  # 037, checked in its own test
+        recs = A.attribute(rec, mc)
         assert all(r["cause"] == "appended" for r in recs), (key, recs)
         appended += len(recs)
     assert appended > 0

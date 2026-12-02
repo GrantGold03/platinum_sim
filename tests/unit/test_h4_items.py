@@ -116,7 +116,7 @@ BELL = "shell_bell"  # 028: appended after the claw for every set with an attack
 def test_item_rules_on_fixed_movesets(led):
     # Stone Edge misses (80): the lens is offered; every attacker gets the claw; order accuracy then crit
     out = C.extra_item_candidates("SPECIES_GARCHOMP", ("MOVE_EARTHQUAKE", "MOVE_STONE_EDGE"), led)
-    assert out[:3] == [LENS, CLAW, BELL] and all(i.endswith("_berry") or i in ("kings_rock", "choice_specs", "metronome", "zoom_lens", "quick_claw", "black_sludge") for i in out[3:])  # 029 berries, 031 King's Rock, 033 Lum, 034 Specs, 035
+    assert out[:3] == [LENS, CLAW, BELL] and all(i.endswith("_berry") or i in ("kings_rock", "choice_specs", "metronome", "zoom_lens", "quick_claw", "black_sludge", "light_ball", "big_root") for i in out[3:])  # 029 berries, 031 King's Rock, 033 Lum, 034 Specs, 035
     # every attack hits: no lens, the claw stays
     assert C.extra_item_candidates("SPECIES_GARCHOMP", ("MOVE_EARTHQUAKE", "MOVE_DRAGON_CLAW"), led) == [CLAW, BELL, "yache_berry", "haban_berry", "kings_rock", "lum_berry", "metronome", "quick_claw"]
     # a never-miss move (accuracy 0 in the data) is not "missing"

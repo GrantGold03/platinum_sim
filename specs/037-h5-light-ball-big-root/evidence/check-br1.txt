@@ -1,0 +1,7 @@
+paired_policies: pool 16 workers, sim_code_hash sha256:d68c96b8d10ac414a845578797afe32cf20834dd9806e7f8280848f6ea7858e7
+paired_policies: cache hit file_runs_037-evidence_teams_b4-bigroot.json__expectimax2-v4__2000__037-br1.json (13.70 gauntlets/s when recorded)
+paired_policies: expectimax2-v4?bigRoot=0 on file:runs/037-evidence/teams/b4-bigroot.json: 1669/2000 cleared, 145.3 s, 13.76 gauntlets/s
+file:runs/037-evidence/teams/b4-bigroot.json: n 2000  A expectimax2-v4 0.8385 [0.8217, 0.8540]  B expectimax2-v4?bigRoot=0 0.8345 [0.8176, 0.8501]  only A 23 / only B 15  p 0.256  verdict indistinguishable  speed A 13.70 B 13.76 gauntlets/s
+paired_policies: expectimax2-v4 on ref: 1951/2000 cleared, 131.3 s, 15.23 gauntlets/s
+paired_policies: expectimax2-v4?bigRoot=0 on ref: 1951/2000 cleared, 129.6 s, 15.43 gauntlets/s
+ref: n 2000  A expectimax2-v4 0.9755 [0.9678, 0.9814]  B expectimax2-v4?bigRoot=0 0.9755 [0.9678, 0.9814]  only A 0 / only B 0  p 1  verdict indistinguishable  speed A 15.23 B 15.43 gauntlets/s

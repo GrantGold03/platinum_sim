@@ -34,7 +34,7 @@ def led():
 
 def _no_036(items):
     """036 appends Zoom Lens, Quick Claw and Black Sludge after Metronome; these checks ignore them (checked in test_battle_items.py)."""
-    return [i for i in items if i not in ("zoom_lens", "quick_claw", "black_sludge")]
+    return [i for i in items if i not in ("zoom_lens", "quick_claw", "black_sludge", "light_ball", "big_root")]
 
 
 def test_metronome_last_for_a_set_with_an_attack_only(led):

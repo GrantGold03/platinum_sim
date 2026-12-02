@@ -49,7 +49,7 @@ def led_post():
 
 def _no_035(items):
     """035 appends Metronome after the Choice items; these checks ignore it (checked in test_metronome.py)."""
-    return [i for i in items if i not in ("metronome", "zoom_lens", "quick_claw", "black_sludge")]  # 035, 036
+    return [i for i in items if i not in ("metronome", "zoom_lens", "quick_claw", "black_sludge", "light_ball", "big_root")]  # 035, 036
 
 
 def test_specs_last_for_a_special_set_only(led):

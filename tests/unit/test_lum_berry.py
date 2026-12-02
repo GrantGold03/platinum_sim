@@ -43,7 +43,7 @@ def test_league_status_moves_reader():
 def test_lum_appended_last_whatever_the_set(led):
     with_attack = C.extra_item_candidates("SPECIES_GARCHOMP", ("MOVE_EARTHQUAKE", "MOVE_DRAGON_CLAW"), led)
     no_attack = C.extra_item_candidates("SPECIES_GARCHOMP", ("MOVE_SWORDS_DANCE", "MOVE_PROTECT"), led)
-    assert [i for i in with_attack if i not in ("metronome", "zoom_lens", "quick_claw", "black_sludge")][-1] == "lum_berry" and with_attack.count("lum_berry") == 1  # 035 Metronome after it
+    assert [i for i in with_attack if i not in ("metronome", "zoom_lens", "quick_claw", "black_sludge", "light_ball", "big_root")][-1] == "lum_berry" and with_attack.count("lum_berry") == 1  # 035 Metronome after it
     assert no_attack == ["lum_berry"]
 
 
@@ -77,7 +77,7 @@ def _without_034(mc):
         item_extras={k: v for k, v in mc.item_extras.items() if k in keep},
         extra_kind={k: v for k, v in mc.extra_kind.items() if k in keep},
         extras_by_kind={k: v for k, v in mc.extras_by_kind.items() if k != "choice_item"},
-        items_extra={k: [i for i in v if i not in ("choice_specs", "metronome", "zoom_lens", "quick_claw", "black_sludge")] for k, v in mc.items_extra.items()})  # 034, 035
+        items_extra={k: [i for i in v if i not in ("choice_specs", "metronome", "zoom_lens", "quick_claw", "black_sludge", "light_ball", "big_root")] for k, v in mc.items_extra.items()})  # 034, 035
 
 
 def test_snapshot_only_gains_a_trailing_lum_and_no_single_status_berry(led):

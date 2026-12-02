@@ -1032,6 +1032,13 @@ BOOST_REPEATED_EFFECT = "HOLD_EFFECT_BOOST_REPEATED"
 ZOOM_LENS_EFFECT = "HOLD_EFFECT_ACCURACY_UP_SLOWER"
 QUICK_CLAW_EFFECT = "HOLD_EFFECT_SOMETIMES_PRIORITY"
 BLACK_SLUDGE_EFFECT = "HOLD_EFFECT_HP_RESTORE_PSN_TYPE"
+# 037 (H5): Light Ball (Pikachu's move power x2, battle_lib.c:6748; unlimited: wild Pikachu, Trophy Garden) and Big Root (drain heals
+# x130/100, the heal subscripts; 1 copy: Route 214), offered for every move the game boosts (owner, 2026-12-02); the player values it
+# only on the draining attacks until the status-move work.
+LIGHT_BALL_EFFECT = "HOLD_EFFECT_PIKA_SPATK_UP"
+BIG_ROOT_EFFECT = "HOLD_EFFECT_LEECH_BOOST"
+BIG_ROOT_MOVES = frozenset({"MOVE_ABSORB", "MOVE_MEGA_DRAIN", "MOVE_GIGA_DRAIN", "MOVE_LEECH_LIFE", "MOVE_DRAIN_PUNCH",
+                            "MOVE_DREAM_EATER", "MOVE_LEECH_SEED", "MOVE_INGRAIN", "MOVE_AQUA_RING"})
 
 
 def _strongest_attack(const_member: str, moveset, level: int) -> str | None:
@@ -1049,7 +1056,8 @@ def extra_item_candidates(const_member: str, moveset: tuple[str, ...], led, leve
     an affected move. 033: then Lum Berry, last, for a member a League status move can affect (`lum_offered`), whatever the set.
     034: then Choice Specs (strongest attack special) or Band (physical), then Scarf, each only with a copy.
     035: then Metronome, last, for any set with an attack. 036: then Zoom Lens (an attack that can miss), Quick Claw (an attack),
-    Black Sludge (a Poison-type member, any set)."""
+    Black Sludge (a Poison-type member, any set). 037: then Light Ball (Pikachu, any set) and Big Root (a set with a move it
+    boosts: the draining attacks, Dream Eater, Leech Seed, Ingrain, Aqua Ring)."""
     mv = load_moves()
     attacks = [m for m in moveset if is_attack(mv[m]) or m in OFFERED_VARIABLE]
     out: list[str] = []
@@ -1098,6 +1106,15 @@ def extra_item_candidates(const_member: str, moveset: tuple[str, ...], led, leve
     # 036: Black Sludge for every set of a Poison-type member (it would only hurt another type)
     if "TYPE_POISON" in MS.by_constant()[const_member].types:
         it = _item_for_effect(BLACK_SLUDGE_EFFECT, led)
+        if it:
+            out.append(it)
+    # 037: Light Ball for every set of a Pikachu (no effect on Pichu or Raichu), then Big Root for a set with a move it boosts
+    if const_member == "SPECIES_PIKACHU":
+        it = _item_for_effect(LIGHT_BALL_EFFECT, led)
+        if it:
+            out.append(it)
+    if any(m in BIG_ROOT_MOVES for m in moveset):
+        it = _item_for_effect(BIG_ROOT_EFFECT, led)
         if it:
             out.append(it)
     return out

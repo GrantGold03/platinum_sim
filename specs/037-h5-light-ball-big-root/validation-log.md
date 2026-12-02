@@ -84,3 +84,35 @@ A test-setup error was fixed along the way: build move keys use the data's form 
   saved in `evidence/`.
 - **Greedy**: `sim/policy/greedy.mjs` has no held-item heal at all. A search for Sitrus, Leftovers, Life Orb and `HP_DRAIN_ON_ATK` found
   0 lines, and the file mentions items only in its state description. Nothing to change.
+
+## T010 The Big Root player check (11:37:29 to 11:50:21 AM EST, alone, both exit 0)
+
+2,000 pairs under Shift on fresh seeds (`--master-suffix 037-br1`). A is `expectimax2-v4`; B is `expectimax2-v4?bigRoot=0`.
+
+| Team | A (model) | B (knob off) | only A / only B | exact McNemar p |
+|---|---|---|---|---|
+| `b4-bigroot.json` (Big Root on Roserade, Giga Drain set) | 0.8385 [0.8217, 0.8540] | 0.8345 [0.8176, 0.8501] | 23 / 15 | 0.256 |
+| `ref` (conditions control, holds no Big Root) | 0.9755 | 0.9755 | 0 / 0 | 1 |
+
+- The pairing control (`--self`, A twice) gave 0 discordant pairs at 1677/2000 both passes.
+- Speed was 13.70 against 13.76 gauntlets per second.
+- There is no supported loss, and the result leans toward the model, so no second set was needed. The model stays on by default.
+
+Copies are in `evidence/check-br1*.txt`.
+
+## T011 to T013 The optimizer offers both items (11:51 AM to 12:06 PM EST)
+
+- **Code**: `candidates.py` gains `LIGHT_BALL_EFFECT`, `BIG_ROOT_EFFECT` and `BIG_ROOT_MOVES` (9 moves). After Black Sludge it appends
+  `light_ball` for `SPECIES_PIKACHU` and `big_root` for a set with a `BIG_ROOT_MOVES` move. The docstring is updated.
+- **Tests**:
+  - `tests/unit/test_light_ball_big_root.py` is new, with 12 tests:
+    - Light Ball for Pikachu on any set, and never for Pichu or Raichu;
+    - Big Root for each of the 9 moves, and not for a set without one;
+    - Light Ball then Big Root, in that order;
+    - the 36-member snapshot gains only the trailing items, on B4 Roserade (3 sets) and B5 Torterra (1 set), with 0 defects.
+  - The whole-list pins of 025 to 036 now ignore the two items, and 036's snapshot test strips them.
+  - With `test_optimizer_candidates.py`: **72 passed**, exit 0.
+- **Hand check**: the B2 species with Pikachu in Floatzel's place, at Lv 47. All 6 of Pikachu's sets end with `light_ball` (after
+  Metronome and Quick Claw). Candidate generation for the six members took 1.9 s.
+- **Fast suite** (`-m "not battle_sim"`, alone, 11:54 AM to 12:05 PM): **676 passed**, 32 deselected, 4 xfailed, exit 0, 711 s. That
+  is 664 before plus the 12 new tests.

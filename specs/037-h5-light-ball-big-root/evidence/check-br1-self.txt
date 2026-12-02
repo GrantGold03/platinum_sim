@@ -1,0 +1,5 @@
+paired_policies: pool 16 workers, sim_code_hash sha256:d68c96b8d10ac414a845578797afe32cf20834dd9806e7f8280848f6ea7858e7
+paired_policies: expectimax2-v4 on file:runs/037-evidence/teams/b4-bigroot.json: 1677/2000 cleared, 146.0 s, 13.70 gauntlets/s
+paired_policies: expectimax2-v4 on file:runs/037-evidence/teams/b4-bigroot.json: 1677/2000 cleared, 139.1 s, 14.38 gauntlets/s
+file:runs/037-evidence/teams/b4-bigroot.json: n 2000  A expectimax2-v4 0.8385 [0.8217, 0.8540]  B expectimax2-v4 0.8385 [0.8217, 0.8540]  only A 0 / only B 0  p 1  verdict indistinguishable  speed A 13.70 B 14.38 gauntlets/s
+pairing control: 0 discordant pairs, OK

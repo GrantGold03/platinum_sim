@@ -39,7 +39,7 @@ def _without_031(mc):
         item_extras={k: v for k, v in mc.item_extras.items() if k in keep},
         extra_kind={k: v for k, v in mc.extra_kind.items() if k in keep},
         extras_by_kind={k: v for k, v in mc.extras_by_kind.items() if k not in ("flinch_item", "choice_item")},
-        items_extra={k: [i for i in v if i not in ("kings_rock", "lum_berry", "choice_specs", "metronome", "zoom_lens", "quick_claw", "black_sludge")] for k, v in mc.items_extra.items()})  # 031, 033, 034, 035
+        items_extra={k: [i for i in v if i not in ("kings_rock", "lum_berry", "choice_specs", "metronome", "zoom_lens", "quick_claw", "black_sludge", "light_ball", "big_root")] for k, v in mc.items_extra.items()})  # 031, 033, 034, 035
 
 
 @pytest.fixture(scope="module")
@@ -104,7 +104,7 @@ def test_top_two_appended_last_after_shell_bell_on_b2(led):
         for ms, extra in mc.items_extra.items():
             has_attack = any(C.is_attack(C.load_moves()[m]) or m in C.OFFERED_VARIABLE for m in ms)
             if has_attack:
-                plain = [i for i in extra if i not in ("kings_rock", "lum_berry", "choice_specs", "metronome", "zoom_lens", "quick_claw", "black_sludge")]  # 031 King's Rock, 033 Lum, 034 Specs come after the berries
+                plain = [i for i in extra if i not in ("kings_rock", "lum_berry", "choice_specs", "metronome", "zoom_lens", "quick_claw", "black_sludge", "light_ball", "big_root")]  # 031 King's Rock, 033 Lum, 034 Specs come after the berries
                 assert plain[-len(top) - 1:] == ["shell_bell", *top], (c, ms, extra)
             assert not BERRIES & set(mc.items[ms])  # never among the existing candidates
 

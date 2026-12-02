@@ -44,7 +44,7 @@ def test_affected_moves_and_the_fifteen_multi_hit_moves():
 
 def _without_033(items):
     """033 appends Lum Berry and 034 Choice Specs after King's Rock; this feature's checks ignore them (checked in their own tests)."""
-    return [i for i in items if i not in ("lum_berry", "choice_specs", "metronome", "zoom_lens", "quick_claw", "black_sludge")]  # 033, 034, 035
+    return [i for i in items if i not in ("lum_berry", "choice_specs", "metronome", "zoom_lens", "quick_claw", "black_sludge", "light_ball", "big_root")]  # 033, 034, 035
 
 
 def _without_034_extras(mc):
