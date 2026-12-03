@@ -1,0 +1,15 @@
+039 gates, 2026-12-03 (US Eastern), alone
+vendored engine diff vs main: 0 lines
+ sim/ai/adapter.mjs            | 256 +++++++++++++++++++++++++++++-------------
+ sim/ai/calcdamage.mjs         | 108 ++++++++++++------
+ sim/ai/choose.mjs             |  59 +++++++---
+ sim/ai/cmds/battler.mjs       |  73 ++++++++----
+ sim/ai/constants.mjs          |  12 ++
+ sim/test/ai_speedups.test.mjs | 115 +++++++++++++++++++
+ 6 files changed, 476 insertions(+), 147 deletions(-)
+sim_code_hash sha256:58db96a7b31448053d9546fe567955fdc05f556259212762c8ab3ea5a2922570
+platsim_code_hash sha256:b32198e67915886ea8e2f4254200d7b5c53e436924bf2e788f56e46b463245d5
+Node npm test 2:40:25 PM-2:42:50 PM: exit 1, # pass 480 # fail 2 
+full pytest 2:42:50 PM-4:28:15 PM: exit 0, 708 passed, 4 xfailed, 1 warning in 6322.82s (1:45:22)
+Node npm test rerun after the ai_cmds_battler fix (ctxFor now calls beginDecision; test-only, sim_code_hash unchanged 58db96a7...): exit 0, 482 pass, 0 fail
+fast mode: covered by the full pytest; ledger unchanged sha256:4e4ef950762e7d6d

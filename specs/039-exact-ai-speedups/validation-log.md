@@ -77,3 +77,19 @@ Branch `039-exact-ai-speedups` from `main` a4ec8d8 (038 merged), in the main che
 - **Gains by item**: D 1.058× and H 1.069× came to about 1.13× in their separate A/Bs; the final pairs give 1.11×.
 - **Same-session drift**: today's `main` (2.09 gauntlets/s) is faster than yesterday's measurements of the same code (038's final
   2.08). The pairs are the figure of record.
+
+## T012 Gates (2:40 PM to 4:30 PM EST, alone; `evidence/gates.txt`)
+
+- **Diffs**: the vendored engine diff against `main` is empty.
+- **Hashes**: `sim_code_hash` sha256:58db96a7b31448053d9546fe567955fdc05f556259212762c8ab3ea5a2922570; `platsim_code_hash` unchanged; ledger
+  unchanged.
+- **Node `npm test`, first run**: exit 1, 480 pass, **2 fail**, both in `ai_cmds_battler.test.mjs`: "IfMoveEffect / IfNotMoveEffect:
+  Leech Seed" and "LoadBattlerAbility".
+  - **Cause**: both reuse one adapter while the battle moves on, without calling `beginDecision`, so H's per-decision memo returned
+    the effects mask from before the change.
+  - This breaks the adapter contract since 015: an owner that keeps an adapter across battle changes calls `beginDecision` per
+    decision. Every game path does: the full-set CHECK and the replay passed.
+  - **Fix**: the test's `ctxFor`, which builds the context for one AI decision, now calls `ai.beginDecision()`. Test-only;
+    `sim_code_hash` is unchanged.
+- **Node `npm test`, rerun**: exit 0, **482 pass**, 0 fail.
+- **Full `uv run pytest -q --durations=25`** (2:42:50 PM to 4:28:15 PM): exit 0, **708 passed**, 4 xfailed, in 1:45:22.

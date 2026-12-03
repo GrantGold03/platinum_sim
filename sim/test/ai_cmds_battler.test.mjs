@@ -56,6 +56,7 @@ function scriptedRand(values = []) {
 }
 
 function ctxFor(ai, { mem = newMem(), rand = scriptedRand() } = {}) {
+  ai.beginDecision(); // 039: each context is one AI decision; the adapter's per-decision memos (015-017, 039 H) start fresh
   return makeCtx({ prog, ai, mem, rand });
 }
 

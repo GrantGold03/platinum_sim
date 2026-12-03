@@ -44,8 +44,8 @@
 
 ## Phase 5: Gates and merge
 
-- [ ] T012 Gates, alone, into `evidence/gates.txt`: the engine diff, hashes, the Node `npm test` and the full pytest.
-- [ ] T013 Make the closing commit, merge to `main` by the owner's rule, push, and record. If SC-003 is missed, stop and report.
+- [X] T012 Gates, alone, into `evidence/gates.txt`: the engine diff, hashes, the Node `npm test` and the full pytest.
+- [X] T013 Make the closing commit, merge to `main` by the owner's rule, push, and record. If SC-003 is missed, stop and report.
 
 ## Dependencies
 
