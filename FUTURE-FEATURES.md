@@ -9,8 +9,13 @@ reasons:
 - The speedups are exact (byte-identical decisions), so they survive the retune and make its long ladder cheaper.
 - The status-move work changes the battle model, and the retune must run once on the settled model.
 
-The speedups start with a fresh profile of `expectimax2-v4`. The last one (`runs/017-evidence/scratchpad/prof4/REPORT4.md`,
-2026-11-02) profiled v2, before features 018 to 037.
+**Progress (2026-12-03)**: the speedups are done.
+- 038, the battle player (merged 2026-12-02): v4 1.13x.
+- 039, the trainer AI (merged 2026-12-03): v4 1.11x, v2 1.23x.
+
+Together, v4 is about 1.26x faster, and decisions are byte-identical. Both started from the v4 profile in
+`specs/038-exact-policy-speedups/evidence/profile-REPORT5.md`. **Next: the status-move work**, to be scoped with the owner. Then
+comes the v4 retune.
 
 **Suggested order as of 2026-11-04 (after 021 and 022 merged; user's decision 2026-11-04):**
 1. **Done: 023 Shift battle style** (section 3; merged to `main` 2026-11-04, Shift the default on the user's decision; the
@@ -400,8 +405,8 @@ replay test (`sim/test/replay.test.mjs`) green if exact, or be a new policy name
   higher on five of six members; the user adopted v4 as the default on the gate's letter with that cost documented;
   `--player-policy expectimax2-v2` keeps the reference. **Follow-ups**: (a) a milder set near the threshold (kRoot 4 +
   floor 0.05 without the second-ply cut, or kRoot 4 alone: both had no measurable deficit alone) tested on the
-  near-threshold team with `paired_policies.py --teams file:<team.json>`; (b) the exact items D, F, E, H (above) are
-  019+; (c) the ladder's four teams sat at 0.80 to 0.95 clear rate, so any future player comparison should include a
+  near-threshold team with `paired_policies.py --teams file:<team.json>`; (b) the exact items D, F, E, H (above): done in
+  038 and 039 (2026-12-02/03; E killed); (c) the ladder's four teams sat at 0.80 to 0.95 clear rate, so any future player comparison should include a
   team at the qualification threshold.
 
 ## 8. Ideas under assessment (user, 2026-11-03)

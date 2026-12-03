@@ -1,11 +1,31 @@
-# START HERE (updated 2026-12-03 2:40 PM EST; 039 exact trainer-AI speedups on branch `039-exact-ai-speedups`, gates running; next: the status-move work, then the retune)
-- **039 (2026-12-03, branch `039-exact-ai-speedups`).**
+# START HERE (updated 2026-12-03 4:35 PM EST; 039 merged to `main` 6aba6a6; next: scope the status-move work with the owner, then the v4 retune)
+- **RESUME (end of session 2026-12-02/03).**
+  - **Checkout**: `main` (6aba6a6 plus this save) is checked out in the main checkout, in sync with origin. It is clean apart from the
+    owner's untracked files: `.specify/assessments/`, `.specify/extensions*`, `.claude/skills/speckit-assess-*`, `held_items.md`, and
+    the deleted `.claude/scheduled_tasks.lock`.
+  - Nothing is running, and there is no stash.
+  - **Merged this session**:
+    - 037, Light Ball and Big Root;
+    - 038, the exact battle-player speedups (F kept, I kept, E dropped; v4 1.13x);
+    - 039, the exact trainer-AI speedups (D and H; v4 1.11x, v2 1.23x).
+  - **Session scratchpad**: copied to `runs/039-evidence/session-scratchpad-2026-12-02-03/` (91 files, sha256 manifest verified).
+  - **Next, the owner's order**: the status-move work, which needs scoping with the owner first. Candidates on record:
+    - Light Clay and the weather rocks;
+    - Dream Eater;
+    - Big Root's status heals (Leech Seed, Ingrain, Aqua Ring);
+    - the status moves themselves (FUTURE-FEATURES, the status-move section).
+
+    Then the v4 retune, on the settled model.
+  - **Traps learned**:
+    - an adapter kept across battle changes must call `beginDecision()` (now also for 039's battler-read memo);
+    - measure speedups in interleaved A/B pairs, because same-code drift between sessions reached 3.5%.
+- **039 (2026-12-03), merged to `main` at 6aba6a6.** The gates: Node 482 pass (the `ctxFor` test fix), full pytest 708 passed and 4
+  xfailed in 1 h 45 min.
   - **D, the constant names hoisted**: 1.058x.
   - **H, the per-decision memo of the battler reads**: 1.069x.
   - **Final** (interleaved against `main`'s code): v4 1.113x single process, v2 1.23x, pool 1.05x, Shift 1.11x.
   - The digests are identical, and CHECK on the full set found 0 mismatches in 20.2 M checks.
 
-  Next: the gates (T012), the merge, then scope the status-move work with the owner.
 - **038 (2026-12-02, branch `038-exact-policy-speedups`).** Split by the owner: 038 is the battle player (F, E, I), 039 is the
   trainer AI (D, H). One clarification: an item gaining under 1% is reverted.
   - **F, the bucketed merge**: 1.076x, kept.
