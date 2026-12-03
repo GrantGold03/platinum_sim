@@ -10,6 +10,7 @@
 //   heldItem u16 (:118), speed u16 (:61); calcTemp int (ai_context.h:16),
 //   battlerAbilities u8 (ai_context.h:28), battlerHeldItems u16 (ai_context.h:29).
 
+import { hoisted } from '../constants.mjs';
 const K = (ctx, name) => ctx.ai.constants.get(name);
 
 // AIScript_Battler (TAI:2765-2781). ctx.battler implements ATTACKER -> attacker and everything
@@ -94,18 +95,19 @@ function applySimple(ctx, b, stage) {
 // is the same code for battler2). ignoreQuickClaw is TRUE here, so the quickClaw / custapBerry
 // writes (BL:1282-1284, 1295-1297) never happen.
 function battlerSpeed(ctx, b, noCloudNine) {
+  const KR = hoisted(ctx.ai.constants, battlerConsts); // 039 D: hot constant names, resolved once per table
   const ai = ctx.ai;
   const ability = ai.battlerAbility(b); // Battler_Ability (BL:1214-1215)
   const itemEffect = battlerHeldItemEffect(ctx, b); // BL:1216, 1218 (u8)
   let itemParam = battlerHeldItemPowerAll(ctx, b); // BL:1217, 1219 (u8)
-  const stage = applySimple(ctx, b, ai.statBoost(b, K(ctx, 'BATTLE_STAT_SPEED')));
+  const stage = applySimple(ctx, b, ai.statBoost(b, KR.BATTLE_STAT_SPEED));
   const [num, den] = STAT_STAGE_BOOSTS[stage];
-  let speed = Math.floor((ai.stat(b, K(ctx, 'BATTLE_STAT_SPEED')) * num) / den) >>> 0; // u32 (BL:1190)
+  let speed = Math.floor((ai.stat(b, KR.BATTLE_STAT_SPEED) * num) / den) >>> 0; // u32 (BL:1190)
 
   if (noCloudNine) {
     const fc = ai.fieldConditionsMask();
-    if ((ability === K(ctx, 'ABILITY_SWIFT_SWIM') && (fc & K(ctx, 'FIELD_CONDITION_RAINING')))
-      || (ability === K(ctx, 'ABILITY_CHLOROPHYLL') && (fc & K(ctx, 'FIELD_CONDITION_SUNNY')))) {
+    if ((ability === KR.ABILITY_SWIFT_SWIM && (fc & KR.FIELD_CONDITION_RAINING))
+      || (ability === KR.ABILITY_CHLOROPHYLL && (fc & KR.FIELD_CONDITION_SUNNY))) {
       speed = (speed * 2) >>> 0;
     }
   }
@@ -113,34 +115,34 @@ function battlerSpeed(ctx, b, noCloudNine) {
   const rawEffect = itemData(ctx, ai.heldItem(b)).holdEffect;
   if (SPEED_HALVING_ITEM_EFFECTS.some((n) => K(ctx, n) === rawEffect)) speed = Math.floor(speed / 2);
 
-  if (itemEffect === K(ctx, 'HOLD_EFFECT_CHOICE_SPEED')) speed = Math.floor((speed * 15) / 10) >>> 0; // BL:1248-1250
-  if (itemEffect === K(ctx, 'HOLD_EFFECT_DITTO_SPEED_UP') && ai.species(b) === K(ctx, 'SPECIES_DITTO')) speed = (speed * 2) >>> 0; // BL:1252-1255
+  if (itemEffect === KR.HOLD_EFFECT_CHOICE_SPEED) speed = Math.floor((speed * 15) / 10) >>> 0; // BL:1248-1250
+  if (itemEffect === KR.HOLD_EFFECT_DITTO_SPEED_UP && ai.species(b) === KR.SPECIES_DITTO) speed = (speed * 2) >>> 0; // BL:1252-1255
 
   const status = ai.status(b);
-  if (ability === K(ctx, 'ABILITY_QUICK_FEET') && (status & K(ctx, 'MON_CONDITION_ANY'))) { // BL:1257-1261
+  if (ability === KR.ABILITY_QUICK_FEET && (status & KR.MON_CONDITION_ANY)) { // BL:1257-1261
     speed = Math.floor((speed * 15) / 10) >>> 0;
-  } else if (status & K(ctx, 'MON_CONDITION_PARALYSIS')) {
+  } else if (status & KR.MON_CONDITION_PARALYSIS) {
     speed = Math.floor(speed / 4);
   }
   const med = ai.moveEffectsData(b);
   // totalTurns (int, battle_context.h:202) - slowStartTurnNumber (int, battle_mon.h:41): signed.
-  if (ability === K(ctx, 'ABILITY_SLOW_START') && ai.totalTurns() - med.slowStartTurnNumber < 5) speed = Math.floor(speed / 2); // BL:1263-1266
-  if (ability === K(ctx, 'ABILITY_UNBURDEN') && med.canUnburden && ai.heldItem(b) === K(ctx, 'ITEM_NONE')) speed = (speed * 2) >>> 0; // BL:1268-1272
-  if (ai.sideConditionsMask(ai.side(b)) & K(ctx, 'SIDE_CONDITION_TAILWIND')) speed = (speed * 2) >>> 0; // BL:1274-1276
+  if (ability === KR.ABILITY_SLOW_START && ai.totalTurns() - med.slowStartTurnNumber < 5) speed = Math.floor(speed / 2); // BL:1263-1266
+  if (ability === KR.ABILITY_UNBURDEN && med.canUnburden && ai.heldItem(b) === KR.ITEM_NONE) speed = (speed * 2) >>> 0; // BL:1268-1272
+  if (ai.sideConditionsMask(ai.side(b)) & KR.SIDE_CONDITION_TAILWIND) speed = (speed * 2) >>> 0; // BL:1274-1276
 
   let quickClaw = 0;
-  if (itemEffect === K(ctx, 'HOLD_EFFECT_SOMETIMES_PRIORITY')) { // BL:1278-1286
+  if (itemEffect === KR.HOLD_EFFECT_SOMETIMES_PRIORITY) { // BL:1278-1286
     const speedRand = ai.speedRand(b);
     if (speedRand === undefined) {
       throw new Error(`IfSpeedCompareEqualTo: battler ${b} holds a Quick Claw effect item but speedRand[${b}] (battle_context.h:293) was not supplied to the adapter`);
     }
     if ((speedRand & 0xffff) % Math.floor(100 / itemParam) === 0) quickClaw = 1;
   }
-  if (itemEffect === K(ctx, 'HOLD_EFFECT_PINCH_PRIORITY')) { // BL:1288-1299
-    if (ai.battlerAbility(b) === K(ctx, 'ABILITY_GLUTTONY')) itemParam = Math.floor(itemParam / 2);
+  if (itemEffect === KR.HOLD_EFFECT_PINCH_PRIORITY) { // BL:1288-1299
+    if (ai.battlerAbility(b) === KR.ABILITY_GLUTTONY) itemParam = Math.floor(itemParam / 2);
     if ((ai.curHP(b) >>> 0) <= Math.floor((ai.maxHP(b) >>> 0) / itemParam)) quickClaw = 1;
   }
-  const laggingTail = itemEffect === K(ctx, 'HOLD_EFFECT_PRIORITY_DOWN') ? 1 : 0; // BL:1301-1303
+  const laggingTail = itemEffect === KR.HOLD_EFFECT_PRIORITY_DOWN ? 1 : 0; // BL:1301-1303
   return { speed, ability, quickClaw, laggingTail };
 }
 
@@ -327,16 +329,17 @@ export const handlers = {
 
   // AICmd_LoadBattlerAbility (TAI:1170-1210).
   LoadBattlerAbility(ctx, ins) {
+  const KR = hoisted(ctx.ai.constants, battlerConsts); // 039 D: hot constant names, resolved once per table
     const ai = ctx.ai;
     const { inBattler, battler } = battlerArg(ctx, ins);
-    if (ai.moveEffectsMask(battler) & K(ctx, 'MOVE_EFFECT_ABILITY_SUPPRESSED')) {
-      ctx.mem.calcTemp = K(ctx, 'ABILITY_NONE');
-    } else if (ai.attacker !== battler && inBattler !== K(ctx, 'AI_BATTLER_ATTACKER_PARTNER')) {
+    if (ai.moveEffectsMask(battler) & KR.MOVE_EFFECT_ABILITY_SUPPRESSED) {
+      ctx.mem.calcTemp = KR.ABILITY_NONE;
+    } else if (ai.attacker !== battler && inBattler !== KR.AI_BATTLER_ATTACKER_PARTNER) {
       if (ctx.mem.battlerAbilities[battler]) {
         ctx.mem.calcTemp = ctx.mem.battlerAbilities[battler] & 0xff; // u8 (ai_context.h:28)
       } else {
         const real = ai.ability(battler); // battleMons[battler].ability, not Battler_Ability
-        if (real === K(ctx, 'ABILITY_SHADOW_TAG') || real === K(ctx, 'ABILITY_MAGNET_PULL') || real === K(ctx, 'ABILITY_ARENA_TRAP')) {
+        if (real === KR.ABILITY_SHADOW_TAG || real === KR.ABILITY_MAGNET_PULL || real === KR.ABILITY_ARENA_TRAP) {
           ctx.mem.calcTemp = real;
         } else {
           const [ability1, ability2] = speciesAbilityPair(ctx, battler);
@@ -507,3 +510,35 @@ export const handlers = {
     if (ctx.ai.moveEffectsData(ctx.ai.defender).tauntedTurns === 0) ctx.jump(ins);
   },
 };
+
+// 039 D: the constant names the hot routines above compare against, resolved once per constants table
+// (constants.mjs `hoisted`).
+function battlerConsts(C) {
+  return {
+    ABILITY_ARENA_TRAP: C.get('ABILITY_ARENA_TRAP'),
+    ABILITY_CHLOROPHYLL: C.get('ABILITY_CHLOROPHYLL'),
+    ABILITY_GLUTTONY: C.get('ABILITY_GLUTTONY'),
+    ABILITY_MAGNET_PULL: C.get('ABILITY_MAGNET_PULL'),
+    ABILITY_NONE: C.get('ABILITY_NONE'),
+    ABILITY_QUICK_FEET: C.get('ABILITY_QUICK_FEET'),
+    ABILITY_SHADOW_TAG: C.get('ABILITY_SHADOW_TAG'),
+    ABILITY_SLOW_START: C.get('ABILITY_SLOW_START'),
+    ABILITY_SWIFT_SWIM: C.get('ABILITY_SWIFT_SWIM'),
+    ABILITY_UNBURDEN: C.get('ABILITY_UNBURDEN'),
+    AI_BATTLER_ATTACKER_PARTNER: C.get('AI_BATTLER_ATTACKER_PARTNER'),
+    BATTLE_STAT_SPEED: C.get('BATTLE_STAT_SPEED'),
+    FIELD_CONDITION_RAINING: C.get('FIELD_CONDITION_RAINING'),
+    FIELD_CONDITION_SUNNY: C.get('FIELD_CONDITION_SUNNY'),
+    HOLD_EFFECT_CHOICE_SPEED: C.get('HOLD_EFFECT_CHOICE_SPEED'),
+    HOLD_EFFECT_DITTO_SPEED_UP: C.get('HOLD_EFFECT_DITTO_SPEED_UP'),
+    HOLD_EFFECT_PINCH_PRIORITY: C.get('HOLD_EFFECT_PINCH_PRIORITY'),
+    HOLD_EFFECT_PRIORITY_DOWN: C.get('HOLD_EFFECT_PRIORITY_DOWN'),
+    HOLD_EFFECT_SOMETIMES_PRIORITY: C.get('HOLD_EFFECT_SOMETIMES_PRIORITY'),
+    ITEM_NONE: C.get('ITEM_NONE'),
+    MON_CONDITION_ANY: C.get('MON_CONDITION_ANY'),
+    MON_CONDITION_PARALYSIS: C.get('MON_CONDITION_PARALYSIS'),
+    MOVE_EFFECT_ABILITY_SUPPRESSED: C.get('MOVE_EFFECT_ABILITY_SUPPRESSED'),
+    SIDE_CONDITION_TAILWIND: C.get('SIDE_CONDITION_TAILWIND'),
+    SPECIES_DITTO: C.get('SPECIES_DITTO'),
+  };
+}

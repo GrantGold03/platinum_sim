@@ -216,6 +216,18 @@ let cached = null;
 
 // The constant set visible to pokeplatinum/src/battle/trainer_ai/script.s: its #includes
 // (script.s:4-11) plus aicmd.inc's .equ lines, plus the headers the adapter needs.
+// Feature 039 (D): a hot routine's constant names resolved once per constants table into a fixed-shape record. `build(C)` is
+// an object literal of C.get calls (generated per module); the record is cached per (table, builder), with a last-table fast
+// path, and frozen. Values are exactly C.get's; a second table gets its own record.
+export function hoisted(C, build) {
+  if (build.lastC === C) return build.lastR;
+  const m = (C.hoistedRecords ??= new Map());
+  let r = m.get(build);
+  if (!r) { r = Object.freeze(build(C)); m.set(build, r); }
+  build.lastC = C; build.lastR = r;
+  return r;
+}
+
 export function loadConstants(root = DECOMP_ROOT) {
   if (cached && cached.root === root) return cached;
   const c = new Constants(root);

@@ -46,7 +46,7 @@
 // cleared on switch, battle_lib.c:2151-2153). This adapter only exposes the raw inputs.
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { DECOMP_ROOT, loadConstants } from './constants.mjs';
+import { DECOMP_ROOT, hoisted, loadConstants } from './constants.mjs';
 import { ENUMS, battlerFromShowdown, typeChartPlan, replayTypeChart, calcBaseDamage } from '../damage.mjs';
 
 const FREEZE = process.env.PLATSIM_AI_FREEZE === '1';
@@ -211,6 +211,7 @@ function mappersFor(dex, T) {
 export function createAdapter(battle, opts = {}) {
   const T = decompTables(opts.root);
   const C = T.C;
+  const KR = hoisted(C, adapterConsts); // 039 D: hot constant names, resolved once per table
   const dex = battle.dex;
   const map = mappersFor(dex, T); // 016: shared per (dex, tables)
   const aiSide = opts.aiSide || 'p2';
@@ -220,11 +221,11 @@ export function createAdapter(battle, opts = {}) {
   const battleType = opts.battleType ?? C.get('BATTLE_TYPE_TRAINER');
   const K = (n) => C.get(n);
   const STAT = {
-    [K('BATTLE_STAT_ATTACK')]: 'atk', [K('BATTLE_STAT_DEFENSE')]: 'def', [K('BATTLE_STAT_SPEED')]: 'spe',
-    [K('BATTLE_STAT_SP_ATTACK')]: 'spa', [K('BATTLE_STAT_SP_DEFENSE')]: 'spd',
-    [K('BATTLE_STAT_ACCURACY')]: 'accuracy', [K('BATTLE_STAT_EVASION')]: 'evasion',
+    [KR.BATTLE_STAT_ATTACK]: 'atk', [KR.BATTLE_STAT_DEFENSE]: 'def', [KR.BATTLE_STAT_SPEED]: 'spe',
+    [KR.BATTLE_STAT_SP_ATTACK]: 'spa', [KR.BATTLE_STAT_SP_DEFENSE]: 'spd',
+    [KR.BATTLE_STAT_ACCURACY]: 'accuracy', [KR.BATTLE_STAT_EVASION]: 'evasion',
   };
-  const DEFAULT_STAT_STAGE = K('DEFAULT_STAT_STAGE');
+  const DEFAULT_STAT_STAGE = KR.DEFAULT_STAT_STAGE;
 
   // Battler id -> active Showdown Pokemon, or null for an empty slot (2/3 in singles).
   function pokemon(b) {
@@ -289,8 +290,8 @@ export function createAdapter(battle, opts = {}) {
       if (w === 'sunnyday') m |= pick('FIELD_CONDITION_SUNNY_TEMP', 'FIELD_CONDITION_SUNNY_PERM');
       if (w === 'hail') m |= pick('FIELD_CONDITION_HAILING_TEMP', 'FIELD_CONDITION_HAILING_PERM');
       const pw = battle.field.pseudoWeather;
-      if (pw.trickroom) m |= (turns(pw.trickroom, 7) << K('FIELD_CONDITION_TRICK_ROOM_SHIFT')) & K('FIELD_CONDITION_TRICK_ROOM');
-      if (pw.gravity) m |= (turns(pw.gravity, 7) << K('FIELD_CONDITION_GRAVITY_SHIFT')) & K('FIELD_CONDITION_GRAVITY');
+      if (pw.trickroom) m |= (turns(pw.trickroom, 7) << KR.FIELD_CONDITION_TRICK_ROOM_SHIFT) & KR.FIELD_CONDITION_TRICK_ROOM;
+      if (pw.gravity) m |= (turns(pw.gravity, 7) << KR.FIELD_CONDITION_GRAVITY_SHIFT) & KR.FIELD_CONDITION_GRAVITY;
       return m;
     },
 
@@ -300,18 +301,18 @@ export function createAdapter(battle, opts = {}) {
       const s = side === 1 ? battle[aiSide] : battle[playerSide];
       const sc = s.sideConditions;
       let m = 0;
-      if (sc.reflect) m |= K('SIDE_CONDITION_REFLECT');
-      if (sc.lightscreen) m |= K('SIDE_CONDITION_LIGHT_SCREEN');
-      if (sc.spikes) m |= K('SIDE_CONDITION_SPIKES');
-      if (sc.safeguard) m |= K('SIDE_CONDITION_SAFEGUARD');
-      if (sc.mist) m |= K('SIDE_CONDITION_MIST');
-      if (sc.stealthrock) m |= K('SIDE_CONDITION_STEALTH_ROCK');
-      if (sc.toxicspikes) m |= K('SIDE_CONDITION_TOXIC_SPIKES');
-      if (sc.tailwind) m |= (turns(sc.tailwind, 3) << 8) & K('SIDE_CONDITION_TAILWIND'); // TAILWIND_0 = 1<<8
-      if (sc.luckychant) m |= (turns(sc.luckychant, 7) << 12) & K('SIDE_CONDITION_LUCKY_CHANT'); // LUCKY_CHANT_0 = 1<<12
+      if (sc.reflect) m |= KR.SIDE_CONDITION_REFLECT;
+      if (sc.lightscreen) m |= KR.SIDE_CONDITION_LIGHT_SCREEN;
+      if (sc.spikes) m |= KR.SIDE_CONDITION_SPIKES;
+      if (sc.safeguard) m |= KR.SIDE_CONDITION_SAFEGUARD;
+      if (sc.mist) m |= KR.SIDE_CONDITION_MIST;
+      if (sc.stealthrock) m |= KR.SIDE_CONDITION_STEALTH_ROCK;
+      if (sc.toxicspikes) m |= KR.SIDE_CONDITION_TOXIC_SPIKES;
+      if (sc.tailwind) m |= (turns(sc.tailwind, 3) << 8) & KR.SIDE_CONDITION_TAILWIND; // TAILWIND_0 = 1<<8
+      if (sc.luckychant) m |= (turns(sc.luckychant, 7) << 12) & KR.SIDE_CONDITION_LUCKY_CHANT; // LUCKY_CHANT_0 = 1<<12
       for (const slot of s.slotConditions || []) {
-        if (slot.futuremove) m |= K('SIDE_CONDITION_FUTURE_SIGHT');
-        if (slot.wish) m |= K('SIDE_CONDITION_WISH');
+        if (slot.futuremove) m |= KR.SIDE_CONDITION_FUTURE_SIGHT;
+        if (slot.wish) m |= KR.SIDE_CONDITION_WISH;
       }
       return m;
     },
@@ -359,7 +360,7 @@ export function createAdapter(battle, opts = {}) {
     stat(b, stat) {
       const p = pokemon(b);
       if (!p) return 0;
-      if (stat === K('BATTLE_STAT_HP')) return p.hp;
+      if (stat === KR.BATTLE_STAT_HP) return p.hp;
       const key = STAT[stat];
       if (!key || key === 'accuracy' || key === 'evasion') throw new Error(`adapter: no raw stat for BATTLE_STAT ${stat}`);
       return p.storedStats[key];
@@ -369,7 +370,7 @@ export function createAdapter(battle, opts = {}) {
     statBoost(b, stat) {
       const p = pokemon(b);
       if (!p) return 0; // empty BattleMon
-      if (stat === K('BATTLE_STAT_HP')) return DEFAULT_STAT_STAGE;
+      if (stat === KR.BATTLE_STAT_HP) return DEFAULT_STAT_STAGE;
       const key = STAT[stat];
       if (!key) throw new Error(`adapter: unknown BATTLE_STAT ${stat}`);
       return DEFAULT_STAT_STAGE + p.boosts[key];
@@ -388,9 +389,9 @@ export function createAdapter(battle, opts = {}) {
     battlerAbility(b) {
       const a = api.ability(b);
       const mask = api.moveEffectsMask(b);
-      if ((mask & K('MOVE_EFFECT_ABILITY_SUPPRESSED')) && a !== K('ABILITY_MULTITYPE')) return K('ABILITY_NONE');
-      if ((api.fieldConditionsMask() & K('FIELD_CONDITION_GRAVITY')) && a === K('ABILITY_LEVITATE')) return K('ABILITY_NONE');
-      if ((mask & K('MOVE_EFFECT_INGRAIN')) && a === K('ABILITY_LEVITATE')) return K('ABILITY_NONE');
+      if ((mask & KR.MOVE_EFFECT_ABILITY_SUPPRESSED) && a !== KR.ABILITY_MULTITYPE) return KR.ABILITY_NONE;
+      if ((api.fieldConditionsMask() & KR.FIELD_CONDITION_GRAVITY) && a === KR.ABILITY_LEVITATE) return KR.ABILITY_NONE;
+      if ((mask & KR.MOVE_EFFECT_INGRAIN) && a === KR.ABILITY_LEVITATE) return KR.ABILITY_NONE;
       return a;
     },
     heldItem: (b) => { const p = pokemon(b); return p ? map.item(p.item) : 0; },
@@ -441,34 +442,34 @@ export function createAdapter(battle, opts = {}) {
       if (!p) return 0;
       const v = p.volatiles;
       let m = 0;
-      if (v.confusion) m |= turns(v.confusion, 7) << K('VOLATILE_CONDITION_CONFUSION_SHIFT');
-      if (v.flinch) m |= K('VOLATILE_CONDITION_FLINCH');
-      if (v.uproar) m |= turns(v.uproar, 7) << K('VOLATILE_CONDITION_UPROAR_SHIFT');
-      if (v.bide) m |= turns(v.bide, 3) << K('VOLATILE_CONDITION_BIDE_SHIFT');
-      if (v.lockedmove) m |= (turns(v.lockedmove, 3) << K('VOLATILE_CONDITION_THRASH_SHIFT')) | K('VOLATILE_CONDITION_MOVE_LOCKED');
+      if (v.confusion) m |= turns(v.confusion, 7) << KR.VOLATILE_CONDITION_CONFUSION_SHIFT;
+      if (v.flinch) m |= KR.VOLATILE_CONDITION_FLINCH;
+      if (v.uproar) m |= turns(v.uproar, 7) << KR.VOLATILE_CONDITION_UPROAR_SHIFT;
+      if (v.bide) m |= turns(v.bide, 3) << KR.VOLATILE_CONDITION_BIDE_SHIFT;
+      if (v.lockedmove) m |= (turns(v.lockedmove, 3) << KR.VOLATILE_CONDITION_THRASH_SHIFT) | KR.VOLATILE_CONDITION_MOVE_LOCKED;
       // Charge turn of a two-turn move (Solar Beam, Bounce, ...): the game locks the move choice
       // (Battler_LockMoveChoice, battle_lib.c:1828-1832; tested by effect_script_0151.s:9, cleared
       // by subscript_charge_move_cleanup.s:6). Showdown: the 'twoturnmove' volatile. (T046)
-      if (v.twoturnmove) m |= K('VOLATILE_CONDITION_MOVE_LOCKED');
-      if (v.partiallytrapped) m |= turns(v.partiallytrapped, 7) << K('VOLATILE_CONDITION_BIND_SHIFT');
+      if (v.twoturnmove) m |= KR.VOLATILE_CONDITION_MOVE_LOCKED;
+      if (v.partiallytrapped) m |= turns(v.partiallytrapped, 7) << KR.VOLATILE_CONDITION_BIND_SHIFT;
       if (v.attract) {
         // ATTRACT_0 << (battler that caused it) (VOLATILE_CONDITION_ATTRACT_SHIFT 16).
         const src = v.attract.source;
         const sb = src ? api.battlerOf(src) : 0;
-        m |= 1 << (K('VOLATILE_CONDITION_ATTRACT_SHIFT') + (sb < 0 ? 0 : sb));
+        m |= 1 << (KR.VOLATILE_CONDITION_ATTRACT_SHIFT + (sb < 0 ? 0 : sb));
       }
-      if (v.focusenergy) m |= K('VOLATILE_CONDITION_FOCUS_ENERGY');
-      if (p.transformed) m |= K('VOLATILE_CONDITION_TRANSFORM');
-      if (v.mustrecharge) m |= K('VOLATILE_CONDITION_RECHARGING');
-      if (v.rage) m |= K('VOLATILE_CONDITION_RAGE');
-      if (v.substitute) m |= K('VOLATILE_CONDITION_SUBSTITUTE');
-      if (v.destinybond) m |= K('VOLATILE_CONDITION_DESTINY_BOND');
-      if (v.trapped) m |= K('VOLATILE_CONDITION_MEAN_LOOK'); // Mean Look / Block
-      if (v.nightmare) m |= K('VOLATILE_CONDITION_NIGHTMARE');
-      if (v.curse) m |= K('VOLATILE_CONDITION_CURSE');
-      if (v.foresight) m |= K('VOLATILE_CONDITION_FORESIGHT');
-      if (v.defensecurl) m |= K('VOLATILE_CONDITION_DEFENSE_CURL');
-      if (v.torment) m |= K('VOLATILE_CONDITION_TORMENT');
+      if (v.focusenergy) m |= KR.VOLATILE_CONDITION_FOCUS_ENERGY;
+      if (p.transformed) m |= KR.VOLATILE_CONDITION_TRANSFORM;
+      if (v.mustrecharge) m |= KR.VOLATILE_CONDITION_RECHARGING;
+      if (v.rage) m |= KR.VOLATILE_CONDITION_RAGE;
+      if (v.substitute) m |= KR.VOLATILE_CONDITION_SUBSTITUTE;
+      if (v.destinybond) m |= KR.VOLATILE_CONDITION_DESTINY_BOND;
+      if (v.trapped) m |= KR.VOLATILE_CONDITION_MEAN_LOOK; // Mean Look / Block
+      if (v.nightmare) m |= KR.VOLATILE_CONDITION_NIGHTMARE;
+      if (v.curse) m |= KR.VOLATILE_CONDITION_CURSE;
+      if (v.foresight) m |= KR.VOLATILE_CONDITION_FORESIGHT;
+      if (v.defensecurl) m |= KR.VOLATILE_CONDITION_DEFENSE_CURL;
+      if (v.torment) m |= KR.VOLATILE_CONDITION_TORMENT;
       return m | 0;
     },
 
@@ -486,35 +487,35 @@ export function createAdapter(battle, opts = {}) {
       let m = 0;
       if (v.leechseed) {
         const src = v.leechseed.source;
-        m |= K('MOVE_EFFECT_LEECH_SEED') | ((src ? Math.max(0, api.battlerOf(src)) : 0) & K('MOVE_EFFECT_LEECH_SEED_RECIPIENT'));
+        m |= KR.MOVE_EFFECT_LEECH_SEED | ((src ? Math.max(0, api.battlerOf(src)) : 0) & KR.MOVE_EFFECT_LEECH_SEED_RECIPIENT);
       }
       for (const foe of p.side.foe.active) {
-        if (foe && foe.volatiles.lockon && foe.volatiles.lockon.source === p) m |= K('MOVE_EFFECT_LOCK_ON');
-        if (foe && foe.volatiles.imprison) m |= K('MOVE_EFFECT_IMPRISONED');
+        if (foe && foe.volatiles.lockon && foe.volatiles.lockon.source === p) m |= KR.MOVE_EFFECT_LOCK_ON;
+        if (foe && foe.volatiles.imprison) m |= KR.MOVE_EFFECT_IMPRISONED;
       }
-      if (v.perishsong) m |= K('MOVE_EFFECT_PERISH_SONG');
+      if (v.perishsong) m |= KR.MOVE_EFFECT_PERISH_SONG;
       if (v.twoturnmove) {
         const mv = v.twoturnmove.move;
-        if (mv === 'fly' || mv === 'bounce') m |= K('MOVE_EFFECT_AIRBORNE');
-        if (mv === 'dig') m |= K('MOVE_EFFECT_UNDERGROUND');
-        if (mv === 'dive') m |= K('MOVE_EFFECT_UNDERWATER');
-        if (mv === 'shadowforce') m |= K('MOVE_EFFECT_SHADOW_FORCE');
+        if (mv === 'fly' || mv === 'bounce') m |= KR.MOVE_EFFECT_AIRBORNE;
+        if (mv === 'dig') m |= KR.MOVE_EFFECT_UNDERGROUND;
+        if (mv === 'dive') m |= KR.MOVE_EFFECT_UNDERWATER;
+        if (mv === 'shadowforce') m |= KR.MOVE_EFFECT_SHADOW_FORCE;
       }
-      if (v.minimize) m |= K('MOVE_EFFECT_MINIMIZE');
-      if (v.charge) m |= K('MOVE_EFFECT_CHARGE');
-      if (v.ingrain) m |= K('MOVE_EFFECT_INGRAIN');
-      if (v.yawn) m |= K('MOVE_EFFECT_YAWN');
-      if (v.imprison) m |= K('MOVE_EFFECT_IMPRISON');
-      if (v.grudge) m |= K('MOVE_EFFECT_GRUDGE');
-      if (v.mudsport || battle.field.pseudoWeather.mudsport) m |= K('MOVE_EFFECT_MUD_SPORT');
-      if (v.watersport || battle.field.pseudoWeather.watersport) m |= K('MOVE_EFFECT_WATER_SPORT');
-      if (v.gastroacid) m |= K('MOVE_EFFECT_ABILITY_SUPPRESSED');
-      if (v.miracleeye) m |= K('MOVE_EFFECT_MIRACLE_EYE');
-      if (v.powertrick) m |= K('MOVE_EFFECT_POWER_TRICK');
-      if (v.aquaring) m |= K('MOVE_EFFECT_AQUA_RING');
-      if (v.healblock) m |= K('MOVE_EFFECT_HEAL_BLOCK');
-      if (v.embargo) m |= K('MOVE_EFFECT_EMBARGO');
-      if (v.magnetrise) m |= K('MOVE_EFFECT_MAGNET_RISE');
+      if (v.minimize) m |= KR.MOVE_EFFECT_MINIMIZE;
+      if (v.charge) m |= KR.MOVE_EFFECT_CHARGE;
+      if (v.ingrain) m |= KR.MOVE_EFFECT_INGRAIN;
+      if (v.yawn) m |= KR.MOVE_EFFECT_YAWN;
+      if (v.imprison) m |= KR.MOVE_EFFECT_IMPRISON;
+      if (v.grudge) m |= KR.MOVE_EFFECT_GRUDGE;
+      if (v.mudsport || battle.field.pseudoWeather.mudsport) m |= KR.MOVE_EFFECT_MUD_SPORT;
+      if (v.watersport || battle.field.pseudoWeather.watersport) m |= KR.MOVE_EFFECT_WATER_SPORT;
+      if (v.gastroacid) m |= KR.MOVE_EFFECT_ABILITY_SUPPRESSED;
+      if (v.miracleeye) m |= KR.MOVE_EFFECT_MIRACLE_EYE;
+      if (v.powertrick) m |= KR.MOVE_EFFECT_POWER_TRICK;
+      if (v.aquaring) m |= KR.MOVE_EFFECT_AQUA_RING;
+      if (v.healblock) m |= KR.MOVE_EFFECT_HEAL_BLOCK;
+      if (v.embargo) m |= KR.MOVE_EFFECT_EMBARGO;
+      if (v.magnetrise) m |= KR.MOVE_EFFECT_MAGNET_RISE;
       // MOVE_EFFECT_CAMOUFLAGE: Showdown keeps no marker for having used Camouflage. Never set.
       return m | 0;
     },
@@ -775,12 +776,12 @@ export function createAdapter(battle, opts = {}) {
   function statusMask(p) {
     if (!p) return 0;
     switch (p.status) {
-      case 'slp': return Math.max(1, Math.min(7, p.statusState.time ?? 1)) & K('MON_CONDITION_SLEEP');
-      case 'psn': return K('MON_CONDITION_POISON');
-      case 'brn': return K('MON_CONDITION_BURN');
-      case 'frz': return K('MON_CONDITION_FREEZE');
-      case 'par': return K('MON_CONDITION_PARALYSIS');
-      case 'tox': return K('MON_CONDITION_TOXIC') | ((Math.min(15, p.statusState.stage ?? 0) << 8) & K('MON_CONDITION_TOXIC_COUNTER'));
+      case 'slp': return Math.max(1, Math.min(7, p.statusState.time ?? 1)) & KR.MON_CONDITION_SLEEP;
+      case 'psn': return KR.MON_CONDITION_POISON;
+      case 'brn': return KR.MON_CONDITION_BURN;
+      case 'frz': return KR.MON_CONDITION_FREEZE;
+      case 'par': return KR.MON_CONDITION_PARALYSIS;
+      case 'tox': return KR.MON_CONDITION_TOXIC | ((Math.min(15, p.statusState.stage ?? 0) << 8) & KR.MON_CONDITION_TOXIC_COUNTER);
       default: return 0;
     }
   }
@@ -793,3 +794,88 @@ const EMPTY_MED = Object.freeze({
   stockpileCount: 0, flashFire: 0, embargoTurns: 0, lastResortCount: 0, fakeOutTurnNumber: 0,
   protectSuccessTurns: 0, slowStartTurnNumber: 0, magnetRiseTurns: 0, canUnburden: 0, choiceLockedMove: 0,
 });
+
+// 039 D: the constant names the hot routines above compare against, resolved once per constants table
+// (constants.mjs `hoisted`).
+function adapterConsts(C) {
+  return {
+    ABILITY_LEVITATE: C.get('ABILITY_LEVITATE'),
+    ABILITY_MULTITYPE: C.get('ABILITY_MULTITYPE'),
+    ABILITY_NONE: C.get('ABILITY_NONE'),
+    BATTLE_STAT_ACCURACY: C.get('BATTLE_STAT_ACCURACY'),
+    BATTLE_STAT_ATTACK: C.get('BATTLE_STAT_ATTACK'),
+    BATTLE_STAT_DEFENSE: C.get('BATTLE_STAT_DEFENSE'),
+    BATTLE_STAT_EVASION: C.get('BATTLE_STAT_EVASION'),
+    BATTLE_STAT_HP: C.get('BATTLE_STAT_HP'),
+    BATTLE_STAT_SPEED: C.get('BATTLE_STAT_SPEED'),
+    BATTLE_STAT_SP_ATTACK: C.get('BATTLE_STAT_SP_ATTACK'),
+    BATTLE_STAT_SP_DEFENSE: C.get('BATTLE_STAT_SP_DEFENSE'),
+    DEFAULT_STAT_STAGE: C.get('DEFAULT_STAT_STAGE'),
+    FIELD_CONDITION_GRAVITY: C.get('FIELD_CONDITION_GRAVITY'),
+    FIELD_CONDITION_GRAVITY_SHIFT: C.get('FIELD_CONDITION_GRAVITY_SHIFT'),
+    FIELD_CONDITION_TRICK_ROOM: C.get('FIELD_CONDITION_TRICK_ROOM'),
+    FIELD_CONDITION_TRICK_ROOM_SHIFT: C.get('FIELD_CONDITION_TRICK_ROOM_SHIFT'),
+    MON_CONDITION_BURN: C.get('MON_CONDITION_BURN'),
+    MON_CONDITION_FREEZE: C.get('MON_CONDITION_FREEZE'),
+    MON_CONDITION_PARALYSIS: C.get('MON_CONDITION_PARALYSIS'),
+    MON_CONDITION_POISON: C.get('MON_CONDITION_POISON'),
+    MON_CONDITION_SLEEP: C.get('MON_CONDITION_SLEEP'),
+    MON_CONDITION_TOXIC: C.get('MON_CONDITION_TOXIC'),
+    MON_CONDITION_TOXIC_COUNTER: C.get('MON_CONDITION_TOXIC_COUNTER'),
+    MOVE_EFFECT_ABILITY_SUPPRESSED: C.get('MOVE_EFFECT_ABILITY_SUPPRESSED'),
+    MOVE_EFFECT_AIRBORNE: C.get('MOVE_EFFECT_AIRBORNE'),
+    MOVE_EFFECT_AQUA_RING: C.get('MOVE_EFFECT_AQUA_RING'),
+    MOVE_EFFECT_CHARGE: C.get('MOVE_EFFECT_CHARGE'),
+    MOVE_EFFECT_EMBARGO: C.get('MOVE_EFFECT_EMBARGO'),
+    MOVE_EFFECT_GRUDGE: C.get('MOVE_EFFECT_GRUDGE'),
+    MOVE_EFFECT_HEAL_BLOCK: C.get('MOVE_EFFECT_HEAL_BLOCK'),
+    MOVE_EFFECT_IMPRISON: C.get('MOVE_EFFECT_IMPRISON'),
+    MOVE_EFFECT_IMPRISONED: C.get('MOVE_EFFECT_IMPRISONED'),
+    MOVE_EFFECT_INGRAIN: C.get('MOVE_EFFECT_INGRAIN'),
+    MOVE_EFFECT_LEECH_SEED: C.get('MOVE_EFFECT_LEECH_SEED'),
+    MOVE_EFFECT_LEECH_SEED_RECIPIENT: C.get('MOVE_EFFECT_LEECH_SEED_RECIPIENT'),
+    MOVE_EFFECT_LOCK_ON: C.get('MOVE_EFFECT_LOCK_ON'),
+    MOVE_EFFECT_MAGNET_RISE: C.get('MOVE_EFFECT_MAGNET_RISE'),
+    MOVE_EFFECT_MINIMIZE: C.get('MOVE_EFFECT_MINIMIZE'),
+    MOVE_EFFECT_MIRACLE_EYE: C.get('MOVE_EFFECT_MIRACLE_EYE'),
+    MOVE_EFFECT_MUD_SPORT: C.get('MOVE_EFFECT_MUD_SPORT'),
+    MOVE_EFFECT_PERISH_SONG: C.get('MOVE_EFFECT_PERISH_SONG'),
+    MOVE_EFFECT_POWER_TRICK: C.get('MOVE_EFFECT_POWER_TRICK'),
+    MOVE_EFFECT_SHADOW_FORCE: C.get('MOVE_EFFECT_SHADOW_FORCE'),
+    MOVE_EFFECT_UNDERGROUND: C.get('MOVE_EFFECT_UNDERGROUND'),
+    MOVE_EFFECT_UNDERWATER: C.get('MOVE_EFFECT_UNDERWATER'),
+    MOVE_EFFECT_WATER_SPORT: C.get('MOVE_EFFECT_WATER_SPORT'),
+    MOVE_EFFECT_YAWN: C.get('MOVE_EFFECT_YAWN'),
+    SIDE_CONDITION_FUTURE_SIGHT: C.get('SIDE_CONDITION_FUTURE_SIGHT'),
+    SIDE_CONDITION_LIGHT_SCREEN: C.get('SIDE_CONDITION_LIGHT_SCREEN'),
+    SIDE_CONDITION_LUCKY_CHANT: C.get('SIDE_CONDITION_LUCKY_CHANT'),
+    SIDE_CONDITION_MIST: C.get('SIDE_CONDITION_MIST'),
+    SIDE_CONDITION_REFLECT: C.get('SIDE_CONDITION_REFLECT'),
+    SIDE_CONDITION_SAFEGUARD: C.get('SIDE_CONDITION_SAFEGUARD'),
+    SIDE_CONDITION_SPIKES: C.get('SIDE_CONDITION_SPIKES'),
+    SIDE_CONDITION_STEALTH_ROCK: C.get('SIDE_CONDITION_STEALTH_ROCK'),
+    SIDE_CONDITION_TAILWIND: C.get('SIDE_CONDITION_TAILWIND'),
+    SIDE_CONDITION_TOXIC_SPIKES: C.get('SIDE_CONDITION_TOXIC_SPIKES'),
+    SIDE_CONDITION_WISH: C.get('SIDE_CONDITION_WISH'),
+    VOLATILE_CONDITION_ATTRACT_SHIFT: C.get('VOLATILE_CONDITION_ATTRACT_SHIFT'),
+    VOLATILE_CONDITION_BIDE_SHIFT: C.get('VOLATILE_CONDITION_BIDE_SHIFT'),
+    VOLATILE_CONDITION_BIND_SHIFT: C.get('VOLATILE_CONDITION_BIND_SHIFT'),
+    VOLATILE_CONDITION_CONFUSION_SHIFT: C.get('VOLATILE_CONDITION_CONFUSION_SHIFT'),
+    VOLATILE_CONDITION_CURSE: C.get('VOLATILE_CONDITION_CURSE'),
+    VOLATILE_CONDITION_DEFENSE_CURL: C.get('VOLATILE_CONDITION_DEFENSE_CURL'),
+    VOLATILE_CONDITION_DESTINY_BOND: C.get('VOLATILE_CONDITION_DESTINY_BOND'),
+    VOLATILE_CONDITION_FLINCH: C.get('VOLATILE_CONDITION_FLINCH'),
+    VOLATILE_CONDITION_FOCUS_ENERGY: C.get('VOLATILE_CONDITION_FOCUS_ENERGY'),
+    VOLATILE_CONDITION_FORESIGHT: C.get('VOLATILE_CONDITION_FORESIGHT'),
+    VOLATILE_CONDITION_MEAN_LOOK: C.get('VOLATILE_CONDITION_MEAN_LOOK'),
+    VOLATILE_CONDITION_MOVE_LOCKED: C.get('VOLATILE_CONDITION_MOVE_LOCKED'),
+    VOLATILE_CONDITION_NIGHTMARE: C.get('VOLATILE_CONDITION_NIGHTMARE'),
+    VOLATILE_CONDITION_RAGE: C.get('VOLATILE_CONDITION_RAGE'),
+    VOLATILE_CONDITION_RECHARGING: C.get('VOLATILE_CONDITION_RECHARGING'),
+    VOLATILE_CONDITION_SUBSTITUTE: C.get('VOLATILE_CONDITION_SUBSTITUTE'),
+    VOLATILE_CONDITION_THRASH_SHIFT: C.get('VOLATILE_CONDITION_THRASH_SHIFT'),
+    VOLATILE_CONDITION_TORMENT: C.get('VOLATILE_CONDITION_TORMENT'),
+    VOLATILE_CONDITION_TRANSFORM: C.get('VOLATILE_CONDITION_TRANSFORM'),
+    VOLATILE_CONDITION_UPROAR_SHIFT: C.get('VOLATILE_CONDITION_UPROAR_SHIFT'),
+  };
+}

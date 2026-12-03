@@ -29,7 +29,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DECOMP_ROOT } from './constants.mjs';
+import { DECOMP_ROOT, hoisted } from './constants.mjs';
 import { makeCtx, runSection } from './interp.mjs';
 import { parseAiScript } from './parse.mjs';
 import * as calcdamage from './calcdamage.mjs';
@@ -109,16 +109,18 @@ const K = (ai, n) => ai.constants.get(n);
 
 // Battler_HeldItem (BL:5352-5363) -> Battler_HeldItemEffect (BL:5438-5442)
 export function battlerHeldItemEffect(ai, b) {
-  if (ai.battlerAbility(b) === K(ai, 'ABILITY_KLUTZ')) return ai.itemHoldEffect(0);
+  const KR = hoisted(ai.constants, chooseConsts); // 039 D: hot constant names, resolved once per table
+  if (ai.battlerAbility(b) === KR.ABILITY_KLUTZ) return ai.itemHoldEffect(0);
   if (ai.moveEffectsData(b).embargoTurns) return ai.itemHoldEffect(0);
   return ai.itemHoldEffect(ai.heldItem(b));
 }
 
 // Move_Imprisoned (BL:3316-3339): any battler on the other side with MOVE_EFFECT_IMPRISON knows `move`.
 function moveImprisoned(ai, battler, move) {
+  const KR = hoisted(ai.constants, chooseConsts); // 039 D: hot constant names, resolved once per table
   let result = false;
   for (let i = 0; i < ai.maxBattlers; i++) {
-    if (ai.side(i) !== ai.side(battler) && (ai.moveEffectsMask(i) & K(ai, 'MOVE_EFFECT_IMPRISON'))) {
+    if (ai.side(i) !== ai.side(battler) && (ai.moveEffectsMask(i) & KR.MOVE_EFFECT_IMPRISON)) {
       if (ai.moves(i).includes(move)) result = true;
     }
   }
@@ -134,29 +136,30 @@ function moveImprisoned(ai, battler, move) {
  *    volatile exists exactly while the turn counter is nonzero.
  */
 export function checkInvalidMoves(ai, battler, invalidMoves = 0, opMask = ~0) {
+  const KR = hoisted(ai.constants, chooseConsts); // 039 D: hot constant names, resolved once per table
   const itemEffect = battlerHeldItemEffect(ai, battler);
   const moves = ai.moves(battler);
   const med = ai.moveEffectsData(battler);
   const prev = ai.movePrevByBattler(battler);
-  const tormented = (ai.statusVolatile(battler) & K(ai, 'VOLATILE_CONDITION_TORMENT')) !== 0;
-  const gravity = (ai.fieldConditionsMask() & K(ai, 'FIELD_CONDITION_GRAVITY')) !== 0;
-  const healBlocked = (ai.moveEffectsMask(battler) & K(ai, 'MOVE_EFFECT_HEAL_BLOCK')) !== 0;
+  const tormented = (ai.statusVolatile(battler) & KR.VOLATILE_CONDITION_TORMENT) !== 0;
+  const gravity = (ai.fieldConditionsMask() & KR.FIELD_CONDITION_GRAVITY) !== 0;
+  const healBlocked = (ai.moveEffectsMask(battler) & KR.MOVE_EFFECT_HEAL_BLOCK) !== 0;
   const C = (n) => K(ai, n);
-  const choice = [C('HOLD_EFFECT_CHOICE_ATK'), C('HOLD_EFFECT_CHOICE_SPEED'), C('HOLD_EFFECT_CHOICE_SPATK')].includes(itemEffect);
+  const choice = [KR.HOLD_EFFECT_CHOICE_ATK, KR.HOLD_EFFECT_CHOICE_SPEED, KR.HOLD_EFFECT_CHOICE_SPATK].includes(itemEffect);
   let choiceLockedMove = med.choiceLockedMove;
   for (let i = 0; i < 4; i++) {
     const bit = 1 << i;
-    if (moves[i] === 0 && (opMask & C('CHECK_INVALID_NO_MOVE'))) invalidMoves |= bit;
-    if (ai.ppCur(battler, i) === 0 && (opMask & C('CHECK_INVALID_NO_PP'))) invalidMoves |= bit;
-    if (moves[i] === med.disabledMove && (opMask & C('CHECK_INVALID_DISABLED'))) invalidMoves |= bit;
-    if (moves[i] === prev && (opMask & C('CHECK_INVALID_TORMENTED')) && tormented) invalidMoves |= bit;
-    if (med.tauntedTurns && (opMask & C('CHECK_INVALID_TAUNTED')) && ai.moveData(moves[i]).power === 0) invalidMoves |= bit;
-    if (moveImprisoned(ai, battler, moves[i]) && (opMask & C('CHECK_INVALID_IMPRISONED'))) invalidMoves |= bit;
-    if (gravity && calcdamage.effectSet(ai, MOVES_AFFECTED_BY_GRAVITY).has(moves[i]) && (opMask & C('CHECK_INVALID_GRAVITY'))) invalidMoves |= bit; // 015: table resolved once
-    if (healBlocked && calcdamage.effectSet(ai, MOVES_AFFECTED_BY_HEAL_BLOCK).has(moves[i]) && (opMask & C('CHECK_INVALID_HEAL_BLOCK'))) invalidMoves |= bit;
+    if (moves[i] === 0 && (opMask & KR.CHECK_INVALID_NO_MOVE)) invalidMoves |= bit;
+    if (ai.ppCur(battler, i) === 0 && (opMask & KR.CHECK_INVALID_NO_PP)) invalidMoves |= bit;
+    if (moves[i] === med.disabledMove && (opMask & KR.CHECK_INVALID_DISABLED)) invalidMoves |= bit;
+    if (moves[i] === prev && (opMask & KR.CHECK_INVALID_TORMENTED) && tormented) invalidMoves |= bit;
+    if (med.tauntedTurns && (opMask & KR.CHECK_INVALID_TAUNTED) && ai.moveData(moves[i]).power === 0) invalidMoves |= bit;
+    if (moveImprisoned(ai, battler, moves[i]) && (opMask & KR.CHECK_INVALID_IMPRISONED)) invalidMoves |= bit;
+    if (gravity && calcdamage.effectSet(ai, MOVES_AFFECTED_BY_GRAVITY).has(moves[i]) && (opMask & KR.CHECK_INVALID_GRAVITY)) invalidMoves |= bit; // 015: table resolved once
+    if (healBlocked && calcdamage.effectSet(ai, MOVES_AFFECTED_BY_HEAL_BLOCK).has(moves[i]) && (opMask & KR.CHECK_INVALID_HEAL_BLOCK)) invalidMoves |= bit;
     // BL:2296-2299: Encore has no opMask test.
     if (med.encoredMove && med.encoredMove !== moves[i]) invalidMoves |= bit;
-    if (choice && (opMask & C('CHECK_INVALID_CHOICE_ITEM'))) {
+    if (choice && (opMask & KR.CHECK_INVALID_CHOICE_ITEM)) {
       // Battler_SlotForMove == LEARNED_MOVES_MAX -> clear the lock (BL:2305-2307)
       if (!moves.includes(choiceLockedMove)) choiceLockedMove = 0;
       else if (choiceLockedMove && choiceLockedMove !== moves[i]) invalidMoves |= bit;
@@ -340,4 +343,28 @@ export function speedValuesNow(ai) {
   const ctx = { ai, mem, rand: () => 0 };
   if (ai.exists(0) && ai.exists(1)) compareBattlerSpeed(ctx, 1, 0);
   return mem.monSpeedValues;
+}
+
+// 039 D: the constant names the hot routines above compare against, resolved once per constants table
+// (constants.mjs `hoisted`).
+function chooseConsts(C) {
+  return {
+    ABILITY_KLUTZ: C.get('ABILITY_KLUTZ'),
+    CHECK_INVALID_CHOICE_ITEM: C.get('CHECK_INVALID_CHOICE_ITEM'),
+    CHECK_INVALID_DISABLED: C.get('CHECK_INVALID_DISABLED'),
+    CHECK_INVALID_GRAVITY: C.get('CHECK_INVALID_GRAVITY'),
+    CHECK_INVALID_HEAL_BLOCK: C.get('CHECK_INVALID_HEAL_BLOCK'),
+    CHECK_INVALID_IMPRISONED: C.get('CHECK_INVALID_IMPRISONED'),
+    CHECK_INVALID_NO_MOVE: C.get('CHECK_INVALID_NO_MOVE'),
+    CHECK_INVALID_NO_PP: C.get('CHECK_INVALID_NO_PP'),
+    CHECK_INVALID_TAUNTED: C.get('CHECK_INVALID_TAUNTED'),
+    CHECK_INVALID_TORMENTED: C.get('CHECK_INVALID_TORMENTED'),
+    FIELD_CONDITION_GRAVITY: C.get('FIELD_CONDITION_GRAVITY'),
+    HOLD_EFFECT_CHOICE_ATK: C.get('HOLD_EFFECT_CHOICE_ATK'),
+    HOLD_EFFECT_CHOICE_SPATK: C.get('HOLD_EFFECT_CHOICE_SPATK'),
+    HOLD_EFFECT_CHOICE_SPEED: C.get('HOLD_EFFECT_CHOICE_SPEED'),
+    MOVE_EFFECT_HEAL_BLOCK: C.get('MOVE_EFFECT_HEAL_BLOCK'),
+    MOVE_EFFECT_IMPRISON: C.get('MOVE_EFFECT_IMPRISON'),
+    VOLATILE_CONDITION_TORMENT: C.get('VOLATILE_CONDITION_TORMENT'),
+  };
 }

@@ -30,7 +30,7 @@
 import { readFileSync } from 'node:fs';
 import { WEIGHT_TO_POWER, frustrationPower, gyroBallPower, returnPower, speciesWeightHg, weightTierPower } from '../variable_power.mjs';
 import { join } from 'node:path';
-import { DECOMP_ROOT, readList } from './constants.mjs';
+import { DECOMP_ROOT, hoisted, readList } from './constants.mjs';
 import { replayTypeChart, battleDivide, MOVE_STATUS, ENUMS } from '../damage.mjs';
 
 const TAI_PATH = 'src/battle/trainer_ai/trainer_ai.c';
@@ -163,6 +163,7 @@ export function drawMoveDamageRolls(rand) {
 // only by Natural Gift and Judgment here; BattleSystem_CalcMoveDamage and ApplyTypeChart read the
 // attacker's real battle state (battle_lib.c:6635-6668, 2577-2582).
 export function calcDamage(env, { move, heldItem, ivs, attacker, ability, embargoTurns, variance }) {
+  const KR = hoisted(env.ai.constants, calcdamageConsts); // 039 D: hot constant names, resolved once per table
   const { ai } = env;
   const defender = ai.defender;
   let damage = 0;
@@ -171,19 +172,19 @@ export function calcDamage(env, { move, heldItem, ivs, attacker, ability, embarg
   const mv = (n) => K(ai, n);
 
   switch (move) {
-    case mv('MOVE_NATURAL_GIFT'): // TAI:2885-2895
-      if (ability !== mv('ABILITY_KLUTZ') && embargoTurns === 0) {
+    case KR.MOVE_NATURAL_GIFT: // TAI:2885-2895
+      if (ability !== KR.ABILITY_KLUTZ && embargoTurns === 0) {
         power = itemParam(ai, heldItem, 'naturalGiftPower');
-        type = power ? itemParam(ai, heldItem, 'naturalGiftType') : K(ai, 'TYPE_NORMAL');
+        type = power ? itemParam(ai, heldItem, 'naturalGiftType') : KR.TYPE_NORMAL;
       }
       break;
-    case mv('MOVE_JUDGMENT'): // TAI:2897-2971
-      if (ability !== mv('ABILITY_KLUTZ') && embargoTurns === 0) {
+    case KR.MOVE_JUDGMENT: // TAI:2897-2971
+      if (ability !== KR.ABILITY_KLUTZ && embargoTurns === 0) {
         power = 0;
         type = judgmentType(ai, itemParam(ai, heldItem, 'holdEffect'));
       }
       break;
-    case mv('MOVE_HIDDEN_POWER'): { // TAI:2973-2993
+    case KR.MOVE_HIDDEN_POWER: { // TAI:2973-2993
       const iv = (s) => ivs[STAT[s]] & 0xff;
       power = ((iv('STAT_HP') & 2) >> 1)
         | ((iv('STAT_ATTACK') & 2) >> 0)
@@ -199,38 +200,38 @@ export function calcDamage(env, { move, heldItem, ivs, attacker, ability, embarg
         | ((iv('STAT_SPECIAL_DEFENSE') & 1) << 5);
       power = idiv(power * 40, 63) + 30;
       type = idiv(type * 15, 63) + 1;
-      if (type >= K(ai, 'TYPE_MYSTERY')) type++;
+      if (type >= KR.TYPE_MYSTERY) type++;
       break;
     }
-    case mv('MOVE_GYRO_BALL'): { // TAI:2995-3003; monSpeedValues is u32[4] (battle_context.h:259)
+    case KR.MOVE_GYRO_BALL: { // TAI:2995-3003; monSpeedValues is u32[4] (battle_context.h:259)
       const sv = env.mem?.monSpeedValues;
       const d = sv?.[defender];
       const a = sv?.[attacker];
       if (d === undefined || a === undefined) throw new Error('calcdamage: Gyro Ball needs mem.monSpeedValues (battleCtx->monSpeedValues)');
       if ((a >>> 0) === 0) throw new Error('calcdamage: Gyro Ball with monSpeedValues[attacker] == 0 (division by zero in the game)');
       power = gyroBallPower(a >>> 0, d >>> 0); // 024: the shared formula; 25*d cannot reach the u32 wrap for speed values
-      type = K(ai, 'TYPE_NORMAL');
+      type = KR.TYPE_NORMAL;
       break;
     }
-    case mv('MOVE_DRAGON_RAGE'): // TAI:3005-3007
+    case KR.MOVE_DRAGON_RAGE: // TAI:3005-3007
       damage = 40;
       break;
-    case mv('MOVE_SEISMIC_TOSS'): // TAI:3009-3012
-    case mv('MOVE_NIGHT_SHADE'):
+    case KR.MOVE_SEISMIC_TOSS: // TAI:3009-3012
+    case KR.MOVE_NIGHT_SHADE:
       damage = ai.level(attacker);
       break;
-    case mv('MOVE_PSYWAVE'): // TAI:3014-3016 (draws RNG)
+    case KR.MOVE_PSYWAVE: // TAI:3014-3016 (draws RNG)
       damage = idiv(ai.level(attacker) * ((env.rand() % 11) + 5), 10);
       break;
-    case mv('MOVE_RETURN'): // TAI:3018-3021
+    case KR.MOVE_RETURN: // TAI:3018-3021
       power = returnPower(ai.friendship(attacker)); // 024: shared formula
-      type = K(ai, 'TYPE_NORMAL');
+      type = KR.TYPE_NORMAL;
       break;
-    case mv('MOVE_FRUSTRATION'): // TAI:3023-3026
+    case KR.MOVE_FRUSTRATION: // TAI:3023-3026
       power = frustrationPower(ai.friendship(attacker)); // 024: shared formula
-      type = K(ai, 'TYPE_NORMAL');
+      type = KR.TYPE_NORMAL;
       break;
-    case mv('MOVE_MAGNITUDE'): // TAI:3028-3049 (draws RNG)
+    case KR.MOVE_MAGNITUDE: // TAI:3028-3049 (draws RNG)
       power = env.rand() % 100;
       if (power < 5) power = 10;
       else if (power < 15) power = 30;
@@ -239,19 +240,19 @@ export function calcDamage(env, { move, heldItem, ivs, attacker, ability, embarg
       else if (power < 85) power = 90;
       else if (power < 95) power = 110;
       else power = 150;
-      type = K(ai, 'TYPE_NORMAL');
+      type = KR.TYPE_NORMAL;
       break;
-    case mv('MOVE_SONIC_BOOM'): // TAI:3051-3053
+    case KR.MOVE_SONIC_BOOM: // TAI:3051-3053
       damage = 20;
       break;
-    case mv('MOVE_LOW_KICK'): // TAI:3055-3072
-    case mv('MOVE_GRASS_KNOT'): {
+    case KR.MOVE_LOW_KICK: // TAI:3055-3072
+    case KR.MOVE_GRASS_KNOT: {
       power = weightTierPower(speciesWeightHg(ENUMS.species[ai.species(defender)])); // 024: shared formula
       break;
     }
     default: // TAI:3074-3078
       power = 0;
-      type = K(ai, 'TYPE_NORMAL');
+      type = KR.TYPE_NORMAL;
       break;
   }
 
@@ -290,30 +291,31 @@ export function calcAllDamage(env, { attacker, moves, heldItem, ivs, ability, em
 
 // ---------- TrainerAI_MoveType (TAI:3127-3247) ----------
 export function moveType(env, battler, move) {
+  const KR = hoisted(env.ai.constants, calcdamageConsts); // 039 D: hot constant names, resolved once per table
   const { ai } = env;
   switch (move) {
-    case K(ai, 'MOVE_NATURAL_GIFT'): // Battler_NaturalGiftType, battle_lib.c:5471-5475
+    case KR.MOVE_NATURAL_GIFT: // Battler_NaturalGiftType, battle_lib.c:5471-5475
       return itemParam(ai, battlerHeldItem(ai, battler), 'naturalGiftType');
-    case K(ai, 'MOVE_JUDGMENT'): // Battler_HeldItemEffect, battle_lib.c:5438-5442
+    case KR.MOVE_JUDGMENT: // Battler_HeldItemEffect, battle_lib.c:5438-5442
       return judgmentType(ai, itemParam(ai, battlerHeldItem(ai, battler), 'holdEffect'));
-    case K(ai, 'MOVE_HIDDEN_POWER'): { // TAI:3208-3220, the battler's own IVs
+    case KR.MOVE_HIDDEN_POWER: { // TAI:3208-3220, the battler's own IVs
       const iv = ai.ivs(battler);
       const v = (s) => iv[STAT[s]] & 1;
       let r = (v('STAT_HP') >> 0) | (v('STAT_ATTACK') << 1) | (v('STAT_DEFENSE') << 2)
         | (v('STAT_SPEED') << 3) | (v('STAT_SPECIAL_ATTACK') << 4) | (v('STAT_SPECIAL_DEFENSE') << 5);
       r = idiv(r * 15, 63) + 1;
-      if (r >= K(ai, 'TYPE_MYSTERY')) r++;
+      if (r >= KR.TYPE_MYSTERY) r++;
       return r;
     }
-    case K(ai, 'MOVE_WEATHER_BALL'): { // TAI:3222-3240; NO_CLOUD_NINE, WEATHER_IS_* (battle/common.h:63-71)
-      let result = K(ai, 'TYPE_NORMAL'); // `result` is uninitialised in the C if no weather bit matches; see below
+    case KR.MOVE_WEATHER_BALL: { // TAI:3222-3240; NO_CLOUD_NINE, WEATHER_IS_* (battle/common.h:63-71)
+      let result = KR.TYPE_NORMAL; // `result` is uninitialised in the C if no weather bit matches; see below
       const fc = ai.fieldConditionsMask();
-      if (noCloudNine(ai) && (fc & K(ai, 'FIELD_CONDITION_WEATHER'))) {
+      if (noCloudNine(ai) && (fc & KR.FIELD_CONDITION_WEATHER)) {
         let set = false;
-        if (fc & K(ai, 'FIELD_CONDITION_RAINING')) { result = K(ai, 'TYPE_WATER'); set = true; }
-        if (fc & K(ai, 'FIELD_CONDITION_SANDSTORM')) { result = K(ai, 'TYPE_ROCK'); set = true; }
-        if (fc & K(ai, 'FIELD_CONDITION_SUNNY')) { result = K(ai, 'TYPE_FIRE'); set = true; }
-        if (fc & K(ai, 'FIELD_CONDITION_HAILING')) { result = K(ai, 'TYPE_ICE'); set = true; }
+        if (fc & KR.FIELD_CONDITION_RAINING) { result = KR.TYPE_WATER; set = true; }
+        if (fc & KR.FIELD_CONDITION_SANDSTORM) { result = KR.TYPE_ROCK; set = true; }
+        if (fc & KR.FIELD_CONDITION_SUNNY) { result = KR.TYPE_FIRE; set = true; }
+        if (fc & KR.FIELD_CONDITION_HAILING) { result = KR.TYPE_ICE; set = true; }
         if (!set) throw new Error('calcdamage: Weather Ball type read uninitialised in the game (weather bit without rain/sand/sun/hail, e.g. fog)');
       } else {
         // C leaves `result` uninitialised here (TAI:3222-3240 has no else); the value the game
@@ -323,7 +325,7 @@ export function moveType(env, battler, move) {
       return result;
     }
     default:
-      return K(ai, 'TYPE_NORMAL');
+      return KR.TYPE_NORMAL;
   }
 }
 
@@ -367,4 +369,38 @@ export function hasSuperEffectiveMove(env, battler, flag) {
     }
   }
   return false; // TAI:3597-3599 (not doubles)
+}
+
+// 039 D: the constant names the hot routines above compare against, resolved once per constants table
+// (constants.mjs `hoisted`).
+function calcdamageConsts(C) {
+  return {
+    ABILITY_KLUTZ: C.get('ABILITY_KLUTZ'),
+    FIELD_CONDITION_HAILING: C.get('FIELD_CONDITION_HAILING'),
+    FIELD_CONDITION_RAINING: C.get('FIELD_CONDITION_RAINING'),
+    FIELD_CONDITION_SANDSTORM: C.get('FIELD_CONDITION_SANDSTORM'),
+    FIELD_CONDITION_SUNNY: C.get('FIELD_CONDITION_SUNNY'),
+    FIELD_CONDITION_WEATHER: C.get('FIELD_CONDITION_WEATHER'),
+    MOVE_DRAGON_RAGE: C.get('MOVE_DRAGON_RAGE'),
+    MOVE_FRUSTRATION: C.get('MOVE_FRUSTRATION'),
+    MOVE_GRASS_KNOT: C.get('MOVE_GRASS_KNOT'),
+    MOVE_GYRO_BALL: C.get('MOVE_GYRO_BALL'),
+    MOVE_HIDDEN_POWER: C.get('MOVE_HIDDEN_POWER'),
+    MOVE_JUDGMENT: C.get('MOVE_JUDGMENT'),
+    MOVE_LOW_KICK: C.get('MOVE_LOW_KICK'),
+    MOVE_MAGNITUDE: C.get('MOVE_MAGNITUDE'),
+    MOVE_NATURAL_GIFT: C.get('MOVE_NATURAL_GIFT'),
+    MOVE_NIGHT_SHADE: C.get('MOVE_NIGHT_SHADE'),
+    MOVE_PSYWAVE: C.get('MOVE_PSYWAVE'),
+    MOVE_RETURN: C.get('MOVE_RETURN'),
+    MOVE_SEISMIC_TOSS: C.get('MOVE_SEISMIC_TOSS'),
+    MOVE_SONIC_BOOM: C.get('MOVE_SONIC_BOOM'),
+    MOVE_WEATHER_BALL: C.get('MOVE_WEATHER_BALL'),
+    TYPE_FIRE: C.get('TYPE_FIRE'),
+    TYPE_ICE: C.get('TYPE_ICE'),
+    TYPE_MYSTERY: C.get('TYPE_MYSTERY'),
+    TYPE_NORMAL: C.get('TYPE_NORMAL'),
+    TYPE_ROCK: C.get('TYPE_ROCK'),
+    TYPE_WATER: C.get('TYPE_WATER'),
+  };
 }
