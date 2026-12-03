@@ -246,9 +246,10 @@ export function createAdapter(battle, opts = {}) {
   const fields = new Map(); // defender Side -> field members that do not depend on the pair
   const plans = new Map(); // 016: attacker struct -> defender struct -> key -> type-chart plan
   const pre = new Map(); // 016: attacker struct -> defender struct -> key -> { damage, moveStatusMask }
-  let speedPairMemo; // 017: the two battlers' speed facts for this decision (cmds/battler.mjs compareBattlerSpeed)
+  let speedPairMemo; // 017
+  const abilityMemo = [undefined, undefined, undefined, undefined], maskMemo = [undefined, undefined, undefined, undefined]; // 039 H: the two battlers' speed facts for this decision (cmds/battler.mjs compareBattlerSpeed)
   const cacheStats = { builds: 0, hits: 0, decisions: 0, plans: 0, planHits: 0, preVariance: 0, preVarianceHits: 0, checks: 0,
-    fieldBuilds: 0, structChecks: 0, speedPairs: 0, speedPairHits: 0 }; // 017: the last four
+    fieldBuilds: 0, structChecks: 0, speedPairs: 0, speedPairHits: 0, readHits: 0 }; // 039: readHits // 017: the last four
 
   const api = {
     battle,
@@ -386,7 +387,11 @@ export function createAdapter(battle, opts = {}) {
     ability: (b) => { const p = pokemon(b); return p ? map.ability(p.ability) : 0; },
     // Battler_Ability (battle_lib.c:3088-3106): ABILITY_NONE under Gastro Acid (except
     // Multitype), or Levitate under Gravity or Ingrain.
-    battlerAbility(b) {
+    // 039 H: per decision and per battler (0..3), the effective ability and the move-effects mask are computed once
+    // (readMemo); beginDecision drops them; PLATSIM_AI_CHECK=1 recomputes every hit. The *Fresh methods are the references.
+    battlerAbility(b) { return readMemo(abilityMemo, 'battlerAbility', b, api.battlerAbilityFresh); },
+    moveEffectsMask(b) { return readMemo(maskMemo, 'moveEffectsMask', b, api.moveEffectsMaskFresh); },
+    battlerAbilityFresh(b) {
       const a = api.ability(b);
       const mask = api.moveEffectsMask(b);
       if ((mask & KR.MOVE_EFFECT_ABILITY_SUPPRESSED) && a !== KR.ABILITY_MULTITYPE) return KR.ABILITY_NONE;
@@ -480,7 +485,7 @@ export function createAdapter(battle, opts = {}) {
     //  - LOCK_ON is set on the *target* (subscript_lock_on.s:7-8); Showdown puts 'lockon' on the
     //    user with effectState.source = target.
     //  - IMPRISON on the user, IMPRISONED on its opponents (battle_script.c:6689-6724).
-    moveEffectsMask(b) {
+    moveEffectsMaskFresh(b) {
       const p = pokemon(b);
       if (!p) return 0;
       const v = p.volatiles;
@@ -615,12 +620,14 @@ export function createAdapter(battle, opts = {}) {
 
     // ---------- 015: per-decision cache of damage-formula inputs (contracts/adapter-api.md) ----------
     cacheStats,
+    _corruptReadMemoForTest(b) { if (maskMemo[b] !== undefined) maskMemo[b] ^= 1; if (abilityMemo[b] !== undefined) abilityMemo[b] += 1; }, // 039 positive control
     beginDecision() {
       battlers.clear();
       fields.clear();
       plans.clear();
       pre.clear();
       speedPairMemo = undefined; // 017
+      abilityMemo.fill(undefined); maskMemo.fill(undefined); // 039 H
       cacheStats.decisions++;
     },
     // ---------- 017: one speed-pair memo per decision (contracts/adapter-api.md) ----------
@@ -718,6 +725,17 @@ export function createAdapter(battle, opts = {}) {
     let slot = byDef.get(def);
     if (!slot) { slot = new Map(); byDef.set(def, slot); }
     return slot;
+  }
+  // 039 H: a per-decision read memo over battler ids 0..3 (numbers only, so nothing can be written into an entry).
+  function readMemo(memo, kind, b, fresh) {
+    if (!(b >= 0 && b < 4)) return fresh(b);
+    const v = memo[b];
+    if (v !== undefined) {
+      cacheStats.readHits++;
+      if (CHECK) checkSame(kind, b, v, fresh(b));
+      return v;
+    }
+    return (memo[b] = fresh(b));
   }
   function checkSame(kind, key, memo, fresh) {
     cacheStats.checks++;

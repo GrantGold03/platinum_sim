@@ -38,3 +38,21 @@ Branch `039-exact-ai-speedups` from `main` a4ec8d8 (038 merged), in the main che
   - D: 2.3309, 2.3001, 2.3346, 2.322, 2.317.
 
   Pair ratios 1.0684, 1.032, 1.0545, 1.073, 1.0581; **median 1.0581**, all pairs won. Digest `3c589a27…`. **Kept.**
+
+## T007 to T009, US2 H: battler reads per decision (2:46 to 3:00 PM EST)
+
+- **Built**: in `createAdapter`, `battlerAbility(b)` and `moveEffectsMask(b)` read through `readMemo`, arrays over battler ids 0..3
+  that hold numbers only. `beginDecision` resets them. The uncached methods are kept as `battlerAbilityFresh` and
+  `moveEffectsMaskFresh`, the references. `PLATSIM_AI_CHECK=1` recomputes every hit through `checkSame`. `cacheStats.readHits` counts
+  the hits.
+- **CHECK smoke** (`--n 2`, v4): checks 2,154,739, mismatches 0.
+- **Tests**: 49 of 49 across `ai_speedups`, replay, `ai_adapter`, `ai_golden` and `ai_choose`. The new tests:
+  - Ingrain and Gastro Acid added mid-decision are not seen, and are seen after `beginDecision`;
+  - an empty slot is handled;
+  - CHECK runs on one Aaron battle per policy with the freeze guard on (0 mismatches);
+  - positive control: a corrupted read memo is reported under CHECK and ignored without it.
+- **A/B against D**, five interleaved pairs:
+  - D: 2.1905, 2.1041, 2.1594, 2.2128, 2.1887;
+  - H: 2.298, 2.2859, 2.3283, 2.3033, 2.3393.
+
+  Pair ratios 1.0491, 1.0864, 1.0782, 1.0409, 1.0688; **median 1.0688**, all pairs won. Digest `3c589a27…`. **Kept.**

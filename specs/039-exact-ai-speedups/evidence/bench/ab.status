@@ -11,3 +11,16 @@ us1 main 5 exit 0
 us1 d 5 exit 0
 us1 restored d
 us1 end 2:28:05 PM EST
+us2 start 2:29:47 PM EST
+us2 d 1 exit 0
+us2 h 1 exit 0
+us2 d 2 exit 0
+us2 h 2 exit 0
+us2 d 3 exit 0
+us2 h 3 exit 0
+us2 d 4 exit 0
+us2 h 4 exit 0
+us2 d 5 exit 0
+us2 h 5 exit 0
+us2 restored h
+us2 end 2:32:53 PM EST
