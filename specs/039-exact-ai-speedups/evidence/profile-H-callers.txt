@@ -1,0 +1,13 @@
+matched self 1044 ms = 4.8% of 20551 samples; by 1 nearest callers:
+     230 ms   1.1%  battlerAbility sim/ai/adapter.mjs:388
+     213 ms   1.0%  pokemon sim/ai/adapter.mjs:230
+     106 ms   0.5%  move sim/ai/adapter.mjs:147
+      70 ms   0.3%  LoadBattlerAbility sim/ai/cmds/battler.mjs:329
+      66 ms   0.3%  attackerAllDamage sim/ai/cmds/damage.mjs:21
+      51 ms   0.2%  moveImprisoned sim/ai/choose.mjs:118
+      50 ms   0.2%  countAliveAbility sim/ai/cmds/battler.mjs:62
+      34 ms   0.2%  ability sim/ai/adapter.mjs:155
+      28 ms   0.1%  species sim/ai/adapter.mjs:173
+      26 ms   0.1%  IfCurrentMoveKills sim/ai/cmds/damage.mjs:79
+      21 ms   0.1%  battlerHeldItem sim/ai/cmds/battler.mjs:50
+      17 ms   0.1%  battlerHeldItemEffect sim/ai/choose.mjs:111
