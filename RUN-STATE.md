@@ -1,4 +1,4 @@
-# START HERE (updated 2026-12-02 5:30 PM EST; 038 exact battle-player speedups on branch `038-exact-policy-speedups`, gates running; next: 039 trainer-AI speedups (D, H), then the status-move work, then the retune)
+# START HERE (updated 2026-12-02 7:20 PM EST; 038 exact battle-player speedups merged to `main` ddc1e5f; next: 039 trainer-AI speedups (D, H), then the status-move work, then the retune)
 - **038 (2026-12-02, branch `038-exact-policy-speedups`).** Split by the owner: 038 is the battle player (F, E, I), 039 is the
   trainer AI (D, H). One clarification: an item gaining under 1% is reverted.
   - **F, the bucketed merge**: 1.076x, kept.
@@ -7,7 +7,10 @@
   - **Final** (interleaved against `main`'s code): v4 1.133x single process, pool 1.09x, Shift 1.14x, v2 1.13x.
   - The digests are identical, and the control mode found 0 mismatches over 187k merges and 415k keys.
 
-  Next: the gates (T016), then the merge, then 039. Details are in `specs/038-exact-policy-speedups/validation-log.md`.
+  **Gates**: Node 478 pass (one 017 test fixed for the nested `X.dmg`, test-only); full pytest 708 passed and 4 xfailed in
+  1 h 45 min. The new `sim_code_hash` is 854622d6…; the ledger is unchanged.
+  **Merged** to `main` at ddc1e5f (fast-forward, pushed, 7:20 PM).
+  Next: 039, the trainer-AI speedups D and H. Details are in `specs/038-exact-policy-speedups/validation-log.md`.
 - **037 (2026-12-02, branch `037-h5-light-ball-big-root`).** T001 to T016 are done. Highlights:
   - The engine equals the game on both items, so there is no ledger entry.
   - The player models Big Root (knob `bigRoot`). Its check gave 23 / 15 for the model, p 0.256.
