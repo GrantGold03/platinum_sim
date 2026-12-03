@@ -1,0 +1,23 @@
+{
+ "policy": "expectimax2-v4",
+ "block": "a",
+ "n": 20,
+ "teams": [
+  "bench",
+  "ref"
+ ],
+ "trainers": [
+  "aaron",
+  "bertha",
+  "flint",
+  "lucian",
+  "cynthia"
+ ],
+ "pool_workers": 16,
+ "pool_gauntlets": 40,
+ "pool_cleared": 40,
+ "pool_wall_s": 6.524,
+ "pool_gauntlets_per_s": 6.1317,
+ "pool_sim_code_hash": "sha256:854622d6042afd2b6801d284e8007b03c82f3c9e62b924c86388a5719c4c85ee",
+ "pool_digest_logs": "a54ad5b8215a54e012dfb4eba324b3ac47cc3c905f1e698f11b163cc7510c4bc"
+}

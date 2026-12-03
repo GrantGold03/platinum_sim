@@ -573,6 +573,23 @@ the old computation:
 A per-decision cache of damage outcomes was measured at 1.000x and dropped. Details:
 `specs/038-exact-policy-speedups/validation-log.md`.
 
+Feature 039 (2026-12-03, exact, decisions byte-identical; interleaved against `main`'s code as in 038):
+
+| Setup | `main` a4ec8d8 (after 038) | after 039 | ratio |
+|---|---|---|---|
+| `expectimax2-v4`, single process (median of 5) | 2.092 gauntlets/s, 5.27 ms/decision | 2.318 gauntlets/s, 4.64 ms/decision | 1.11x (pairs 1.05 to 1.12) |
+| `expectimax2-v4`, 16 workers (40 jobs, tail-bound) | 6.13 gauntlets/s (6.5 s) | 6.41 gauntlets/s (6.2 s) | 1.05x |
+| `expectimax2-v4`, single process, Shift | 2.173 gauntlets/s | 2.406 gauntlets/s | 1.11x |
+| `expectimax2-v2`, single process | 1.315 gauntlets/s | 1.620 gauntlets/s | 1.23x |
+
+Two changes, both in the trainer AI, each measured on its own commit:
+- **Constant names in the AI's hot routines** are resolved once per constants table into fixed-shape records. These are the damage
+  calc, the move-type routine, the invalid-move checks, the battler speed and ability commands, and the adapter. It gave 1.058x.
+- **The adapter's per-battler effects mask and effective ability** are cached per decision (reset by `beginDecision`; under
+  `PLATSIM_AI_CHECK=1` every hit is recomputed). It gave 1.069x.
+
+Details: `specs/039-exact-ai-speedups/validation-log.md`.
+
 Feature 019 (2026-11-03, `specs/019-e4-sampling-spike/`, measurement only, no behaviour change): a spike on adaptive Elite Four
 sampling (run full gauntlets until every Elite Four member's pass rate is proven, then Cynthia-only battles from banked post-Lucian
 states, clear rate = Elite Four pass rate x Cynthia's conditional rate). Measured on the pool with stop-on-loss: the Elite Four

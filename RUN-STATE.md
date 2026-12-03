@@ -1,4 +1,11 @@
-# START HERE (updated 2026-12-02 7:20 PM EST; 038 exact battle-player speedups merged to `main` ddc1e5f; next: 039 trainer-AI speedups (D, H), then the status-move work, then the retune)
+# START HERE (updated 2026-12-03 2:40 PM EST; 039 exact trainer-AI speedups on branch `039-exact-ai-speedups`, gates running; next: the status-move work, then the retune)
+- **039 (2026-12-03, branch `039-exact-ai-speedups`).**
+  - **D, the constant names hoisted**: 1.058x.
+  - **H, the per-decision memo of the battler reads**: 1.069x.
+  - **Final** (interleaved against `main`'s code): v4 1.113x single process, v2 1.23x, pool 1.05x, Shift 1.11x.
+  - The digests are identical, and CHECK on the full set found 0 mismatches in 20.2 M checks.
+
+  Next: the gates (T012), the merge, then scope the status-move work with the owner.
 - **038 (2026-12-02, branch `038-exact-policy-speedups`).** Split by the owner: 038 is the battle player (F, E, I), 039 is the
   trainer AI (D, H). One clarification: an item gaining under 1% is reverted.
   - **F, the bucketed merge**: 1.076x, kept.

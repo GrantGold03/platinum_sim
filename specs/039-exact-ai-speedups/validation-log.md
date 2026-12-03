@@ -18,7 +18,7 @@ Branch `039-exact-ai-speedups` from `main` a4ec8d8 (038 merged), in the main che
 - T002: `runs/039-evidence/bench/ab.sh` takes interleaved pairs of whole `sim/ai` snapshots, restores the working copy and verifies
   it.
 
-## T003 to T006, US1 D: constants hoisted (2:30 to 2:45 PM EST)
+## T003 to T006, US1 D: constants hoisted (A/B 2:25:01 to 2:28:05 PM EST; commit 6c9e273 at 2:28 PM)
 
 - **Helper**: `constants.mjs` `hoisted(C, build)` caches one frozen record per (table, builder), with a last-table fast path.
 - **Codemod** (`evidence/codemod39.py`): inside the chosen functions it rewrites each literal-name lookup (`K(ai, 'X')`, `mv('X')`,
@@ -39,7 +39,7 @@ Branch `039-exact-ai-speedups` from `main` a4ec8d8 (038 merged), in the main che
 
   Pair ratios 1.0684, 1.032, 1.0545, 1.073, 1.0581; **median 1.0581**, all pairs won. Digest `3c589a27…`. **Kept.**
 
-## T007 to T009, US2 H: battler reads per decision (2:46 to 3:00 PM EST)
+## T007 to T009, US2 H: battler reads per decision (A/B 2:29:47 to 2:32:53 PM EST; commit 24838ae at 2:33 PM)
 
 - **Built**: in `createAdapter`, `battlerAbility(b)` and `moveEffectsMask(b)` read through `readMemo`, arrays over battler ids 0..3
   that hold numbers only. `beginDecision` resets them. The uncached methods are kept as `battlerAbilityFresh` and
@@ -56,3 +56,24 @@ Branch `039-exact-ai-speedups` from `main` a4ec8d8 (038 merged), in the main che
   - H: 2.298, 2.2859, 2.3283, 2.3033, 2.3393.
 
   Pair ratios 1.0491, 1.0864, 1.0782, 1.0409, 1.0688; **median 1.0688**, all pairs won. Digest `3c589a27…`. **Kept.**
+
+**Correction**: the US1 and US2 headings first carried estimated times (2:30 to 3:00 PM). They now carry the times read from
+`evidence/bench/ab.status` and the commit times.
+
+## T010 Final measurement, interleaved against `main`'s code (2:33:13 to 2:39:44 PM EST, alone; `evidence/bench/final.sh`)
+
+| Run | `main` (a4ec8d8, after 038) | 039 | Ratio |
+|---|---|---|---|
+| v4 single process, 5 pairs | 2.1133, 2.0905, 2.0998, 2.0923, 2.0618 (median **2.0923**, 5.27 ms per decision) | 2.2168, 2.3184, 2.3405, 2.3478, 2.2955 (median **2.3184**, 4.64 ms per decision) | pairs 1.049, 1.109, 1.1146, 1.1221, 1.1133; **median 1.1133** |
+| v2 single process | 1.3147 | 1.6204 | 1.233 |
+| v4 pool, 16 workers | 6.524 s, 6.132 gauntlets/s | 6.243 s, 6.408 gauntlets/s | 1.045 |
+| v4 under Shift (profile harness) | 2.1733 | 2.4057 | 1.107 |
+
+- **Digests**: v4 `3c589a27…` and v2 `db6d20cf…` on both sides. The pool's log digest `a54ad5b8…` equals the single-process one.
+  Under Shift the digest is `ebf93dca…` on both sides.
+- **CHECK on the full set** (`PLATSIM_AI_CHECK=1`, v4): 20,155,793 checks, **0 mismatches**, digest unchanged.
+- **SC-003 met**: 1.113× against the bar of 1.03×, and the pool is faster (1.045×). v2 gains more (1.23×) because it makes 2.5× more AI
+  calls per decision.
+- **Gains by item**: D 1.058× and H 1.069× came to about 1.13× in their separate A/Bs; the final pairs give 1.11×.
+- **Same-session drift**: today's `main` (2.09 gauntlets/s) is faster than yesterday's measurements of the same code (038's final
+  2.08). The pairs are the figure of record.

@@ -24,3 +24,23 @@ us2 d 5 exit 0
 us2 h 5 exit 0
 us2 restored h
 us2 end 2:32:53 PM EST
+final start 2:33:13 PM EST
+fin main 1 exit 0
+fin h 1 exit 0
+fin main 2 exit 0
+fin h 2 exit 0
+fin main 3 exit 0
+fin h 3 exit 0
+fin main 4 exit 0
+fin h 4 exit 0
+fin main 5 exit 0
+fin h 5 exit 0
+fin main v2 exit 0
+fin main pool exit 0
+fin main shift exit 0
+fin h v2 exit 0
+fin h pool exit 0
+fin h shift exit 0
+fin check exit 0
+final restored h
+final end 2:39:44 PM EST

@@ -1,0 +1,47 @@
+{
+ "policy": "expectimax2-v4",
+ "block": "a",
+ "n": 20,
+ "teams": [
+  "bench",
+  "ref"
+ ],
+ "trainers": [
+  "aaron",
+  "bertha",
+  "flint",
+  "lucian",
+  "cynthia"
+ ],
+ "gauntlets": 40,
+ "cleared": 40,
+ "battles": 200,
+ "turns": 2654,
+ "wall_s": 19.118,
+ "gauntlets_per_s": 2.0923,
+ "decisions": 2821,
+ "ms_per_decision": 5.274,
+ "ai_calls_per_decision": 17.96,
+ "ai_draws": 341205,
+ "interp_steps": 6526403,
+ "interp_dispatches": 493222,
+ "check_stats": null,
+ "x2_check_stats": null,
+ "digest_full": "3c589a27bbc7c5d6ee50d0cf610f891552e2ec8242b4d3b9ad97da42698c7df4",
+ "digest_logs": "a54ad5b8215a54e012dfb4eba324b3ac47cc3c905f1e698f11b163cc7510c4bc",
+ "stats": {
+  "decisions": 2821,
+  "aiCalls": 50677,
+  "turns": 187421,
+  "leaves": 619672,
+  "ms": 14876.894706999945,
+  "aiMs": 7416.979949999669,
+  "viewMs": 1142.5446099996127,
+  "aiDraws": 341205,
+  "speedInfo": 47280,
+  "floored": 8586
+ },
+ "sim_code_hash": "sha256:854622d6042afd2b6801d284e8007b03c82f3c9e62b924c86388a5719c4c85ee",
+ "node": "v22.22.1",
+ "date": "2026-12-03T19:35:26.932Z"
+}

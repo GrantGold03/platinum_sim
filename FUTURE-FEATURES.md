@@ -386,6 +386,11 @@ replay test (`sim/test/replay.test.mjs`) green if exact, or be a new policy name
   - **Left for feature 039, the trainer AI**:
     - D, resolving `Constants.get` once (4.6% self in that profile);
     - H, per-decision memos for the adapter's reads (`moveEffectsMask`, `sideOfBattler`, `battlerAbility`, `memo`; about 5%).
+- **Done in feature 039 (2026-12-03, exact, v4 1.11x single process, v2 1.23x, pool 1.05x; `specs/039-exact-ai-speedups/`).**
+  - D, the hot routines' constant names resolved once per table: 1.058x.
+  - H, the per-decision memo of the adapter's effects mask and ability: 1.069x.
+  - Together with 038, v4 is about 1.26x since 2026-12-02.
+  - **What is left**: the ~250 cold `K()` sites, each under 0.1%. A new profile should come before any further round.
 - **Feature 018 = `expectimax2-v4` (done 2026-11-02/03; `specs/018-expectimax2-v4/`).** The ladder (each knob alone,
   then the combination; 2,000 paired gauntlets vs v2 on four fixed teams, McNemar exact): switch beam 1 worse on the 014
   B2 main team (p 0.0065), dropped; kRoot 4, kPly2 1, floor 0.02 and 0.05 passed alone; the combination 4 / 1 / 2 / 0.05
