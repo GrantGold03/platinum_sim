@@ -1,0 +1,1530 @@
+{
+ "summary": {
+  "policy": "expectimax2-v4",
+  "style": "shift",
+  "N": 20,
+  "block": "a",
+  "teams": [
+   "bench",
+   "ref"
+  ],
+  "trainers": "league",
+  "gauntlets": 40,
+  "cleared": 38,
+  "battles": 200,
+  "turns": 2217,
+  "wall_s": 18.693,
+  "gauntlets_per_s": 2.1399,
+  "digest": "ebf93dca1ea4e54464a233862430586bfb19b09c1ea825a0d2981d3617efbbba",
+  "stats": {
+   "decisions": 3144,
+   "aiCalls": 49303,
+   "turns": 183585,
+   "leaves": 640539,
+   "ms": 14859.859901000023,
+   "aiMs": 7354.415623999942,
+   "viewMs": 1140.0722940001888,
+   "aiDraws": 329640,
+   "speedInfo": 46183,
+   "floored": 7387
+  },
+  "per_decision_ms": 4.726,
+  "ai_calls_per_decision": 15.7,
+  "ai_ms_share_of_policy": 0.495,
+  "view_ms_share_of_policy": 0.077,
+  "policy_ms_share_of_wall": 0.795,
+  "opponent_ai_aggregate": {
+   "decisions": 3057,
+   "moves": 2085,
+   "items": 80,
+   "replacements": 840,
+   "locked": 22,
+   "switches": 30
+  },
+  "hook": null,
+  "node": "v22.22.1",
+  "argv": []
+ },
+ "perGauntlet": [
+  {
+   "seed": "prof-a-bench-0",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     16,
+     "7bfb10b62bd3"
+    ],
+    [
+     "bertha",
+     true,
+     10,
+     "db7e622ab5cd"
+    ],
+    [
+     "flint",
+     true,
+     8,
+     "7f46b15b97ce"
+    ],
+    [
+     "lucian",
+     true,
+     13,
+     "652bb882a3b8"
+    ],
+    [
+     "cynthia",
+     true,
+     16,
+     "c7d8c7290115"
+    ]
+   ],
+   "ms": 967.4
+  },
+  {
+   "seed": "prof-a-bench-1",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     16,
+     "9c34f161e471"
+    ],
+    [
+     "bertha",
+     true,
+     9,
+     "423952778123"
+    ],
+    [
+     "flint",
+     true,
+     7,
+     "6a2e695ee164"
+    ],
+    [
+     "lucian",
+     true,
+     11,
+     "ed60077a5f86"
+    ],
+    [
+     "cynthia",
+     true,
+     15,
+     "9dbd554df958"
+    ]
+   ],
+   "ms": 543.7
+  },
+  {
+   "seed": "prof-a-bench-2",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     11,
+     "8e605ad71396"
+    ],
+    [
+     "bertha",
+     true,
+     8,
+     "6f1683fe20c9"
+    ],
+    [
+     "flint",
+     true,
+     9,
+     "426af8949d73"
+    ],
+    [
+     "lucian",
+     true,
+     14,
+     "e7b85ba3d70d"
+    ],
+    [
+     "cynthia",
+     true,
+     15,
+     "c31461194459"
+    ]
+   ],
+   "ms": 525.1
+  },
+  {
+   "seed": "prof-a-bench-3",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     9,
+     "7a2dbb5ed347"
+    ],
+    [
+     "bertha",
+     true,
+     9,
+     "59309bf9ebea"
+    ],
+    [
+     "flint",
+     true,
+     8,
+     "a0fe569b31ae"
+    ],
+    [
+     "lucian",
+     true,
+     13,
+     "920d91e8d3c9"
+    ],
+    [
+     "cynthia",
+     true,
+     12,
+     "f22d872ef2c6"
+    ]
+   ],
+   "ms": 480.3
+  },
+  {
+   "seed": "prof-a-bench-4",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     11,
+     "8b3089dfc150"
+    ],
+    [
+     "bertha",
+     true,
+     9,
+     "ecea57cc3b43"
+    ],
+    [
+     "flint",
+     true,
+     8,
+     "798104e7ef46"
+    ],
+    [
+     "lucian",
+     true,
+     11,
+     "d6b9f460d530"
+    ],
+    [
+     "cynthia",
+     true,
+     12,
+     "7bf0cb756f5f"
+    ]
+   ],
+   "ms": 442.3
+  },
+  {
+   "seed": "prof-a-bench-5",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     11,
+     "baa7cefd1660"
+    ],
+    [
+     "bertha",
+     true,
+     11,
+     "feb067f337be"
+    ],
+    [
+     "flint",
+     true,
+     10,
+     "9f5930a7de27"
+    ],
+    [
+     "lucian",
+     true,
+     11,
+     "f19df7bc5c1c"
+    ],
+    [
+     "cynthia",
+     true,
+     16,
+     "c38edba0ba52"
+    ]
+   ],
+   "ms": 500.2
+  },
+  {
+   "seed": "prof-a-bench-6",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     10,
+     "97071c19e4ea"
+    ],
+    [
+     "bertha",
+     true,
+     10,
+     "fb9632ca8f9d"
+    ],
+    [
+     "flint",
+     true,
+     6,
+     "a28f15a1a5c5"
+    ],
+    [
+     "lucian",
+     true,
+     12,
+     "5bb16b09df6f"
+    ],
+    [
+     "cynthia",
+     true,
+     20,
+     "c669f27a3e07"
+    ]
+   ],
+   "ms": 457.5
+  },
+  {
+   "seed": "prof-a-bench-7",
+   "cleared": false,
+   "battles": [
+    [
+     "aaron",
+     true,
+     10,
+     "92d0a3afb8b4"
+    ],
+    [
+     "bertha",
+     true,
+     11,
+     "fd474cf905e9"
+    ],
+    [
+     "flint",
+     true,
+     6,
+     "6f2b749d1d0e"
+    ],
+    [
+     "lucian",
+     true,
+     13,
+     "ff35efc643a1"
+    ],
+    [
+     "cynthia",
+     false,
+     21,
+     "883d3bbb675a"
+    ]
+   ],
+   "ms": 465.8
+  },
+  {
+   "seed": "prof-a-bench-8",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     10,
+     "463973cf765b"
+    ],
+    [
+     "bertha",
+     true,
+     10,
+     "3ea632e54731"
+    ],
+    [
+     "flint",
+     true,
+     9,
+     "ebd7539d7729"
+    ],
+    [
+     "lucian",
+     true,
+     9,
+     "3850effc6f15"
+    ],
+    [
+     "cynthia",
+     true,
+     20,
+     "4933469c1dab"
+    ]
+   ],
+   "ms": 495.5
+  },
+  {
+   "seed": "prof-a-bench-9",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     10,
+     "e95c9c1eb43e"
+    ],
+    [
+     "bertha",
+     true,
+     10,
+     "7df85422fc15"
+    ],
+    [
+     "flint",
+     true,
+     9,
+     "733019e258d6"
+    ],
+    [
+     "lucian",
+     true,
+     10,
+     "fdae705f456f"
+    ],
+    [
+     "cynthia",
+     true,
+     15,
+     "65b9bce6c874"
+    ]
+   ],
+   "ms": 479.9
+  },
+  {
+   "seed": "prof-a-bench-10",
+   "cleared": false,
+   "battles": [
+    [
+     "aaron",
+     true,
+     14,
+     "3dba12e885e8"
+    ],
+    [
+     "bertha",
+     true,
+     8,
+     "c48d418b90a4"
+    ],
+    [
+     "flint",
+     true,
+     6,
+     "7b927066a38b"
+    ],
+    [
+     "lucian",
+     true,
+     9,
+     "7cf1fa5c4382"
+    ],
+    [
+     "cynthia",
+     false,
+     25,
+     "3afa379e2179"
+    ]
+   ],
+   "ms": 496.2
+  },
+  {
+   "seed": "prof-a-bench-11",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     11,
+     "cfa8e047ec6a"
+    ],
+    [
+     "bertha",
+     true,
+     19,
+     "abf0cfad03dd"
+    ],
+    [
+     "flint",
+     true,
+     7,
+     "cf6766a2d236"
+    ],
+    [
+     "lucian",
+     true,
+     9,
+     "af821478c7fd"
+    ],
+    [
+     "cynthia",
+     true,
+     23,
+     "647bfc1b01cd"
+    ]
+   ],
+   "ms": 526.4
+  },
+  {
+   "seed": "prof-a-bench-12",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     10,
+     "8c41ad037a12"
+    ],
+    [
+     "bertha",
+     true,
+     9,
+     "cbe171f71ff8"
+    ],
+    [
+     "flint",
+     true,
+     8,
+     "82bc2a1fea0d"
+    ],
+    [
+     "lucian",
+     true,
+     11,
+     "bf47953662db"
+    ],
+    [
+     "cynthia",
+     true,
+     19,
+     "64f90543714a"
+    ]
+   ],
+   "ms": 448.2
+  },
+  {
+   "seed": "prof-a-bench-13",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     10,
+     "f3167067a562"
+    ],
+    [
+     "bertha",
+     true,
+     10,
+     "3d752e32b46b"
+    ],
+    [
+     "flint",
+     true,
+     11,
+     "30589c89cb88"
+    ],
+    [
+     "lucian",
+     true,
+     11,
+     "a4babe5356d9"
+    ],
+    [
+     "cynthia",
+     true,
+     14,
+     "c8dd11b36b52"
+    ]
+   ],
+   "ms": 439
+  },
+  {
+   "seed": "prof-a-bench-14",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     14,
+     "3f607f36dc5f"
+    ],
+    [
+     "bertha",
+     true,
+     10,
+     "a0b9539c002d"
+    ],
+    [
+     "flint",
+     true,
+     9,
+     "380fabb4ad73"
+    ],
+    [
+     "lucian",
+     true,
+     9,
+     "96c42505ce34"
+    ],
+    [
+     "cynthia",
+     true,
+     23,
+     "0e16eb73a7f4"
+    ]
+   ],
+   "ms": 523.9
+  },
+  {
+   "seed": "prof-a-bench-15",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     16,
+     "d58b861ebdf1"
+    ],
+    [
+     "bertha",
+     true,
+     11,
+     "a4cc9013ad46"
+    ],
+    [
+     "flint",
+     true,
+     9,
+     "0e548675ef6b"
+    ],
+    [
+     "lucian",
+     true,
+     9,
+     "b184149cbb7d"
+    ],
+    [
+     "cynthia",
+     true,
+     16,
+     "55489fb0ec34"
+    ]
+   ],
+   "ms": 508.3
+  },
+  {
+   "seed": "prof-a-bench-16",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     13,
+     "e3d836d03d4b"
+    ],
+    [
+     "bertha",
+     true,
+     10,
+     "bd4e30d5b05f"
+    ],
+    [
+     "flint",
+     true,
+     9,
+     "fe97ed79ff62"
+    ],
+    [
+     "lucian",
+     true,
+     24,
+     "147b163dd16d"
+    ],
+    [
+     "cynthia",
+     true,
+     17,
+     "113ef84231d7"
+    ]
+   ],
+   "ms": 532.7
+  },
+  {
+   "seed": "prof-a-bench-17",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     12,
+     "9597e1c95e39"
+    ],
+    [
+     "bertha",
+     true,
+     10,
+     "769c2deb91b4"
+    ],
+    [
+     "flint",
+     true,
+     9,
+     "1d83a1244afc"
+    ],
+    [
+     "lucian",
+     true,
+     9,
+     "226bd35a9369"
+    ],
+    [
+     "cynthia",
+     true,
+     25,
+     "a11beeb0fee6"
+    ]
+   ],
+   "ms": 463
+  },
+  {
+   "seed": "prof-a-bench-18",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     13,
+     "d3df0c80100c"
+    ],
+    [
+     "bertha",
+     true,
+     11,
+     "d19183005886"
+    ],
+    [
+     "flint",
+     true,
+     6,
+     "a7e9e8422f8d"
+    ],
+    [
+     "lucian",
+     true,
+     9,
+     "a83dce39fe3f"
+    ],
+    [
+     "cynthia",
+     true,
+     16,
+     "5b93cad8eac3"
+    ]
+   ],
+   "ms": 439.7
+  },
+  {
+   "seed": "prof-a-bench-19",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     9,
+     "7134bf2cd669"
+    ],
+    [
+     "bertha",
+     true,
+     9,
+     "8c2cfa1822a1"
+    ],
+    [
+     "flint",
+     true,
+     9,
+     "6e5f86da4a0e"
+    ],
+    [
+     "lucian",
+     true,
+     13,
+     "b508b848295f"
+    ],
+    [
+     "cynthia",
+     true,
+     14,
+     "ea3fdb0f727f"
+    ]
+   ],
+   "ms": 421.6
+  },
+  {
+   "seed": "prof-a-ref-0",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     10,
+     "47164c1e83a2"
+    ],
+    [
+     "bertha",
+     true,
+     9,
+     "6d970fd22c6b"
+    ],
+    [
+     "flint",
+     true,
+     5,
+     "0acabb73ed2d"
+    ],
+    [
+     "lucian",
+     true,
+     7,
+     "bb58cec9101f"
+    ],
+    [
+     "cynthia",
+     true,
+     12,
+     "5ad1ec14a995"
+    ]
+   ],
+   "ms": 370.5
+  },
+  {
+   "seed": "prof-a-ref-1",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     10,
+     "92f765529a02"
+    ],
+    [
+     "bertha",
+     true,
+     8,
+     "53d001263ee8"
+    ],
+    [
+     "flint",
+     true,
+     6,
+     "973801a4f74d"
+    ],
+    [
+     "lucian",
+     true,
+     9,
+     "bd651f1542ed"
+    ],
+    [
+     "cynthia",
+     true,
+     16,
+     "94d2ce2da8d1"
+    ]
+   ],
+   "ms": 399
+  },
+  {
+   "seed": "prof-a-ref-2",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     12,
+     "2047e5fb8922"
+    ],
+    [
+     "bertha",
+     true,
+     10,
+     "1626212c808d"
+    ],
+    [
+     "flint",
+     true,
+     5,
+     "fe001f1a197c"
+    ],
+    [
+     "lucian",
+     true,
+     9,
+     "edd2aee34722"
+    ],
+    [
+     "cynthia",
+     true,
+     15,
+     "9c9a6040f5fd"
+    ]
+   ],
+   "ms": 432.6
+  },
+  {
+   "seed": "prof-a-ref-3",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     12,
+     "f0f6b6dbda9a"
+    ],
+    [
+     "bertha",
+     true,
+     8,
+     "1dae71d68b34"
+    ],
+    [
+     "flint",
+     true,
+     15,
+     "7357a364917a"
+    ],
+    [
+     "lucian",
+     true,
+     8,
+     "e0af42ac9008"
+    ],
+    [
+     "cynthia",
+     true,
+     14,
+     "dbdcde5d99e4"
+    ]
+   ],
+   "ms": 450.3
+  },
+  {
+   "seed": "prof-a-ref-4",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     7,
+     "46a881e4fbe0"
+    ],
+    [
+     "bertha",
+     true,
+     8,
+     "b1361dda3cec"
+    ],
+    [
+     "flint",
+     true,
+     9,
+     "760210881ae5"
+    ],
+    [
+     "lucian",
+     true,
+     9,
+     "3082ad0325a0"
+    ],
+    [
+     "cynthia",
+     true,
+     14,
+     "61a696de7f9c"
+    ]
+   ],
+   "ms": 393.5
+  },
+  {
+   "seed": "prof-a-ref-5",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     11,
+     "f4ce88fe2bfd"
+    ],
+    [
+     "bertha",
+     true,
+     11,
+     "82733fa645dd"
+    ],
+    [
+     "flint",
+     true,
+     5,
+     "fec8e03ba9ab"
+    ],
+    [
+     "lucian",
+     true,
+     9,
+     "df4a27ed508a"
+    ],
+    [
+     "cynthia",
+     true,
+     15,
+     "753b9dab109e"
+    ]
+   ],
+   "ms": 422.5
+  },
+  {
+   "seed": "prof-a-ref-6",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     7,
+     "66a263921203"
+    ],
+    [
+     "bertha",
+     true,
+     9,
+     "934cecb970cb"
+    ],
+    [
+     "flint",
+     true,
+     6,
+     "1a91c5f37c54"
+    ],
+    [
+     "lucian",
+     true,
+     9,
+     "6ec744919cfe"
+    ],
+    [
+     "cynthia",
+     true,
+     12,
+     "12180a0abb8d"
+    ]
+   ],
+   "ms": 364.6
+  },
+  {
+   "seed": "prof-a-ref-7",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     11,
+     "e4a9ee890eb3"
+    ],
+    [
+     "bertha",
+     true,
+     7,
+     "50a242ca93e5"
+    ],
+    [
+     "flint",
+     true,
+     9,
+     "e133bef0db68"
+    ],
+    [
+     "lucian",
+     true,
+     9,
+     "16db922ccbd6"
+    ],
+    [
+     "cynthia",
+     true,
+     13,
+     "92b76a61fa19"
+    ]
+   ],
+   "ms": 422.1
+  },
+  {
+   "seed": "prof-a-ref-8",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     13,
+     "513b657c0bf2"
+    ],
+    [
+     "bertha",
+     true,
+     12,
+     "4ce253c219f4"
+    ],
+    [
+     "flint",
+     true,
+     5,
+     "da322cc5c2f3"
+    ],
+    [
+     "lucian",
+     true,
+     7,
+     "ee694f222c77"
+    ],
+    [
+     "cynthia",
+     true,
+     22,
+     "11463e097194"
+    ]
+   ],
+   "ms": 488.6
+  },
+  {
+   "seed": "prof-a-ref-9",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     13,
+     "935da75393a6"
+    ],
+    [
+     "bertha",
+     true,
+     8,
+     "442ac29cc768"
+    ],
+    [
+     "flint",
+     true,
+     5,
+     "d9602d8220de"
+    ],
+    [
+     "lucian",
+     true,
+     9,
+     "892f8e3f3e87"
+    ],
+    [
+     "cynthia",
+     true,
+     17,
+     "0db35e2cc332"
+    ]
+   ],
+   "ms": 429.5
+  },
+  {
+   "seed": "prof-a-ref-10",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     11,
+     "83fb793c70e3"
+    ],
+    [
+     "bertha",
+     true,
+     8,
+     "c7f3c3bb39f7"
+    ],
+    [
+     "flint",
+     true,
+     9,
+     "1411c7147cbd"
+    ],
+    [
+     "lucian",
+     true,
+     9,
+     "e7a345b4d3b5"
+    ],
+    [
+     "cynthia",
+     true,
+     18,
+     "50c7cefdd39a"
+    ]
+   ],
+   "ms": 461.5
+  },
+  {
+   "seed": "prof-a-ref-11",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     14,
+     "d1100f99fe5b"
+    ],
+    [
+     "bertha",
+     true,
+     8,
+     "c9a9043c600f"
+    ],
+    [
+     "flint",
+     true,
+     8,
+     "8288f8ed4d99"
+    ],
+    [
+     "lucian",
+     true,
+     7,
+     "e56a8ceb6d63"
+    ],
+    [
+     "cynthia",
+     true,
+     12,
+     "9846a0fe54f5"
+    ]
+   ],
+   "ms": 385.2
+  },
+  {
+   "seed": "prof-a-ref-12",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     12,
+     "9c6143756c8f"
+    ],
+    [
+     "bertha",
+     true,
+     9,
+     "6ff04fe106a9"
+    ],
+    [
+     "flint",
+     true,
+     12,
+     "360942ffabdb"
+    ],
+    [
+     "lucian",
+     true,
+     7,
+     "6fa21b6f6247"
+    ],
+    [
+     "cynthia",
+     true,
+     16,
+     "4887be04a452"
+    ]
+   ],
+   "ms": 497.9
+  },
+  {
+   "seed": "prof-a-ref-13",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     12,
+     "ae4ede1d3bb4"
+    ],
+    [
+     "bertha",
+     true,
+     8,
+     "cdb9973bdd7b"
+    ],
+    [
+     "flint",
+     true,
+     8,
+     "fdb094048578"
+    ],
+    [
+     "lucian",
+     true,
+     7,
+     "c066cfd4a963"
+    ],
+    [
+     "cynthia",
+     true,
+     19,
+     "d0d13794d8b2"
+    ]
+   ],
+   "ms": 433.7
+  },
+  {
+   "seed": "prof-a-ref-14",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     13,
+     "4838cb2d56d7"
+    ],
+    [
+     "bertha",
+     true,
+     9,
+     "675a8673b167"
+    ],
+    [
+     "flint",
+     true,
+     8,
+     "6401584a113d"
+    ],
+    [
+     "lucian",
+     true,
+     11,
+     "8eb68c4aaf7c"
+    ],
+    [
+     "cynthia",
+     true,
+     14,
+     "57acae1d4361"
+    ]
+   ],
+   "ms": 459.1
+  },
+  {
+   "seed": "prof-a-ref-15",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     9,
+     "99ca3e680b98"
+    ],
+    [
+     "bertha",
+     true,
+     12,
+     "8776e85dbdd8"
+    ],
+    [
+     "flint",
+     true,
+     5,
+     "fe001f1a197c"
+    ],
+    [
+     "lucian",
+     true,
+     7,
+     "c874e93d9279"
+    ],
+    [
+     "cynthia",
+     true,
+     14,
+     "8412c09be424"
+    ]
+   ],
+   "ms": 428.3
+  },
+  {
+   "seed": "prof-a-ref-16",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     7,
+     "7ca0dd241000"
+    ],
+    [
+     "bertha",
+     true,
+     12,
+     "ed9aa905d4fe"
+    ],
+    [
+     "flint",
+     true,
+     6,
+     "bd9444d1943e"
+    ],
+    [
+     "lucian",
+     true,
+     11,
+     "31cde5f7481f"
+    ],
+    [
+     "cynthia",
+     true,
+     15,
+     "c96520bb849e"
+    ]
+   ],
+   "ms": 402.5
+  },
+  {
+   "seed": "prof-a-ref-17",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     11,
+     "7bbcdc767d09"
+    ],
+    [
+     "bertha",
+     true,
+     10,
+     "00bdbd0d7a1f"
+    ],
+    [
+     "flint",
+     true,
+     9,
+     "ac0277b91cf6"
+    ],
+    [
+     "lucian",
+     true,
+     9,
+     "0e050c06f55b"
+    ],
+    [
+     "cynthia",
+     true,
+     16,
+     "2a24b9427983"
+    ]
+   ],
+   "ms": 447.5
+  },
+  {
+   "seed": "prof-a-ref-18",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     13,
+     "11c1c6c42923"
+    ],
+    [
+     "bertha",
+     true,
+     9,
+     "78cbeffc9fb3"
+    ],
+    [
+     "flint",
+     true,
+     5,
+     "a8103e1a506e"
+    ],
+    [
+     "lucian",
+     true,
+     10,
+     "ebc635d36122"
+    ],
+    [
+     "cynthia",
+     true,
+     17,
+     "3cc821afd21a"
+    ]
+   ],
+   "ms": 449.2
+  },
+  {
+   "seed": "prof-a-ref-19",
+   "cleared": true,
+   "battles": [
+    [
+     "aaron",
+     true,
+     10,
+     "73c46f3057cf"
+    ],
+    [
+     "bertha",
+     true,
+     8,
+     "5b22d8506239"
+    ],
+    [
+     "flint",
+     true,
+     11,
+     "eb304db0a956"
+    ],
+    [
+     "lucian",
+     true,
+     8,
+     "2835e9cf9bc9"
+    ],
+    [
+     "cynthia",
+     true,
+     16,
+     "541e6131f08a"
+    ]
+   ],
+   "ms": 394
+  }
+ ]
+}

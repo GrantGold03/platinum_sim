@@ -124,8 +124,9 @@ test('017 damage inputs from the root adapter\'s memo: at most one conversion pe
   assert.ok(cs1.builds >= 2 && cs1.builds <= alive, `battler builds ${cs1.builds} (alive ${alive})`);
   assert.ok(cs1.fieldBuilds >= 1 && cs1.fieldBuilds <= 2, `field builds ${cs1.fieldBuilds}`);
   assert.ok(cs1.hits > cs1.builds, `hits ${cs1.hits} > builds ${cs1.builds}`);
-  assert.ok(r1.X.dmg.size > 20, `${r1.X.dmg.size} damage-table entries`);
-  assert.ok(cs1.hits >= r1.X.dmg.size, `hits ${cs1.hits} >= table entries ${r1.X.dmg.size}: the memo served every entry`);
+  const entries = [...r1.X.dmg.values()].reduce((n, m) => n + m.size, 0); // 038: X.dmg is nested (packed number -> rest string)
+  assert.ok(entries > 20, `${entries} damage-table entries`);
+  assert.ok(cs1.hits >= entries, `hits ${cs1.hits} >= table entries ${entries}: the memo served every entry`);
   const r2 = scoreActions(ctx, V2_OPTS, 'expectimax2-v2');
   assert.equal(r2.X.rootView.ai, ai, 'the per-battle mirror adapter is reused');
   const cs2 = ai.cacheStats;

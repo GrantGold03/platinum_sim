@@ -1,0 +1,13 @@
+038 gates, 2026-12-02 (US Eastern), alone
+vendored engine diff vs main: 0 lines
+ sim/bench.mjs                     |   5 +-
+ sim/policy/expectimax2.mjs        | 109 +++++++++++++++++++++++++++--
+ sim/test/policy_speedups.test.mjs | 140 ++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 247 insertions(+), 7 deletions(-)
+sim_code_hash sha256:854622d6042afd2b6801d284e8007b03c82f3c9e62b924c86388a5719c4c85ee
+platsim_code_hash sha256:b32198e67915886ea8e2f4254200d7b5c53e436924bf2e788f56e46b463245d5
+Node npm test 5:27:03 PM-5:29:42 PM: exit 1, # pass 477 # fail 1 
+full pytest 5:29:42 PM-7:14:54 PM: exit 0, 708 passed, 4 xfailed, 1 warning in 6309.29s (1:45:09)
+Node npm test rerun after the 017 test fix (X.dmg nested; test-only, sim_code_hash unchanged 854622d6...): exit 0, 478 pass, 0 fail
+fast mode: covered by the full pytest (every fast-mode test is in the full run); not run separately
+divergence ledger unchanged sha256:4e4ef950762e7d6d

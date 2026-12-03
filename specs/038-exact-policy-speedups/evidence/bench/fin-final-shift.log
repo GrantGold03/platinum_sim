@@ -1,0 +1,46 @@
+{
+ "policy": "expectimax2-v4",
+ "style": "shift",
+ "N": 20,
+ "block": "a",
+ "teams": [
+  "bench",
+  "ref"
+ ],
+ "trainers": "league",
+ "gauntlets": 40,
+ "cleared": 38,
+ "battles": 200,
+ "turns": 2217,
+ "wall_s": 18.693,
+ "gauntlets_per_s": 2.1399,
+ "digest": "ebf93dca1ea4e54464a233862430586bfb19b09c1ea825a0d2981d3617efbbba",
+ "stats": {
+  "decisions": 3144,
+  "aiCalls": 49303,
+  "turns": 183585,
+  "leaves": 640539,
+  "ms": 14859.859901000023,
+  "aiMs": 7354.415623999942,
+  "viewMs": 1140.0722940001888,
+  "aiDraws": 329640,
+  "speedInfo": 46183,
+  "floored": 7387
+ },
+ "per_decision_ms": 4.726,
+ "ai_calls_per_decision": 15.7,
+ "ai_ms_share_of_policy": 0.495,
+ "view_ms_share_of_policy": 0.077,
+ "policy_ms_share_of_wall": 0.795,
+ "opponent_ai_aggregate": {
+  "decisions": 3057,
+  "moves": 2085,
+  "items": 80,
+  "replacements": 840,
+  "locked": 22,
+  "switches": 30
+ },
+ "hook": null,
+ "node": "v22.22.1",
+ "argv": []
+}

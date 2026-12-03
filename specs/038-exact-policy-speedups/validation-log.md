@@ -108,3 +108,19 @@ the branch's files and `cmp` verified them.
 - README: the 038 table.
 - FUTURE-FEATURES section 7: 038 done, E killed, D and H left for 039.
 - RUN-STATE: START HERE.
+
+## T016 Gates (5:27 PM to 7:16 PM EST, alone; `evidence/gates.txt`)
+
+- **Diffs**: the vendored engine diff against `main` is empty. The `sim` diff is three files: `bench.mjs`, `policy/expectimax2.mjs` and
+  the new test file.
+- **Hashes**:
+  - `sim_code_hash` sha256:854622d6042afd2b6801d284e8007b03c82f3c9e62b924c86388a5719c4c85ee (was d68c96b8…);
+  - `platsim_code_hash` unchanged at b32198e6…;
+  - ledger unchanged at sha256:4e4ef950762e7d6d.
+- **Node `npm test`, first run (5:27 PM)**: exit 1, 477 pass, **1 fail**. The failure was the 017 test "damage inputs from the root
+  adapter's memo". It counted entries with `X.dmg.size`, which after I counts only the outer groups (18). The test was fixed to sum
+  the inner maps. This changes a test only, and `sim_code_hash` is unchanged, because the test files are not in it.
+- **Node `npm test`, rerun**: exit 0, **478 pass**, 0 fail.
+- **Full `uv run pytest -q --durations=25`** (5:29 PM to 7:14 PM EST): exit 0, **708 passed**, 4 xfailed, in 1:45:09, against 037's
+  1:47:14.
+- **Fast mode**: not run separately, because the full run contains every fast-mode test.
