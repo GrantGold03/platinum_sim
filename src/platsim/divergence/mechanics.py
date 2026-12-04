@@ -342,6 +342,22 @@ _ENTRIES: list[dict] = [
             "hail against them."),
         "test_id": "sim/test/weather.test.mjs (W9: the two methods' rolls through the game's formula, at most 2 HP apart)",
     },
+    {
+        "id": "mech-roar-vs-ingrain-with-other-effects",
+        "area": "mechanics",
+        "description": (
+            "Roar or Whirlwind against a Pokemon rooted by Ingrain that also has another move effect (seeded, Aqua Ring, ...). "
+            "Game: the check compares the whole move-effects mask for equality with the Ingrain flag, so Roar is blocked only "
+            "when Ingrain is the only flag set, and otherwise forces the rooted Pokemon out. Showdown: Ingrain always blocks."),
+        "decomp_ref": "pokeplatinum/res/battle/scripts/subscripts/subscript_force_target_to_switch_or_flee.s:7 (OPCODE_EQU on the mask)",
+        "showdown_ref": "pokemon-showdown/data/moves.ts:9631 (ingrain onDragOut)",
+        "resolution": "accepted",
+        "impact": (
+            "None in the League gauntlet: no Elite Four or Champion Pokemon knows Roar or Whirlwind, and none knows Ingrain "
+            "(data/generated/trainers.json). It needs a Roar user against a rooted Pokemon, which a League battle never has. The "
+            "battle player (feature 041) never predicts a forced switch."),
+        "test_id": "specs/041-drains-heals-in-player/research.md R1 L2e (read from the decomp; not reachable, no test battle)",
+    },
 ]
 
 

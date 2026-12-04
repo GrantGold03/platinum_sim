@@ -1,0 +1,5 @@
+paired_policies: pool 16 workers, sim_code_hash sha256:5e4c3e261668f3edc6c3d41863765369e3215a0b31494dd4650a6cd9516cfdcf
+paired_policies: expectimax2-v4?drainHeal=1 on file:runs/041-evidence/teams/check.json: 85/100 cleared, 36.7 s, 2.73 gauntlets/s
+paired_policies: expectimax2-v4?drainHeal=1 on file:runs/041-evidence/teams/check.json: 85/100 cleared, 30.7 s, 3.25 gauntlets/s
+file:runs/041-evidence/teams/check.json: n 100  A expectimax2-v4?drainHeal=1 0.8500 [0.7672, 0.9069]  B expectimax2-v4?drainHeal=1 0.8500 [0.7672, 0.9069]  only A 0 / only B 0  p 1  verdict indistinguishable  lost at A {'cynthia': 14, 'lucian': 1} B {'cynthia': 14, 'lucian': 1}  identical logs True  move uses A {'Leech Seed': 17, 'Ingrain': 51, 'Aqua Ring': 13, 'Wish': 76, 'Dream Eater': 39, 'Dream Eater failed': 0} B {'Leech Seed': 17, 'Ingrain': 51, 'Aqua Ring': 13, 'Wish': 76, 'Dream Eater': 39, 'Dream Eater failed': 0}  speed A 2.73 B 3.25 gauntlets/s
+pairing control: 0 discordant pairs, OK

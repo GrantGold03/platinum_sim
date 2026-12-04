@@ -92,6 +92,10 @@ README.md, FUTURE-FEATURES.md, RUN-STATE.md
 
 ## Risks
 
+- **Found in T012**: the reference team's Gardevoir knows Wish, so the model changes the reference team's play and the replay's v4
+  entry. The reference team gets the 2,000-pair check; the replay's v4 entry is re-recorded at the flip; acceptance expects the
+  reference team's identity evaluation to differ.
+
 - **The model is idle on the standing teams**: a bug that sets state with none of the moves present would change their play. The
   identity run catches it.
 - **The check team may not validate** (the move relearner for Wish, the pre-evolution sources): R3's alternative is ready.

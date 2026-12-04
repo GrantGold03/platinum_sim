@@ -48,6 +48,9 @@ changes play only for a team that carries one of these moves. It prepares a play
 - Q: Leech Seed, Ingrain and Aqua Ring heal every turn but the player looks two turns ahead; should it value the heal turns past its
   look-ahead? → A: No value is added in 041; the whole question is deferred to the v4 retune (owner). 041 models the game's rules
   exactly, and the player sees the heals only within its two turns.
+- Correction during implementation (T012, 2026-12-04): the reference team's Gardevoir knows Wish, so the reference team's play
+  changes with the model. It is measured by a paired check like the check team; the identity checks keep the benchmark team and
+  today's B2 winner; the replay's v4 entry is re-recorded. Scenarios 3.2 and 4.2 to 4.3, FR-010, FR-011 and SC-004 are updated.
 - The rest of the scan found no critical ambiguity: the scope and order are the owner's decisions of 2026-12-04, the measurement
   follows 037 (a model that changes play only for a team that carries the item or move: a constructed check team plus identity on the
   standing teams), and the default-on rule follows 033 to 040.
@@ -128,8 +131,9 @@ Principles VI and VII).
    at obtainable sources, **When** 2,000 paired gauntlets are played with the model on and off, **Then** the clear rates, the
    discordant pairs, the p-value, the losing trainer per side and how often each move was used are recorded, and the model shows no
    supported loss (two-sided, 0.05). A supported loss stops the feature at a report to the owner.
-2. **Given** the benchmark team, the reference team and today's B2 winner, which carry none of the five moves, **When** they play with
-   the model on and off on the same seeds, **Then** the battle logs are identical.
+2. **Given** the benchmark team and today's B2 winner, which carry none of the five moves, **When** they play with the model on and
+   off on the same seeds, **Then** the battle logs are identical. The reference team's Gardevoir knows Wish (found in T012), so the
+   reference team is measured like the check team (scenario 1), not by identity.
 3. **Given** the measurement is done, **When** the README is updated, **Then** it states what changed, on which team, and the speed cost
    in plain terms.
 
@@ -147,9 +151,10 @@ The usual acceptance runs compare the branch with `main`.
 
 1. **Given** the optimizer is not changed, **When** the 36-member candidate snapshot is taken on both codes, **Then** it is identical.
 2. **Given** the B2 quick search on both codes, **When** compared, **Then** the winner and its levels are identical, and the identity
-   evaluations are identical apart from code-version fields (no offered set carries the five moves).
-3. **Given** the final code, **When** the replay test's v4 entry is checked, **Then** it is unchanged (the replay teams carry none of the
-   five moves) or, if it changes, the change is explained and recorded.
+   evaluation of 014's B2 team is identical apart from code-version fields (no offered set carries the five moves). The reference
+   team's identity evaluation differs (its Gardevoir's Wish) and is reported.
+3. **Given** the final code, **When** the replay test's v4 entry is checked, **Then** it changes (the replay set includes the reference
+   team and its Wish), so it is re-recorded with the reason; v1, v2 and v4 with `drainHeal=0` match the old fixture.
 
 ### Edge Cases
 
@@ -187,11 +192,13 @@ The usual acceptance runs compare the branch with `main`.
 - **FR-008**: v1, v2 and greedy MUST be unchanged; greedy's need for no change is confirmed and recorded.
 - **FR-009**: Each modelled rule MUST be compared with the decomp, with one of three outcomes (035's rule): equal; corrected through the
   engine patch layer when it can occur with an allowed team, with a ledger entry and a test; or recorded as accepted with its impact.
-- **FR-010**: The player check (story 3) MUST run on a constructed check team of allowed species with obtainable moves: 2,000 paired
-  gauntlets under Shift on fresh seeds, model on against off, with a pairing control; the standing teams' identity with the model on
-  MUST be shown. A second fresh set runs if the first leans against the model at p below 0.2. A supported loss (alpha 0.05) stops the
+- **FR-010**: The player check (story 3) MUST run on a constructed check team of allowed species with obtainable moves, and on the
+  reference team (its Gardevoir knows Wish): 2,000 paired gauntlets each under Shift on fresh seeds, model on against off, with a
+  pairing control; the identity of the benchmark team and today's B2 winner with the model on MUST be shown. A second fresh set runs if the first leans against the model at p below 0.2. A supported loss (alpha 0.05) stops the
   feature at a report to the owner.
-- **FR-011**: Acceptance on both codes (story 4) MUST show an identical candidate snapshot and an identical B2 quick winner and levels.
+- **FR-011**: Acceptance on both codes (story 4) MUST show an identical candidate snapshot, an identical B2 quick winner and levels,
+  and an identical identity evaluation of 014's B2 team; the reference team's identity evaluation is expected to differ (Wish) and
+  is reported, not treated as a defect.
   Runs are alone on the machine, with times in Eastern. The merge gate is the Node suite plus the full pytest suite.
 - **FR-012**: The README MUST state what the player now models and the check's result (Principle VII); the player's KNOWN GAPS list
   MUST be updated; FUTURE-FEATURES MUST record 041 as done.
@@ -211,7 +218,8 @@ The usual acceptance runs compare the branch with `main`.
 - **SC-002**: v1, v2 and v4 with the knob off reproduce the replay fixture exactly.
 - **SC-003**: On the check team, the player with the model clears at least as often as without it (no supported loss over 2,000 pairs
   on fresh seeds).
-- **SC-004**: The three standing teams' battle logs are identical with the model on and off.
+- **SC-004**: The benchmark team's and today's B2 winner's battle logs are identical with the model on and off; on the reference team
+  the model shows no supported loss.
 - **SC-005**: Every modelled rule has a recorded engine comparison; no difference that can occur with an allowed team is left
   uncorrected unless recorded as accepted with its impact.
 - **SC-006**: The Node suite and the full pytest suite pass on the final code; B2 quick's winner and levels are identical on both codes.

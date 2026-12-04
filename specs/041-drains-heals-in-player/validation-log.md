@@ -52,3 +52,70 @@ saved as `runs/041-evidence/teams/b2-today.json`.
   | check team | 0.6950 | Lucian 6, Cynthia 55 | 15.20 |
 
   (The second side of each row is a cache hit on the same file: the same policy on the same seeds.)
+
+## T004 and T005 Engine against game (1:37 PM EST)
+
+`sim/test/drainheal.test.mjs`, engine part; every result agrees with research R1:
+- **L1a/L1b**: Leech Seed drains max(1, floor(maxHP/8)) from the foe to the seeder; re-seeding fails.
+- **L1a**: no effect on a Grass type (Cynthia's Roserade).
+- **L1c/L1f**: after the seeder switches out, the Pokemon in its position gets the heal.
+- **L2a/L2b/L7**: Ingrain heals 1/16 (×130/100 with Big Root) and sets the request's `trapped` flag.
+- **L2d**: Earthquake is `-immune` against a Levitate Carnivine before it roots and hits after (294 to 278 HP).
+- **L3**: Aqua Ring heals 1/16; a second use fails.
+- **L4**: Wish lands at the end of the next turn and heals the recipient (a switched-in Snorlax) half of its own max HP; a pending
+  wish makes Wish fail; Big Root does not raise it.
+- **L5**: Dream Eater is `-immune` on an awake target; on a sleeping one it heals max(1, floor(damage/2)), ×130/100 with Big Root
+  (the test requires at least one measured heal; the first version used Houndoom, a Dark type immune to Dream Eater, and skipped
+  silently; fixed to Rapidash).
+
+Not tested by an engine battle, because no League battle can reach them: L1d (Liquid Ooze on a seeded League Pokemon), L1e (Magic
+Guard), L2e (Roar), L6 (the order, which matters only at caps or faints). These rest on the source reading in R1, and the player's
+model of L1d, L1e and L6 is unit-tested.
+
+Ledger: `mech-roar-vs-ingrain-with-other-effects` added (accepted). 81 entries, version sha256:5db963727e2e46e6 →
+**sha256:cbcf87eed795b7fc**. `tests/integration/test_divergences.py`: 5 passed, exit 0.
+
+## T006 to T011 The model (knob `drainHeal`, absent from V4_OPTS = off)
+
+- Code: `sim/policy/expectimax2.mjs` (state, signature, status moves, Dream Eater, the end of turn, ply-2 switches, the shadow view,
+  header notes and KNOWN GAPS) and `sim/gauntlet.mjs` (`CANDIDATE_KEYS.drainHeal`).
+- **Found while writing the KNOWN GAPS**: the planned note "no allowed Ingrain user has Levitate" was wrong. Carnivine is allowed,
+  has Levitate and learns Ingrain (learnsets, checked 1:37 PM), and seven League Pokemon use Earthquake. So the predicted root now
+  feeds the damage code's existing `ingrain` input (Levitate and Magnet Rise lose their Ground immunity: `sim/damage.mjs:267, 619`),
+  and the damage key gains the root only when one side is rooted. Tests on both the engine and the player.
+- `sim/test/drainheal.test.mjs`: 21 tests (9 engine, 12 player), exit 0.
+
+## T012 Checks (1:38 to 1:45 PM EST, alone, all exit 0)
+
+- **Suites**: replay, expectimax2, drainheal, weather and policy_speedups: 57 pass, 0 fail. The replay matches the fixture (knob absent
+  = off).
+- **Switch-off and identity** against `main`'s T003 hashes (200 gauntlets per team, master `041-switchoff`, every battle's log
+  hash):
+
+  | Team | `drainHeal=0` = main | `drainHeal=1` = main | Clear on / off | Discordant (on / off) |
+  |---|---|---|---|---|
+  | benchmark | yes | yes | 0.9550 / 0.9550 | 0 / 0 |
+  | **reference** | yes | **no** | 0.9450 / 0.9650 | 4 / 8 (p 0.39) |
+  | today's B2 winner | yes | yes | 0.9350 / 0.9350 | 0 / 0 |
+  | check team | yes | no | **0.8500 / 0.6950** | **47 / 16 (p 0.0001)** |
+
+  **The reference team's Gardevoir knows Wish** (`tests/fixtures/reference_team.json`: Psychic, Calm Mind, Magical Leaf, Wish). The
+  spec assumed no standing team carried the five moves. Corrected: the reference team gets the 2,000-pair check (T013); the identity
+  checks keep the benchmark team and the B2 winner; the replay's v4 entry will change at the flip; acceptance expects the reference
+  team's identity evaluation to differ (spec FR-010, FR-011, SC-004; tasks T013 to T017; the acceptance script).
+
+  Move uses per side (model on / off, 200 gauntlets):
+  - reference team: Wish 398 / 10;
+  - check team: Leech Seed 40 / 27, Ingrain 120 / 3, Aqua Ring 33 / 5, Wish 179 / 18, **Dream Eater 103 / 1,053, of which failed
+    0 / 998**.
+
+  So today's player wastes Dream Eater on awake targets nearly every time; that alone explains much of the check team's gain.
+- **Control modes** `PLATSIM_X2_CHECK=1 PLATSIM_AI_CHECK=1`, `expectimax2-v4?drainHeal=1`:
+  - on the benchmark set (40 gauntlets, which include the reference team's Wish): AI checks 20,832,782, 0 mismatches; merge checks
+    193,500, key checks 427,639, 0 mismatches (`evidence/check-dh1-bench.json`).
+  - on the check team through the worker pool (100 gauntlets, `--self`, every move in use: Leech Seed 17, Ingrain 51, Aqua Ring 13,
+    Wish 76, Dream Eater 39): exit 0, 0 discordant pairs. The modes were active in the workers: 2.7 to 3.3 gauntlets/s against about
+    15 without them, and a mismatch throws, which would have failed the request.
+- **Greedy**: `sim/policy/greedy.mjs` unchanged (diff against `main` empty).
+- **Speed note**: the benchmark team ran at 11.60 (on) against 15.98 (off) gauntlets/s with identical logs; it was the first team in
+  the pool (the model side runs first), so the order is not controlled. T014 measures speed with the order controlled.

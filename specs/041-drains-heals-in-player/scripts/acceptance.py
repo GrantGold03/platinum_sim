@@ -268,7 +268,9 @@ def main(argv=None) -> int:
         out["equal_levels"] = eqr
         level_diff = out["b2"]["expected_avg_final_level"] - main_row["expected_avg_final_level"]
         out["level_diff_branch_minus_main"] = round(level_diff, 3)
-        ident_ok = all(r["identical_without_volatile"] for r in out["identity"].values())
+        # 041: the reference team's Gardevoir knows Wish, so its identity evaluation is expected to differ (reported); 014's B2
+        # team carries none of the five moves and must be identical
+        ident_ok = out["identity"]["b2main"]["identical_without_volatile"]
         # 041 (FR-011): no allowed team in these runs carries the five moves, so the identity evaluations and the B2 winner
         # (species, moves, items, levels, clear rate) must be identical on both codes
         keys = ("species", "moves", "items", "levels", "clear_rate", "expected_avg_final_level")
