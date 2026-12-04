@@ -72,14 +72,14 @@
 
 ## Phase 4: User Story 3 - Measured reference-first (Priority: P2)
 
-- [ ] T013 [US3] Run the player check alone (FR-010): `--self` first on the check team (0 discordant); then
+- [X] T013 [US3] Run the player check alone (FR-010): `--self` first on the check team (0 discordant); then
       `--a 'expectimax2-v4?drainHeal=1' --b 'expectimax2-v4?drainHeal=0' --teams file:runs/041-evidence/teams/check.json --runs 2000
       --master-suffix 041-dh1`, and the same on the reference team (`--teams ref`; its Gardevoir knows Wish). A second set
       (`041-dh2`), pooled, on a team that leans against the model at p < 0.2. Record the rates, discordant
       counts, p, the per-trainer tally, the move-use counts per side and the speed. A supported loss stops the feature at a report.
-- [ ] T014 [US3] Standing teams' identity at scale: 200 gauntlets each of bench and today's B2 winner, knob on against off, same
+- [X] T014 [US3] Standing teams' identity at scale: 200 gauntlets each of bench and today's B2 winner, knob on against off, same
       seeds: identical outcomes (and identical logs on the saved ones), and the gauntlets per second on each side (SC-007). Record.
-- [ ] T015 [US3] When T013 and T014 pass: V4_OPTS gains `drainHeal: true` and the 018 options pin in
+- [X] T015 [US3] When T013 and T014 pass: V4_OPTS gains `drainHeal: true` and the 018 options pin in
       `sim/test/expectimax2.test.mjs` gains it. Re-record the v4 replay entry (the replay set includes the reference team's Wish):
       keep the old fixture in the scratchpad, confirm v1, v2 and `expectimax2-v4?drainHeal=0` match it, record the digests. Commit
       `feat(041): drain and heal model on by default in v4; replay v4 re-recorded`; push.

@@ -235,7 +235,7 @@ export const V2_OPTS = Object.freeze({ koStop: true, wAlive: 0.25, wFR: 0.1 });
 // (p 0.0065) and is excluded, so the beam stays 2. The combination 4 / 1 / 2 / 0.05 passed on all four teams
 // (deficits 0.3 to 1.05 points, p 0.33 to 0.71, none supported) at about 1.55x v2 in the pool.
 export const EXPECTIMAX2_V4 = 'expectimax2-v4';
-export const V4_OPTS = Object.freeze({ ...V2_OPTS, kRoot: 4, kPly2: 1, beam: 2, floor: 0.05, flinch: 'defend', weather: true }); // 030: the foe's flinches, v4 only (owner's decision); 040: weather (the check, 2026-12-04)
+export const V4_OPTS = Object.freeze({ ...V2_OPTS, kRoot: 4, kPly2: 1, beam: 2, floor: 0.05, flinch: 'defend', weather: true, drainHeal: true }); // 030: the foe's flinches, v4 only (owner's decision); 040: weather (the check, 2026-12-04); 041: drains and over-time heals (the check, 2026-12-04)
 
 // Process-wide counters (diagnostics and benchmarks only; never read by the search).
 export const STATS = { decisions: 0, aiCalls: 0, turns: 0, leaves: 0, ms: 0, aiMs: 0, viewMs: 0, aiDraws: 0, speedInfo: 0, floored: 0 }; // speedInfo: 017 calls; floored: 018 leaf-valued branches

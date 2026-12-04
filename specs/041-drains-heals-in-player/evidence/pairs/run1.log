@@ -1,0 +1,16 @@
+Fri Dec  4 01:46:05 PM EST 2026
+paired_policies: pool 16 workers, sim_code_hash sha256:5e4c3e261668f3edc6c3d41863765369e3215a0b31494dd4650a6cd9516cfdcf
+paired_policies: expectimax2-v4?drainHeal=1 on file:runs/041-evidence/teams/check.json: 1691/2000 cleared, 129.7 s, 15.42 gauntlets/s
+paired_policies: expectimax2-v4?drainHeal=1 on file:runs/041-evidence/teams/check.json: 1691/2000 cleared, 134.7 s, 14.85 gauntlets/s
+file:runs/041-evidence/teams/check.json: n 2000  A expectimax2-v4?drainHeal=1 0.8455 [0.8290, 0.8607]  B expectimax2-v4?drainHeal=1 0.8455 [0.8290, 0.8607]  only A 0 / only B 0  p 1  verdict indistinguishable  lost at A {'cynthia': 306, 'lucian': 3} B {'cynthia': 306, 'lucian': 3}  identical logs True  move uses A {'Leech Seed': 380, 'Ingrain': 1342, 'Aqua Ring': 301, 'Wish': 1622, 'Dream Eater': 931, 'Dream Eater failed': 0} B {'Leech Seed': 380, 'Ingrain': 1342, 'Aqua Ring': 301, 'Wish': 1622, 'Dream Eater': 931, 'Dream Eater failed': 0}  speed A 15.42 B 14.85 gauntlets/s
+pairing control: 0 discordant pairs, OK
+self exit 0
+paired_policies: pool 16 workers, sim_code_hash sha256:5e4c3e261668f3edc6c3d41863765369e3215a0b31494dd4650a6cd9516cfdcf
+paired_policies: cache hit file_runs_041-evidence_teams_check.json__expectimax2-v4_Q_drainHeal-1__2000__041-dh1.json (15.42 gauntlets/s when recorded)
+paired_policies: expectimax2-v4?drainHeal=0 on file:runs/041-evidence/teams/check.json: 1307/2000 cleared, 155.4 s, 12.87 gauntlets/s
+file:runs/041-evidence/teams/check.json: n 2000  A expectimax2-v4?drainHeal=1 0.8455 [0.8290, 0.8607]  B expectimax2-v4?drainHeal=0 0.6535 [0.6324, 0.6740]  only A 557 / only B 173  p 7.12e-48  verdict A  lost at A {'cynthia': 306, 'lucian': 3} B {'cynthia': 605, 'flint': 2, 'lucian': 86}  identical logs False  move uses A {'Leech Seed': 380, 'Ingrain': 1342, 'Aqua Ring': 301, 'Wish': 1622, 'Dream Eater': 931, 'Dream Eater failed': 0} B {'Leech Seed': 259, 'Ingrain': 30, 'Aqua Ring': 49, 'Wish': 158, 'Dream Eater': 9891, 'Dream Eater failed': 9383}  speed A 15.42 B 12.87 gauntlets/s
+paired_policies: expectimax2-v4?drainHeal=1 on ref: 1946/2000 cleared, 130.1 s, 15.37 gauntlets/s
+paired_policies: expectimax2-v4?drainHeal=0 on ref: 1957/2000 cleared, 116.8 s, 17.13 gauntlets/s
+ref: n 2000  A expectimax2-v4?drainHeal=1 0.9730 [0.9649, 0.9792]  B expectimax2-v4?drainHeal=0 0.9785 [0.9712, 0.9840]  only A 29 / only B 40  p 0.228  verdict indistinguishable  lost at A {'bertha': 2, 'cynthia': 52} B {'cynthia': 43}  identical logs False  move uses A {'Leech Seed': 0, 'Ingrain': 0, 'Aqua Ring': 0, 'Wish': 3796, 'Dream Eater': 0, 'Dream Eater failed': 0} B {'Leech Seed': 0, 'Ingrain': 0, 'Aqua Ring': 0, 'Wish': 110, 'Dream Eater': 0, 'Dream Eater failed': 0}  speed A 15.37 B 17.13 gauntlets/s
+check exit 0
+Fri Dec  4 01:58:38 PM EST 2026

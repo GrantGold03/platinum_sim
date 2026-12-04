@@ -1,0 +1,158 @@
+[
+ {
+  "team": "file:runs/041-evidence/teams/check.json",
+  "a": "expectimax2-v4?drainHeal=1",
+  "b": "expectimax2-v4?drainHeal=1",
+  "n": 2000,
+  "a_cleared": 1691,
+  "b_cleared": 1691,
+  "a_rate": 0.8455,
+  "b_rate": 0.8455,
+  "a_ci95": [
+   0.829,
+   0.8607
+  ],
+  "b_ci95": [
+   0.829,
+   0.8607
+  ],
+  "a_only": 0,
+  "b_only": 0,
+  "p_value": 1.0,
+  "verdict": "indistinguishable",
+  "a_gauntlets_per_s": 15.4196,
+  "b_gauntlets_per_s": 14.8491,
+  "a_lost_at": {
+   "cynthia": 306,
+   "lucian": 3
+  },
+  "b_lost_at": {
+   "cynthia": 306,
+   "lucian": 3
+  },
+  "identical_logs": true,
+  "a_move_uses": {
+   "Leech Seed": 380,
+   "Ingrain": 1342,
+   "Aqua Ring": 301,
+   "Wish": 1622,
+   "Dream Eater": 931,
+   "Dream Eater failed": 0
+  },
+  "b_move_uses": {
+   "Leech Seed": 380,
+   "Ingrain": 1342,
+   "Aqua Ring": 301,
+   "Wish": 1622,
+   "Dream Eater": 931,
+   "Dream Eater failed": 0
+  },
+  "master": "018-pairs|file:runs/041-evidence/teams/check.json|041-dh1",
+  "sim_code_hash": "sha256:5e4c3e261668f3edc6c3d41863765369e3215a0b31494dd4650a6cd9516cfdcf",
+  "date": "2026-12-04T13:51:09"
+ },
+ {
+  "team": "file:runs/041-evidence/teams/check.json",
+  "a": "expectimax2-v4?drainHeal=1",
+  "b": "expectimax2-v4?drainHeal=0",
+  "n": 2000,
+  "a_cleared": 1691,
+  "b_cleared": 1307,
+  "a_rate": 0.8455,
+  "b_rate": 0.6535,
+  "a_ci95": [
+   0.829,
+   0.8607
+  ],
+  "b_ci95": [
+   0.6324,
+   0.674
+  ],
+  "a_only": 557,
+  "b_only": 173,
+  "p_value": 7.118955602785723e-48,
+  "verdict": "A",
+  "a_gauntlets_per_s": 15.4196,
+  "b_gauntlets_per_s": 12.8708,
+  "a_lost_at": {
+   "cynthia": 306,
+   "lucian": 3
+  },
+  "b_lost_at": {
+   "cynthia": 605,
+   "flint": 2,
+   "lucian": 86
+  },
+  "identical_logs": false,
+  "a_move_uses": {
+   "Leech Seed": 380,
+   "Ingrain": 1342,
+   "Aqua Ring": 301,
+   "Wish": 1622,
+   "Dream Eater": 931,
+   "Dream Eater failed": 0
+  },
+  "b_move_uses": {
+   "Leech Seed": 259,
+   "Ingrain": 30,
+   "Aqua Ring": 49,
+   "Wish": 158,
+   "Dream Eater": 9891,
+   "Dream Eater failed": 9383
+  },
+  "master": "018-pairs|file:runs/041-evidence/teams/check.json|041-dh1",
+  "sim_code_hash": "sha256:5e4c3e261668f3edc6c3d41863765369e3215a0b31494dd4650a6cd9516cfdcf",
+  "date": "2026-12-04T13:54:28"
+ },
+ {
+  "team": "ref",
+  "a": "expectimax2-v4?drainHeal=1",
+  "b": "expectimax2-v4?drainHeal=0",
+  "n": 2000,
+  "a_cleared": 1946,
+  "b_cleared": 1957,
+  "a_rate": 0.973,
+  "b_rate": 0.9785,
+  "a_ci95": [
+   0.9649,
+   0.9792
+  ],
+  "b_ci95": [
+   0.9712,
+   0.984
+  ],
+  "a_only": 29,
+  "b_only": 40,
+  "p_value": 0.22840022535329696,
+  "verdict": "indistinguishable",
+  "a_gauntlets_per_s": 15.3683,
+  "b_gauntlets_per_s": 17.1297,
+  "a_lost_at": {
+   "bertha": 2,
+   "cynthia": 52
+  },
+  "b_lost_at": {
+   "cynthia": 43
+  },
+  "identical_logs": false,
+  "a_move_uses": {
+   "Leech Seed": 0,
+   "Ingrain": 0,
+   "Aqua Ring": 0,
+   "Wish": 3796,
+   "Dream Eater": 0,
+   "Dream Eater failed": 0
+  },
+  "b_move_uses": {
+   "Leech Seed": 0,
+   "Ingrain": 0,
+   "Aqua Ring": 0,
+   "Wish": 110,
+   "Dream Eater": 0,
+   "Dream Eater failed": 0
+  },
+  "master": "018-pairs|ref|041-dh1",
+  "sim_code_hash": "sha256:5e4c3e261668f3edc6c3d41863765369e3215a0b31494dd4650a6cd9516cfdcf",
+  "date": "2026-12-04T13:58:36"
+ }
+]

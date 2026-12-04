@@ -1,0 +1,7 @@
+paired_policies: pool 16 workers, sim_code_hash sha256:5e4c3e261668f3edc6c3d41863765369e3215a0b31494dd4650a6cd9516cfdcf
+paired_policies: expectimax2-v4?drainHeal=1 on bench: 487/500 cleared, 39.9 s, 12.52 gauntlets/s
+paired_policies: expectimax2-v4?drainHeal=0 on bench: 487/500 cleared, 34.3 s, 14.59 gauntlets/s
+bench: n 500  A expectimax2-v4?drainHeal=1 0.9740 [0.9560, 0.9847]  B expectimax2-v4?drainHeal=0 0.9740 [0.9560, 0.9847]  only A 0 / only B 0  p 1  verdict indistinguishable  lost at A {'bertha': 3, 'cynthia': 10} B {'bertha': 3, 'cynthia': 10}  identical logs True  move uses A None B None  speed A 12.52 B 14.59 gauntlets/s
+paired_policies: expectimax2-v4?drainHeal=1 on file:runs/041-evidence/teams/b2-today.json: 469/500 cleared, 33.7 s, 14.82 gauntlets/s
+paired_policies: expectimax2-v4?drainHeal=0 on file:runs/041-evidence/teams/b2-today.json: 469/500 cleared, 30.3 s, 16.51 gauntlets/s
+file:runs/041-evidence/teams/b2-today.json: n 500  A expectimax2-v4?drainHeal=1 0.9380 [0.9133, 0.9560]  B expectimax2-v4?drainHeal=0 0.9380 [0.9133, 0.9560]  only A 0 / only B 0  p 1  verdict indistinguishable  lost at A {'cynthia': 24, 'lucian': 7} B {'cynthia': 24, 'lucian': 7}  identical logs True  move uses A None B None  speed A 14.82 B 16.51 gauntlets/s

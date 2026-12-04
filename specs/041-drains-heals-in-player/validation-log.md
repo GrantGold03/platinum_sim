@@ -119,3 +119,49 @@ Ledger: `mech-roar-vs-ingrain-with-other-effects` added (accepted). 81 entries, 
 - **Greedy**: `sim/policy/greedy.mjs` unchanged (diff against `main` empty).
 - **Speed note**: the benchmark team ran at 11.60 (on) against 15.98 (off) gauntlets/s with identical logs; it was the first team in
   the pool (the model side runs first), so the order is not controlled. T014 measures speed with the order controlled.
+
+## T013 Player check (1:46:05 to 1:58:38 PM EST, alone, all exit 0)
+
+The paired script under Shift, model `expectimax2-v4?drainHeal=1` against reference `expectimax2-v4?drainHeal=0`, same seeds per
+pair, master suffix `041-dh1` (fresh seeds), with the move-use counts.
+
+| Control or check | n | Model | Reference | only model / only reference | p | verdict | lost at (model / reference) |
+|---|---|---|---|---|---|---|---|
+| pairing control (`--self`, check team) | 2,000 | 0.8455 | 0.8455 | 0 / 0 | 1 | OK | identical |
+| **check team** | 2,000 | **0.8455** | **0.6535** | **557 / 173** | **7.1e-48** | **model better** | Cynthia 306 / 605, Lucian 3 / 86, Flint 0 / 2 |
+| reference team | 2,000 | 0.9730 | 0.9785 | 29 / 40 | 0.23 | indistinguishable | Cynthia 52 / 43, Bertha 2 / 0 |
+
+Move uses (model / reference, 2,000 gauntlets):
+- check team: Leech Seed 380 / 259, Ingrain 1,342 / 30, Aqua Ring 301 / 49, Wish 1,622 / 158, Dream Eater 931 / 9,891, of which
+  failed **0 / 9,383**;
+- reference team: Wish 3,796 / 110.
+
+- **Rule**: no supported loss. The reference team leans against the model at p 0.23, above the 0.2 threshold for a second set, so no
+  second set runs (the rule as written). Recorded for the owner: the model uses Wish about twice per gauntlet on the reference team
+  (Gardevoir), against 0.05 times without it, and the clear rate is 0.55 points lower, not supported.
+- **What drives the check team's gain**: the reference player chose Dream Eater 9,891 times and it failed 9,383 times (95%), because
+  today's player scores it as a plain 100-power hit against awake targets. The model also roots with Ingrain 45 times as often.
+- **Speed in the pool** (the model side first, so the order is not controlled): check team 15.42 against 12.87, reference team 15.37
+  against 17.13 gauntlets/s.
+
+## T014 Identity and speed on the unaffected teams (1:58:51 to 2:04:49 PM EST, alone, exit 0)
+
+500 gauntlets per team, master `041-speed`, run in both orders:
+
+| Team | Logs identical (both orders) | Model on, gauntlets/s (first / second) | Model off (first / second) | Mean ratio on / off |
+|---|---|---|---|---|
+| benchmark | yes, 0 / 0 discordant | 12.52 / 14.98 | 13.05 / 14.59 | 0.995 |
+| today's B2 winner | yes, 0 / 0 discordant | 14.82 / 17.11 | 15.36 / 16.51 | 1.00 |
+
+With T012's 200 per team, 700 gauntlets per team have every battle log identical with the model on. Whichever side runs second is
+faster (warm workers); averaged over both orders there is no measurable cost (SC-007).
+
+## T015 Default on; replay v4 re-recorded (2:05 PM EST)
+
+- V4_OPTS gains `drainHeal: true`; the 018 options pin gains it too.
+- **Before re-recording**, `expectimax2-v4?drainHeal=0` on the replay set gave `digest_logs` equal to the old fixture's v4
+  (a614ef83...): every battle log is identical.
+- **v4 re-recorded** (the replay set includes the reference team, whose Gardevoir now uses Wish): digest_full c86f8b5e7327... becomes
+  **dba32d6c934d...**, digest_logs a614ef8352e8... becomes **a4c1c695daad...**. v1 (1273b694...) and v2 (db6d20cf...) are unchanged.
+  The old fixture is kept in the scratchpad.
+- Tests: replay, expectimax2, drainheal and weather: 51 pass, 0 fail, exit 0.
