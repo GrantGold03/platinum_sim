@@ -22,7 +22,8 @@ retune.
   unchanged): rain, sun, sand and hail set by moves and by abilities on entry, with their duration and expiry
   inside the search, and the moves and heals weather changes. Also Light Clay and the weather rocks (8 turns), modelled. Today
   the League's Sunny Day (Flint) and Sandstorm (Bertha) are the only League status moves the player treats as having no effect.
-- **041, drains and over-time heals in the player**: Leech Seed, Ingrain, Aqua Ring, Dream Eater (its heal, and whether it fails
+- **041, drains and over-time heals in the player** (**done 2026-12-04**; check team 0.8455 against 0.6535; standing teams
+  unchanged apart from the reference team's Wish, no supported difference): Leech Seed, Ingrain, Aqua Ring, Dream Eater (its heal, and whether it fails
   on an awake target, checked in the decomp), with Big Root on all four. **Substitute: dropped** (owner, 2026-12-04, after the
   investigation: medium size, about 15 to 22 tasks; its value at the end of the two-turn look-ahead needs a tuned weight; no League
   Pokemon uses it; small expected gain. Can be revisited after the offers.)

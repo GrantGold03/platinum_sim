@@ -1,26 +1,16 @@
-# START HERE (updated 2026-12-04 1:05 PM EST; 040 merged to main; next 041)
-- **040, weather in the player: done and merged** (2026-12-04). Gates: Node 502 pass; full pytest 708 passed, 4 xfailed in 1 h 40
-  min, exit 0. Player check: no supported difference on three teams; B2 quick same winner, average level 51.69 on both codes.
-  Ledger sha256:5db963727e2e46e6. Details: `specs/040-weather-in-player/validation-log.md`.
-- **Owner decisions 2026-12-04** (FUTURE-FEATURES, top): Substitute dropped; hazards are a feature of their own (Stealth Rock and
-  Toxic Spikes, not Spikes); pre-evolution moves may be offered with a delayed-evolution note. New order: **041** drains and
-  over-time heals, **042** hazards, **043** role-based status-move offers, **044** the rest with items, then the v4 retune.
-- **Next: 041 spec**, from `main`, through the full Spec Kit flow.
-- **RESUME (end of session 2026-12-02/03).**
-  - **Checkout**: `main` (6aba6a6 plus this save) is checked out in the main checkout, in sync with origin. It is clean apart from the
-    owner's untracked files: `.specify/assessments/`, `.specify/extensions*`, `.claude/skills/speckit-assess-*`, `held_items.md`, and
-    the deleted `.claude/scheduled_tasks.lock`.
-  - Nothing is running, and there is no stash.
-  - **Merged this session**:
-    - 037, Light Ball and Big Root;
-    - 038, the exact battle-player speedups (F kept, I kept, E dropped; v4 1.13x);
-    - 039, the exact trainer-AI speedups (D and H; v4 1.11x, v2 1.23x).
-  - **Session scratchpad**: copied to `runs/039-evidence/session-scratchpad-2026-12-02-03/` (91 files, sha256 manifest verified).
-  - **Next, the owner's order**: the status-move work, which needs scoping with the owner first. Candidates on record:
-    - Light Clay and the weather rocks;
-    - Dream Eater;
-    - Big Root's status heals (Leech Seed, Ingrain, Aqua Ring);
-    - the status moves themselves (FUTURE-FEATURES, the status-move section).
+# START HERE (updated 2026-12-04 2:30 PM EST; 041 built on its branch, gates next; then 042)
+- **041, drains and over-time heals in the player (branch `041-drains-heals-in-player`)**: T001 to T018 done.
+  - Model behind the v4 knob `drainHeal`, on by default since T015; replay v4 re-recorded (the reference team's Gardevoir knows
+    Wish); v1 and v2 unchanged. Ledger sha256:cbcf87eed795b7fc (one accepted entry: Roar against a rooted Pokemon).
+  - Check team 0.8455 against 0.6535 (p 7e-48; the old player wasted Dream Eater on awake targets). Reference team 0.9730 against
+    0.9785, p 0.23, not supported. Benchmark team and today's B2 winner identical.
+  - Acceptance: the B2 winner, levels and snapshot identical; the merge rule holds.
+  - Next: the gates (T019: Node suite, full pytest), then fast-forward `main` by the owner's rule, then 042's spec.
+  - Details: `specs/041-drains-heals-in-player/validation-log.md`.
+- **040, weather in the player: done and merged** (2026-12-04, 4c394d3).
+- **Owner decisions 2026-12-04** (FUTURE-FEATURES, top): Substitute dropped; hazards a feature of their own (Stealth Rock and Toxic
+  Spikes, not Spikes); pre-evolution moves may be offered with a delayed-evolution note; the value of heal turns past the look-ahead
+  is the v4 retune's question. Order: 041, 042 hazards, 043 role-based status-move offers, 044 the rest with items, then the retune.
 
     Then the v4 retune, on the settled model.
   - **Traps learned**:

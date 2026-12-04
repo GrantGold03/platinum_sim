@@ -86,11 +86,11 @@
 
 ## Phase 5: User Story 4 - Accepted on both codes (Priority: P3)
 
-- [ ] T016 [US4] Run the branch side alone: `acceptance.py --side branch --workers 16 --runs 2000`. Record against `main`'s.
-- [ ] T017 [US4] Apply the merge rule (FR-011): the snapshot identical, the B2 quick winner and levels identical, 014's B2 team's
+- [X] T016 [US4] Run the branch side alone: `acceptance.py --side branch --workers 16 --runs 2000`. Record against `main`'s.
+- [X] T017 [US4] Apply the merge rule (FR-011): the snapshot identical, the B2 quick winner and levels identical, 014's B2 team's
       identity evaluation identical apart from code-version fields; the reference team's identity difference reported. Anything else:
       no merge, a record and a stop.
-- [ ] T018 [US4] Docs: the validation log; `README.md` (a 041 block: what the player now models, the check-team result and move-use
+- [X] T018 [US4] Docs: the validation log; `README.md` (a 041 block: what the player now models, the check-team result and move-use
       counts, the standing teams unchanged, the accepted engine difference; the player description; the counts);
       `FUTURE-FEATURES.md` (041 done, 042 next); the `RUN-STATE.md` START HERE.
 

@@ -43,8 +43,11 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
   Light Ball doubles a Pikachu's move power (feature 037); it foresees the weather: a weather move or a weather ability on entry
   (Sunny Day from Flint, Sandstorm and Sand Stream from Bertha), the turns it lasts (5, or 8 with a rock; abilities forever), when it
   ends, and what it changes (Fire and Water damage, Solar Beam, Thunder, Blizzard, the weather heals, sand and hail damage, the weather
-  abilities), and that Light Clay makes screens last 8 turns (feature 040). What it does not model: payoffs past two turns (Wish, Taunt, Substitute
-  setups, a weather it sets for later turns), its own moves' chance to flinch the foe (features 030 and 031: it chooses moves by damage,
+  abilities), and that Light Clay makes screens last 8 turns (feature 040); it knows what Leech Seed, Ingrain, Aqua Ring and Wish heal or drain at
+  each turn's end, that a rooted Pokemon cannot switch out (except at the Shift prompt, as in the game) and loses Levitate's Ground
+  immunity, and that Dream Eater fails on an awake target and heals half the damage it deals, with Big Root on each heal but Wish
+  (feature 041). What it does not model: payoffs past two turns (the later turns of a heal over time, Taunt, Substitute setups, a
+  weather it sets for later turns), its own moves' chance to flinch the foe (features 030 and 031: it chooses moves by damage,
   so it does not steer toward flinch moves or King's Rock, though the battles apply every flinch),
   Hidden Power, Magnitude and the other moves listed under feature 024, and the opponent's random draws (it never reads them; a human cannot either). A change to its
   strength is a change to the levels the tool reports, which is why such changes are made
@@ -942,6 +945,38 @@ role, 043 the remaining offers with their items; then the v4 retune).
   player now plays those fights knowing what the weather will do. On B2 quick the winner is the same team. Infernape moved up a
   level and Staraptor down one; the expected average final level is 51.69 on both codes, and the equal-level check is identical
   (0.9415, 0 discordant pairs). Nothing new is offered yet: weather moves, the rocks and Light Clay are 043's offers.
+
+Feature 041 (2026-12-04, `specs/041-drains-heals-in-player/`): **drains and over-time heals in the battle player**, the second of the
+status-move features (the owner's order after 2026-12-04: 041, then 042 Stealth Rock and Toxic Spikes, 043 status moves offered by
+each species' role, 044 the remaining offers with their items, then the v4 retune; Substitute dropped).
+
+- **What changed**: the player's two-turn look-ahead used to treat Leech Seed, Ingrain, Aqua Ring and Wish as doing nothing, and Dream
+  Eater as a plain 100-power hit that never fails. Now each follows the game's rule, read from the game's code:
+  - Leech Seed drains 1/8 of the seeded foe's max HP each turn to whichever Pokemon is in the seeder's place (not Grass types;
+    Liquid Ooze and Magic Guard as in the game);
+  - Ingrain and Aqua Ring heal 1/16 each turn; a rooted Pokemon cannot switch out by choice (the Shift prompt still allows it, as in
+    the game) and loses Levitate's Ground immunity (Carnivine);
+  - Wish heals half the max HP of the Pokemon in the user's place at the end of the next turn;
+  - Dream Eater fails unless the target is asleep, and heals half the damage dealt;
+  - Big Root raises every heal but Wish's by 30%.
+
+  The heals are counted only within the two turns the player looks ahead; valuing the later turns is left to the v4 retune (owner).
+- **The engine** matches the game on every rule that can occur in the League. One difference is recorded and accepted, outside League
+  play: Roar against a rooted Pokemon that has another effect on it.
+- **Player check**, 2,000 paired gauntlets on fresh seeds, model against the player before 041:
+
+  | Team | Model | Before 041 | Discordant pairs (model / before) | p |
+  |---|---|---|---|---|
+  | check team (B4 with Roserade on Leech Seed and Ingrain, Milotic with Aqua Ring, Gardevoir with Wish, Hypnosis and Dream Eater) | **0.8455** | 0.6535 | 557 / 173 | 7e-48 |
+  | reference team (its Gardevoir knows Wish) | 0.9730 | 0.9785 | 29 / 40 | 0.23 |
+
+  On the check team the player before 041 chose Dream Eater 9,891 times, and 9,383 of those failed on an awake target; with the
+  model, none failed. The reference team's difference is not supported; with the model its Gardevoir uses Wish about twice per
+  gauntlet.
+- **What this changes in the measurement** (constitution Principle VII): nothing for a team without these moves. The benchmark team
+  and today's B2 winner play identically (700 gauntlets each, every battle log equal), at the same speed. B2 quick picks the same
+  winner at the same levels. A team that carries Dream Eater, Leech Seed, Ingrain, Aqua Ring or Wish is now played as a competent
+  player would play it. The optimizer offers none of these moves yet (043 and 044).
 
 Measured run times:
 

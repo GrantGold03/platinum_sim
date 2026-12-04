@@ -165,3 +165,18 @@ faster (warm workers); averaged over both orders there is no measurable cost (SC
   **dba32d6c934d...**, digest_logs a614ef8352e8... becomes **a4c1c695daad...**. v1 (1273b694...) and v2 (db6d20cf...) are unchanged.
   The old fixture is kept in the scratchpad.
 - Tests: replay, expectimax2, drainheal and weather: 51 pass, 0 fail, exit 0.
+
+## T016 and T017 Branch side and the merge rule (2:06:24 to 2:25:46 PM EST, alone, exit 0)
+
+- **B2 quick on the branch**: the same winner as `main`'s (Garchomp, Infernape, Staraptor, Rotom, Floatzel, Weavile at
+  52/51/50/50/50/53), clear 0.9280 [0.9019, 0.9475], n 500, 2 attempts, 692 s (main 639 s). Winner identical on species, moves,
+  items, levels, clear rate and expected average final level.
+- **Screen**: 423 teams on both codes, all overlapping. **Snapshot**: all 36 member variants identical (0 defects); generation 2.0 s,
+  team build 7.3 s (main 1.9 and 7.0).
+- **Equal levels**: 0.9305 on both, 0 / 0 discordant, p 1. Expected average final level 51.69 on both.
+- **Identity evaluations** (200 runs each):
+  - 014's B2 team: identical apart from the code-version fields.
+  - reference team: differs, as expected (its Gardevoir's Wish). Clear 0.98 on both; expected average final level 60.34 (main)
+    against 60.32 (branch); the largest final-level gap 1.0 against 2.0; the per-battle detail differs.
+- **Merge rule (FR-011)**: the snapshot, the B2 winner and levels, and 014's B2 identity evaluation are identical; the reference team's
+  difference is reported. **It holds.** Copies in `evidence/post/` and `evidence/candidates-branch.json`.
