@@ -180,3 +180,15 @@ faster (warm workers); averaged over both orders there is no measurable cost (SC
     against 60.32 (branch); the largest final-level gap 1.0 against 2.0; the per-battle detail differs.
 - **Merge rule (FR-011)**: the snapshot, the B2 winner and levels, and 014's B2 identity evaluation are identical; the reference team's
   difference is reported. **It holds.** Copies in `evidence/post/` and `evidence/candidates-branch.json`.
+
+## T019 Gates (2:26:38 to 4:06:57 PM EST, alone)
+
+- Vendored engine diff against `main` empty; the `sim`, `src` and `data` diffs as planned (expectimax2, gauntlet, the new test, the
+  options pin, the replay fixture, the ledger source and the regenerated ledger).
+- Hashes: sim sha256:ecb8e501..., platsim sha256:508f4ed4...; ledger sha256:cbcf87eed795b7fc.
+- **Node** `npm test`: **523 pass, 0 fail, exit 0** (2:26:38 to 2:29:04 PM).
+- **Full pytest** `uv run pytest -q --durations=25`: **708 passed, 4 xfailed, 1 warning in 5,870 s (1 h 38 min), exit 0**. The
+  warning is the third-party Starlette / `httpx` deprecation, as at 040.
+- Record: `evidence/gates.txt`.
+
+**Merge rule holds** (T017, plus both gates pass): fast-forward `main` by the owner's rule.

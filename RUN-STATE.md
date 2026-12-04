@@ -1,11 +1,13 @@
-# START HERE (updated 2026-12-04 2:30 PM EST; 041 built on its branch, gates next; then 042)
-- **041, drains and over-time heals in the player (branch `041-drains-heals-in-player`)**: T001 to T018 done.
+# START HERE (updated 2026-12-04 4:10 PM EST; 041 merged to main; next 042)
+- **041, drains and over-time heals in the player: done and merged** (2026-12-04). Gates: Node 523 pass; full pytest 708
+  passed, 4 xfailed in 1 h 38 min, exit 0.
   - Model behind the v4 knob `drainHeal`, on by default since T015; replay v4 re-recorded (the reference team's Gardevoir knows
     Wish); v1 and v2 unchanged. Ledger sha256:cbcf87eed795b7fc (one accepted entry: Roar against a rooted Pokemon).
   - Check team 0.8455 against 0.6535 (p 7e-48; the old player wasted Dream Eater on awake targets). Reference team 0.9730 against
     0.9785, p 0.23, not supported. Benchmark team and today's B2 winner identical.
   - Acceptance: the B2 winner, levels and snapshot identical; the merge rule holds.
-  - Next: the gates (T019: Node suite, full pytest), then fast-forward `main` by the owner's rule, then 042's spec.
+  - **Next: 042's spec** (Stealth Rock and Toxic Spikes in the player), from `main`, through the full Spec Kit flow. Open for the
+    owner: the reference team leans against the model at p 0.23 (Wish about twice per gauntlet); a second set was offered.
   - Details: `specs/041-drains-heals-in-player/validation-log.md`.
 - **040, weather in the player: done and merged** (2026-12-04, 4c394d3).
 - **Owner decisions 2026-12-04** (FUTURE-FEATURES, top): Substitute dropped; hazards a feature of their own (Stealth Rock and Toxic
