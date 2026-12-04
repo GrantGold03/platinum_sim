@@ -14,8 +14,25 @@ reasons:
 - 039, the trainer AI (merged 2026-12-03): v4 1.11x, v2 1.23x.
 
 Together, v4 is about 1.26x faster, and decisions are byte-identical. Both started from the v4 profile in
-`specs/038-exact-policy-speedups/evidence/profile-REPORT5.md`. **Next: the status-move work**, to be scoped with the owner. Then
-comes the v4 retune.
+`specs/038-exact-policy-speedups/evidence/profile-REPORT5.md`. **Next: the status-move work** (scoped below). Then comes the v4
+retune.
+
+**The status-move work, scoped by the owner (2026-12-04).** Four features, in this order: 040, 041, 042, 043, then the v4 retune.
+- **040, weather in the player**: rain, sun, sand and hail set by moves and by abilities on entry, with their duration and expiry
+  inside the search, and the moves and heals weather changes. Also Light Clay and the weather rocks (8 turns), modelled. Today
+  the League's Sunny Day (Flint) and Sandstorm (Bertha) are the only League status moves the player treats as having no effect.
+- **041, drains and over-time heals in the player**: Leech Seed, Ingrain, Aqua Ring, Dream Eater (its heal, and whether it fails
+  on an awake target, checked in the decomp), with Big Root on all four. **Substitute: investigate first; add it only if it is not
+  a large piece of work on its own** (owner). Entry hazards (Stealth Rock, which the owner's Blissey example uses) were raised to
+  the owner as the same kind of candidate.
+- **042, the optimizer offers status moves, by each species' role** (owner): every one of the six members is examined for the most
+  useful way to use that species, and the number of status moves offered follows from it. Examples from the owner: Garchomp gets
+  at most one setup move (Dragon Dance or Swords Dance) with three attacks; Blissey is best as Toxic, Softboiled, Protect and
+  Stealth Rock. Expected risk: the player looks two turns ahead, so long stall plans are undervalued; 042 measures that gap.
+- **043, offer the rest, with their items**: weather moves with the rocks, the screens with Light Clay, the drains and over-time
+  heals with Big Root, Dream Eater.
+- **Stat drops on the foe** (owner): they stay modelled (Intimidate as today). Moves that lower a foe stat by **one** stage are
+  not offered. Moves that lower it by **two** stages are modelled and offered.
 
 **Suggested order as of 2026-11-04 (after 021 and 022 merged; user's decision 2026-11-04):**
 1. **Done: 023 Shift battle style** (section 3; merged to `main` 2026-11-04, Shift the default on the user's decision; the

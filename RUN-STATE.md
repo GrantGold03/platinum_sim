@@ -1,4 +1,9 @@
-# START HERE (updated 2026-12-03 4:35 PM EST; 039 merged to `main` 6aba6a6; next: scope the status-move work with the owner, then the v4 retune)
+# START HERE (updated 2026-12-04 10:15 AM EST; next: feature 040, weather in the player)
+- **The status-move work, scoped by the owner (2026-12-04)**: 040 weather in the player (with Light Clay and the weather rocks
+  modelled), 041 drains and over-time heals (Leech Seed, Ingrain, Aqua Ring, Dream Eater, Big Root; Substitute only if it is
+  small on its own; entry hazards raised to the owner), 042 the optimizer offers status moves by each species' role, 043 offer the
+  rest with their items; then the v4 retune. Two-stage foe drops modelled and offered; one-stage drop moves not offered. Details in
+  FUTURE-FEATURES, at the top.
 - **RESUME (end of session 2026-12-02/03).**
   - **Checkout**: `main` (6aba6a6 plus this save) is checked out in the main checkout, in sync with origin. It is clean apart from the
     owner's untracked files: `.specify/assessments/`, `.specify/extensions*`, `.claude/skills/speckit-assess-*`, `held_items.md`, and
