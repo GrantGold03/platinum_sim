@@ -127,3 +127,22 @@ pair, master suffix `040-wx1` (fresh seeds).
   (db6d20cf...) are unchanged. The old fixture is kept in the scratchpad.
 - **Tests**: three weather-test cases used plain `V4_OPTS` as the knob-off arm and now use an explicit `OFF`. replay, expectimax2
   and weather: 30/30, exit 0.
+
+## T014 and T015 Branch side and the merge rule (10:59:22 to 11:17:01 AM EST, alone, exit 0)
+
+- **B2 quick on the branch**: the same species and sets as `main`'s winner at 52/**51**/**50**/50/50/53 (Infernape and Staraptor
+  swap a level against `main`'s 52/50/51/50/50/53). Clear 0.9280 [0.9019, 0.9475], n 500, 2 attempts, 638 s (main 645 s).
+- **Screen**: 423 teams on both codes, all overlapping.
+- **Snapshot**: all 36 member variants identical (0 defects); generation 1.9 s and team build 7.1 s (main 1.9 and 7.0).
+- **Equal levels** at the branch's levels: 0.9415 on both, 0 / 0 discordant, p 1.
+- **Expected average final level**: branch 51.69 against main 51.69 (diff −0.01).
+- **Identity evaluations** (200 runs each; expected to differ, because weather changes play):
+
+  | Team | `main` clear | branch clear | `main` final level | branch final level |
+  |---|---|---|---|---|
+  | reference | 0.98 | 0.97 | 60.35 | 60.34 |
+  | 014 b2-main | 0.99 | 0.99 | 54.155 | 54.157 |
+
+- **Merge rule (FR-009)**: no supported equal-level loss, a level difference of −0.01 (at most 1.0 allowed), and an identical
+  snapshot. **It holds.**
+- Copies are in `evidence/post/` and `evidence/candidates-branch.json`.

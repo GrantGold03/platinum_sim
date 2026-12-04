@@ -18,7 +18,8 @@ Together, v4 is about 1.26x faster, and decisions are byte-identical. Both start
 retune.
 
 **The status-move work, scoped by the owner (2026-12-04).** Four features, in this order: 040, 041, 042, 043, then the v4 retune.
-- **040, weather in the player**: rain, sun, sand and hail set by moves and by abilities on entry, with their duration and expiry
+- **040, weather in the player** (**done 2026-12-04**; player check: no supported difference on three teams; B2 quick level
+  unchanged): rain, sun, sand and hail set by moves and by abilities on entry, with their duration and expiry
   inside the search, and the moves and heals weather changes. Also Light Clay and the weather rocks (8 turns), modelled. Today
   the League's Sunny Day (Flint) and Sandstorm (Bertha) are the only League status moves the player treats as having no effect.
 - **041, drains and over-time heals in the player**: Leech Seed, Ingrain, Aqua Ring, Dream Eater (its heal, and whether it fails

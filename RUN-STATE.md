@@ -1,4 +1,14 @@
-# START HERE (updated 2026-12-04 10:15 AM EST; next: feature 040, weather in the player)
+# START HERE (updated 2026-12-04 11:20 AM EST; 040 built on its branch, gates next; then 041)
+- **040, weather in the player (2026-12-04, branch `040-weather-in-player`)**: T001 to T016 are done.
+  - The engine equals the game on every League-relevant weather rule. Two accepted ledger entries were added (Hail against Snow
+    Warning; the Solar Beam rounding); the ledger version is sha256:5db963727e2e46e6.
+  - The model sits behind the v4 knob `weather`, on by default since T013. The v4 replay entry was re-recorded; v1 and v2 are
+    unchanged.
+  - Player check: no supported difference on the benchmark team, the reference team or today's B2 winner.
+  - Acceptance: the B2 winner keeps the same sets, with Infernape and Staraptor swapping a level; the average level is 51.69 on both
+    codes; the snapshot is identical.
+  - Next: the gates (T017, Node suite plus the full pytest), then a fast-forward merge by the owner's rule, then 041.
+  - Details: `specs/040-weather-in-player/validation-log.md`.
 - **The status-move work, scoped by the owner (2026-12-04)**: 040 weather in the player (with Light Clay and the weather rocks
   modelled), 041 drains and over-time heals (Leech Seed, Ingrain, Aqua Ring, Dream Eater, Big Root; Substitute only if it is
   small on its own; entry hazards raised to the owner), 042 the optimizer offers status moves by each species' role, 043 offer the

@@ -106,15 +106,15 @@
 
 ## Phase 5: User Story 4 - Accepted on both codes (Priority: P3)
 
-- [ ] T014 [US4] Run the branch side alone: `acceptance.py --side branch --workers 16 --runs 2000`. Record the screened-team count and
+- [X] T014 [US4] Run the branch side alone: `acceptance.py --side branch --workers 16 --runs 2000`. Record the screened-team count and
       wall time against `main`'s, and copy the evidence.
-- [ ] T015 [US4] Apply the merge rule (FR-009). Any one of these means no merge, a record and a stop:
+- [X] T015 [US4] Apply the merge rule (FR-009). Any one of these means no merge, a record and a stop:
       - a supported equal-level loss;
       - a level difference above 1.0;
       - a candidate snapshot that is not identical.
 
       Identity-evaluation differences are expected (weather changes play); each is reported, not treated as a defect.
-- [ ] T016 [US4] Docs:
+- [X] T016 [US4] Docs:
       - the validation log;
       - `README.md`: a 040 block (what the player now models, the per-team change and the speed cost per Principle VII, the two
         accepted engine differences), plus the player description, KNOWN GAPS and the counts;

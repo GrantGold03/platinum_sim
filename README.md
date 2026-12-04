@@ -40,8 +40,11 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
   ahead with that lock (a locked holder may still switch out; feature 034); it counts a Metronome holder's streak
   of repeats and expects the extra damage (feature 035); it weighs a Quick Claw's 20% chance to move first, a Zoom
   Lens's extra accuracy when moving second, and Black Sludge's end-of-turn effect (feature 036); it knows a Big Root raises its draining attacks' healing by 30%, and that a
-  Light Ball doubles a Pikachu's move power (feature 037). What it does not model: payoffs past two turns (weather, Wish, Taunt, Substitute
-  setups), its own moves' chance to flinch the foe (features 030 and 031: it chooses moves by damage,
+  Light Ball doubles a Pikachu's move power (feature 037); it foresees the weather: a weather move or a weather ability on entry
+  (Sunny Day from Flint, Sandstorm and Sand Stream from Bertha), the turns it lasts (5, or 8 with a rock; abilities forever), when it
+  ends, and what it changes (Fire and Water damage, Solar Beam, Thunder, Blizzard, the weather heals, sand and hail damage, the weather
+  abilities), and that Light Clay makes screens last 8 turns (feature 040). What it does not model: payoffs past two turns (Wish, Taunt, Substitute
+  setups, a weather it sets for later turns), its own moves' chance to flinch the foe (features 030 and 031: it chooses moves by damage,
   so it does not steer toward flinch moves or King's Rock, though the battles apply every flinch),
   Hidden Power, Magnitude and the other moves listed under feature 024, and the opponent's random draws (it never reads them; a human cannot either). A change to its
   strength is a change to the levels the tool reports, which is why such changes are made
@@ -905,6 +908,40 @@ Leppa Berry: PP very likely never runs out in the League.
 - **What this changes in the measurement** (constitution Principle VII): nothing for a team without a Big Root.
 - **Acceptance**: no B2 member has a Pikachu or a Big Root move, so the B2 quick winner is identical on both codes and at equal levels
   both clear 0.9445. Across the benchmark members, Big Root is offered on B4 Roserade's and B5 Torterra's draining sets.
+
+Feature 040 (2026-12-04, `specs/040-weather-in-player/`): **weather in the battle player**, the first of the four status-move
+features the owner scoped on 2026-12-04 (040 weather, 041 drains and over-time heals, 042 status moves offered by each species'
+role, 043 the remaining offers with their items; then the v4 retune).
+
+- **What changed**: the player's two-turn look-ahead used to hold the weather fixed at what the battle showed. Now a weather move
+  sets it for 5 turns (8 with the matching rock), a weather ability sets it for good when its Pokemon comes in, it counts down and
+  ends, and Cloud Nine cancels it. Everything weather changes follows the predicted weather:
+  - damage (Fire and Water, Solar Beam, Weather Ball, Rock types' Special Defense in sand);
+  - accuracy (Thunder in rain and sun, Blizzard in hail);
+  - Solar Beam's charge turn;
+  - the weather heals (Synthesis, Moonlight, Morning Sun);
+  - sand and hail damage;
+  - the weather abilities (Swift Swim, Chlorophyll, Ice Body, Dry Skin, Solar Power, Leaf Guard, Sand Veil, Snow Cloak).
+
+  It also models Light Clay's 8-turn screens. Every rule was read from the game's code. With the model switched off
+  (`expectimax2-v4?weather=0`, kept as the reference arm), the player is byte-identical to the player before 040.
+- **The engine**: it matches the game on every rule that can occur in the League. Two differences are recorded and accepted, both
+  outside League play:
+  - Hail against Snow Warning's hail: the game lets the move through, the engine fails it;
+  - Solar Beam's rounding in rain, sand or hail: at most 2 HP per roll.
+- **Player check**, 2,000 paired gauntlets per team on fresh seeds, model against reference: no supported difference.
+
+  | Team | Model | Reference | Discordant pairs (model / reference) | p |
+  |---|---|---|---|---|
+  | benchmark | 0.9535 | 0.9535 | 26 / 26 | 1 |
+  | reference | 0.9750 | 0.9765 | 17 / 20 | 0.74 |
+  | today's B2 winner | 0.9480 | 0.9450 | 45 / 39 | 0.59 |
+
+  The model is about 2 to 8% slower in the pool.
+- **What this changes in the measurement** (constitution Principle VII): every team meets Flint's sun and Bertha's sand, so the
+  player now plays those fights knowing what the weather will do. On B2 quick the winner is the same team. Infernape moved up a
+  level and Staraptor down one; the expected average final level is 51.69 on both codes, and the equal-level check is identical
+  (0.9415, 0 discordant pairs). Nothing new is offered yet: weather moves, the rocks and Light Clay are 043's offers.
 
 Measured run times:
 

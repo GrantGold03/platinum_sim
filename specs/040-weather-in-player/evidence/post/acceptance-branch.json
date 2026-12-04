@@ -1,0 +1,816 @@
+{
+ "side": "branch",
+ "start": "2026-12-04 10:59:22 AM EST",
+ "b2_wall_s": 637.6,
+ "b2": {
+  "dir": "b2-branch",
+  "species": [
+   "garchomp",
+   "infernape",
+   "staraptor",
+   "rotom",
+   "floatzel",
+   "weavile"
+  ],
+  "moves": [
+   [
+    "earthquake",
+    "dragon_claw",
+    "rock_slide",
+    "crunch"
+   ],
+   [
+    "fire_blast",
+    "flamethrower",
+    "close_combat",
+    "grass_knot"
+   ],
+   [
+    "return",
+    "aerial_ace",
+    "pluck",
+    "close_combat"
+   ],
+   [
+    "thunderbolt",
+    "shadow_ball",
+    "charge_beam",
+    "thunder_shock"
+   ],
+   [
+    "waterfall",
+    "ice_punch",
+    "crunch",
+    "focus_blast"
+   ],
+   [
+    "ice_punch",
+    "night_slash",
+    "aerial_ace",
+    "brick_break"
+   ]
+  ],
+  "items": [
+   "sitrus_berry",
+   "expert_belt",
+   "sitrus_berry",
+   "wise_glasses",
+   "sitrus_berry",
+   "icicle_plate"
+  ],
+  "levels": [
+   52,
+   51,
+   50,
+   50,
+   50,
+   53
+  ],
+  "variable_members": [
+   "infernape",
+   "staraptor"
+  ],
+  "clear_rate": 0.928,
+  "clear_ci95": [
+   0.9019315959830375,
+   0.9475419685818739
+  ],
+  "n_runs": 500,
+  "qualified": false,
+  "borderline": false,
+  "expected_avg_final_level": 51.685344827586206,
+  "new_item_members": {},
+  "confirm_attempts": 2,
+  "sim_code_hash": "sha256:a3dafcd2e407207ae0273945f95f33467bd5bf50fbeb96a1d3a056c35e508b84",
+  "platsim_code_hash": "sha256:a42ec1100c53a946e3135378723a987a67000f0b8ccc9cc9fab7bc9a4f8831ea",
+  "repo_commit": "ba4f4139022aff40a486ebe7016dee8d467011bc"
+ },
+ "identity_runs": {
+  "ref": {
+   "dir": "/home/grant/Desktop/platinum_sim/runs/040-evidence/ident-branch/ref",
+   "wall_s": 55.7
+  },
+  "b2main": {
+   "dir": "/home/grant/Desktop/platinum_sim/runs/040-evidence/ident-branch/b2main",
+   "wall_s": 55.6
+  }
+ },
+ "b2_main": {
+  "dir": "b2-main",
+  "species": [
+   "garchomp",
+   "infernape",
+   "staraptor",
+   "rotom",
+   "floatzel",
+   "weavile"
+  ],
+  "moves": [
+   [
+    "earthquake",
+    "dragon_claw",
+    "rock_slide",
+    "crunch"
+   ],
+   [
+    "fire_blast",
+    "flamethrower",
+    "close_combat",
+    "grass_knot"
+   ],
+   [
+    "return",
+    "aerial_ace",
+    "pluck",
+    "close_combat"
+   ],
+   [
+    "thunderbolt",
+    "shadow_ball",
+    "charge_beam",
+    "thunder_shock"
+   ],
+   [
+    "waterfall",
+    "ice_punch",
+    "crunch",
+    "focus_blast"
+   ],
+   [
+    "ice_punch",
+    "night_slash",
+    "aerial_ace",
+    "brick_break"
+   ]
+  ],
+  "items": [
+   "sitrus_berry",
+   "expert_belt",
+   "sitrus_berry",
+   "wise_glasses",
+   "sitrus_berry",
+   "icicle_plate"
+  ],
+  "levels": [
+   52,
+   50,
+   51,
+   50,
+   50,
+   53
+  ],
+  "variable_members": [
+   "infernape",
+   "staraptor"
+  ],
+  "clear_rate": 0.928,
+  "clear_ci95": [
+   0.9019315959830375,
+   0.9475419685818739
+  ],
+  "n_runs": 500,
+  "qualified": false,
+  "borderline": false,
+  "expected_avg_final_level": 51.69324712643679,
+  "new_item_members": {},
+  "confirm_attempts": 2,
+  "sim_code_hash": "sha256:58db96a7b31448053d9546fe567955fdc05f556259212762c8ab3ea5a2922570",
+  "platsim_code_hash": "sha256:b32198e67915886ea8e2f4254200d7b5c53e436924bf2e788f56e46b463245d5",
+  "repo_commit": "4f0935b1356df75b6c37a225ef149a29f00ee1db"
+ },
+ "identity": {
+  "ref": {
+   "identical_without_volatile": false,
+   "differing_keys": [
+    "champion_ci95",
+    "champion_rate",
+    "clear_ci95",
+    "clear_rate",
+    "expected_avg_final_level",
+    "expected_final_levels",
+    "loss_causes",
+    "per_battle",
+    "provenance",
+    "sampling_detail"
+   ],
+   "removed_main": {
+    "sim_code_hash": "sha256:58db96a7b31448053d9546fe567955fdc05f556259212762c8ab3ea5a2922570",
+    "platsim_code_hash": "sha256:b32198e67915886ea8e2f4254200d7b5c53e436924bf2e788f56e46b463245d5",
+    "repo_commit": "4f0935b1356df75b6c37a225ef149a29f00ee1db",
+    "repo_dirty": true,
+    "divergence_ledger_version": "sha256:4e4ef950762e7d6d",
+    "divergences": "<78 entries>",
+    "member_notes": "<0 entries>",
+    "provenance.divergence_ledger_file_version": "sha256:4e4ef950762e7d6d",
+    "provenance.member_defaults": {
+     "nature": "Hardy",
+     "ivs": 15,
+     "evs": 85,
+     "friendship": 255,
+     "reason": "the average Pokemon a player has, not a bred or trained one (constitution v1.5.0)",
+     "fixed_by_game": []
+    },
+    "provenance.worker.divergence_ledger_version": "sha256:4e4ef950762e7d6d"
+   },
+   "removed_branch": {
+    "sim_code_hash": "sha256:a3dafcd2e407207ae0273945f95f33467bd5bf50fbeb96a1d3a056c35e508b84",
+    "platsim_code_hash": "sha256:a42ec1100c53a946e3135378723a987a67000f0b8ccc9cc9fab7bc9a4f8831ea",
+    "repo_commit": "ba4f4139022aff40a486ebe7016dee8d467011bc",
+    "repo_dirty": true,
+    "divergence_ledger_version": "sha256:5db963727e2e46e6",
+    "divergences": "<80 entries>",
+    "member_notes": "<0 entries>",
+    "provenance.divergence_ledger_file_version": "sha256:5db963727e2e46e6",
+    "provenance.member_defaults": {
+     "nature": "Hardy",
+     "ivs": 15,
+     "evs": 85,
+     "friendship": 255,
+     "reason": "the average Pokemon a player has, not a bred or trained one (constitution v1.5.0)",
+     "fixed_by_game": []
+    },
+    "provenance.worker.divergence_ledger_version": "sha256:5db963727e2e46e6"
+   }
+  },
+  "b2main": {
+   "identical_without_volatile": false,
+   "differing_keys": [
+    "expected_avg_final_level",
+    "expected_final_levels"
+   ],
+   "removed_main": {
+    "sim_code_hash": "sha256:58db96a7b31448053d9546fe567955fdc05f556259212762c8ab3ea5a2922570",
+    "platsim_code_hash": "sha256:b32198e67915886ea8e2f4254200d7b5c53e436924bf2e788f56e46b463245d5",
+    "repo_commit": "4f0935b1356df75b6c37a225ef149a29f00ee1db",
+    "repo_dirty": true,
+    "divergence_ledger_version": "sha256:4e4ef950762e7d6d",
+    "divergences": "<78 entries>",
+    "member_notes": "<0 entries>",
+    "provenance.divergence_ledger_file_version": "sha256:4e4ef950762e7d6d",
+    "provenance.member_defaults": {
+     "nature": "Hardy",
+     "ivs": 15,
+     "evs": 85,
+     "friendship": 255,
+     "reason": "the average Pokemon a player has, not a bred or trained one (constitution v1.5.0)",
+     "fixed_by_game": []
+    },
+    "provenance.worker.divergence_ledger_version": "sha256:4e4ef950762e7d6d"
+   },
+   "removed_branch": {
+    "sim_code_hash": "sha256:a3dafcd2e407207ae0273945f95f33467bd5bf50fbeb96a1d3a056c35e508b84",
+    "platsim_code_hash": "sha256:a42ec1100c53a946e3135378723a987a67000f0b8ccc9cc9fab7bc9a4f8831ea",
+    "repo_commit": "ba4f4139022aff40a486ebe7016dee8d467011bc",
+    "repo_dirty": true,
+    "divergence_ledger_version": "sha256:5db963727e2e46e6",
+    "divergences": "<80 entries>",
+    "member_notes": "<0 entries>",
+    "provenance.divergence_ledger_file_version": "sha256:5db963727e2e46e6",
+    "provenance.member_defaults": {
+     "nature": "Hardy",
+     "ivs": 15,
+     "evs": 85,
+     "friendship": 255,
+     "reason": "the average Pokemon a player has, not a bred or trained one (constitution v1.5.0)",
+     "fixed_by_game": []
+    },
+    "provenance.worker.divergence_ledger_version": "sha256:5db963727e2e46e6"
+   }
+  }
+ },
+ "screen": {
+  "main_candidates": 423,
+  "branch_candidates": 423,
+  "overlap": 423,
+  "extras_screened": {
+   "accuracy_item": 14,
+   "choice_item": 2,
+   "crit_item": 18,
+   "flinch_item": 0,
+   "item_deviation": 294,
+   "total": 342,
+   "variable_power": 14
+  }
+ },
+ "attributed_diff": {
+  "B2quick|SPECIES_GARCHOMP|own": [],
+  "B2quick|SPECIES_INFERNAPE|own": [],
+  "B2quick|SPECIES_STARAPTOR|own": [],
+  "B2quick|SPECIES_ROTOM|own": [],
+  "B2quick|SPECIES_FLOATZEL|own": [],
+  "B2quick|SPECIES_WEAVILE|own": [],
+  "B1|SPECIES_INFERNAPE|own": [],
+  "B1|SPECIES_STARAPTOR|own": [],
+  "B1|SPECIES_LUXRAY|own": [],
+  "B1|SPECIES_GARCHOMP|own": [],
+  "B1|SPECIES_GYARADOS|own": [],
+  "B1|SPECIES_GARDEVOIR|own": [],
+  "B2|SPECIES_GARCHOMP|own": [],
+  "B2|SPECIES_INFERNAPE|own": [],
+  "B2|SPECIES_STARAPTOR|own": [],
+  "B2|SPECIES_ROTOM|own": [],
+  "B2|SPECIES_FLOATZEL|own": [],
+  "B2|SPECIES_WEAVILE|own": [],
+  "B3|SPECIES_INFERNAPE|own": [],
+  "B3|SPECIES_GARCHOMP|own": [],
+  "B3|SPECIES_GYARADOS|own": [],
+  "B3|SPECIES_LUCARIO|own": [],
+  "B3|SPECIES_CHATOT|own": [],
+  "B3|SPECIES_STARAPTOR|own": [],
+  "B4|SPECIES_ROSERADE|own": [],
+  "B4|SPECIES_BLISSEY|own": [],
+  "B4|SPECIES_GLISCOR|own": [],
+  "B4|SPECIES_MILOTIC|own": [],
+  "B4|SPECIES_BRONZONG|own": [],
+  "B4|SPECIES_LUCARIO|own": [],
+  "B5|SPECIES_TORTERRA|own": [],
+  "B5|SPECIES_MAGNEZONE|own": [],
+  "B5|SPECIES_CLEFABLE|own": [],
+  "B5|SPECIES_LUMINEON|own": [],
+  "B5|SPECIES_GALLADE|own": [],
+  "B5|SPECIES_SPIRITOMB|own": []
+ },
+ "dead_in_extras_table": {
+  "B2quick|SPECIES_GARCHOMP|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 9,
+   "extras_after": 9,
+   "dropped": {}
+  },
+  "B2quick|SPECIES_INFERNAPE|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 10,
+   "extras_after": 10,
+   "dropped": {
+    "flinch_item": {
+     "offered": 0,
+     "reason": "MOVE_FURY_SWIPES is dead in the League"
+    }
+   }
+  },
+  "B2quick|SPECIES_STARAPTOR|own": {
+   "before": 6,
+   "after": 6,
+   "after_unexplained": 0,
+   "extras_before": 8,
+   "extras_after": 8,
+   "dropped": {
+    "variable_power": {
+     "offered": 2,
+     "reason": "only duplicates of offered sets remain"
+    }
+   }
+  },
+  "B2quick|SPECIES_ROTOM|own": {
+   "before": 12,
+   "after": 12,
+   "after_unexplained": 0,
+   "extras_before": 6,
+   "extras_after": 6,
+   "dropped": {
+    "variable_power": {
+     "offered": 0,
+     "reason": "no further set whose variable move is live"
+    },
+    "accuracy_item": {
+     "offered": 2,
+     "reason": "no further set the item changes"
+    }
+   }
+  },
+  "B2quick|SPECIES_FLOATZEL|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 9,
+   "extras_after": 9,
+   "dropped": {}
+  },
+  "B2quick|SPECIES_WEAVILE|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 6,
+   "extras_after": 6,
+   "dropped": {
+    "accuracy_item": {
+     "offered": 0,
+     "reason": "no further set the item changes"
+    },
+    "flinch_item": {
+     "offered": 0,
+     "reason": "MOVE_FURY_SWIPES is dead in the League"
+    }
+   }
+  },
+  "B1|SPECIES_INFERNAPE|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 10,
+   "extras_after": 10,
+   "dropped": {
+    "flinch_item": {
+     "offered": 0,
+     "reason": "MOVE_FURY_SWIPES is dead in the League"
+    }
+   }
+  },
+  "B1|SPECIES_STARAPTOR|own": {
+   "before": 8,
+   "after": 8,
+   "after_unexplained": 0,
+   "extras_before": 6,
+   "extras_after": 6,
+   "dropped": {
+    "variable_power": {
+     "offered": 0,
+     "reason": "no further set whose variable move is live"
+    }
+   }
+  },
+  "B1|SPECIES_LUXRAY|own": {
+   "before": 2,
+   "after": 2,
+   "after_unexplained": 0,
+   "extras_before": 5,
+   "extras_after": 5,
+   "dropped": {
+    "accuracy_item": {
+     "offered": 1,
+     "reason": "only duplicates of offered sets remain"
+    },
+    "crit_item": {
+     "offered": 0,
+     "reason": "only duplicates of offered sets remain"
+    }
+   }
+  },
+  "B1|SPECIES_GARCHOMP|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 9,
+   "extras_after": 9,
+   "dropped": {}
+  },
+  "B1|SPECIES_GYARADOS|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 9,
+   "extras_after": 9,
+   "dropped": {}
+  },
+  "B1|SPECIES_GARDEVOIR|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 10,
+   "extras_after": 10,
+   "dropped": {}
+  },
+  "B2|SPECIES_GARCHOMP|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 9,
+   "extras_after": 9,
+   "dropped": {}
+  },
+  "B2|SPECIES_INFERNAPE|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 10,
+   "extras_after": 10,
+   "dropped": {
+    "flinch_item": {
+     "offered": 0,
+     "reason": "MOVE_FURY_SWIPES is dead in the League"
+    }
+   }
+  },
+  "B2|SPECIES_STARAPTOR|own": {
+   "before": 8,
+   "after": 8,
+   "after_unexplained": 0,
+   "extras_before": 6,
+   "extras_after": 6,
+   "dropped": {
+    "variable_power": {
+     "offered": 0,
+     "reason": "no further set whose variable move is live"
+    }
+   }
+  },
+  "B2|SPECIES_ROTOM|own": {
+   "before": 12,
+   "after": 12,
+   "after_unexplained": 0,
+   "extras_before": 6,
+   "extras_after": 6,
+   "dropped": {
+    "variable_power": {
+     "offered": 0,
+     "reason": "no further set whose variable move is live"
+    },
+    "accuracy_item": {
+     "offered": 2,
+     "reason": "no further set the item changes"
+    }
+   }
+  },
+  "B2|SPECIES_FLOATZEL|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 9,
+   "extras_after": 9,
+   "dropped": {}
+  },
+  "B2|SPECIES_WEAVILE|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 6,
+   "extras_after": 6,
+   "dropped": {
+    "accuracy_item": {
+     "offered": 0,
+     "reason": "no further set the item changes"
+    },
+    "flinch_item": {
+     "offered": 0,
+     "reason": "MOVE_FURY_SWIPES is dead in the League"
+    }
+   }
+  },
+  "B3|SPECIES_INFERNAPE|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 9,
+   "extras_after": 9,
+   "dropped": {
+    "flinch_item": {
+     "offered": 0,
+     "reason": "MOVE_FURY_SWIPES is dead in the League"
+    }
+   }
+  },
+  "B3|SPECIES_GARCHOMP|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 9,
+   "extras_after": 9,
+   "dropped": {}
+  },
+  "B3|SPECIES_GYARADOS|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 9,
+   "extras_after": 9,
+   "dropped": {}
+  },
+  "B3|SPECIES_LUCARIO|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 9,
+   "extras_after": 9,
+   "dropped": {
+    "flinch_item": {
+     "offered": 0,
+     "reason": "MOVE_BONE_RUSH is dead in the League"
+    }
+   }
+  },
+  "B3|SPECIES_CHATOT|own": {
+   "before": 4,
+   "after": 4,
+   "after_unexplained": 0,
+   "extras_before": 3,
+   "extras_after": 3,
+   "dropped": {
+    "variable_power": {
+     "offered": 0,
+     "reason": "no further set whose variable move is live"
+    },
+    "accuracy_item": {
+     "offered": 1,
+     "reason": "only duplicates of offered sets remain"
+    },
+    "crit_item": {
+     "offered": 1,
+     "reason": "only duplicates of offered sets remain"
+    },
+    "flinch_item": {
+     "offered": 0,
+     "reason": "MOVE_FURY_ATTACK is dead in the League"
+    }
+   }
+  },
+  "B3|SPECIES_STARAPTOR|own": {
+   "before": 8,
+   "after": 8,
+   "after_unexplained": 0,
+   "extras_before": 6,
+   "extras_after": 6,
+   "dropped": {
+    "variable_power": {
+     "offered": 0,
+     "reason": "no further set whose variable move is live"
+    }
+   }
+  },
+  "B4|SPECIES_ROSERADE|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 7,
+   "extras_after": 7,
+   "dropped": {
+    "accuracy_item": {
+     "offered": 0,
+     "reason": "no further set the item changes"
+    },
+    "flinch_item": {
+     "offered": 0,
+     "reason": "MOVE_BULLET_SEED is dead in the League"
+    }
+   }
+  },
+  "B4|SPECIES_BLISSEY|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 10,
+   "extras_after": 10,
+   "dropped": {
+    "flinch_item": {
+     "offered": 0,
+     "reason": "MOVE_DOUBLE_SLAP is dead in the League"
+    }
+   }
+  },
+  "B4|SPECIES_GLISCOR|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 9,
+   "extras_after": 9,
+   "dropped": {}
+  },
+  "B4|SPECIES_MILOTIC|own": {
+   "before": 3,
+   "after": 3,
+   "after_unexplained": 0,
+   "extras_before": 3,
+   "extras_after": 3,
+   "dropped": {
+    "variable_power": {
+     "offered": 0,
+     "reason": "no further set whose variable move is live"
+    },
+    "accuracy_item": {
+     "offered": 1,
+     "reason": "only duplicates of offered sets remain"
+    },
+    "crit_item": {
+     "offered": 1,
+     "reason": "only duplicates of offered sets remain"
+    }
+   }
+  },
+  "B4|SPECIES_BRONZONG|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 9,
+   "extras_after": 9,
+   "dropped": {}
+  },
+  "B4|SPECIES_LUCARIO|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 9,
+   "extras_after": 9,
+   "dropped": {
+    "flinch_item": {
+     "offered": 0,
+     "reason": "MOVE_BONE_RUSH is dead in the League"
+    }
+   }
+  },
+  "B5|SPECIES_TORTERRA|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 10,
+   "extras_after": 10,
+   "dropped": {}
+  },
+  "B5|SPECIES_MAGNEZONE|own": {
+   "before": 3,
+   "after": 3,
+   "after_unexplained": 0,
+   "extras_before": 3,
+   "extras_after": 3,
+   "dropped": {
+    "variable_power": {
+     "offered": 0,
+     "reason": "no further set whose variable move is live"
+    },
+    "accuracy_item": {
+     "offered": 1,
+     "reason": "no further set the item changes"
+    },
+    "crit_item": {
+     "offered": 1,
+     "reason": "only duplicates of offered sets remain"
+    }
+   }
+  },
+  "B5|SPECIES_CLEFABLE|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 10,
+   "extras_after": 10,
+   "dropped": {
+    "flinch_item": {
+     "offered": 0,
+     "reason": "MOVE_DOUBLE_SLAP is dead in the League"
+    }
+   }
+  },
+  "B5|SPECIES_LUMINEON|own": {
+   "before": 1,
+   "after": 1,
+   "after_unexplained": 0,
+   "extras_before": 10,
+   "extras_after": 10,
+   "dropped": {}
+  },
+  "B5|SPECIES_GALLADE|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 9,
+   "extras_after": 9,
+   "dropped": {}
+  },
+  "B5|SPECIES_SPIRITOMB|own": {
+   "before": 0,
+   "after": 0,
+   "after_unexplained": 0,
+   "extras_before": 10,
+   "extras_after": 10,
+   "dropped": {}
+  }
+ },
+ "baseline_repairs": 0,
+ "generation_s": {
+  "main": {
+   "members": "1.9",
+   "team": "7.0"
+  },
+  "branch": {
+   "members": "1.9",
+   "team": "7.1"
+  }
+ },
+ "defects": 0,
+ "equal_levels": {
+  "n": 2000,
+  "a_rate": 0.9415,
+  "b_rate": 0.9415,
+  "a_only": 0,
+  "b_only": 0,
+  "p_value": 1.0,
+  "verdict": "indistinguishable",
+  "mean_final_level_a": 51.68507700477961,
+  "mean_final_level_b": 51.68507700477961,
+  "levels": [
+   52,
+   51,
+   50,
+   50,
+   50,
+   53
+  ],
+  "player": "expectimax2-v4",
+  "wall_s": 248.1
+ },
+ "level_diff_branch_minus_main": -0.008,
+ "pass": true,
+ "end": "2026-12-04 11:17:00 AM EST"
+}
