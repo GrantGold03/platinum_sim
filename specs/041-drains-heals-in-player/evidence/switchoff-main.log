@@ -1,0 +1,13 @@
+paired_policies: pool 16 workers, sim_code_hash sha256:a3dafcd2e407207ae0273945f95f33467bd5bf50fbeb96a1d3a056c35e508b84
+paired_policies: expectimax2-v4 on bench: 191/200 cleared, 16.2 s, 12.35 gauntlets/s
+paired_policies: cache hit bench__expectimax2-v4__200__041-switchoff.json (12.35 gauntlets/s when recorded)
+bench: n 200  A expectimax2-v4 0.9550 [0.9167, 0.9761]  B expectimax2-v4 0.9550 [0.9167, 0.9761]  only A 0 / only B 0  p 1  verdict indistinguishable  lost at A {'bertha': 1, 'cynthia': 8} B {'bertha': 1, 'cynthia': 8}  identical logs True  move uses A None B None  speed A 12.35 B 12.35 gauntlets/s
+paired_policies: expectimax2-v4 on ref: 193/200 cleared, 13.1 s, 15.21 gauntlets/s
+paired_policies: cache hit ref__expectimax2-v4__200__041-switchoff.json (15.21 gauntlets/s when recorded)
+ref: n 200  A expectimax2-v4 0.9650 [0.9295, 0.9829]  B expectimax2-v4 0.9650 [0.9295, 0.9829]  only A 0 / only B 0  p 1  verdict indistinguishable  lost at A {'cynthia': 7} B {'cynthia': 7}  identical logs True  move uses A None B None  speed A 15.21 B 15.21 gauntlets/s
+paired_policies: expectimax2-v4 on file:runs/041-evidence/teams/b2-today.json: 187/200 cleared, 10.8 s, 18.55 gauntlets/s
+paired_policies: cache hit file_runs_041-evidence_teams_b2-today.json__expectimax2-v4__200__041-switchoff.json (18.55 gauntlets/s when recorded)
+file:runs/041-evidence/teams/b2-today.json: n 200  A expectimax2-v4 0.9350 [0.8920, 0.9616]  B expectimax2-v4 0.9350 [0.8920, 0.9616]  only A 0 / only B 0  p 1  verdict indistinguishable  lost at A {'aaron': 1, 'cynthia': 7, 'lucian': 5} B {'aaron': 1, 'cynthia': 7, 'lucian': 5}  identical logs True  move uses A None B None  speed A 18.55 B 18.55 gauntlets/s
+paired_policies: expectimax2-v4 on file:runs/041-evidence/teams/check.json: 139/200 cleared, 13.2 s, 15.20 gauntlets/s
+paired_policies: cache hit file_runs_041-evidence_teams_check.json__expectimax2-v4__200__041-switchoff.json (15.20 gauntlets/s when recorded)
+file:runs/041-evidence/teams/check.json: n 200  A expectimax2-v4 0.6950 [0.6280, 0.7546]  B expectimax2-v4 0.6950 [0.6280, 0.7546]  only A 0 / only B 0  p 1  verdict indistinguishable  lost at A {'cynthia': 55, 'lucian': 6} B {'cynthia': 55, 'lucian': 6}  identical logs True  move uses A None B None  speed A 15.20 B 15.20 gauntlets/s

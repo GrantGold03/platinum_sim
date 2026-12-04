@@ -1,0 +1,9 @@
+start 2026-12-04 1:21:05 PM EST side main
+acceptance: optimize -> b2-main
+b2-main: ['garchomp', 'infernape', 'staraptor', 'rotom', 'floatzel', 'weavile'] levels [52, 51, 50, 50, 50, 53] clear 0.9280 [0.9019, 0.9475] n 500 attempts 2 wall 639.1 s; H5 item holders {}
+acceptance: evaluate ref -> ident-main/ref
+acceptance: evaluate b2main -> ident-main/b2main
+candidate generation, six B2 species at Lv 47: 1.9 s (SC-006)
+full team build with the allocation, B2 at Lv 47: 7.0 s (SC-006, at most 10 s)
+acceptance: snapshot: 36 member variants -> candidates-main.json
+end 2026-12-04 1:34:29 PM EST
