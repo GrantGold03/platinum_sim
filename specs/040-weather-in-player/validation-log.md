@@ -146,3 +146,15 @@ pair, master suffix `040-wx1` (fresh seeds).
 - **Merge rule (FR-009)**: no supported equal-level loss, a level difference of −0.01 (at most 1.0 allowed), and an identical
   snapshot. **It holds.**
 - Copies are in `evidence/post/` and `evidence/candidates-branch.json`.
+
+## T017 Gates (11:17:55 AM to 1:00:09 PM EST, alone)
+
+- The vendored engine diff against `main` is empty. The `sim`, `src` and `data` diffs are as planned: expectimax2, gauntlet, the
+  two tests, the replay fixture, the ledger source and the regenerated ledger.
+- Hashes: sim sha256:a3dafcd2..., platsim sha256:a42ec110...; ledger sha256:5db963727e2e46e6.
+- **Node** `npm test`: **502 pass, 0 fail, exit 0** (11:17:55 to 11:20:04 AM).
+- **Full pytest** `uv run pytest -q --durations=25`: **708 passed, 4 xfailed, 1 warning in 6,001 s (1 h 40 min), exit 0**. The
+  warning is a third-party deprecation (Starlette's test client and `httpx`), not from this feature.
+- Record: `evidence/gates.txt`.
+
+**Merge rule holds** (T015, plus both gates pass): fast-forward `main` by the owner's rule.

@@ -17,20 +17,27 @@ Together, v4 is about 1.26x faster, and decisions are byte-identical. Both start
 `specs/038-exact-policy-speedups/evidence/profile-REPORT5.md`. **Next: the status-move work** (scoped below). Then comes the v4
 retune.
 
-**The status-move work, scoped by the owner (2026-12-04).** Four features, in this order: 040, 041, 042, 043, then the v4 retune.
+**The status-move work, scoped by the owner (2026-12-04).** Five features after the 2026-12-04 hazard decision, in this order: 040, 041, 042, 043, 044, then the v4 retune.
 - **040, weather in the player** (**done 2026-12-04**; player check: no supported difference on three teams; B2 quick level
   unchanged): rain, sun, sand and hail set by moves and by abilities on entry, with their duration and expiry
   inside the search, and the moves and heals weather changes. Also Light Clay and the weather rocks (8 turns), modelled. Today
   the League's Sunny Day (Flint) and Sandstorm (Bertha) are the only League status moves the player treats as having no effect.
 - **041, drains and over-time heals in the player**: Leech Seed, Ingrain, Aqua Ring, Dream Eater (its heal, and whether it fails
-  on an awake target, checked in the decomp), with Big Root on all four. **Substitute: investigate first; add it only if it is not
-  a large piece of work on its own** (owner). Entry hazards (Stealth Rock, which the owner's Blissey example uses) were raised to
-  the owner as the same kind of candidate.
-- **042, the optimizer offers status moves, by each species' role** (owner): every one of the six members is examined for the most
+  on an awake target, checked in the decomp), with Big Root on all four. **Substitute: dropped** (owner, 2026-12-04, after the
+  investigation: medium size, about 15 to 22 tasks; its value at the end of the two-turn look-ahead needs a tuned weight; no League
+  Pokemon uses it; small expected gain. Can be revisited after the offers.)
+- **042, entry hazards in the player: Stealth Rock and Toxic Spikes** (owner, 2026-12-04). Stealth Rock deals about 3 full HP bars
+  to the League per run when set on turn 1 of each battle (Aaron's Flying bugs and Flint's Fire types take the most); 21 allowed
+  species learn it (TM76). Every League Pokemon enters once, so the damage still to come can be counted exactly at the leaf. Toxic
+  Spikes: Tentacruel, Drapion, and Roserade through Roselia (Lv 28); Drapion and Roserade in the League clear it on entry.
+  Spikes is skipped: no allowed species learns it outside egg moves. No League Pokemon sets or removes hazards. About 12 to 18 tasks.
+  **Pre-evolution moves** (owner, 2026-12-04): a move only a pre-evolution learns may be offered, and the report must say that
+  evolution is delayed to that level (the existing `pre_evo_level_up` move source; confirm it covers this and reaches the report).
+- **043 (was 042), the optimizer offers status moves, by each species' role** (owner): every one of the six members is examined for the most
   useful way to use that species, and the number of status moves offered follows from it. Examples from the owner: Garchomp gets
   at most one setup move (Dragon Dance or Swords Dance) with three attacks; Blissey is best as Toxic, Softboiled, Protect and
-  Stealth Rock. Expected risk: the player looks two turns ahead, so long stall plans are undervalued; 042 measures that gap.
-- **043, offer the rest, with their items**: weather moves with the rocks, the screens with Light Clay, the drains and over-time
+  Stealth Rock. Expected risk: the player looks two turns ahead, so long stall plans are undervalued; 043 measures that gap.
+- **044 (was 043), offer the rest, with their items**: weather moves with the rocks, the screens with Light Clay, the drains and over-time
   heals with Big Root, Dream Eater.
 - **Stat drops on the foe** (owner): they stay modelled (Intimidate as today). Moves that lower a foe stat by **one** stage are
   not offered. Moves that lower it by **two** stages are modelled and offered.
