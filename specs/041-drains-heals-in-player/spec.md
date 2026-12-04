@@ -75,7 +75,8 @@ competent human would (constitution Principle VII).
 3. **Given** a seeded Pokemon with Liquid Ooze, or a seeder or seeded Pokemon with Magic Guard, **When** the drain happens, **Then** the
    game's rule for each applies (the seeder loses instead of gains; Magic Guard per the decomp).
 4. **Given** a Pokemon that used Ingrain, **When** later turns are predicted, **Then** it heals 1/16 of its max HP at each turn's end,
-   and the player offers it no switch: no voluntary switch and no Shift swap after a KO while it is in.
+   and the player offers it no voluntary switch while it is in. The Shift swap after a KO stays open, because the game's Shift prompt
+   does not check trapping (plan research R1, L2).
 5. **Given** a Pokemon that used Aqua Ring, **When** later turns are predicted, **Then** it heals 1/16 of its max HP at each turn's end.
 6. **Given** Ingrain or Aqua Ring already active on its user, **When** used again, **Then** it fails.
 7. **Given** a Pokemon that used Wish, **When** the end of the next turn is predicted, **Then** the Pokemon then in its position heals by
@@ -156,6 +157,7 @@ The usual acceptance runs compare the branch with `main`.
 - **The seeded Pokemon faints from the drain**: it faints at that point in the end of turn, as in the game.
 - **The seeder's position is empty** (its Pokemon fainted earlier that turn): the game's rule from the decomp applies.
 - **A rooted Pokemon faints**: its replacement is free to switch.
+- **A rooted Pokemon at the Shift prompt** (the foe fainted): it may be swapped out, as in the game.
 - **Wish's user faints or switches before the wish lands**: the Pokemon then in the position receives it, by the game's rule.
 - **Dream Eater against a target that wakes this turn**: it fails if the target is awake when Dream Eater executes.
 - **Sleep from Rest or Yawn**: counts as asleep for Dream Eater, as in the game.
@@ -176,7 +178,8 @@ The usual acceptance runs compare the branch with `main`.
   rounded as in the game.
 - **FR-004**: Big Root MUST raise the heals the game raises (Leech Seed's drain, Ingrain, Aqua Ring, Dream Eater), by the game's amount,
   under the existing `bigRoot` knob as well as the new one.
-- **FR-005**: A rooted Pokemon MUST NOT be offered a switch by the player, voluntary or Shift.
+- **FR-005**: A rooted Pokemon MUST NOT be offered a voluntary switch by the player, at the root or in the look-ahead. The Shift swap
+  after a KO stays available, as in the game (the Shift prompt has no trap check).
 - **FR-006**: The trainer AI's prediction inside the search MUST read the predicted seed, root and ring state.
 - **FR-007**: The model MUST have a v4 knob `drainHeal` that turns it off. With the knob off, decisions MUST equal today's whatever the
   live battle state. The default MUST be on once the player check passes. New signature content MUST appear only in branches where the
