@@ -48,3 +48,38 @@ Scripts, copied from 037:
 - Copy: `evidence/switchoff-ref-main.json`.
 - Deviation from the task text: the benchmark team's fixture is worker-shaped and the script loads a validated team file, so the
   reference team is used. It also plays Flint and Bertha.
+
+## T004 and T005 Engine against game (10:35 AM EST)
+
+`sim/test/weather.test.mjs`, engine part. All results agree with research R1:
+- **W1/W3**: the turn count is 4 after the move's turn, 7 with Smooth Rock.
+- **W1**: the same weather fails; a different weather replaces it with fresh turns.
+- **W2**: the engine fails Hail against Snow Warning (the game succeeds). Accepted.
+- **W4**: no sand chip on the turn the weather ends.
+- **W6**: Sand Stream replaces move weather and is permanent.
+- **W12**: Thunder never missed in rain over 40 seeds and hit about half the time in sun.
+- **W14**: Synthesis heals 2/3 in sun and 1/4 in sand.
+- **W17**: Rest goes through Leaf Guard in sun, as in the game.
+- **W9**: measured through the game's formula, the two Solar Beam methods differ by at most 2 HP per roll. Accepted.
+
+Ledger: `mech-hail-vs-snow-warning` and `mech-solar-beam-weather-rounding` added (accepted). There are now 80 entries, and the
+version changed from sha256:4e4ef950762e7d6d to **sha256:5db963727e2e46e6**. `tests/integration/test_divergences.py`: 5 passed,
+exit 0.
+
+## T006 to T011 The model (knob `weather`, off by default)
+
+- **Code**: `sim/policy/expectimax2.mjs` and `sim/gauntlet.mjs` (`CANDIDATE_KEYS.weather`).
+- **Off by default**: V4_OPTS has no `weather` key (absent = off). The first try added `weather: false`, and the 018 options pin
+  (expectimax2.test.mjs test 7) failed on it, so the key is added only at the flip (T013).
+- **Signature, damage key and shadow field**: these carry the weather only in a branch where the model changed it (`wxDirty`). A
+  branch that only counted down is fixed by the turn, which is already in the signature.
+- **Tests**: weather 20/20; replay, expectimax2, weather and policy_speedups 36/36, exit 0. The replay reproduces the fixture with
+  the knob off (120 gauntlets, 8,965 decisions, 22.0 s).
+- **Switch-off check** (reference team, master `040-switchoff`):
+  - `weather=0` equals `main`'s log apart from `|t:|`;
+  - `weather=1` differs, first in battle 1 (Bertha) at the Shift offer before Hippowdon: stay 2.873 against 2.815, because the model
+    now foresees Sand Stream.
+- **Control modes**, `PLATSIM_X2_CHECK=1 PLATSIM_AI_CHECK=1`, `expectimax2-v4?weather=1`, the benchmark set (40 gauntlets, 10:38 to
+  10:39 AM): adapter checks 20,472,287 with 0 mismatches; merge checks 190,164, key checks 420,757, 0 mismatches.
+  `evidence/check-weather1.json`.
+- **Greedy**: `sim/policy/greedy.mjs` is unchanged (diff against `main` empty). It scores status moves 0 and reads no weather.

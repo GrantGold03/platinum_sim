@@ -311,6 +311,37 @@ _ENTRIES: list[dict] = [
             "sim/test/metronome.test.mjs (engine part: repeats, a different move, a switch, a miss, the cap; before the patch the "
             "miss and cap cases gave 2 then 0, and 12)"),
     },
+    {
+        "id": "mech-hail-vs-snow-warning",
+        "area": "mechanics",
+        "description": (
+            "Hail used while Snow Warning's permanent hail is up. Game: Hail's effect script checks only the temporary hail "
+            "flag, so the move succeeds and turns the permanent hail into 5-turn hail (8 with Icy Rock). Showdown: the same "
+            "weather is up, so the move fails."),
+        "decomp_ref": "pokeplatinum/res/battle/scripts/effects/effect_script_0164.s:5 (FIELD_CONDITION_HAILING_TEMP only)",
+        "showdown_ref": "pokemon-showdown/sim/field.ts:45-52 (setWeather fails on the same weather)",
+        "resolution": "accepted",
+        "impact": (
+            "None in the League gauntlet: no Elite Four or Champion Pokemon has Snow Warning or Hail (data/generated/trainers.json). "
+            "It needs a user's team with an Abomasnow and a Hail user on the same side, and Hail is not offered. The battle "
+            "player (feature 040) follows the game's rule."),
+        "test_id": "sim/test/weather.test.mjs (engine W2: the engine fails Hail against Snow Warning)",
+    },
+    {
+        "id": "mech-solar-beam-weather-rounding",
+        "area": "mechanics",
+        "description": (
+            "Solar Beam in rain, sand or hail. Game: the damage is halved at the weather step of the damage calculation. "
+            "Showdown: the base power is halved (120 to 60) before the calculation. The two round differently."),
+        "decomp_ref": "pokeplatinum/src/battle/battle_lib.c:7058-7059 (FIELD_CONDITION_SOLAR_DOWN, damage / 2)",
+        "showdown_ref": "pokemon-showdown/data/moves.ts:17233-17256 (solarbeam onBasePower: chainModify(0.5) in rain/sand/hail)",
+        "resolution": "accepted",
+        "impact": (
+            "At most 2 HP per roll (measured over the game's formula: sim/test/weather.test.mjs W9). In the League only Flint's "
+            "Rapidash and Magmortar know Solar Beam, and Flint sets only sun, so it needs a user's team that sets rain, sand or "
+            "hail against them."),
+        "test_id": "sim/test/weather.test.mjs (W9: the two methods' rolls through the game's formula, at most 2 HP apart)",
+    },
 ]
 
 

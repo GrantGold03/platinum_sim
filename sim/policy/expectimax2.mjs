@@ -111,7 +111,11 @@
 //   Per member: hp, status (+ sleep counter, toxic counter), stat stages, move PP, held item
 //   (consumed Sitrus / Focus Sash), recharge / charge-turn locks, Yawn countdown, last move.
 //   Per side: the active member, Reflect / Light Screen turns. Opponent: the AI's trainerItems
-//   (Full Restores). Weather is the live field's and is held fixed.
+//   (Full Restores). Weather: the live field's, held fixed, unless the v4 knob `weather` is on (040): then the weather and its
+//   turns left are part of the state, set by weather moves (5 turns, 8 with a rock) and entry abilities (permanent), counted down
+//   and ended at the end of the turn, suppressed by Cloud Nine / Air Lock, and read by the damage table, the shadow battle (the
+//   trainer AI, Swift Swim / Chlorophyll), Thunder / Blizzard accuracy, the weather heals, Leaf Guard and the weather-ability
+//   residuals; Light Clay screens last 8 turns.
 //   The AI and the damage port read Showdown objects, so a hypothetical state is MATERIALISED as
 //   a "shadow" battle: Object.create() over the live Battle / Side / Pokemon objects with the
 //   modelled fields as own properties (hp, status, statusState, boosts, volatiles, moveSlots,
@@ -160,7 +164,7 @@
 //   Intimidate on a modelled switch-in.
 //
 // KNOWN GAPS (each a candidate divergence / limitation of the policy, not of the battle):
-//   - Every other status move (weather, hazards, Taunt, Encore, Substitute, Baton Pass, Trick
+//   - Every other status move (weather when the knob `weather` is off, hazards, Taunt, Encore, Substitute, Baton Pass, Trick
 //     Room, confusion, Leech Seed, ...) is modelled as having NO effect: scored conservatively,
 //     so the policy only picks one when nothing else is better.
 //   - Secondary effect chances of damaging moves (burn 10%, stat drops on the target, confusion) are
@@ -171,8 +175,9 @@
 //     still moves this turn flinches it with the move's chance (x2 Serene Grace; not through a substitute or Inner Focus unless Mold
 //     Breaker); the flinched Pokemon loses its move, Steadfast +1 Speed; Fake Out fails after its user's
 //     first turn out (activeTurns > 1). No flinch is considered when the flinch move's user moves second (owner's rule).
-//   - Weather never changes inside the search (Sunny Day / Sandstorm / Sand Stream have no
-//     modelled effect); weather turns do not expire.
+//   - With the knob `weather` off (v1, v2): weather never changes inside the search and does not expire. With it on (040): fog,
+//     Forecast, Hydration and the Dig / Dive weather immunity are not modelled (none occurs with the allowed species or the
+//     League); the turn order of a turn is fixed at its start, so a weather set mid-turn changes speed from the next turn.
 //   - Entry hazards, Pursuit, U-turn's switch, Baton Pass, Roar are not modelled.
 //   - Quick Claw / Custap / Lagging Tail are not triggered in the model (speedRand not drawn).
 //   - Multi-hit moves use one roll and one crit roll for all hits. Variable-power moves other than
@@ -321,7 +326,7 @@ function cloneMon(m) {
 }
 function cloneState(S) {
   return {
-    turn: S.turn, weather: S.weather,
+    turn: S.turn, weather: S.weather, weatherTurns: S.weatherTurns, wxDirty: S.wxDirty,
     sides: S.sides.map((s) => ({ active: s.active, sc: { ...s.sc }, mons: s.mons.map(cloneMon) })),
     items: { ...S.items, trainerItems: S.items.trainerItems.slice() },
     moveHit: S.moveHit.slice(), moveHitBattler: S.moveHitBattler.slice(),
@@ -354,10 +359,35 @@ function signature(S) {
     }
   }
   s += `|${S.items.trainerItems.join('.')}|${S.moveHit.join('.')}`;
+  if (S.wxDirty) s += `|w${S.weather}${S.weatherTurns}`; // 040: only when the model changed the weather (knob on)
   return s;
 }
 
 const WEATHER = { sunnyday: 'sun', raindance: 'rain', sandstorm: 'sand', hail: 'hail' };
+// 040: the weather model (knob `weather`, v4 only). Rules and references: specs/040-weather-in-player/research.md R1.
+const SD_WEATHER = { rain: 'raindance', sun: 'sunnyday', sand: 'sandstorm', hail: 'hail' };
+const WEATHER_MOVES = { WEATHER_RAIN: 'rain', WEATHER_SUN: 'sun', WEATHER_SANDSTORM: 'sand', WEATHER_HAIL: 'hail' };
+const WEATHER_ROCK = { rain: 'HOLD_EFFECT_EXTEND_RAIN', sun: 'HOLD_EFFECT_EXTEND_SUN', sand: 'HOLD_EFFECT_EXTEND_SANDSTORM', hail: 'HOLD_EFFECT_EXTEND_HAIL' };
+const WEATHER_ABILITY = { ABILITY_DRIZZLE: 'rain', ABILITY_DROUGHT: 'sun', ABILITY_SAND_STREAM: 'sand', ABILITY_SNOW_WARNING: 'hail' };
+const wxOn = (X) => X.opts.weather === true;
+// W7: Cloud Nine / Air Lock on either active Pokemon suppresses every weather effect (the count still runs).
+function wxNow(X, S) {
+  if (!S.weather) return '';
+  for (const side of [0, 1]) {
+    const m = activeOf(S, side);
+    if (m && m.hp > 0) { const a = staticInfo(X, m).ability; if (a === 'ABILITY_CLOUD_NINE' || a === 'ABILITY_AIR_LOCK') return ''; }
+  }
+  return S.weather;
+}
+// W1-W3: a weather move. The same weather fails, except Hail over permanent hail (effect_script_0164.s:5); otherwise it
+// replaces any weather for 5 turns, + the matching rock's param (3).
+function setWeatherByMove(X, S, u, w) {
+  if (S.weather === w && !(w === 'hail' && S.weatherTurns === 0)) return false;
+  let turns = 5;
+  if (u.item && holdEffect(X, u.item) === WEATHER_ROCK[w]) turns += itemParam(X, u.item);
+  S.weather = w; S.weatherTurns = turns; S.wxDirty = true;
+  return true;
+}
 
 // ---------------------------------------------------------------------------------------------
 // Decision context (one per decision; caches)
@@ -457,6 +487,12 @@ function shadowBattle(X, S) {
   sides[1].foe = sides[0];
   b.sides = sides; // Battle.p1 / p2 are getters over this.sides
   b.turn = S.turn;
+  if (S.wxDirty) { // 040: the model changed the weather in this branch
+    const f = Object.create(real.field);
+    f.weather = S.weather ? SD_WEATHER[S.weather] : '';
+    f.weatherState = S.weather ? { id: f.weather, duration: S.weatherTurns } : { id: '' };
+    b.field = f;
+  }
   return b;
 }
 
@@ -571,12 +607,12 @@ function dmgKey(S, u, t, rec, pinch) {
   n = n * 32 + (pinch | (sc.reflect ? 2 : 0) | (sc.lightscreen ? 4 : 0) | (u.fresh ? 8 : 0) | (t.fresh ? 16 : 0));
   return n * 144 + ((u.side * 6 + u.idx) * 12 + t.side * 6 + t.idx); // below 2^53: 13^10 x 32 x 144 is about 6.3e14
 }
-function dmgKeyRest(u, t, rec) {
-  return `${rec.key}|${u.status}|${t.status}|${u.item}|${t.item}${u.metMove ? `|${u.metCount}` : ''}`;
+function dmgKeyRest(u, t, rec, wx = '') {
+  return `${rec.key}|${u.status}|${t.status}|${u.item}|${t.item}${u.metMove ? `|${u.metCount}` : ''}${wx ? `|w${wx}` : ''}`;
 }
 // Today's key (before 038), the control mode's reference.
-function dmgKeyReference(S, u, t, rec, pinch) {
-  return `${u.side}${u.idx}>${t.side}${t.idx}:${rec.key}:${BOOST_KEYS.slice(0, 5).map((k) => u.boosts[k]).join('.')}/${BOOST_KEYS.slice(0, 5).map((k) => t.boosts[k]).join('.')}:${u.status}:${t.status}:${pinch}:${u.item}:${t.item}:${S.sides[t.side].sc.reflect ? 1 : 0}${S.sides[t.side].sc.lightscreen ? 1 : 0}:${u.fresh ? 1 : 0}${t.fresh ? 1 : 0}${u.metMove ? `:n${u.metCount}` : ''}`;
+function dmgKeyReference(S, u, t, rec, pinch, wx = '') {
+  return `${wx ? `w${wx}:` : ''}${u.side}${u.idx}>${t.side}${t.idx}:${rec.key}:${BOOST_KEYS.slice(0, 5).map((k) => u.boosts[k]).join('.')}/${BOOST_KEYS.slice(0, 5).map((k) => t.boosts[k]).join('.')}:${u.status}:${t.status}:${pinch}:${u.item}:${t.item}:${S.sides[t.side].sc.reflect ? 1 : 0}${S.sides[t.side].sc.lightscreen ? 1 : 0}:${u.fresh ? 1 : 0}${t.fresh ? 1 : 0}${u.metMove ? `:n${u.metCount}` : ''}`;
 }
 function dmgKeyCheck(X, key, ref) {
   X2_CHECK_STATS.keyChecks++;
@@ -594,8 +630,10 @@ function damageTable(X, S, u, t, rec) {
   const sInfo = staticInfo(X, u);
   const tInfo = staticInfo(X, t);
   const pinch = u.hp * 3 <= u.maxhp ? 1 : 0;
-  const knum = dmgKey(S, u, t, rec, pinch), rest = dmgKeyRest(u, t, rec);
-  if (X2_CHECK) dmgKeyCheck(X, `${knum}#${rest}`, dmgKeyReference(S, u, t, rec, pinch));
+  // 040: a branch whose weather the model changed keys its damage by that weather (W8 to W11 go through the damage code)
+  const wx = S.wxDirty ? (S.weather || 'none') : '';
+  const knum = dmgKey(S, u, t, rec, pinch), rest = dmgKeyRest(u, t, rec, wx);
+  if (X2_CHECK) dmgKeyCheck(X, `${knum}#${rest}`, dmgKeyReference(S, u, t, rec, pinch, wx));
   let memo = X.dmg.get(knum);
   if (!memo) X.dmg.set(knum, (memo = new Map()));
   const key = rest;
@@ -619,6 +657,7 @@ function damageTable(X, S, u, t, rec) {
   // read-only, so fix() below works on shallow copies; `stages` and `types` are replaced, never mutated.
   const di = X.rootView.ai.damageInput(u.ref, t.ref, num, { power, type, powerMul: 10 });
   const base = { attacker: { ...di.attacker }, defender: { ...di.defender }, move: di.move, field: { ...di.field }, crit: false };
+  if (S.wxDirty) base.field.weather = S.weather; // 040
   const fix = (bt, m, info) => {
     bt.stages = { atk: m.boosts.atk, def: m.boosts.def, spa: m.boosts.spa, spd: m.boosts.spd };
     bt.hp = m.hp;
@@ -760,6 +799,12 @@ function hitChance(X, S, u, t, rec, targetMoved = false) {
   if (!t.fresh && t.ref.volatiles?.foresight && evaStages < 0) evaStages = 0;
   const sum = Math.max(0, Math.min(12, 6 + evaStages + accStages));
   let hitRate = rec.accuracy;
+  if (wxOn(X)) { // 040 W12 (battle_controller_player.c:2915, 3024-3031)
+    const w = wxNow(X, S);
+    if (e === 'THUNDER' && w === 'rain') return 1;
+    if (e === 'BLIZZARD' && w === 'hail') return 1;
+    if (e === 'THUNDER' && w === 'sun') hitRate = 50;
+  }
   const [num, den] = HIT_RATE_BY_STAGE[sum];
   hitRate = Math.floor((hitRate * num) / den);
   if (ua === 'ABILITY_COMPOUND_EYES') hitRate = Math.floor(hitRate * 130 / 100);
@@ -813,6 +858,9 @@ function doSwitch(X, S, side, idx) {
     const foe = activeOf(S, 1 - side);
     if (foe && foe.hp > 0) addBoosts(foe, { atk: -1 });
   }
+  // 040 W6 (battle_lib.c:3739-3780): a weather ability on entry sets permanent weather unless it is already up permanently
+  const ew = wxOn(X) ? WEATHER_ABILITY[staticInfo(X, m).ability] : undefined;
+  if (ew && !(S.weather === ew && S.weatherTurns === 0)) { S.weather = ew; S.weatherTurns = 0; S.wxDirty = true; }
 }
 
 // 033: Lum Berry cures a major status the moment the model sets it (the game cures after the move's effects and in the
@@ -826,10 +874,11 @@ function lumCure(X, m) {
   m.status = ''; m.slp = 0; m.tox = 0; m.item = '';
 }
 
-const statusImmune = (X, t, status) => {
+const statusImmune = (X, t, status, S = null) => {
   const info = staticInfo(X, t);
   const types = info.types;
   const a = info.ability;
+  if (S && a === 'ABILITY_LEAF_GUARD' && wxOn(X) && wxNow(X, S) === 'sun') return true; // 040 W17
   if (status === 'slp') return a === 'ABILITY_INSOMNIA' || a === 'ABILITY_VITAL_SPIRIT';
   if (status === 'par') return a === 'ABILITY_LIMBER';
   if (status === 'psn' || status === 'tox') return a === 'ABILITY_IMMUNITY' || types.includes('Poison') || types.includes('Steel');
@@ -893,7 +942,8 @@ function execMove(X, br, side, act, foeAct, foeMovesLater) {
   const wasProtecting = u.protectOk;
   if (e !== 'PROTECT') u.protectOk = 1;
   // charge turn
-  if (CHARGE_EFFECTS.has(e) && u.charging !== act.slot && !(e === 'SKIP_CHARGE_TURN_IN_SUN' && S.weather === 'sun')) {
+  const sunNow = wxOn(X) ? wxNow(X, S) === 'sun' : S.weather === 'sun'; // 040: Cloud Nine suppresses the skip (W7)
+  if (CHARGE_EFFECTS.has(e) && u.charging !== act.slot && !(e === 'SKIP_CHARGE_TURN_IN_SUN' && sunNow)) {
     u.charging = act.slot;
     return [br];
   }
@@ -1006,20 +1056,28 @@ function statusMove(X, br, side, act, e, protectOk, foeMovesLater, targetMoved =
     if (u.hp > Math.floor(u.maxhp / 2)) { u.hp -= Math.floor(u.maxhp / 2); u.boosts.atk = 6; }
     return [br];
   }
+  if (e === 'HEAL_HALF_MORE_IN_SUN' && wxOn(X)) { // 040 W14 (battle_script.c:5966-5978): 2/3 in sun, 1/4 in other weather
+    const w = wxNow(X, S);
+    const heal = w === 'sun' ? Math.max(1, Math.floor(u.maxhp * 20 / 30)) : w ? Math.max(1, Math.floor(u.maxhp / 4)) : Math.floor(u.maxhp / 2);
+    u.hp = Math.min(u.maxhp, u.hp + heal); return [br];
+  }
   if (HEAL_HALF.has(e)) { u.hp = Math.min(u.maxhp, u.hp + Math.floor(u.maxhp / 2)); return [br]; }
   if (e === 'REST') {
     if (u.hp < u.maxhp && staticInfo(X, u).ability !== 'ABILITY_INSOMNIA') { u.hp = u.maxhp; u.status = 'slp'; u.slp = 3; u.tox = 0; lumCure(X, u); }
     return [br];
   }
-  if (e === 'SET_REFLECT') { if (!S.sides[side].sc.reflect) S.sides[side].sc.reflect = 5; return [br]; }
-  if (e === 'SET_LIGHT_SCREEN') { if (!S.sides[side].sc.lightscreen) S.sides[side].sc.lightscreen = 5; return [br]; }
+  // 040: Light Clay (HOLD_EFFECT_EXTEND_SCREENS, param 3) makes a screen last 8 turns (knob on)
+  const clay = wxOn(X) && u.item && holdEffect(X, u.item) === 'HOLD_EFFECT_EXTEND_SCREENS' ? itemParam(X, u.item) : 0;
+  if (e === 'SET_REFLECT') { if (!S.sides[side].sc.reflect) S.sides[side].sc.reflect = 5 + clay; return [br]; }
+  if (e === 'SET_LIGHT_SCREEN') { if (!S.sides[side].sc.lightscreen) S.sides[side].sc.lightscreen = 5 + clay; return [br]; }
+  if (WEATHER_MOVES[e] && wxOn(X)) { if (!setWeatherByMove(X, S, u, WEATHER_MOVES[e])) u.lastMoveOk = false; return [br]; } // 040
   const targeted = FOE_DROPS[e] || STATUS_OF[e] || e === 'STATUS_SLEEP_NEXT_TURN';
   if (!targeted) return [br]; // unmodelled status move: no effect (conservative)
   if (!t || t.hp <= 0) { u.lastMoveOk = false; return [br]; }
   if (t.protecting && rec.flags.includes('MOVE_FLAG_CAN_PROTECT')) { u.lastMoveOk = false; return [br]; }
   const status = STATUS_OF[e];
   if (status || e === 'STATUS_SLEEP_NEXT_TURN') {
-    if (t.status || (status && statusImmune(X, t, status)) || (e === 'STATUS_SLEEP_NEXT_TURN' && (t.yawn || statusImmune(X, t, 'slp')))) {
+    if (t.status || (status && statusImmune(X, t, status, S)) || (e === 'STATUS_SLEEP_NEXT_TURN' && (t.yawn || statusImmune(X, t, 'slp', S)))) {
       u.lastMoveOk = false; return [br];
     }
     // Thunder Wave and other Electric status moves do not affect Ground types (type chart).
@@ -1043,18 +1101,38 @@ function statusMove(X, br, side, act, e, protectOk, foeMovesLater, targetMoved =
 }
 
 function endOfTurn(X, S) {
+  // 040 W4 (battle_controller_player.c:1113-1211): the weather step comes before the per-Pokemon residuals. A timed weather
+  // counts down; at 0 it ends, and that turn has no weather damage or weather-ability effect. Knob off: today's reading
+  // (the live weather, never ending).
+  let wNow = S.weather;
+  const wx = wxOn(X);
+  if (wx) {
+    if (S.weather && S.weatherTurns > 0 && --S.weatherTurns === 0) { S.weather = ''; S.wxDirty = true; }
+    wNow = wxNow(X, S);
+  }
   for (const side of [0, 1]) {
     const m = activeOf(S, side);
     if (!m || m.hp <= 0) continue;
     const info = staticInfo(X, m);
     const magicGuard = info.ability === 'ABILITY_MAGIC_GUARD';
     if (!magicGuard) {
-      if (S.weather === 'sand' && !info.types.some((x) => x === 'Rock' || x === 'Ground' || x === 'Steel') && info.ability !== 'ABILITY_SAND_VEIL') {
+      if (wNow === 'sand' && !info.types.some((x) => x === 'Rock' || x === 'Ground' || x === 'Steel') && info.ability !== 'ABILITY_SAND_VEIL') {
         m.hp = Math.max(0, m.hp - Math.max(1, Math.floor(m.maxhp / 16)));
       }
-      if (S.weather === 'hail' && !info.types.includes('Ice') && info.ability !== 'ABILITY_ICE_BODY') {
+      if (wNow === 'hail' && !info.types.includes('Ice') && info.ability !== 'ABILITY_ICE_BODY' && !(wx && info.ability === 'ABILITY_SNOW_CLOAK')) {
         m.hp = Math.max(0, m.hp - Math.max(1, Math.floor(m.maxhp / 16)));
       }
+    }
+    // 040 W17 (battle_script.c:5588-5624): the weather abilities' residuals, in the weather step (before Leftovers)
+    if (wx && m.hp > 0 && wNow) {
+      const a = info.ability;
+      const gain = (d) => { if (m.hp < m.maxhp) m.hp = Math.min(m.maxhp, m.hp + Math.max(1, Math.floor(m.maxhp / d))); };
+      const lose = (d) => { if (!magicGuard) m.hp = Math.max(0, m.hp - Math.max(1, Math.floor(m.maxhp / d))); };
+      if (a === 'ABILITY_ICE_BODY' && wNow === 'hail') gain(16);
+      else if (a === 'ABILITY_RAIN_DISH' && wNow === 'rain') gain(16);
+      else if (a === 'ABILITY_DRY_SKIN' && wNow === 'rain') gain(8);
+      else if (a === 'ABILITY_DRY_SKIN' && wNow === 'sun') lose(8);
+      else if (a === 'ABILITY_SOLAR_POWER' && wNow === 'sun') lose(8);
     }
     if (m.hp > 0 && m.item && holdEffect(X, m.item) === 'HOLD_EFFECT_HP_RESTORE_GRADUAL') m.hp = Math.min(m.maxhp, m.hp + Math.max(1, Math.floor(m.maxhp / 16)));
     // 036: Black Sludge: a Poison type below full HP heals 1/16; any other type loses 1/8 unless Magic Guard (battle_lib.c:4939)
@@ -1073,7 +1151,7 @@ function endOfTurn(X, S) {
     afterHpLoss(X, m);
     if (m.yawn) {
       m.yawn--;
-      if (m.yawn === 0 && !m.status && m.hp > 0) { m.status = 'slp'; m.slp = 3; lumCure(X, m); }
+      if (m.yawn === 0 && !m.status && m.hp > 0 && !(wx && info.ability === 'ABILITY_LEAF_GUARD' && wNow === 'sun')) { m.status = 'slp'; m.slp = 3; lumCure(X, m); } // 040: Leaf Guard (subscript_yawn.s:9)
     }
     m.protecting = false;
     m.flinched = false; // 030: flinch lasts the turn (battle_lib.c:2234)
@@ -1473,6 +1551,9 @@ function rootState(X) {
   }));
   return {
     turn: battle.turn, weather: WEATHER[battle.field.weather] ?? '',
+    // 040: turns left (0 = permanent, Gen 4 ability weather; Showdown's duration 0 or missing), and whether the model changed
+    // the weather in this branch (the signature, the damage key and the shadow field carry weather only then)
+    weatherTurns: battle.field.weather ? (battle.field.weatherState?.duration ?? 0) : 0, wxDirty: false,
     sides,
     items: { ...X.items, trainerItems: X.items.trainerItems.slice() },
     moveHit: X.moveHit.slice(), moveHitBattler: X.moveHitBattler.slice(),

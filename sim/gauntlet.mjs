@@ -69,6 +69,7 @@ const CANDIDATE_KEYS = {
   zoomLens: (v) => (v === '0' ? false : v === '1' ? true : undefined), // 036
   blackSludge: (v) => (v === '0' ? false : v === '1' ? true : undefined), // 036
   bigRoot: (v) => (v === '0' ? false : v === '1' ? true : undefined), // 037
+  weather: (v) => (v === '0' ? false : v === '1' ? true : undefined), // 040: the reference arm of the player check
   flinchAtk: (v) => (/^(0(\.\d+)?|1(\.0+)?)$/.test(v) ? +v : undefined), // 030 diagnosis: weight on the player's own flinch odds
   crn: (v) => (v === '0' ? false : v === '1' ? true : undefined), // 030 diagnosis: common random numbers below the root
   flinch: (v) => (v === '0' ? false : v === '1' ? true : v === 'attack' || v === 'defend' ? v : undefined), // 030: reference arm; attack/defend: diagnosis

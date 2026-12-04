@@ -16,21 +16,21 @@
 
 ## Phase 1: Setup (pre-feature evidence, before any code change)
 
-- [ ] T001 Start `specs/040-weather-in-player/validation-log.md`. Record the before-values: both code hashes and the ledger version;
+- [X] T001 Start `specs/040-weather-in-player/validation-log.md`. Record the before-values: both code hashes and the ledger version;
       the diffs against `main` must be empty. Copy 037's scripts into `specs/040-weather-in-player/scripts/`:
       - `acceptance.py`, with `runs/040-evidence`, seed `040-ident` and `NEW_ITEMS = set()`;
       - `attribution.py`, allowing no new trailing items and no new extras;
       - `equal_levels.py`, with master `040-equal|B2`;
       - `paired_policies.py`, adding a per-trainer tally of the losing trainer per side (R5);
       - `one_gauntlet.py`.
-- [ ] T002 Run the pre-feature side alone: `acceptance.py --side main --workers 16`, with outputs in `runs/040-evidence/`. Copy them to
+- [X] T002 Run the pre-feature side alone: `acceptance.py --side main --workers 16`, with outputs in `runs/040-evidence/`. Copy them to
       `evidence/pre/` and log.
-- [ ] T003 On `main`'s code, save one full-log gauntlet of the `bench` team with plain `expectimax2-v4` (master `040-switchoff`), as
+- [X] T003 On `main`'s code, save one full-log gauntlet of the `bench` team with plain `expectimax2-v4` (master `040-switchoff`), as
       the knob-off reference. Make Commit 1 `docs(040): pre-feature evidence and scripts`; push.
 
 ## Phase 2: Foundational (engine against game)
 
-- [ ] T004 Engine part of `sim/test/weather.test.mjs`, on constructed engine battles (seeded):
+- [X] T004 Engine part of `sim/test/weather.test.mjs`, on constructed engine battles (seeded):
       - **W1/W3**: a weather move's turn count with and without its rock;
       - **W2**: Hail against Snow Warning (the engine fails, recorded);
       - **W4**: expiry with no chip on the ending turn;
@@ -41,27 +41,27 @@
       - **W17**: Rest through Leaf Guard in sun works in the engine, as in the game's `subscript_rest.s` (equal).
 
       Each result must agree with research R1's table.
-- [ ] T005 Add the ledger entries for W2 and W9 (accepted, with impact; data-model) in
+- [X] T005 Add the ledger entries for W2 and W9 (accepted, with impact; data-model) in
       `src/platsim/divergence/mechanics.py`. Regenerate with `platsim divergences`. `tests/integration/test_divergences.py` must be
       green. Log, and record the new ledger version.
 
 ## Phase 3: User Story 1 - The player predicts weather (Priority: P1)
 
-- [ ] T006 [US1] `sim/gauntlet.mjs`: add `CANDIDATE_KEYS.weather` (`0|1`, comment `// 040`). In `sim/policy/expectimax2.mjs`, add
-      `weather: false` to V4_OPTS, with the flip in T013. Add a helper `wxOn(X) = X.opts.weather === true`.
-- [ ] T007 [US1] State and keys, in `sim/policy/expectimax2.mjs`:
+- [X] T006 [US1] `sim/gauntlet.mjs`: add `CANDIDATE_KEYS.weather` (`0|1`, comment `// 040`). In `sim/policy/expectimax2.mjs`, leave V4_OPTS without
+      `weather` (absent = off; the 018 test pins V4_OPTS), with the flip in T013. Add a helper `wxOn(X) = X.opts.weather === true`.
+- [X] T007 [US1] State and keys, in `sim/policy/expectimax2.mjs`:
       - `rootState` adds `weatherTurns` from `battle.field.weatherState?.duration`;
       - `cloneState` copies it;
       - with `wxOn`, `signature` appends weather and turns, and `dmgKey`, `dmgKeyRest` and `dmgKeyReference` include the weather;
       - `damageTable` sets `base.field.weather = S.weather`;
       - `shadowBattle` overrides `field` with the predicted weather and `weatherState.duration`.
-- [ ] T008 [US1] Setting weather, with `wxOn`:
+- [X] T008 [US1] Setting weather, with `wxOn`:
       - in `statusMove`, the four weather moves set or fail per data-model, including Hail's quirk and the rocks via `holdEffect`
         `HOLD_EFFECT_EXTEND_*` plus `itemParam`;
       - Light Clay: Reflect and Light Screen get `5 + itemParam` for a `HOLD_EFFECT_EXTEND_SCREENS` holder;
       - in `doSwitch`, the entry abilities Drizzle, Drought, Sand Stream and Snow Warning (skipped if already permanent), beside
         Intimidate.
-- [ ] T009 [US1] Effects and the end of turn, with `wxOn`:
+- [X] T009 [US1] Effects and the end of turn, with `wxOn`:
       - a Cloud Nine / Air Lock helper over both actives;
       - `hitChance`: Thunder 50 in sun and sure-hit in rain, Blizzard sure-hit in hail;
       - Solar Beam's sun skip respects Cloud Nine;
@@ -72,7 +72,7 @@
         losses. With Cloud Nine, only the count runs.
 
       Update the header notes and KNOWN GAPS (weather now modelled under the knob; Rain Dish, Hydration and fog not reachable).
-- [ ] T010 [US1] Player part of `sim/test/weather.test.mjs`, constructed states for story 1, scenarios 1 to 13:
+- [X] T010 [US1] Player part of `sim/test/weather.test.mjs`, constructed states for story 1, scenarios 1 to 13:
       - each transition;
       - Fire damage in predicted sun at ×1.5 against the knob-off table;
       - two states differing only in weather never share a view or a damage entry;
@@ -80,7 +80,7 @@
       - Light Clay;
       - the knob parses, and bad values are `invalid_policy`;
       - `weather: false` gives exactly today's results on a constructed Flint turn.
-- [ ] T011 [US1] Run the new test, `replay.test.mjs` (byte-identical, knob off by default) and `expectimax2.test.mjs`. Then:
+- [X] T011 [US1] Run the new test, `replay.test.mjs` (byte-identical, knob off by default) and `expectimax2.test.mjs`. Then:
       - run the switch-off check: `weather=0` on T003's team gives a log identical to the reference apart from `|t:|`;
       - record that the model-on log differs, and where;
       - run `PLATSIM_X2_CHECK=1` and `PLATSIM_AI_CHECK=1` with `expectimax2-v4?weather=1` on the benchmark set: both 0 mismatches;
