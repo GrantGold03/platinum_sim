@@ -38,10 +38,10 @@
       - **W9**: Solar Beam in sand against the game's damage-halving formula (the size of the difference, recorded);
       - **W12**: Thunder in sun and rain;
       - **W14**: Synthesis in sun, sand and Cloud Nine;
-      - **W17**: Leaf Guard against Rest in sun; confirm the game's `subscript_fall_asleep.s:25-27` on Rest.
+      - **W17**: Rest through Leaf Guard in sun works in the engine, as in the game's `subscript_rest.s` (equal).
 
       Each result must agree with research R1's table.
-- [ ] T005 Add the ledger entries for W2, W9 and Leaf Guard/Rest (accepted, with impact; data-model) in
+- [ ] T005 Add the ledger entries for W2 and W9 (accepted, with impact; data-model) in
       `src/platsim/divergence/mechanics.py`. Regenerate with `platsim divergences`. `tests/integration/test_divergences.py` must be
       green. Log, and record the new ledger version.
 
@@ -116,7 +116,7 @@
       Identity-evaluation differences are expected (weather changes play); each is reported, not treated as a defect.
 - [ ] T016 [US4] Docs:
       - the validation log;
-      - `README.md`: a 040 block (what the player now models, the per-team change and the speed cost per Principle VII, the three
+      - `README.md`: a 040 block (what the player now models, the per-team change and the speed cost per Principle VII, the two
         accepted engine differences), plus the player description, KNOWN GAPS and the counts;
       - `FUTURE-FEATURES.md`: 040 done, 041 next;
       - the `RUN-STATE.md` START HERE.

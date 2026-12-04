@@ -29,7 +29,7 @@ which keeps them unchanged):
 6. **Keys**: with the knob on, the weather and its turns enter `signature`, `dmgKey` and the 038 reference key. With the knob off,
    nothing changes (R6).
 
-**Engine**: nothing League-relevant differs (R1). W2, W9 and the Leaf Guard/Rest point are ledgered as accepted in
+**Engine**: nothing League-relevant differs (R1). W2 and W9 are ledgered as accepted (Leaf Guard against Rest is equal: research R1 W17) in
 `src/platsim/divergence/mechanics.py`; `sim/item_patches.mjs` is untouched.
 
 **Measurement**: 030's protocol. Three teams × 2,000 pairs under Shift on fresh seeds, with a per-trainer tally. Then acceptance on
@@ -76,7 +76,7 @@ about 2 to 3 hours of machine time.
 | Principle | Status | Note |
 |---|---|---|
 | I. Decomp is ground truth | Pass | every rule cited from the decomp (R1); species abilities from the decomp's data |
-| II. Showdown is the engine | Pass | untouched; three differences ledgered, none League-relevant |
+| II. Showdown is the engine | Pass | untouched; two differences ledgered, none League-relevant |
 | III. Legality | Pass | nothing offered changes |
 | IV. Reproducible | Pass | a deterministic model; fresh seeds for the check; the replay re-recorded with its reason |
 | V. Positive controls | Pass | constructed cases per rule; knob off = today (the replay); the pairing and conditions controls; the 038 key control mode covers the new key content |
@@ -93,7 +93,7 @@ sim/policy/expectimax2.mjs        the model (state, moves, entry, end of turn, e
 sim/gauntlet.mjs                  CANDIDATE_KEYS.weather
 sim/test/weather.test.mjs         NEW: constructed cases, the knob, the engine comparisons
 sim/test/replay_prof_a.json       v4 entry re-recorded at the end (FR-008)
-src/platsim/divergence/mechanics.py   ledger entries W2, W9, Leaf Guard/Rest (accepted)
+src/platsim/divergence/mechanics.py   ledger entries W2 and W9 (accepted)
 README.md, FUTURE-FEATURES.md     FR-010
 ```
 

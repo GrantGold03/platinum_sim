@@ -29,11 +29,11 @@ nothing weather-related, and gen8 changes only Snow Warning and Blizzard.
 | W14 | Synthesis, Moonlight and Morning Sun heal 1/2; 2/3 in sun (`maxHP*20/30`); 1/4 in other weather. Cloud Nine gives 1/2. Minimum 1. | `BS:5966-5978`; `BL:3599` | `data/mods/gen4/moves.ts:940-962` | equal |
 | W15 | Sand and hail deal 1/16. Immune to sand: Rock, Steel, Ground, Sand Veil. Immune to hail: Ice, Snow Cloak, Ice Body. Also Magic Guard, and Dig/Dive in their invulnerable turn. | `BS:5574-5610` | the same set | equal |
 | W16 | Swift Swim and Chlorophyll double Speed. | `BL:1228-1238` | `data/abilities.ts:4810, 512` | equal |
-| W17 | Ice Body heals 1/16 in hail. Rain Dish heals 1/16 in rain. Dry Skin heals 1/8 in rain, loses 1/8 in sun, and takes Fire ×1.25. Solar Power gives SpA ×1.5 and loses 1/8 in sun. Hydration cures status in rain. Leaf Guard blocks new major status and Yawn in sun. | `BS:5588-5642`; `subscript_*` | `data/abilities.ts`, `data/mods/gen4/abilities.ts` | equal. One small difference: the engine lets Rest through Leaf Guard; the game's `subscript_fall_asleep.s:25-27` is to be confirmed in T-engine. Not League-relevant (no League Leaf Guard). |
+| W17 | Ice Body heals 1/16 in hail. Rain Dish heals 1/16 in rain. Dry Skin heals 1/8 in rain, loses 1/8 in sun, and takes Fire ×1.25. Solar Power gives SpA ×1.5 and loses 1/8 in sun. Hydration cures status in rain. Leaf Guard blocks new major status and Yawn in sun. | `BS:5588-5642`; `subscript_*` | `data/abilities.ts`, `data/mods/gen4/abilities.ts` | equal. Rest is not blocked by Leaf Guard in either: the game's Rest (`subscript_rest.s`) checks only Insomnia, Vital Spirit, sleep, Soundproof and Uproar; the engine exempts Rest (checked 2026-12-04). |
 | W18 | Light Clay: Reflect and Light Screen last 8 turns. | item param 3, `HOLD_EFFECT_EXTEND_SCREENS` | `data/moves.ts:14852, 10325` | equal |
 
-**Conclusion**: no League-relevant difference needs correcting in the engine. W2, W9 and W17's Rest point are recorded in the ledger
-as accepted, each with its impact (FR-006).
+**Conclusion**: no League-relevant difference needs correcting in the engine. W2 and W9 are recorded in the ledger as accepted, each
+with its impact (FR-006).
 
 ## R2. What the player does today (the code map)
 

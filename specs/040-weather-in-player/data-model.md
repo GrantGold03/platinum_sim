@@ -31,4 +31,3 @@ Fog never occurs in a League battle and is not modelled.
 |---|---|---|
 | `mech-hail-vs-snow-warning` | Hail succeeds against permanent hail in the game, and fails in the engine | needs a user's Snow Warning and Hail on the same side; never in a League party |
 | `mech-solar-beam-weather-rounding` | the game halves damage; the engine halves base power | at most a few HP; only when the user's team sets rain, sand or hail against Flint's Solar Beam |
-| `mech-leaf-guard-rest` | the engine lets Rest through Leaf Guard in sun (game: to confirm) | a user's Leafeon or Tangrowth using Rest in sun; no League Leaf Guard |
