@@ -33,4 +33,4 @@
 
 - As in 030 to 040, the spec names the project's own terms (the v4 player, the knob, the replay fixture, the Node and pytest suites);
   these are the measurement's named instruments, not implementation choices.
-- The leaf-value question (valuing heal turns past the two-turn horizon) is left to clarify, with "no new term" as the default.
+- Clarify (2026-12-04): valuing heal turns past the horizon is deferred to the v4 retune (owner).

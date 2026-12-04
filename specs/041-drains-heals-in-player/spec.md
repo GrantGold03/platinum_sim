@@ -41,6 +41,17 @@ No League Pokemon uses any of these moves (League parties, read 2026-12-04), and
 excluded from the offers, and the status moves wait for 043 and 044. So today's measured levels cannot change through this feature: it
 changes play only for a team that carries one of these moves. It prepares a player that understands them before 043 and 044 offer them.
 
+## Clarifications
+
+### Session 2026-12-04
+
+- Q: Leech Seed, Ingrain and Aqua Ring heal every turn but the player looks two turns ahead; should it value the heal turns past its
+  look-ahead? → A: No value is added in 041; the whole question is deferred to the v4 retune (owner). 041 models the game's rules
+  exactly, and the player sees the heals only within its two turns.
+- The rest of the scan found no critical ambiguity: the scope and order are the owner's decisions of 2026-12-04, the measurement
+  follows 037 (a model that changes play only for a team that carries the item or move: a constructed check team plus identity on the
+  standing teams), and the default-on rule follows 033 to 040.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - The player predicts drains and over-time heals (Priority: P1)
@@ -149,7 +160,7 @@ The usual acceptance runs compare the branch with `main`.
 - **Dream Eater against a target that wakes this turn**: it fails if the target is awake when Dream Eater executes.
 - **Sleep from Rest or Yawn**: counts as asleep for Dream Eater, as in the game.
 - **The search horizon**: a heal that keeps paying past two turns is seen for at most two turns of the look-ahead; the value of later
-  turns is invisible, as for every move today, unless the owner decides to value it (clarify).
+  turns is invisible, as for every move today. Valuing them is deferred to the v4 retune (owner, clarify 2026-12-04).
 - **Leech Seed against a foe with a substitute**: Substitute is not modelled (dropped); no League Pokemon uses it.
 
 ## Requirements *(mandatory)*
@@ -211,7 +222,7 @@ The usual acceptance runs compare the branch with `main`.
 - Allowed learners exist (learnsets, 2026-12-04): Leech Seed (Torterra, Cherrim), Ingrain (Abomasnow, Carnivine, Tangrowth), Aqua Ring
   (Azumarill, Lumineon, Mantine, Milotic, Seaking, Vaporeon), Wish (Gardevoir), Dream Eater (34 species by TM). Pre-evolution learners
   may also be used (owner, 2026-12-04), with the delayed-evolution note; the check team's sources are fixed in the plan.
-- The two-turn horizon undervalues a heal that pays over many turns. This feature does not add a value for turns past the horizon
-  unless the owner decides it in clarify; 043 measures the gap for stall sets.
+- The two-turn horizon undervalues a heal that pays over many turns. This feature adds no value for turns past the horizon; that
+  question belongs to the v4 retune (owner, 2026-12-04).
 - Baton Pass, Substitute and hazards are out of scope.
 - No item or move is offered by this feature; the optimizer is unchanged.
