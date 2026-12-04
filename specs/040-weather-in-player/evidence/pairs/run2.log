@@ -1,0 +1,4 @@
+paired_policies: pool 16 workers, sim_code_hash sha256:90c43eddee69d0d198aa5bd1ff55725afc4997f85e62eba9451129ab438087be
+paired_policies: expectimax2-v4?weather=1 on file:runs/040-evidence/teams/b2-today.json: 1896/2000 cleared, 106.4 s, 18.79 gauntlets/s
+paired_policies: expectimax2-v4?weather=0 on file:runs/040-evidence/teams/b2-today.json: 1890/2000 cleared, 98.2 s, 20.37 gauntlets/s
+file:runs/040-evidence/teams/b2-today.json: n 2000  A expectimax2-v4?weather=1 0.9480 [0.9374, 0.9569]  B expectimax2-v4?weather=0 0.9450 [0.9341, 0.9542]  only A 45 / only B 39  p 0.586  verdict indistinguishable  lost at A {'aaron': 1, 'cynthia': 68, 'lucian': 35} B {'aaron': 1, 'cynthia': 67, 'lucian': 42}  speed A 18.79 B 20.37 gauntlets/s

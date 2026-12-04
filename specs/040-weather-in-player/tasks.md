@@ -90,7 +90,7 @@
 
 ## Phase 4: User Story 3 - The change is measured reference-first (Priority: P2)
 
-- [ ] T012 [US3] Run the player check alone (FR-007, R5):
+- [X] T012 [US3] Run the player check alone (FR-007, R5):
       - `--self` first (0 discordant);
       - `--a 'expectimax2-v4?weather=1' --b 'expectimax2-v4?weather=0' --teams bench,ref,b2main --runs 2000`, Shift, master suffix
         `040-wx1`;
@@ -99,7 +99,7 @@
 
       Record per team: the rates, the discordant counts, p, the Flint and Bertha tallies, and gauntlets per second (the speed cost). A
       supported loss on any team stops the feature at a report to the owner.
-- [ ] T013 [US3] When T012 passes, flip V4_OPTS to `weather: true`. Re-record the v4 replay entry
+- [X] T013 [US3] When T012 passes, flip V4_OPTS to `weather: true`. Re-record the v4 replay entry
       (`node sim/bench.mjs --policy expectimax2-v4 --record sim/test/replay_prof_a.json`). Confirm that v1, v2 and
       `expectimax2-v4?weather=0` still match the old fixture: keep the old file in the scratchpad and run a comparison. Record the
       digests. Make Commit 3 `feat(040): weather model on by default in v4; replay v4 re-recorded`; push.

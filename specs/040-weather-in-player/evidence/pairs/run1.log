@@ -1,0 +1,16 @@
+paired_policies: pool 16 workers, sim_code_hash sha256:90c43eddee69d0d198aa5bd1ff55725afc4997f85e62eba9451129ab438087be
+paired_policies: expectimax2-v4?weather=1 on bench: 1907/2000 cleared, 121.5 s, 16.46 gauntlets/s
+paired_policies: expectimax2-v4?weather=1 on bench: 1907/2000 cleared, 108.6 s, 18.41 gauntlets/s
+bench: n 2000  A expectimax2-v4?weather=1 0.9535 [0.9434, 0.9619]  B expectimax2-v4?weather=1 0.9535 [0.9434, 0.9619]  only A 0 / only B 0  p 1  verdict indistinguishable  lost at A {'aaron': 5, 'bertha': 13, 'cynthia': 73, 'lucian': 2} B {'aaron': 5, 'bertha': 13, 'cynthia': 73, 'lucian': 2}  speed A 16.46 B 18.41 gauntlets/s
+pairing control: 0 discordant pairs, OK
+paired_policies: pool 16 workers, sim_code_hash sha256:90c43eddee69d0d198aa5bd1ff55725afc4997f85e62eba9451129ab438087be
+paired_policies: cache hit bench__expectimax2-v4_Q_weather-1__2000__040-wx1.json (16.46 gauntlets/s when recorded)
+paired_policies: expectimax2-v4?weather=0 on bench: 1907/2000 cleared, 115.9 s, 17.25 gauntlets/s
+bench: n 2000  A expectimax2-v4?weather=1 0.9535 [0.9434, 0.9619]  B expectimax2-v4?weather=0 0.9535 [0.9434, 0.9619]  only A 26 / only B 26  p 1  verdict indistinguishable  lost at A {'aaron': 5, 'bertha': 13, 'cynthia': 73, 'lucian': 2} B {'aaron': 5, 'bertha': 13, 'cynthia': 73, 'lucian': 2}  speed A 16.46 B 17.25 gauntlets/s
+paired_policies: expectimax2-v4?weather=1 on ref: 1950/2000 cleared, 104.1 s, 19.22 gauntlets/s
+paired_policies: expectimax2-v4?weather=0 on ref: 1953/2000 cleared, 100.0 s, 20.01 gauntlets/s
+ref: n 2000  A expectimax2-v4?weather=1 0.9750 [0.9672, 0.9810]  B expectimax2-v4?weather=0 0.9765 [0.9689, 0.9823]  only A 17 / only B 20  p 0.743  verdict indistinguishable  lost at A {'aaron': 2, 'cynthia': 48} B {'aaron': 2, 'cynthia': 45}  speed A 19.22 B 20.01 gauntlets/s
+paired_policies: expectimax2-v4?weather=1 on b2main: 1977/2000 cleared, 94.2 s, 21.24 gauntlets/s
+paired_policies: expectimax2-v4?weather=0 on b2main: 1972/2000 cleared, 92.7 s, 21.58 gauntlets/s
+b2main: n 2000  A expectimax2-v4?weather=1 0.9885 [0.9828, 0.9923]  B expectimax2-v4?weather=0 0.9860 [0.9798, 0.9903]  only A 11 / only B 6  p 0.332  verdict indistinguishable  lost at A {'cynthia': 19, 'lucian': 4} B {'cynthia': 24, 'lucian': 4}  speed A 21.24 B 21.58 gauntlets/s
+exit 0

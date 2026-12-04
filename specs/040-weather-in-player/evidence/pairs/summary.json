@@ -1,0 +1,187 @@
+[
+ {
+  "team": "bench",
+  "a": "expectimax2-v4?weather=1",
+  "b": "expectimax2-v4?weather=1",
+  "n": 2000,
+  "a_cleared": 1907,
+  "b_cleared": 1907,
+  "a_rate": 0.9535,
+  "b_rate": 0.9535,
+  "a_ci95": [
+   0.9434,
+   0.9619
+  ],
+  "b_ci95": [
+   0.9434,
+   0.9619
+  ],
+  "a_only": 0,
+  "b_only": 0,
+  "p_value": 1.0,
+  "verdict": "indistinguishable",
+  "a_gauntlets_per_s": 16.4604,
+  "b_gauntlets_per_s": 18.4102,
+  "a_lost_at": {
+   "aaron": 5,
+   "bertha": 13,
+   "cynthia": 73,
+   "lucian": 2
+  },
+  "b_lost_at": {
+   "aaron": 5,
+   "bertha": 13,
+   "cynthia": 73,
+   "lucian": 2
+  },
+  "master": "018-pairs|bench|040-wx1",
+  "sim_code_hash": "sha256:90c43eddee69d0d198aa5bd1ff55725afc4997f85e62eba9451129ab438087be",
+  "date": "2026-12-04T10:43:43"
+ },
+ {
+  "team": "bench",
+  "a": "expectimax2-v4?weather=1",
+  "b": "expectimax2-v4?weather=0",
+  "n": 2000,
+  "a_cleared": 1907,
+  "b_cleared": 1907,
+  "a_rate": 0.9535,
+  "b_rate": 0.9535,
+  "a_ci95": [
+   0.9434,
+   0.9619
+  ],
+  "b_ci95": [
+   0.9434,
+   0.9619
+  ],
+  "a_only": 26,
+  "b_only": 26,
+  "p_value": 1.0,
+  "verdict": "indistinguishable",
+  "a_gauntlets_per_s": 16.4604,
+  "b_gauntlets_per_s": 17.2503,
+  "a_lost_at": {
+   "aaron": 5,
+   "bertha": 13,
+   "cynthia": 73,
+   "lucian": 2
+  },
+  "b_lost_at": {
+   "aaron": 5,
+   "bertha": 13,
+   "cynthia": 73,
+   "lucian": 2
+  },
+  "master": "018-pairs|bench|040-wx1",
+  "sim_code_hash": "sha256:90c43eddee69d0d198aa5bd1ff55725afc4997f85e62eba9451129ab438087be",
+  "date": "2026-12-04T10:45:42"
+ },
+ {
+  "team": "ref",
+  "a": "expectimax2-v4?weather=1",
+  "b": "expectimax2-v4?weather=0",
+  "n": 2000,
+  "a_cleared": 1950,
+  "b_cleared": 1953,
+  "a_rate": 0.975,
+  "b_rate": 0.9765,
+  "a_ci95": [
+   0.9672,
+   0.981
+  ],
+  "b_ci95": [
+   0.9689,
+   0.9823
+  ],
+  "a_only": 17,
+  "b_only": 20,
+  "p_value": 0.7428293587290682,
+  "verdict": "indistinguishable",
+  "a_gauntlets_per_s": 19.2151,
+  "b_gauntlets_per_s": 20.0055,
+  "a_lost_at": {
+   "aaron": 2,
+   "cynthia": 48
+  },
+  "b_lost_at": {
+   "aaron": 2,
+   "cynthia": 45
+  },
+  "master": "018-pairs|ref|040-wx1",
+  "sim_code_hash": "sha256:90c43eddee69d0d198aa5bd1ff55725afc4997f85e62eba9451129ab438087be",
+  "date": "2026-12-04T10:49:43"
+ },
+ {
+  "team": "b2main",
+  "a": "expectimax2-v4?weather=1",
+  "b": "expectimax2-v4?weather=0",
+  "n": 2000,
+  "a_cleared": 1977,
+  "b_cleared": 1972,
+  "a_rate": 0.9885,
+  "b_rate": 0.986,
+  "a_ci95": [
+   0.9828,
+   0.9923
+  ],
+  "b_ci95": [
+   0.9798,
+   0.9903
+  ],
+  "a_only": 11,
+  "b_only": 6,
+  "p_value": 0.332305908203125,
+  "verdict": "indistinguishable",
+  "a_gauntlets_per_s": 21.2412,
+  "b_gauntlets_per_s": 21.5834,
+  "a_lost_at": {
+   "cynthia": 19,
+   "lucian": 4
+  },
+  "b_lost_at": {
+   "cynthia": 24,
+   "lucian": 4
+  },
+  "master": "018-pairs|b2main|040-wx1",
+  "sim_code_hash": "sha256:90c43eddee69d0d198aa5bd1ff55725afc4997f85e62eba9451129ab438087be",
+  "date": "2026-12-04T10:52:50"
+ },
+ {
+  "team": "file:runs/040-evidence/teams/b2-today.json",
+  "a": "expectimax2-v4?weather=1",
+  "b": "expectimax2-v4?weather=0",
+  "n": 2000,
+  "a_cleared": 1896,
+  "b_cleared": 1890,
+  "a_rate": 0.948,
+  "b_rate": 0.945,
+  "a_ci95": [
+   0.9374,
+   0.9569
+  ],
+  "b_ci95": [
+   0.9341,
+   0.9542
+  ],
+  "a_only": 45,
+  "b_only": 39,
+  "p_value": 0.5856467947212246,
+  "verdict": "indistinguishable",
+  "a_gauntlets_per_s": 18.7937,
+  "b_gauntlets_per_s": 20.3728,
+  "a_lost_at": {
+   "aaron": 1,
+   "cynthia": 68,
+   "lucian": 35
+  },
+  "b_lost_at": {
+   "aaron": 1,
+   "cynthia": 67,
+   "lucian": 42
+  },
+  "master": "018-pairs|file:runs/040-evidence/teams/b2-today.json|040-wx1",
+  "sim_code_hash": "sha256:90c43eddee69d0d198aa5bd1ff55725afc4997f85e62eba9451129ab438087be",
+  "date": "2026-12-04T10:57:09"
+ }
+]

@@ -83,3 +83,47 @@ exit 0.
   10:39 AM): adapter checks 20,472,287 with 0 mismatches; merge checks 190,164, key checks 420,757, 0 mismatches.
   `evidence/check-weather1.json`.
 - **Greedy**: `sim/policy/greedy.mjs` is unchanged (diff against `main` empty). It scores status moves 0 and reads no weather.
+
+## T012 Player check (10:39:51 to 10:57:10 AM EST, alone, all exit 0)
+
+The paired script under Shift, model `expectimax2-v4?weather=1` against reference `expectimax2-v4?weather=0`, the same seeds per
+pair, master suffix `040-wx1` (fresh seeds).
+
+| Control or check | n | Model | Reference | only model / only reference | p | verdict | lost at (model / reference) |
+|---|---|---|---|---|---|---|---|
+| pairing control (`--self`, bench) | 2,000 | 0.9535 | 0.9535 | 0 / 0 | 1 | OK | identical |
+| benchmark team | 2,000 | 0.9535 | 0.9535 | 26 / 26 | 1 | indistinguishable | Aaron 5, Bertha 13, Cynthia 73, Lucian 2 on both sides |
+| reference team | 2,000 | 0.9750 | 0.9765 | 17 / 20 | 0.74 | indistinguishable | Cynthia 48 / 45; Aaron 2 / 2 |
+| **today's B2 winner** (T002's, `runs/040-evidence/teams/b2-today.json`) | 2,000 | 0.9480 | 0.9450 | 45 / 39 | 0.59 | indistinguishable | Lucian 35 / 42; Cynthia 68 / 67; Aaron 1 / 1 |
+| 014's B2 main team (extra) | 2,000 | 0.9885 | 0.9860 | 11 / 6 | 0.33 | indistinguishable | Cynthia 19 / 24; Lucian 4 / 4 |
+
+- **The third team.** The first run used the script's `b2main`, which is 014's B2 team. 030's protocol names *today's* B2 winner, so
+  it was run as well (run2), and it is the team of record. 014's team is kept as an extra row.
+- **The benchmark team's equal tally** was checked against the raw outcomes. Its discordant pairs split 26 / 26, with the same
+  trainers on each side: Cynthia 20 and Bertha 6 on both. That is a coincidence of these seeds, not a tally error.
+- **Flint** caused no loss on any team, with the model on or off. Bertha appears only on the benchmark team, equally on both sides.
+- **Conditions control**: the reference arm on today's B2 winner, 0.9450, lies within the optimizer's 0.928 [0.902, 0.948] for that
+  team (T002).
+- **Rule**: no supported loss; no team leans against the model at p < 0.2, so no second set is run. **The check passes.**
+- **Speed** (pool, 16 workers; the model side ran first in every pair, so the order is not controlled):
+
+  | Team | Model (gauntlets/s) | Reference (gauntlets/s) | Ratio |
+  |---|---|---|---|
+  | benchmark | 16.46 | 17.25 | 0.95 |
+  | reference | 19.22 | 20.01 | 0.96 |
+  | today's B2 winner | 18.79 | 20.37 | 0.92 |
+  | 014's B2 team | 21.24 | 21.58 | 0.98 |
+
+  The model is about 2 to 8% slower: the extra views and damage entries in branches where the weather changes.
+
+## T013 Default on; replay v4 re-recorded (10:57 AM EST)
+
+- V4_OPTS gains `weather: true`, and the 018 options pin gains it too.
+- **Before re-recording**, `expectimax2-v4?weather=0` on the replay set gave `digest_logs` equal to the old fixture's v4
+  (a54ad5b8...). Every battle log is identical. The `digest_full` differs only because the result carries the policy's name
+  (`expectimax2-v4?weather=0`).
+- **v4 re-recorded** (`node sim/bench.mjs --policy expectimax2-v4 --record sim/test/replay_prof_a.json`): digest_full
+  3c589a27... becomes **c86f8b5e7327...**, and digest_logs a54ad5b8... becomes **a614ef8352e8...**. v1 (1273b694...) and v2
+  (db6d20cf...) are unchanged. The old fixture is kept in the scratchpad.
+- **Tests**: three weather-test cases used plain `V4_OPTS` as the knob-off arm and now use an explicit `OFF`. replay, expectimax2
+  and weather: 30/30, exit 0.

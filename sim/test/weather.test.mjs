@@ -138,6 +138,7 @@ test('W9: Solar Beam in sand, damage halved (game) against power halved (engine)
 
 // ---- part 2: the player's model --------------------------------------------------------------------------------------
 const ON = { ...V4_OPTS, weather: true };
+const OFF = { ...V4_OPTS, weather: false }; // the reference arm (v4's default is on since T013)
 function ctx(trainerKey, lead, builds, opts = ON, setup) {
   const x = battleVs(trainerKey, lead, builds);
   if (setup) setup(x);
@@ -164,7 +165,7 @@ test('player W1/W4: the foe\'s Sunny Day sets sun for 5 turns (4 left after the 
   assert.ok(r.length > 0);
   for (const b of r) { assert.equal(b.S.weather, 'sun'); assert.equal(b.S.weatherTurns, 4); assert.ok(b.S.wxDirty); }
   assert.ok(_internal.signature(r[0].S).includes('|wsun4'));
-  const off = flint([BLISSEY()], V4_OPTS);
+  const off = flint([BLISSEY()], OFF);
   const r2 = _internal.resolveTurn(off.X, off.T, act(off.X, meOf(off.T), 'protect'), act(off.X, foeOf(off.T), 'sunnyday'));
   for (const b of r2) { assert.equal(b.S.weather, ''); assert.ok(!_internal.signature(b.S).includes('|w')); }
 });
@@ -188,7 +189,7 @@ test('player W4: weather with one turn left ends, and that turn has no sand chip
     _internal.endOfTurn(c.X, S);
     return { S, me: meOf(S) };
   };
-  const on = run(ON), off = run(V4_OPTS);
+  const on = run(ON), off = run(OFF);
   assert.equal(on.S.weather, ''); assert.equal(on.me.hp, on.me.maxhp); assert.ok(on.S.wxDirty);
   assert.equal(off.S.weather, 'sand'); assert.equal(off.me.hp, off.me.maxhp - Math.floor(off.me.maxhp / 16));
 });
@@ -228,7 +229,7 @@ test('player W7/W12: Thunder sure-hit in rain, 50 in sun; Cloud Nine cancels', (
   assert.equal(at(''), 0.7);
   const g = flint([B('golduck', 100, ['thunder', 'rain_dance', 'surf', 'protect'], 'ABILITY_CLOUD_NINE')]);
   assert.equal(at('rain', g), 0.7);
-  const off = flint([B('raichu', 100, ['thunder', 'rain_dance', 'sunny_day', 'protect'], 'ABILITY_STATIC')], V4_OPTS);
+  const off = flint([B('raichu', 100, ['thunder', 'rain_dance', 'sunny_day', 'protect'], 'ABILITY_STATIC')], OFF);
   assert.equal(at('rain', off), 0.7, 'knob off: today');
 });
 
