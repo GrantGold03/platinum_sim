@@ -11,6 +11,21 @@
 - **Owner decisions 2026-12-04** (FUTURE-FEATURES, top): Substitute dropped; hazards a feature of their own (Stealth Rock and Toxic
   Spikes, not Spikes); pre-evolution moves may be offered with a delayed-evolution note; the value of heal turns past the look-ahead
   is the v4 retune's question. Order: 041, 042 hazards, 043 role-based status-move offers, 044 the rest with items, then the retune.
+- **RESUME (end of session 2026-12-02/03).**
+  - **Checkout**: `main` (6aba6a6 plus this save) is checked out in the main checkout, in sync with origin. It is clean apart from the
+    owner's untracked files: `.specify/assessments/`, `.specify/extensions*`, `.claude/skills/speckit-assess-*`, `held_items.md`, and
+    the deleted `.claude/scheduled_tasks.lock`.
+  - Nothing is running, and there is no stash.
+  - **Merged this session**:
+    - 037, Light Ball and Big Root;
+    - 038, the exact battle-player speedups (F kept, I kept, E dropped; v4 1.13x);
+    - 039, the exact trainer-AI speedups (D and H; v4 1.11x, v2 1.23x).
+  - **Session scratchpad**: copied to `runs/039-evidence/session-scratchpad-2026-12-02-03/` (91 files, sha256 manifest verified).
+  - **Next, the owner's order**: the status-move work, which needs scoping with the owner first. Candidates on record:
+    - Light Clay and the weather rocks;
+    - Dream Eater;
+    - Big Root's status heals (Leech Seed, Ingrain, Aqua Ring);
+    - the status moves themselves (FUTURE-FEATURES, the status-move section).
 
     Then the v4 retune, on the settled model.
   - **Traps learned**:
