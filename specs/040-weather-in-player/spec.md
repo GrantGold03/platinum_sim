@@ -56,6 +56,9 @@ Nothing new is offered to the user's team in this feature.
   2026-12-04. The measurement follows feature 030 (a player change in play for every team: three check teams, then acceptance on both
   codes). The default-on rule (on once the check shows no supported loss) follows 033 to 037. The rules marked "if Gen 4" are settled
   from the decomp in the plan, with the game's rule as the requirement.
+- Analyze (2026-12-04) fixes applied: the "if Gen 4" points are settled from the decomp (research R1: Blizzard in hail and Rock SpD in
+  sand are both Gen 4); the edge cases state the game's resolved rules; the plan's task count is 18. Where the engine differs from the
+  game (W2, W9), the player follows the game, as for every rule; both differences are out of League play and ledgered.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -82,7 +85,7 @@ measured with a misjudging player (constitution Principle VII).
 6. **Given** a Pokemon with Cloud Nine or Air Lock on the field, **When** any weather effect would apply, **Then** none applies.
 7. **Given** sun, **When** Solar Beam is used, **Then** it fires on the same turn. **Given** rain, sand or hail, **Then** it still
    charges and its power is halved.
-8. **Given** each weather, **When** Thunder, Blizzard (if Gen 4 does this), Weather Ball, Synthesis, Moonlight or Morning Sun is
+8. **Given** each weather, **When** Thunder, Blizzard, Weather Ball, Synthesis, Moonlight or Morning Sun is
    predicted, **Then** the accuracy, type, power or heal is the game's.
 9. **Given** the weather abilities that matter to the League or the candidates (the exact list is fixed in the plan from the decomp and
    the League parties), **When** their weather is up, **Then** their effect is the game's.
@@ -159,9 +162,10 @@ snapshot.
 
 - **Two weather setters in one turn**: the later one in the turn order wins, as in the game.
 - **Weather set by a move that misses or fails**: no change.
-- **Permanent ability weather replaced by a weather move**: the move's weather has the move's turns (Gen 4 rule, checked in the plan).
-- **Weather ending and residual damage on the same turn**: the order of the game's end of turn decides which applies (checked in the
-  plan).
+- **Permanent ability weather replaced by a weather move**: a different weather move replaces it with the move's turns; the same
+  weather fails, except Hail against Snow Warning's hail, which succeeds (research R1, W1 and W2).
+- **Weather ending and residual damage on the same turn**: on the turn the weather ends there is no sand or hail damage and no
+  weather-ability effect (research R1, W4).
 - **A Pokemon with Cloud Nine switching out**: the weather's effects apply again while it remains up.
 - **The search horizon**: weather turns beyond two turns are counted but not looked past; a weather move's later value is invisible
   beyond the horizon, as for every move today.

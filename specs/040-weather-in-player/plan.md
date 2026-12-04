@@ -68,7 +68,7 @@ expected cost is small: no new branching.
 - `sim_code_hash` changes;
 - knob off = today's play, byte for byte.
 
-**Scale/Scope**: four stories, one layer (the player), about 22 tasks. The long part is the three 2,000-pair checks plus acceptance,
+**Scale/Scope**: four stories, one layer (the player), 18 tasks. The long part is the three 2,000-pair checks plus acceptance,
 about 2 to 3 hours of machine time.
 
 ## Constitution Check
