@@ -1,0 +1,102 @@
+[
+ {
+  "team": "file:runs/042-evidence/teams/check.json",
+  "a": "expectimax2-v4?hazards=1",
+  "b": "expectimax2-v4?hazards=1",
+  "n": 2000,
+  "a_cleared": 1751,
+  "b_cleared": 1751,
+  "a_rate": 0.8755,
+  "b_rate": 0.8755,
+  "a_ci95": [
+   0.8603,
+   0.8893
+  ],
+  "b_ci95": [
+   0.8603,
+   0.8893
+  ],
+  "a_only": 0,
+  "b_only": 0,
+  "p_value": 1.0,
+  "verdict": "indistinguishable",
+  "a_gauntlets_per_s": 14.2256,
+  "b_gauntlets_per_s": 15.1774,
+  "a_lost_at": {
+   "cynthia": 244,
+   "flint": 1,
+   "lucian": 4
+  },
+  "b_lost_at": {
+   "cynthia": 244,
+   "flint": 1,
+   "lucian": 4
+  },
+  "identical_logs": true,
+  "a_move_uses": {
+   "Stealth Rock": 2352,
+   "Toxic Spikes": 3203,
+   "Stealth Rock failed": 362,
+   "Toxic Spikes failed": 0
+  },
+  "b_move_uses": {
+   "Stealth Rock": 2352,
+   "Toxic Spikes": 3203,
+   "Stealth Rock failed": 362,
+   "Toxic Spikes failed": 0
+  },
+  "master": "018-pairs|file:runs/042-evidence/teams/check.json|042-hz1",
+  "sim_code_hash": "sha256:70fed7a45fd477fc786384fdaf51d215664a38b9e4368ab99f5bac6e1470f98e",
+  "date": "2026-12-05T12:25:08"
+ },
+ {
+  "team": "file:runs/042-evidence/teams/check.json",
+  "a": "expectimax2-v4?hazards=1",
+  "b": "expectimax2-v4?hazards=0",
+  "n": 2000,
+  "a_cleared": 1751,
+  "b_cleared": 1686,
+  "a_rate": 0.8755,
+  "b_rate": 0.843,
+  "a_ci95": [
+   0.8603,
+   0.8893
+  ],
+  "b_ci95": [
+   0.8264,
+   0.8583
+  ],
+  "a_only": 269,
+  "b_only": 204,
+  "p_value": 0.003211636903907909,
+  "verdict": "A",
+  "a_gauntlets_per_s": 14.2256,
+  "b_gauntlets_per_s": 15.0197,
+  "a_lost_at": {
+   "cynthia": 244,
+   "flint": 1,
+   "lucian": 4
+  },
+  "b_lost_at": {
+   "cynthia": 304,
+   "flint": 2,
+   "lucian": 8
+  },
+  "identical_logs": false,
+  "a_move_uses": {
+   "Stealth Rock": 2352,
+   "Toxic Spikes": 3203,
+   "Stealth Rock failed": 362,
+   "Toxic Spikes failed": 0
+  },
+  "b_move_uses": {
+   "Stealth Rock": 202,
+   "Toxic Spikes": 116,
+   "Stealth Rock failed": 93,
+   "Toxic Spikes failed": 0
+  },
+  "master": "018-pairs|file:runs/042-evidence/teams/check.json|042-hz1",
+  "sim_code_hash": "sha256:70fed7a45fd477fc786384fdaf51d215664a38b9e4368ab99f5bac6e1470f98e",
+  "date": "2026-12-05T12:28:04"
+ }
+]

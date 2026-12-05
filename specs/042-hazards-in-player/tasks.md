@@ -87,13 +87,13 @@
 
 ## Phase 5: User Story 3 - Measured reference-first (Priority: P2)
 
-- [ ] T015 [US3] The player check alone (FR-009): `--self` on the check team (0 discordant); then `--a 'expectimax2-v4?hazards=1' --b
+- [X] T015 [US3] The player check alone (FR-009): `--self` on the check team (0 discordant); then `--a 'expectimax2-v4?hazards=1' --b
       'expectimax2-v4?hazards=0' --teams file:runs/042-evidence/teams/check.json --runs 2000 --master-suffix 042-hz1 --count-moves`. A
       second set (`042-hz2`), pooled, if it leans against the model at p < 0.2. Record the rates, discordant counts, p, the per-trainer
       tally, the move uses per side and the speed. A supported loss stops the feature at a report.
-- [ ] T016 [US3] Standing teams' identity at scale (SC-004, SC-007): 500 gauntlets each of bench, ref and b2-today, knob on against
+- [X] T016 [US3] Standing teams' identity at scale (SC-004, SC-007): 500 gauntlets each of bench, ref and b2-today, knob on against
       off, in both orders: every log identical; the gauntlets per second per side. Record.
-- [ ] T017 [US3] When T015 and T016 pass: V4_OPTS gains `hazards: true` and the 018 options pin in `sim/test/expectimax2.test.mjs`
+- [X] T017 [US3] When T015 and T016 pass: V4_OPTS gains `hazards: true` and the 018 options pin in `sim/test/expectimax2.test.mjs`
       gains it. Run the replay test: every entry must still match (no replay team carries either move); if one does not, stop and explain
       before re-recording. Commit `feat(042): hazard model on by default in v4`; push.
 

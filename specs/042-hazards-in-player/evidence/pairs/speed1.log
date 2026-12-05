@@ -1,0 +1,10 @@
+paired_policies: pool 16 workers, sim_code_hash sha256:70fed7a45fd477fc786384fdaf51d215664a38b9e4368ab99f5bac6e1470f98e
+paired_policies: expectimax2-v4?hazards=1 on bench: 475/500 cleared, 37.7 s, 13.27 gauntlets/s
+paired_policies: expectimax2-v4?hazards=0 on bench: 475/500 cleared, 32.0 s, 15.61 gauntlets/s
+bench: n 500  A expectimax2-v4?hazards=1 0.9500 [0.9272, 0.9659]  B expectimax2-v4?hazards=0 0.9500 [0.9272, 0.9659]  only A 0 / only B 0  p 1  verdict indistinguishable  lost at A {'aaron': 1, 'bertha': 6, 'cynthia': 18} B {'aaron': 1, 'bertha': 6, 'cynthia': 18}  identical logs True  move uses A None B None  speed A 13.27 B 15.61 gauntlets/s
+paired_policies: expectimax2-v4?hazards=1 on ref: 487/500 cleared, 31.3 s, 15.95 gauntlets/s
+paired_policies: expectimax2-v4?hazards=0 on ref: 487/500 cleared, 27.9 s, 17.91 gauntlets/s
+ref: n 500  A expectimax2-v4?hazards=1 0.9740 [0.9560, 0.9847]  B expectimax2-v4?hazards=0 0.9740 [0.9560, 0.9847]  only A 0 / only B 0  p 1  verdict indistinguishable  lost at A {'cynthia': 13} B {'cynthia': 13}  identical logs True  move uses A None B None  speed A 15.95 B 17.91 gauntlets/s
+paired_policies: expectimax2-v4?hazards=1 on file:runs/042-evidence/teams/b2-today.json: 475/500 cleared, 27.3 s, 18.30 gauntlets/s
+paired_policies: expectimax2-v4?hazards=0 on file:runs/042-evidence/teams/b2-today.json: 475/500 cleared, 26.8 s, 18.68 gauntlets/s
+file:runs/042-evidence/teams/b2-today.json: n 500  A expectimax2-v4?hazards=1 0.9500 [0.9272, 0.9659]  B expectimax2-v4?hazards=0 0.9500 [0.9272, 0.9659]  only A 0 / only B 0  p 1  verdict indistinguishable  lost at A {'aaron': 1, 'cynthia': 22, 'lucian': 2} B {'aaron': 1, 'cynthia': 22, 'lucian': 2}  identical logs True  move uses A None B None  speed A 18.30 B 18.68 gauntlets/s

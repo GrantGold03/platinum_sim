@@ -1,0 +1,13 @@
+Sat Dec  5 12:19:54 PM EST 2026
+paired_policies: pool 16 workers, sim_code_hash sha256:70fed7a45fd477fc786384fdaf51d215664a38b9e4368ab99f5bac6e1470f98e
+paired_policies: expectimax2-v4?hazards=1 on file:runs/042-evidence/teams/check.json: 1751/2000 cleared, 140.6 s, 14.23 gauntlets/s
+paired_policies: expectimax2-v4?hazards=1 on file:runs/042-evidence/teams/check.json: 1751/2000 cleared, 131.8 s, 15.18 gauntlets/s
+file:runs/042-evidence/teams/check.json: n 2000  A expectimax2-v4?hazards=1 0.8755 [0.8603, 0.8893]  B expectimax2-v4?hazards=1 0.8755 [0.8603, 0.8893]  only A 0 / only B 0  p 1  verdict indistinguishable  lost at A {'cynthia': 244, 'flint': 1, 'lucian': 4} B {'cynthia': 244, 'flint': 1, 'lucian': 4}  identical logs True  move uses A {'Stealth Rock': 2352, 'Toxic Spikes': 3203, 'Stealth Rock failed': 362, 'Toxic Spikes failed': 0} B {'Stealth Rock': 2352, 'Toxic Spikes': 3203, 'Stealth Rock failed': 362, 'Toxic Spikes failed': 0}  speed A 14.23 B 15.18 gauntlets/s
+pairing control: 0 discordant pairs, OK
+self exit 0
+paired_policies: pool 16 workers, sim_code_hash sha256:70fed7a45fd477fc786384fdaf51d215664a38b9e4368ab99f5bac6e1470f98e
+paired_policies: cache hit file_runs_042-evidence_teams_check.json__expectimax2-v4_Q_hazards-1__2000__042-hz1.json (14.23 gauntlets/s when recorded)
+paired_policies: expectimax2-v4?hazards=0 on file:runs/042-evidence/teams/check.json: 1686/2000 cleared, 133.2 s, 15.02 gauntlets/s
+file:runs/042-evidence/teams/check.json: n 2000  A expectimax2-v4?hazards=1 0.8755 [0.8603, 0.8893]  B expectimax2-v4?hazards=0 0.8430 [0.8264, 0.8583]  only A 269 / only B 204  p 0.00321  verdict A  lost at A {'cynthia': 244, 'flint': 1, 'lucian': 4} B {'cynthia': 304, 'flint': 2, 'lucian': 8}  identical logs False  move uses A {'Stealth Rock': 2352, 'Toxic Spikes': 3203, 'Stealth Rock failed': 362, 'Toxic Spikes failed': 0} B {'Stealth Rock': 202, 'Toxic Spikes': 116, 'Stealth Rock failed': 93, 'Toxic Spikes failed': 0}  speed A 14.23 B 15.02 gauntlets/s
+check exit 0
+Sat Dec  5 12:28:06 PM EST 2026

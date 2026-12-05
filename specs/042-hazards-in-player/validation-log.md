@@ -111,3 +111,37 @@ sha256:cbcf87eed795b7fc → **sha256:5fb6fea51f6ce310**. `tests/integration/test
   change. **014's B2 team: Weavile's Ice Shard** ("Pre-evolution level-up (Sneasel Lv 49)") now says to keep it as Sneasel until Lv
   49. That is a correction: Sneasel evolves by levelling with a Razor Claw at night, so a player who evolved it earlier would never
   learn Ice Shard, and the report did not say so.
+
+## T015 Player check (12:19:54 to 12:28:06 PM EST, alone, exit 0)
+
+The paired script under Shift, `expectimax2-v4?hazards=1` against `expectimax2-v4?hazards=0`, same seeds per pair, master suffix
+`042-hz1` (fresh seeds), with the move-use counts:
+
+| Control or check | n | Model | Reference | only model / only reference | p | verdict | lost at (model / reference) |
+|---|---|---|---|---|---|---|---|
+| pairing control (`--self`) | 2,000 | 0.8755 | 0.8755 | 0 / 0 | 1 | OK | identical |
+| **check team** | 2,000 | **0.8755** | **0.8430** | **269 / 204** | **0.0032** | **model better** | Cynthia 244 / 304, Lucian 4 / 8, Flint 1 / 2 |
+
+- Move uses (model / reference): **Stealth Rock 2,352 / 202**, of which failed 362 / 93; **Toxic Spikes 3,203 / 116**, failed 0 / 0.
+- **Rule**: no supported loss; the check leans towards the model, so no second set (p < 0.2 only against the model triggers one).
+- The failed Stealth Rocks (15% of the model's uses, 46% of the reference's) are the turn-passing trait recorded at T013: the player
+  sometimes prefers a move that does nothing, and a second Stealth Rock is one. For the retune.
+- Speed in the pool (the model side first): 14.23 against 15.02 gauntlets/s.
+
+## T016 Standing teams' identity and speed (12:28:13 to 12:35:38 PM EST, alone, exit 0)
+
+500 gauntlets per team, master `042-speed`, in both orders:
+
+| Team | Logs identical (both orders) | On, gauntlets/s (first / second) | Off (first / second) | Mean on / off |
+|---|---|---|---|---|
+| benchmark | yes, 0 / 0 discordant | 13.27 / 16.58 | 14.15 / 15.61 | 1.00 |
+| reference | yes | 15.95 / 17.91 | 16.13 / 17.91 | 0.99 |
+| today's B2 winner | yes | 18.30 / 18.37 | 18.36 / 18.68 | 0.99 |
+
+With T013's 200 per team, 700 gauntlets per standing team have every battle log identical with the model on. The side run second is
+faster (warm workers); averaged over both orders the cost is within noise (SC-007).
+
+## T017 Default on (12:35 PM EST)
+
+V4_OPTS gains `hazards: true`; the 018 options pin gains it. **The replay matches without re-recording** (no replay team carries
+either move). Tests: replay, expectimax2, hazards, drainheal, weather: 63 pass, 0 fail, exit 0.
