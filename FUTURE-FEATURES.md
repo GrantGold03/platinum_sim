@@ -40,6 +40,8 @@ retune.
   Stealth Rock. Expected risk: the player looks two turns ahead, so long stall plans are undervalued; 043 measures that gap.
 - **044 (was 043), offer the rest, with their items**: weather moves with the rocks, the screens with Light Clay, the drains and over-time
   heals with Big Root, Dream Eater.
+- **For the v4 retune** (from 042's clarify, owner 2026-12-05): the hazard value for League Pokemon still to come (each counted
+  once, the exact rock damage and the poisoning, no weight) may need tuning; measure it on a team that sets hazards.
 - **For the v4 retune** (from 041, 2026-12-05): on the reference team the 041 model uses Wish about twice per gauntlet and leans
   0.45 points against the player without it (4,000 pairs, p 0.15, the extra losses at Cynthia): the two-turn look-ahead counts a
   heal but not the tempo it costs. The retune's heal-value question should be measured on that team.

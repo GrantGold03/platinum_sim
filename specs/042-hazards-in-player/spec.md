@@ -57,7 +57,7 @@ Rock).
 - Q: Should the player count Stealth Rock and Toxic Spikes damage on League Pokemon that enter after its two-turn look-ahead? → A:
   Yes (owner). When the player scores a position, it adds the hazard's effect on each League Pokemon still to come, counted once
   each: the exact rock damage, and the poisoning unless a grounded Poison type that would clear the layers is still in the back. No
-  tuned weight; the retune may add one.
+  tuned weight in 042. Owner's note (2026-12-05): this value may need tuning during the v4 retune; it is listed there.
 - The rest of the scan found no critical ambiguity: the scope and order are the owner's decisions of 2026-12-04, and the measurement,
   merge and default-on rules follow 041.
 
