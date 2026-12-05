@@ -10,9 +10,11 @@ MoveChoice with an empty `detail` for a kind whose text comes from `detail` rais
 from __future__ import annotations
 
 import csv
+import re
 from collections.abc import Callable
 from pathlib import Path
 
+from platsim.legality import movesources as MS
 from platsim.legality.models import STAT_KEYS, Build, MoveChoice
 
 from .json_report import EvaluationReport
@@ -47,8 +49,49 @@ def _identity(_kind: str, value: str) -> str:
     return value
 
 
-def move_source(m: MoveChoice) -> str:
-    """Human-readable source text for the "Move N source" column (spreadsheet.md examples)."""
+# 042 (FR-010; research R3): a move only a pre-evolution learns by level-up needs that stage to reach the level. When the stage
+# evolves by reaching a level, the legality code already keeps the move below it (stage_max). Any other evolution (a stone,
+# friendship, a held item, a trade, ...) is timed by the player, so the report says to wait.
+_PRE_EVO = re.compile(r"^Pre-evolution level-up \((.+) Lv (\d+)\)$")
+_LEVEL_EVOLUTIONS = {"EVO_LEVEL", "EVO_LEVEL_MALE", "EVO_LEVEL_FEMALE", "EVO_LEVEL_ATK_GT_DEF", "EVO_LEVEL_ATK_EQ_DEF",
+                     "EVO_LEVEL_ATK_LT_DEF", "EVO_LEVEL_PID_LOW", "EVO_LEVEL_PID_HIGH", "EVO_LEVEL_NINJASK", "EVO_LEVEL_SHEDINJA"}
+
+
+def _leads_to(const: str, member: str, sp, depth: int = 0) -> bool:
+    if const == member:
+        return True
+    return depth < 3 and any(_leads_to(e.target, member, sp, depth + 1) for e in sp[const].evolutions)
+
+
+def delayed_evolution_note(text: str, member_species: str | None) -> str:
+    """042: '; keep it as <Pre> until Lv N, then evolve' for a pre-evolution level-up move whose stage evolves (towards the
+    member) by a method the player times; '' otherwise."""
+    m = _PRE_EVO.match(text)
+    if not m or not member_species:
+        return ""
+    name, lv = m.group(1), int(m.group(2))
+    sp = MS.by_constant()
+    member = next((c for c, x in sp.items() if x.key == member_species), None)
+    stage = next((c for c in sp if sp[c].form is None and MS.species_name(c) == name), None)
+    if member is None or stage is None:
+        return ""
+    for e in sp[stage].evolutions:
+        if not _leads_to(e.target, member, sp):
+            continue
+        if e.method in _LEVEL_EVOLUTIONS and isinstance(e.param, int):
+            return ""
+        return f"; keep it as {name} until Lv {lv}, then evolve"
+    return ""
+
+
+def move_source(m: MoveChoice, member_species: str | None = None) -> str:
+    """Human-readable source text for the "Move N source" column (spreadsheet.md examples). With the member's species (042),
+    a pre-evolution move that delays the evolution says so."""
+    text = _move_source_text(m)
+    return text + delayed_evolution_note(text, member_species)
+
+
+def _move_source_text(m: MoveChoice) -> str:
     detail = (m.detail or "").strip()
     kind = m.source_kind
     # Validator-built details (legality/movesources.py) already carry the kind's prefix
@@ -90,7 +133,7 @@ def _member_row(
         round(report.expected_final_levels[i], 1) if report.expected_final_levels else NOT_RECORDED
     )
     moves = [name_of("move", m.move) for m in b.moves]
-    sources = [move_source(m) for m in b.moves]
+    sources = [move_source(m, b.species) for m in b.moves]  # 042: with the delayed-evolution note
     pad = [""] * (4 - len(b.moves))
     return [
         slot,

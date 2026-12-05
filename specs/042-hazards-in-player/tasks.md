@@ -78,7 +78,7 @@
 
 ## Phase 4: User Story 1 (FR-010) - The pre-evolution note
 
-- [ ] T014 [US1] Find every renderer of a move's source (`src/platsim/report/csv_report.py` `move_source`, the text and spreadsheet
+- [X] T014 [US1] Find every renderer of a move's source (`src/platsim/report/csv_report.py` `move_source`, the text and spreadsheet
       reports). Add the note "keep it as <Pre> until Lv N, then evolve" to a `pre_evo_level_up` move when the pre-evolution's own
       evolution would come earlier: by level below N, or by item, trade or another player-timed method (R3). Rendering only. A pytest
       test with Roserade's Toxic Spikes (note) and Infernape's move from Monferno below Lv 36 (no note). Run the report tests and

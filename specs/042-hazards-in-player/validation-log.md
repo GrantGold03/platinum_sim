@@ -93,3 +93,21 @@ sha256:cbcf87eed795b7fc → **sha256:5fb6fea51f6ce310**. `tests/integration/test
   20,832,782, merge checks 193,500, key checks 427,639, 0 mismatches. The check team through the pool (100 gauntlets, `--self`,
   Stealth Rock 117 uses, Toxic Spikes 151): exit 0, 0 discordant pairs, 2.5 to 2.9 gauntlets/s (the modes were active).
 - **Greedy**: `sim/policy/greedy.mjs` unchanged (diff against `main` empty).
+
+## T014 The pre-evolution note (12:20 to 12:31 PM EST)
+
+- **Renderers**: the move sources are rendered only by `src/platsim/report/csv_report.py` `move_source`, used by the CSV and by the
+  spreadsheet (`xlsx.py` imports `team_rows`); `team.txt` (the Showdown export) and `explain.py` print no move source.
+- **Rule** (research R3): a `pre_evo_level_up` move gets "; keep it as <Pre> until Lv N, then evolve" when the stage evolves towards
+  the member by anything other than reaching a level (a stone, friendship, a held item, a trade, ...). For a level evolution the
+  legality code already keeps the move below the evolution level (`stage_max`), so no note. Rendering only: `result.json` is
+  unchanged.
+- **Checks**: `tests/unit/test_reports.py`: 20 passed (the new test: Roselia → Roserade noted; Monferno → Infernape and Kirlia →
+  Gardevoir not; Kirlia → Gallade, a Dawn Stone, noted). Hand checks: Budew (friendship) and Sneasel (Razor Claw at night) noted.
+- **The check team evaluated** (`platsim evaluate`, 50 runs, seed `042-report`): Roserade's three moves read "Pre-evolution level-up
+  (Roselia Lv 16 / 28 / 25); keep it as Roselia until Lv ..., then evolve" in the CSV and in the spreadsheet (3 cells); `result.json`
+  has no note (0 matches).
+- **Standing teams' report text**: the reference team (10 pre-evolution moves), the benchmark team and today's B2 winner (2): no
+  change. **014's B2 team: Weavile's Ice Shard** ("Pre-evolution level-up (Sneasel Lv 49)") now says to keep it as Sneasel until Lv
+  49. That is a correction: Sneasel evolves by levelling with a Razor Claw at night, so a player who evolved it earlier would never
+  learn Ice Shard, and the report did not say so.

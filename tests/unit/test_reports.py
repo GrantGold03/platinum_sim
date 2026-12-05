@@ -470,3 +470,19 @@ def test_member_notes_round_trip_team_text_summary_and_xlsx(tmp_path):
     old = _report()
     d = json.loads(old.to_json()); d.pop("member_notes")
     assert EvaluationReport.from_dict(d).member_notes == []
+
+
+def test_pre_evolution_move_delaying_evolution_is_noted():
+    """042 (FR-010): a pre-evolution level-up move whose stage evolves by a player-timed method (Roselia: Shiny Stone) says to
+    wait; one whose stage evolves by level (Monferno at 36; Kirlia at 30 towards Gardevoir) does not."""
+    from platsim.report.csv_report import move_source
+
+    def src(detail, member):
+        return move_source(MoveChoice("move_x", "pre_evo_level_up", detail, None), member)
+
+    assert src("Pre-evolution level-up (Roselia Lv 28)", "roserade") == (
+        "Pre-evolution level-up (Roselia Lv 28); keep it as Roselia until Lv 28, then evolve")
+    assert src("Pre-evolution level-up (Monferno Lv 19)", "infernape") == "Pre-evolution level-up (Monferno Lv 19)"
+    assert src("Pre-evolution level-up (Kirlia Lv 20)", "gardevoir") == "Pre-evolution level-up (Kirlia Lv 20)"
+    assert src("Pre-evolution level-up (Kirlia Lv 20)", "gallade").endswith("keep it as Kirlia until Lv 20, then evolve")
+    assert src("Pre-evolution level-up (Roselia Lv 28)", None) == "Pre-evolution level-up (Roselia Lv 28)"
