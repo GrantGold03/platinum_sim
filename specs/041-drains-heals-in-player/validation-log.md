@@ -192,3 +192,18 @@ faster (warm workers); averaged over both orders there is no measurable cost (SC
 - Record: `evidence/gates.txt`.
 
 **Merge rule holds** (T017, plus both gates pass): fast-forward `main` by the owner's rule.
+
+## After the merge: a second set on the reference team (owner's request, 2026-12-05 11:22:24 to 11:26:54 AM EST, alone, exit 0)
+
+Master suffix `041-dh2` (fresh seeds), 2,000 pairs, on `main` 1eb9ca7:
+
+| Set | Model | Reference | only model / only reference | p |
+|---|---|---|---|---|
+| 041-dh1 (T013) | 0.9730 | 0.9785 | 29 / 40 | 0.23 |
+| 041-dh2 | 0.9715 | 0.9750 | 33 / 40 | 0.48 |
+| **pooled (4,000)** | **0.9723** | **0.9768** | **62 / 80** | **0.15** (exact sign test) |
+
+No supported difference. A consistent lean of about 0.45 points, with the extra losses at Cynthia (108 against 89 over both sets);
+Wish 3,811 / 86 uses in the second set, as in the first. Read as: the player spends turns on Wish against Cynthia because the
+look-ahead counts the heal but not the tempo lost past two turns. Recorded for the v4 retune (the value of heals past the horizon,
+the owner's deferral of 2026-12-04).

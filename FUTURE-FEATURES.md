@@ -40,6 +40,9 @@ retune.
   Stealth Rock. Expected risk: the player looks two turns ahead, so long stall plans are undervalued; 043 measures that gap.
 - **044 (was 043), offer the rest, with their items**: weather moves with the rocks, the screens with Light Clay, the drains and over-time
   heals with Big Root, Dream Eater.
+- **For the v4 retune** (from 041, 2026-12-05): on the reference team the 041 model uses Wish about twice per gauntlet and leans
+  0.45 points against the player without it (4,000 pairs, p 0.15, the extra losses at Cynthia): the two-turn look-ahead counts a
+  heal but not the tempo it costs. The retune's heal-value question should be measured on that team.
 - **Stat drops on the foe** (owner): they stay modelled (Intimidate as today). Moves that lower a foe stat by **one** stage are
   not offered. Moves that lower it by **two** stages are modelled and offered.
 

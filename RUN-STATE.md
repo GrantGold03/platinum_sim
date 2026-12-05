@@ -6,8 +6,9 @@
   - Check team 0.8455 against 0.6535 (p 7e-48; the old player wasted Dream Eater on awake targets). Reference team 0.9730 against
     0.9785, p 0.23, not supported. Benchmark team and today's B2 winner identical.
   - Acceptance: the B2 winner, levels and snapshot identical; the merge rule holds.
-  - **Next: 042's spec** (Stealth Rock and Toxic Spikes in the player), from `main`, through the full Spec Kit flow. Open for the
-    owner: the reference team leans against the model at p 0.23 (Wish about twice per gauntlet); a second set was offered.
+  - **Next: 042's spec** (Stealth Rock and Toxic Spikes in the player), from `main`, through the full Spec Kit flow.  The reference
+    team's second set (owner's request, 2026-12-05): pooled 0.9723 against 0.9768 over 4,000 pairs, p 0.15, not supported; the
+    lean (Wish against Cynthia) is noted for the retune.
   - Details: `specs/041-drains-heals-in-player/validation-log.md`.
 - **040, weather in the player: done and merged** (2026-12-04, 4c394d3).
 - **Owner decisions 2026-12-04** (FUTURE-FEATURES, top): Substitute dropped; hazards a feature of their own (Stealth Rock and Toxic
