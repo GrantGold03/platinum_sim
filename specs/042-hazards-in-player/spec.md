@@ -77,9 +77,10 @@ case below; no measurement needed.
 
 1. **Given** the League's side has no rocks, **When** the player predicts its Stealth Rock, **Then** the rocks are set; a second
    Stealth Rock fails.
-2. **Given** rocks on the League's side, **When** a League Pokemon enters (a replacement after a faint, a replacement chosen at the
-   Shift prompt, a voluntary switch, or after U-turn), **Then** it loses max HP × its Rock weakness / 8, with the game's rounding and
-   minimum, and can faint from it; Magic Guard prevents it.
+2. **Given** rocks on the League's side, **When** a League Pokemon enters in a predicted state (a replacement after a faint, a
+   replacement chosen at the Shift prompt, or a voluntary switch), **Then** it loses max HP × its Rock weakness / 8, with the game's
+   rounding and minimum, and can faint from it; Magic Guard prevents it. (U-turn's switch is not predicted by the player, a known gap;
+   the engine applies the hazards after it.)
 3. **Given** the League's side has no layers, one layer, or two, **When** the player predicts its Toxic Spikes, **Then** the layer count
    rises to one, then two; a third use fails.
 4. **Given** one layer (or two), **When** a grounded League Pokemon that is not Poison or Steel and has no status enters, **Then** it is
@@ -94,8 +95,9 @@ case below; no measurement needed.
     each unfainted League Pokemon that has not yet entered adds the rock damage it will take once; one that already took the rocks
     and is in the back adds nothing more (re-entries are not counted ahead).
 7. **Given** a poisoned or badly poisoned League Pokemon that entered over Toxic Spikes, **When** later turns are predicted, **Then**
-   the poison follows the rules already modelled (the damage each turn, Marvel Scale, Full Restore, Natural Cure, Synchronize as the
-   game applies it to a status from a hazard).
+   the poison follows the rules already modelled (the damage each turn, Marvel Scale, Full Restore). Synchronize does not act on
+   poison from a hazard entry except after Roar or Whirlwind, which no team carries (research H2i); Roserade is never poisoned by the
+   layers because it removes them (H2h).
 8. **Given** the trainer AI decides its move with hazards on its side, **When** the player predicts the AI's choice, **Then** the AI's
    view of the battle includes the hazards the player predicts.
 9. **Given** the knob set to off, **When** the player decides, **Then** its decisions are exactly today's.
@@ -173,8 +175,8 @@ The optimizer's results are unchanged, because no offered set carries either mov
   carries them.
 - Full Restore on a poisoned League Pokemon: cures it; the trainer AI's item rules already decide when.
 - A hazard set while the League's last Pokemon is in: no further entry is possible; the hazard has no value.
-- Synchronize (Espeon, Alakazam) poisoned by Toxic Spikes: whether the game passes the poison back to the setter's side (the rule
-  read from the game's code).
+- Synchronize (Espeon, Alakazam) poisoned by Toxic Spikes: in the game it passes plain poison to the player's Pokemon only when Roar or
+  Whirlwind dragged it in; the engine never does. No team carries either move; ledgered as accepted (research H2i).
 - Magic Guard in the League: none (checked); the rule is still modelled.
 
 ## Requirements *(mandatory)*
@@ -185,8 +187,9 @@ The optimizer's results are unchanged, because no offered set carries either mov
   on each side, and MUST read them from the live battle at the root.
 - **FR-002**: The player MUST predict Stealth Rock and Toxic Spikes as the game applies them: setting, failure, the entry damage and
   poisoning, the immunities, the removal of layers by a grounded Poison type, and the order against other entry effects (Story 1).
-- **FR-003**: Every League entry the player predicts (a replacement after a faint, a Shift-prompt replacement, a voluntary switch,
-  U-turn) MUST apply the hazards on the League's side.
+- **FR-003**: Every League entry the player predicts (a replacement after a faint, a Shift-prompt replacement, a voluntary switch)
+  MUST apply the hazards on the League's side. U-turn's switch is not predicted (an existing gap); the engine applies the hazards
+  after it.
 - **FR-004**: The trainer AI's view of the battle, as the player predicts it, MUST include the predicted hazards.
 - **FR-005**: When scoring a position at the end of its look-ahead, the player MUST count each unfainted League Pokemon that has not
   yet entered as entering once: with rocks set, the exact rock damage it will take (capped by its HP); with layers set, its poisoning
