@@ -1,0 +1,5 @@
+paired_policies: pool 16 workers, sim_code_hash sha256:ecb8e5018bb436c83380c94d4578dbfc50958d2d58dc66e57c3c35353f96c742
+paired_policies: expectimax2-v4 on bench: 189/200 cleared, 16.8 s, 11.90 gauntlets/s
+paired_policies: expectimax2-v4 on bench: 189/200 cleared, 12.2 s, 16.38 gauntlets/s
+bench: n 200  A expectimax2-v4 0.9450 [0.9042, 0.9690]  B expectimax2-v4 0.9450 [0.9042, 0.9690]  only A 0 / only B 0  p 1  verdict indistinguishable  lost at A {'bertha': 1, 'cynthia': 10} B {'bertha': 1, 'cynthia': 10}  identical logs True  move uses A {'Stealth Rock': 0, 'Toxic Spikes': 0, 'Stealth Rock failed': 0, 'Toxic Spikes failed': 0} B {'Stealth Rock': 0, 'Toxic Spikes': 0, 'Stealth Rock failed': 0, 'Toxic Spikes failed': 0}  speed A 11.90 B 16.38 gauntlets/s
+pairing control: 0 discordant pairs, OK
