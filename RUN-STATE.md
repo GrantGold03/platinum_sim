@@ -1,8 +1,11 @@
-# START HERE (updated 2026-12-05 11:47 AM EST; 042 specified, implementation next)
-- **042, Stealth Rock and Toxic Spikes in the player (branch `042-hazards-in-player`)**: spec, clarify, plan, tasks and analyze done
-  (a1c63cb). Clarify (owner): the leaf counts each League Pokemon still to come once (rock damage, poison), no weight; it may need
-  tuning in the retune. Next: T001 to T003 (pre-feature evidence, check team = 041's with Stealth Rock on Blissey and Toxic Spikes on
-  Roserade), then the model. The report must gain the delayed-evolution note (none exists today, R3).
+# START HERE (updated 2026-12-05 6:55 PM EST; 042 built and accepted on its branch, gates next; then 043)
+- **042, Stealth Rock and Toxic Spikes in the player (branch `042-hazards-in-player`)**: T001 to T020 done.
+  - Model behind the v4 knob `hazards`, on by default since e2cdebe; the replay unchanged. Ledger sha256:5fb6fea51f6ce310 (four
+    accepted entries; the Synchronize one conditions 043/044: no Roar or Whirlwind offers without revisiting it).
+  - Check team 0.8755 against 0.8430 (p 0.003). Standing teams identical (700 gauntlets each). Acceptance: identical; merge rule holds.
+  - The report gained the delayed-evolution note (014's B2 Weavile corrected).
+  - Next: the gates (T021), then fast-forward `main` by the owner's rule, then 043's spec.
+  - Trap: a `pgrep -f` watcher matches its own command line; wait with `run_in_background` on the job itself instead.
 - **041, drains and over-time heals in the player: done and merged** (2026-12-04). Gates: Node 523 pass; full pytest 708
   passed, 4 xfailed in 1 h 38 min, exit 0.
   - Model behind the v4 knob `drainHeal`, on by default since T015; replay v4 re-recorded (the reference team's Gardevoir knows

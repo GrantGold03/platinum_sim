@@ -99,10 +99,10 @@
 
 ## Phase 6: User Story 4 - Accepted on both codes (Priority: P3)
 
-- [ ] T018 [US4] Run the branch side alone: `acceptance.py --side branch --workers 16 --runs 2000`. Record against `main`'s.
-- [ ] T019 [US4] Apply the merge rule (FR-011): the snapshot identical, the B2 quick winner and levels identical, both identity
+- [X] T018 [US4] Run the branch side alone: `acceptance.py --side branch --workers 16 --runs 2000`. Record against `main`'s.
+- [X] T019 [US4] Apply the merge rule (FR-011): the snapshot identical, the B2 quick winner and levels identical, both identity
       evaluations identical apart from code-version fields. Anything else: no merge, a record and a stop.
-- [ ] T020 [US4] Docs: the validation log; `README.md` (a 042 block: what the player now knows about hazards, the check-team result
+- [X] T020 [US4] Docs: the validation log; `README.md` (a 042 block: what the player now knows about hazards, the check-team result
       and move uses, the standing teams unchanged, the accepted engine differences, the pre-evolution note; the player description; the
       counts); `FUTURE-FEATURES.md` (042 done; H2i's condition under 043 and 044); the `RUN-STATE.md` START HERE, keeping older entries
       (rebuild from `git show` if an edit drops lines).

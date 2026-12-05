@@ -1,0 +1,54 @@
+start 2026-12-05 12:36:23 PM EST side branch
+acceptance: optimize -> b2-branch
+b2-branch: ['garchomp', 'infernape', 'staraptor', 'rotom', 'floatzel', 'weavile'] levels [52, 51, 50, 50, 50, 53] clear 0.9280 [0.9019, 0.9475] n 500 attempts 2 wall 638.0 s; H5 item holders {}
+acceptance: evaluate ref -> ident-branch/ref
+acceptance: evaluate b2main -> ident-branch/b2main
+identity ref: identical (removed: ['divergence_ledger_version', 'divergences', 'member_notes', 'platsim_code_hash', 'provenance.divergence_ledger_file_version', 'provenance.member_defaults', 'provenance.worker.divergence_ledger_version', 'repo_commit', 'repo_dirty', 'sim_code_hash'])
+identity b2main: identical (removed: ['divergence_ledger_version', 'divergences', 'member_notes', 'platsim_code_hash', 'provenance.divergence_ledger_file_version', 'provenance.member_defaults', 'provenance.worker.divergence_ledger_version', 'repo_commit', 'repo_dirty', 'sim_code_hash'])
+screen: main 423 teams, branch 423 (extras {'accuracy_item': 14, 'choice_item': 2, 'crit_item': 18, 'flinch_item': 0, 'item_deviation': 294, 'total': 342, 'variable_power': 14}); overlap 423 of 423
+candidate generation, six B2 species at Lv 47: 2.2 s (SC-006)
+full team build with the allocation, B2 at Lv 47: 7.6 s (SC-006, at most 10 s)
+acceptance: snapshot: 36 member variants -> candidates-branch.json
+dead moves in extras: before 67 after 67 (without a filler reason 0); extras 287 -> 287
+generation main {'members': '1.9', 'team': '7.0'} branch {'members': '2.2', 'team': '7.6'} (s); baseline repairs 0
+diff B2quick|SPECIES_GARCHOMP|own: identical
+diff B2quick|SPECIES_INFERNAPE|own: identical
+diff B2quick|SPECIES_STARAPTOR|own: identical
+diff B2quick|SPECIES_ROTOM|own: identical
+diff B2quick|SPECIES_FLOATZEL|own: identical
+diff B2quick|SPECIES_WEAVILE|own: identical
+diff B1|SPECIES_INFERNAPE|own: identical
+diff B1|SPECIES_STARAPTOR|own: identical
+diff B1|SPECIES_LUXRAY|own: identical
+diff B1|SPECIES_GARCHOMP|own: identical
+diff B1|SPECIES_GYARADOS|own: identical
+diff B1|SPECIES_GARDEVOIR|own: identical
+diff B2|SPECIES_GARCHOMP|own: identical
+diff B2|SPECIES_INFERNAPE|own: identical
+diff B2|SPECIES_STARAPTOR|own: identical
+diff B2|SPECIES_ROTOM|own: identical
+diff B2|SPECIES_FLOATZEL|own: identical
+diff B2|SPECIES_WEAVILE|own: identical
+diff B3|SPECIES_INFERNAPE|own: identical
+diff B3|SPECIES_GARCHOMP|own: identical
+diff B3|SPECIES_GYARADOS|own: identical
+diff B3|SPECIES_LUCARIO|own: identical
+diff B3|SPECIES_CHATOT|own: identical
+diff B3|SPECIES_STARAPTOR|own: identical
+diff B4|SPECIES_ROSERADE|own: identical
+diff B4|SPECIES_BLISSEY|own: identical
+diff B4|SPECIES_GLISCOR|own: identical
+diff B4|SPECIES_MILOTIC|own: identical
+diff B4|SPECIES_BRONZONG|own: identical
+diff B4|SPECIES_LUCARIO|own: identical
+diff B5|SPECIES_TORTERRA|own: identical
+diff B5|SPECIES_MAGNEZONE|own: identical
+diff B5|SPECIES_CLEFABLE|own: identical
+diff B5|SPECIES_LUMINEON|own: identical
+diff B5|SPECIES_GALLADE|own: identical
+diff B5|SPECIES_SPIRITOMB|own: identical
+acceptance: equal levels
+winner identical on ('species', 'moves', 'items', 'levels', 'clear_rate', 'expected_avg_final_level'): True
+equal levels at [52, 51, 50, 50, 50, 53]: n 2000 A(branch) 0.9415 B(main) 0.9415 only A 0 / only B 0 p 1 verdict indistinguishable; winners' expected avg final level branch 51.69 vs main 51.69 (diff +0.00); defects 0; identity ok; dead in extras without a reason 0; team build 7.6 s; pass True
+end 2026-12-05 12:54:20 PM EST
+exit 0

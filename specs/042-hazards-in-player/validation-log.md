@@ -145,3 +145,22 @@ faster (warm workers); averaged over both orders the cost is within noise (SC-00
 
 V4_OPTS gains `hazards: true`; the 018 options pin gains it. **The replay matches without re-recording** (no replay team carries
 either move). Tests: replay, expectimax2, hazards, drainheal, weather: 63 pass, 0 fail, exit 0.
+
+## T018 and T019 Branch side and the merge rule (12:36:23 to 12:54:20 PM EST, alone, exit 0)
+
+- **B2 quick on the branch**: the same winner as `main`'s (Garchomp, Infernape, Staraptor, Rotom, Floatzel, Weavile at
+  52/51/50/50/50/53), clear 0.9280 [0.9019, 0.9475], n 500, 2 attempts, 638 s. Identical on species, moves, items, levels, clear rate
+  and expected average final level.
+- **Screen**: 423 teams on both codes, all overlapping. **Snapshot**: all 36 member variants identical (0 defects); generation 2.2 s,
+  team build 7.6 s (main 1.9 and 7.0).
+- **Equal levels**: 0.9415 on both, 0 / 0 discordant. Expected average final level 51.69 on both.
+- **Identity evaluations** (200 runs each): the reference team and 014's B2 team both identical apart from the code-version fields.
+  The report's new note is rendering only, so `result.json` is unaffected even for 014's B2 Weavile.
+- **Merge rule (FR-011): holds.** Copies in `evidence/post/`.
+- The run ended at 12:54 PM; my wait on it (`until ! pgrep -f ...`) matched its own command line and never returned, so the work
+  sat idle until the owner asked at 6:49 PM. Recorded in RUN-STATE's traps.
+
+## T020 Docs (6:55 PM EST)
+
+README (the player description; a 042 block), FUTURE-FEATURES (042 done; the Roar / Whirlwind condition for 043 and 044; the
+turn-passing trait for the retune), RUN-STATE START HERE (older entries kept: 8 lines in, 5 out).

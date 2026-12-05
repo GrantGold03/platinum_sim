@@ -46,7 +46,8 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
   abilities), and that Light Clay makes screens last 8 turns (feature 040); it knows what Leech Seed, Ingrain, Aqua Ring and Wish heal or drain at
   each turn's end, that a rooted Pokemon cannot switch out (except at the Shift prompt, as in the game) and loses Levitate's Ground
   immunity, and that Dream Eater fails on an awake target and heals half the damage it deals, with Big Root on each heal but Wish
-  (feature 041). What it does not model: payoffs past two turns (the later turns of a heal over time, Taunt, Substitute setups, a
+  (feature 041); it knows what Stealth Rock and Toxic Spikes do to each League Pokemon that enters, and counts each League Pokemon
+  still to come once when it weighs setting them (feature 042). What it does not model: payoffs past two turns (the later turns of a heal over time, Taunt, Substitute setups, a
   weather it sets for later turns), its own moves' chance to flinch the foe (features 030 and 031: it chooses moves by damage,
   so it does not steer toward flinch moves or King's Rock, though the battles apply every flinch),
   Hidden Power, Magnitude and the other moves listed under feature 024, and the opponent's random draws (it never reads them; a human cannot either). A change to its
@@ -977,6 +978,33 @@ each species' role, 044 the remaining offers with their items, then the v4 retun
   and today's B2 winner play identically (700 gauntlets each, every battle log equal), at the same speed. B2 quick picks the same
   winner at the same levels. A team that carries Dream Eater, Leech Seed, Ingrain, Aqua Ring or Wish is now played as a competent
   player would play it. The optimizer offers none of these moves yet (043 and 044).
+
+Feature 042 (2026-12-05, `specs/042-hazards-in-player/`): **Stealth Rock and Toxic Spikes in the battle player**, the third of the
+status-move features (then 043 status moves offered by each species' role, 044 the remaining offers with their items, then the v4
+retune).
+
+- **What changed**: the player used to treat both moves as doing nothing. Now it follows the game's rules, read from the game's code:
+  - Stealth Rock: every League Pokemon that enters afterwards loses 1/8 of its max HP, scaled by its Rock weakness (half for Aaron's
+    Yanmega and Vespiquen, a quarter for Flint's Fire types and Togekiss, 1/32 for Lucario); a second Stealth Rock fails;
+  - Toxic Spikes: one layer poisons, two badly poison, a grounded League Pokemon that enters; Flying types, Levitate and Steel types
+    are not affected; Drapion and Roserade remove the layers when they enter; a third layer fails;
+  - the hazards act on every League entry the player foresees (a replacement, a Shift-prompt replacement, a voluntary switch);
+  - when it scores a position, the player counts each League Pokemon that has not entered yet as entering once (the owner's choice;
+    the value is unweighted and may be tuned in the retune).
+- **The engine** matches the game on every hazard rule a League battle can reach. Four differences no current team can reach are
+  recorded and accepted; one of them (Synchronize after Roar or Whirlwind drags Espeon or Alakazam onto Toxic Spikes) means 043 and
+  044 must not offer Roar or Whirlwind without revisiting it.
+- **Player check**, 2,000 paired gauntlets on fresh seeds, a team built for the check (B4 with Stealth Rock on Blissey and Toxic
+  Spikes on Roserade, plus 041's moves): **0.8755 with the model against 0.8430 without** (269 / 204 discordant pairs, p 0.003);
+  losses at Cynthia 244 against 304. The player set Stealth Rock 2,352 times and Toxic Spikes 3,203 times, against 202 and 116.
+  About 15% of its Stealth Rocks fail because the rocks are already up: in those positions the player prefers a move that does
+  nothing to attacking (the player without the model ranks them the same), a habit noted for the retune.
+- **The report** now says when a pre-evolution move delays evolution ("keep it as Roselia until Lv 28, then evolve") when the
+  evolution is by a stone, friendship, a held item or a trade. It corrected one existing report: 014's B2 team's Weavile learns Ice
+  Shard as Sneasel at Lv 49.
+- **What this changes in the measurement** (constitution Principle VII): nothing for a team without these moves. The benchmark team,
+  the reference team and today's B2 winner play identically (700 gauntlets each), at the same speed; B2 quick picks the same winner
+  at the same levels. The optimizer offers neither move yet (043).
 
 Measured run times:
 

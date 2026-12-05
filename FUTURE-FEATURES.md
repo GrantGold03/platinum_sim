@@ -27,7 +27,9 @@ retune.
   on an awake target, checked in the decomp), with Big Root on all four. **Substitute: dropped** (owner, 2026-12-04, after the
   investigation: medium size, about 15 to 22 tasks; its value at the end of the two-turn look-ahead needs a tuned weight; no League
   Pokemon uses it; small expected gain. Can be revisited after the offers.)
-- **042, entry hazards in the player: Stealth Rock and Toxic Spikes** (owner, 2026-12-04). Stealth Rock deals about 3 full HP bars
+- **042, entry hazards in the player: Stealth Rock and Toxic Spikes** (owner, 2026-12-04; **done 2026-12-05**: check team 0.8755
+  against 0.8430; standing teams unchanged; the report's delayed-evolution note added). **For 043 and 044**: do not offer Roar or
+  Whirlwind without revisiting the ledger entry `mech-toxic-spikes-synchronize-after-drag`. Stealth Rock deals about 3 full HP bars
   to the League per run when set on turn 1 of each battle (Aaron's Flying bugs and Flint's Fire types take the most); 21 allowed
   species learn it (TM76). Every League Pokemon enters once, so the damage still to come can be counted exactly at the leaf. Toxic
   Spikes: Tentacruel, Drapion, and Roserade through Roselia (Lv 28); Drapion and Roserade in the League clear it on entry.
@@ -40,6 +42,8 @@ retune.
   Stealth Rock. Expected risk: the player looks two turns ahead, so long stall plans are undervalued; 043 measures that gap.
 - **044 (was 043), offer the rest, with their items**: weather moves with the rocks, the screens with Light Clay, the drains and over-time
   heals with Big Root, Dream Eater.
+- **For the v4 retune** (from 042, 2026-12-05): the player sometimes prefers a move that does nothing to attacking (keeping a weakened
+  foe in rather than bringing in the next one); a second Stealth Rock is one such move (15% of the model's uses on the check team).
 - **For the v4 retune** (from 042's clarify, owner 2026-12-05): the hazard value for League Pokemon still to come (each counted
   once, the exact rock damage and the poisoning, no weight) may need tuning; measure it on a team that sets hazards.
 - **For the v4 retune** (from 041, 2026-12-05): on the reference team the 041 model uses Wish about twice per gauntlet and leans
