@@ -1,4 +1,8 @@
-# START HERE (updated 2026-12-04 4:10 PM EST; 041 merged to main; next 042)
+# START HERE (updated 2026-12-05 11:47 AM EST; 042 specified, implementation next)
+- **042, Stealth Rock and Toxic Spikes in the player (branch `042-hazards-in-player`)**: spec, clarify, plan, tasks and analyze done
+  (a1c63cb). Clarify (owner): the leaf counts each League Pokemon still to come once (rock damage, poison), no weight; it may need
+  tuning in the retune. Next: T001 to T003 (pre-feature evidence, check team = 041's with Stealth Rock on Blissey and Toxic Spikes on
+  Roserade), then the model. The report must gain the delayed-evolution note (none exists today, R3).
 - **041, drains and over-time heals in the player: done and merged** (2026-12-04). Gates: Node 523 pass; full pytest 708
   passed, 4 xfailed in 1 h 38 min, exit 0.
   - Model behind the v4 knob `drainHeal`, on by default since T015; replay v4 re-recorded (the reference team's Gardevoir knows
