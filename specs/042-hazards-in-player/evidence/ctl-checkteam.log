@@ -1,0 +1,5 @@
+paired_policies: pool 16 workers, sim_code_hash sha256:70fed7a45fd477fc786384fdaf51d215664a38b9e4368ab99f5bac6e1470f98e
+paired_policies: expectimax2-v4?hazards=1 on file:runs/042-evidence/teams/check.json: 84/100 cleared, 40.7 s, 2.46 gauntlets/s
+paired_policies: expectimax2-v4?hazards=1 on file:runs/042-evidence/teams/check.json: 84/100 cleared, 34.4 s, 2.91 gauntlets/s
+file:runs/042-evidence/teams/check.json: n 100  A expectimax2-v4?hazards=1 0.8400 [0.7558, 0.8990]  B expectimax2-v4?hazards=1 0.8400 [0.7558, 0.8990]  only A 0 / only B 0  p 1  verdict indistinguishable  lost at A {'cynthia': 16} B {'cynthia': 16}  identical logs True  move uses A {'Stealth Rock': 117, 'Toxic Spikes': 151, 'Stealth Rock failed': 11, 'Toxic Spikes failed': 0} B {'Stealth Rock': 117, 'Toxic Spikes': 151, 'Stealth Rock failed': 11, 'Toxic Spikes failed': 0}  speed A 2.46 B 2.91 gauntlets/s
+pairing control: 0 discordant pairs, OK

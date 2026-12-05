@@ -172,7 +172,7 @@
 //
 // KNOWN GAPS (each a candidate divergence / limitation of the policy, not of the battle):
 //   - Every other status move (weather when the knob `weather` is off, Leech Seed, Ingrain, Aqua Ring and Wish when the knob
-//     `drainHeal` is off, hazards, Taunt, Encore, Substitute, Baton Pass, Trick Room, confusion, ...) is modelled as having NO
+//     `drainHeal` is off, Stealth Rock and Toxic Spikes when the knob `hazards` is off, Spikes, Rapid Spin, Defog, Taunt, Encore, Substitute, Baton Pass, Trick Room, confusion, ...) is modelled as having NO
 //     effect: scored conservatively, so the policy only picks one when nothing else is better.
 //   - 041: a heal that keeps paying (Leech Seed, Ingrain, Aqua Ring) is seen only within the two-turn look-ahead; valuing the
 //     later turns is deferred to the v4 retune (owner, 2026-12-04). A rooted Pokemon's lost Ground immunity is modelled through the
@@ -188,7 +188,10 @@
 //   - With the knob `weather` off (v1, v2): weather never changes inside the search and does not expire. With it on (040): fog,
 //     Forecast, Hydration and the Dig / Dive weather immunity are not modelled (none occurs with the allowed species or the
 //     League); the turn order of a turn is fixed at its start, so a weather set mid-turn changes speed from the next turn.
-//   - Entry hazards, Pursuit, U-turn's switch, Baton Pass, Roar are not modelled.
+//   - Pursuit, U-turn's switch, Baton Pass, Roar are not modelled.
+//   - 042 (knob `hazards`): Stealth Rock and Toxic Spikes on entry are modelled (research R1); a League Pokemon that has not
+//     entered yet is valued as entering once (the leaf, unweighted: the retune may tune it). Re-entries (U-turn, AI switches) and
+//     Full Restore on that poison are not counted ahead; Synchronize from a hazard's poison (only after Roar) is not modelled.
 //   - Quick Claw / Custap / Lagging Tail are not triggered in the model (speedRand not drawn).
 //   - Multi-hit moves use one roll and one crit roll for all hits. Variable-power moves other than
 //     those listed (Eruption, Facade, Brine, Payback, Avalanche, Punishment, ...) use data power;
@@ -202,7 +205,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { calcDamage, critChance, DECOMP, ENUMS, MOVE_STATUS } from '../damage.mjs';
+import { calcDamage, critChance, DECOMP, ENUMS, MOVE_STATUS, TYPE_CHART } from '../damage.mjs';
 import { createAdapter } from '../ai/adapter.mjs';
 import { AIRng, checkInvalidMoves, speedValuesNow, trainerAIMain } from '../ai/choose.mjs';
 import { createAIState, processLog, stateFor } from '../ai/opponent.mjs';
@@ -330,6 +333,8 @@ function monFromReal(p, side, idx) {
     metCount: p.item === 'metronome' && v.metronome ? Math.min(10, v.metronome.numConsecutive ?? 0) : 0,
     // 041: Leech Seed on this Pokemon, Ingrain, Aqua Ring (read from the live volatiles in rootState with the knob on)
     seeded: false, rooted: false, ring: false,
+    // 042: whether this Pokemon has entered this battle (read from the live battle in rootState with the knob on)
+    entered: false,
   };
 }
 
@@ -364,6 +369,9 @@ function signature(S) {
   for (const side of S.sides) {
     s += `|${side.active}:${side.sc.reflect ?? 0},${side.sc.lightscreen ?? 0}`;
     if (side.sc.wish) s += `,W${side.sc.wish}`; // 041: only with a pending wish (knob on)
+    const hz = side.sc.rocks || side.sc.tspikes; // 042: hazards on this side, and then its Pokemon's entered flags (knob on)
+    if (side.sc.rocks) s += ',R';
+    if (side.sc.tspikes) s += `,T${side.sc.tspikes}`;
     for (const m of side.mons) {
       s += `;${m.hp},${m.status},${m.slp},${m.tox},${m.item},${m.recharge ? 1 : 0},${m.charging},${m.yawn}`;
       if (m.choiceSlot >= 0) s += `,c${m.choiceSlot}`; // 034: only when locked (signatures seed the AI samples)
@@ -371,6 +379,7 @@ function signature(S) {
       if (m.seeded) s += ',L'; // 041: only when set (knob on)
       if (m.rooted) s += ',I';
       if (m.ring) s += ',A';
+      if (hz && m.entered) s += ',E';
       if (m.idx === side.active) s += `,${BOOST_KEYS.map((k) => m.boosts[k]).join('.')},${m.lastMoveId}`;
     }
   }
@@ -388,6 +397,9 @@ const WEATHER_ABILITY = { ABILITY_DRIZZLE: 'rain', ABILITY_DROUGHT: 'sun', ABILI
 const wxOn = (X) => X.opts.weather === true;
 // 041: the drain and over-time heal model (knob `drainHeal`, v4 only). Rules: specs/041-drains-heals-in-player/research.md R1.
 const dhOn = (X) => X.opts.drainHeal === true;
+// 042: the entry hazards Stealth Rock and Toxic Spikes (knob `hazards`, v4 only). Rules: specs/042-hazards-in-player/research.md R1.
+const hzOn = (X) => X.opts.hazards === true;
+const ROCK_MUL = new Map(TYPE_CHART.entries.filter((e) => e.atk === 'TYPE_ROCK').map((e) => [e.def, e.mul])); // battle_lib.c table
 // L7: Big Root raises a heal x(100 + param)/100, rounded down, after the minimum 1 (the existing `bigRoot` knob also turns it off)
 function bigRootHeal(X, m, heal) {
   return m.item && X.opts.bigRoot !== false && holdEffect(X, m.item) === 'HOLD_EFFECT_LEECH_BOOST'
@@ -508,6 +520,11 @@ function shadowBattle(X, S) {
     delete sc.reflect; delete sc.lightscreen;
     if (ss.sc.reflect) sc.reflect = { id: 'reflect', duration: ss.sc.reflect };
     if (ss.sc.lightscreen) sc.lightscreen = { id: 'lightscreen', duration: ss.sc.lightscreen };
+    if (hzOn(X)) { // 042: the predicted hazards (the AI reads hazards only on the player's side; written for a consistent view)
+      delete sc.stealthrock; delete sc.toxicspikes;
+      if (ss.sc.rocks) sc.stealthrock = { id: 'stealthrock' };
+      if (ss.sc.tspikes) sc.toxicspikes = { id: 'toxicspikes', layers: ss.sc.tspikes };
+    }
     sh.sideConditions = sc;
     if (dhOn(X)) { // 041: the predicted wish in the position's slot conditions
       const live = real.sides[i].slotConditions || [{}];
@@ -896,6 +913,11 @@ function doSwitch(X, S, side, idx) {
   m.fresh = true; m.activeTurns = 0; m.lastMoveId = null; m.lastMoveOk = true;
   m.boosts = { atk: 0, def: 0, spa: 0, spd: 0, spe: 0, accuracy: 0, evasion: 0 };
   S.moveHit[side === 0 ? 0 : 1] = 0;
+  if (hzOn(X)) { // 042: the hazards act before entry abilities (H3b); a Pokemon they KO has no entry ability
+    entryHazards(X, S, side, m);
+    m.entered = true;
+    if (m.hp <= 0) return;
+  }
   if (staticInfo(X, m).ability === 'ABILITY_INTIMIDATE') {
     const foe = activeOf(S, 1 - side);
     if (foe && foe.hp > 0) addBoosts(foe, { atk: -1 });
@@ -903,6 +925,36 @@ function doSwitch(X, S, side, idx) {
   // 040 W6 (battle_lib.c:3739-3780): a weather ability on entry sets permanent weather unless it is already up permanently
   const ew = wxOn(X) ? WEATHER_ABILITY[staticInfo(X, m).ability] : undefined;
   if (ew && !(S.weather === ew && S.weatherTurns === 0)) { S.weather = ew; S.weatherTurns = 0; S.wxDirty = true; }
+}
+
+// 042 H1b (battle_script.c:8302-8345): Rock's matchup picks the divisor (x4: 2, x2: 4, x1: 8, x0.5: 16, x0.25: 32);
+// BattleSystem_Divide (battle_lib.c:3598-3618): floor, minimum 1.
+function rockDamage(X, m) {
+  let d = 8;
+  for (const ty of new Set(staticInfo(X, m).types)) {
+    const mul = ROCK_MUL.get(`TYPE_${ty.toUpperCase()}`);
+    if (mul === 20) d /= 2; else if (mul === 5) d *= 2; // TYPE_MULTI_SUPER_EFF / NOT_VERY_EFF (Rock is never immune)
+  }
+  return Math.max(1, Math.floor(m.maxhp / d));
+}
+// 042 H2c (subscript_hazards_check.s:6-11): Levitate and the Flying type skip Toxic Spikes (Gravity, Iron Ball, Magnet Rise:
+// none in these battles)
+const grounded = (info) => !info.types.includes('Flying') && info.ability !== 'ABILITY_LEVITATE';
+// 042: the hazards on `side` act on its entering Pokemon `m`, in the game's order (subscript_hazards_check.s: Magic Guard skips
+// all; Toxic Spikes, then Stealth Rock)
+function entryHazards(X, S, side, m) {
+  const sc = S.sides[side].sc;
+  if (m.hp <= 0 || !(sc.rocks || sc.tspikes)) return; // H1e
+  const info = staticInfo(X, m);
+  if (info.ability === 'ABILITY_MAGIC_GUARD') return; // H1c, H2d
+  if (sc.tspikes && grounded(info)) {
+    if (info.types.includes('Poison')) sc.tspikes = 0; // H2d: a grounded Poison type removes the layers
+    else if (!m.status) { // H2b, H2e-H2g: 1 layer poisons, 2 badly poison (counter 0); Steel, Immunity, Leaf Guard in sun: none
+      const st = sc.tspikes >= 2 ? 'tox' : 'psn';
+      if (!statusImmune(X, m, st, S)) { m.status = st; m.tox = 0; lumCure(X, m); }
+    }
+  }
+  if (sc.rocks) { m.hp = Math.max(0, m.hp - rockDamage(X, m)); afterHpLoss(X, m); } // H1b
 }
 
 // 033: Lum Berry cures a major status the moment the model sets it (the game cures after the move's effects and in the
@@ -1122,6 +1174,13 @@ function statusMove(X, br, side, act, e, protectOk, foeMovesLater, targetMoved =
     if (e === 'GROUND_TRAP_USER_CONTINUOUS_HEAL') { if (u.rooted) u.lastMoveOk = false; else u.rooted = true; return [br]; } // L2b
     if (e === 'RESTORE_HP_EVERY_TURN') { if (u.ring) u.lastMoveOk = false; else u.ring = true; return [br]; } // L3
     if (e === 'HEAL_IN_3_TURNS') { const sc = S.sides[side].sc; if (sc.wish) u.lastMoveOk = false; else sc.wish = 2; return [br]; } // L4
+  }
+  if (hzOn(X) && (e === 'STEALTH_ROCK' || e === 'TOXIC_SPIKES')) { // 042 H1a, H2a: the opponent's side; no target, Protect or accuracy
+    const fsc = S.sides[1 - side].sc;
+    if (e === 'STEALTH_ROCK') { if (fsc.rocks) u.lastMoveOk = false; else fsc.rocks = true; }
+    else if ((fsc.tspikes ?? 0) >= 2) u.lastMoveOk = false;
+    else fsc.tspikes = (fsc.tspikes ?? 0) + 1;
+    return [br];
   }
   const targeted = FOE_DROPS[e] || STATUS_OF[e] || e === 'STATUS_SLEEP_NEXT_TURN';
   if (!targeted) return [br]; // unmodelled status move: no effect (conservative)
@@ -1500,6 +1559,29 @@ function boostValue(m) {
   return v * (m.hp / m.maxhp);
 }
 
+// 042 R4 (clarify, owner 2026-12-05): with hazards on `side`, each Pokemon there that has not entered will enter once: its rock
+// damage, and its poisoning unless a grounded Poison type that has not entered (and would remove the layers) remains. No weight;
+// the retune may add one. Re-entries and Full Restore are not counted ahead. Returns null without hazards, else a function giving
+// {hp, pen} for a Pokemon that has not entered (null when the hazards would not touch it).
+function pendingHazards(X, S, side) {
+  const sc = S.sides[side].sc;
+  if (!sc.rocks && !sc.tspikes) return null;
+  const absorb = sc.tspikes && S.sides[side].mons.some((o) => o.hp > 0 && !o.entered && staticInfo(X, o).types.includes('Poison')
+    && grounded(staticInfo(X, o)) && staticInfo(X, o).ability !== 'ABILITY_MAGIC_GUARD');
+  return (m) => {
+    const info = staticInfo(X, m);
+    if (info.ability === 'ABILITY_MAGIC_GUARD') return null;
+    let status = m.status;
+    if (sc.tspikes && !absorb && !status && grounded(info)) {
+      const st = sc.tspikes >= 2 ? 'tox' : 'psn';
+      if (!statusImmune(X, m, st, S)) status = st;
+    }
+    const hp = sc.rocks ? Math.max(0, m.hp - rockDamage(X, m)) : m.hp;
+    if (hp === m.hp && status === m.status) return null;
+    return { hp, pen: statusPenalty(X, { ref: m.ref, status }) };
+  };
+}
+
 export function leafValue(X, S) {
   STATS.leaves++;
   const P = PARAMS;
@@ -1510,11 +1592,17 @@ export function leafValue(X, S) {
   let fr = oppAlive > 0 ? frUsable(S) : 0;
   const oa = activeOf(S, 1);
   const wAlive = X.opts.wAlive ?? P.W_ALIVE;
-  for (const m of S.sides[0].mons) if (m.hp > 0) v += wAlive + m.hp / m.maxhp - statusPenalty(X, m);
+  const hz = hzOn(X) ? [pendingHazards(X, S, 0), pendingHazards(X, S, 1)] : null; // 042 R4
+  for (const m of S.sides[0].mons) {
+    if (m.hp <= 0) continue;
+    if (hz?.[0] && !m.entered) { const f = hz[0](m); if (f) { if (f.hp > 0) v += wAlive + f.hp / m.maxhp - f.pen; continue; } }
+    v += wAlive + m.hp / m.maxhp - statusPenalty(X, m);
+  }
   for (const m of S.sides[1].mons) {
     if (m.hp <= 0) continue;
     let frac = m.hp / m.maxhp;
     let pen = statusPenalty(X, m);
+    if (hz?.[1] && !m.entered) { const f = hz[1](m); if (f) { if (f.hp <= 0) continue; frac = f.hp / m.maxhp; pen = f.pen; } }
     if (m === oa && fr > 0 && m.hp < Math.trunc(m.maxhp / 4)) { frac = 1; pen = 0; fr--; }
     v -= wAlive + frac - pen;
   }
@@ -1644,11 +1732,14 @@ function rootState(X) {
     active: side.active[0] ? side.pokemon.indexOf(side.active[0]) : -1,
     sc: { reflect: side.sideConditions.reflect ? (side.sideConditions.reflect.duration ?? 5) : 0,
       lightscreen: side.sideConditions.lightscreen ? (side.sideConditions.lightscreen.duration ?? 5) : 0,
-      ...(dhOn(X) && side.slotConditions?.[0]?.wish ? { wish: side.slotConditions[0].wish.duration ?? 1 } : {}) }, // 041 L4
+      ...(dhOn(X) && side.slotConditions?.[0]?.wish ? { wish: side.slotConditions[0].wish.duration ?? 1 } : {}), // 041 L4
+      ...(hzOn(X) && side.sideConditions.stealthrock ? { rocks: true } : {}), // 042
+      ...(hzOn(X) && side.sideConditions.toxicspikes ? { tspikes: side.sideConditions.toxicspikes.layers ?? 1 } : {}) },
     mons: side.pokemon.map((p, i) => {
       const m = monFromReal(p, si, i);
       if (X.opts.choiceLock === false) m.choiceSlot = -1; // 034: the knob off ignores a live lock too (the player as before 034)
       if (X.opts.metronome === false) { m.metMove = null; m.metCount = 0; } // 035: the knob off: today's player (live count only)
+      if (hzOn(X)) m.entered = p.previouslySwitchedIn > 0; // 042: Showdown counts switch-ins, leads included
       if (dhOn(X) && p.isActive) { // 041: the live seed, root and ring
         const v = p.volatiles || {};
         m.seeded = !!v.leechseed; m.rooted = !!v.ingrain; m.ring = !!v.aquaring;

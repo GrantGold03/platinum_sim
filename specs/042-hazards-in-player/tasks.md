@@ -14,60 +14,60 @@
 
 ## Phase 1: Setup (pre-feature evidence, before any code change)
 
-- [ ] T001 Start `specs/042-hazards-in-player/validation-log.md`: both code hashes and the ledger version (sha256:cbcf87eed795b7fc);
+- [X] T001 Start `specs/042-hazards-in-player/validation-log.md`: both code hashes and the ledger version (sha256:cbcf87eed795b7fc);
       the diffs against `main` empty. Copy 041's scripts into `specs/042-hazards-in-player/scripts/`: `acceptance.py` (`runs/042-evidence`,
       seed `042-ident`, `NEW_ITEMS = set()`, the 040 identity rule: both identity evaluations identical, ref included),
       `attribution.py`, `equal_levels.py` (master `042-equal|B2`), `one_gauntlet.py`, and `paired_policies.py` with the move-use
       counts switched to Stealth Rock and Toxic Spikes and their failures (`-fail` after the move line).
-- [ ] T002 Re-check the standing teams from their files (spec Story 3.2): no Stealth Rock or Toxic Spikes in the benchmark team,
+- [X] T002 Re-check the standing teams from their files (spec Story 3.2): no Stealth Rock or Toxic Spikes in the benchmark team,
       the reference team, today's B2 winner or the replay fixtures, with a positive control; log it. Build the check team (R3) with a
       copy of 041's `build_check_team.py` at `specs/042-hazards-in-player/scripts/build_check_team.py`: 041's check team with Blissey's
       Water Pulse → Stealth Rock (TM76) and Roserade's Ingrain → Toxic Spikes (Roselia Lv 28); `realize`, the independent validator,
       `load_and_validate`; write `runs/042-evidence/teams/check.json`; copy today's B2 winner to `runs/042-evidence/teams/b2-today.json`.
-- [ ] T003 Run the pre-feature side alone: `acceptance.py --side main --workers 16`; copy to `evidence/pre/`. Save `main`'s
+- [X] T003 Run the pre-feature side alone: `acceptance.py --side main --workers 16`; copy to `evidence/pre/`. Save `main`'s
       switch-off references: `paired_policies.py --a expectimax2-v4 --b expectimax2-v4 --self` on bench, ref, b2-today and check, 200
       runs, master `042-switchoff`, full log hashes (`runs/042-evidence/switchoff/`). Commit `docs(042): pre-feature evidence, scripts
       and check team`; push.
 
 ## Phase 2: Foundational (engine against game)
 
-- [ ] T004 Engine part of `sim/test/hazards.test.mjs` (new, modelled on `drainheal.test.mjs`), on constructed engine battles: H1a
+- [X] T004 Engine part of `sim/test/hazards.test.mjs` (new, modelled on `drainheal.test.mjs`), on constructed engine battles: H1a
       (second Stealth Rock fails), H1b (the damage for ×4, ×2, ×1, ×0.5 and ×0.25 League targets: Yanmega, Houndoom, Spiritomb,
       Garchomp, Lucario), H1d (a faint replacement and a voluntary AI switch both take it), H1f (a KO by the rocks: the next replacement
       comes before the next turn, and the gauntlet's Shift offer for that replacement follows the game's `ReplaceFainted` gate), H2a (a third layer fails), H2b (1 layer `psn`, 2 layers `tox` with the counter at 0), H2c (Bronzong,
       Togekiss untouched), H2d (Drapion and Roserade remove the layers, not poisoned), H2e (Scizor, Lucario not poisoned; a statused
       Pokemon keeps its status), H3a (rocks laid before layers: same HP and status as the game's order), H3b (the Shift double replacement:
       hazards and abilities order), H4 (the counter resets on switch-out). Each agrees with R1 or is ledgered.
-- [ ] T005 Ledger entries in `src/platsim/divergence/mechanics.py`, accepted with impact: H2i (Synchronize after Roar / Whirlwind; the
+- [X] T005 Ledger entries in `src/platsim/divergence/mechanics.py`, accepted with impact: H2i (Synchronize after Roar / Whirlwind; the
       condition for 043 and 044), H2d, H2g (Mold Breaker), H3a, and H3b if T004 finds a difference; regenerate with `platsim
       divergences`; `tests/integration/test_divergences.py` green; log the new ledger version.
 
 ## Phase 3: User Story 1 - The player predicts what the hazards do (Priority: P1)
 
-- [ ] T006 [US1] `sim/gauntlet.mjs`: `CANDIDATE_KEYS.hazards` (`0|1`, comment `// 042`). In `sim/policy/expectimax2.mjs` the helper
+- [X] T006 [US1] `sim/gauntlet.mjs`: `CANDIDATE_KEYS.hazards` (`0|1`, comment `// 042`). In `sim/policy/expectimax2.mjs` the helper
       `hzOn(X) = X.opts.hazards === true`; V4_OPTS unchanged until T017.
-- [ ] T007 [US1] State and signature (data-model), with `hzOn`: `rootState` reads each side's `rocks` from
+- [X] T007 [US1] State and signature (data-model), with `hzOn`: `rootState` reads each side's `rocks` from
       `sideConditions.stealthrock` and `tspikes` from `sideConditions.toxicspikes.layers`; `monFromReal` reads `entered` from
       `previouslySwitchedIn > 0`; `signature` appends `,R`, `,T<n>` and the per-Pokemon `,E` only on a side that holds a hazard.
-- [ ] T008 [US1] Moves, with `hzOn`, in `statusMove` beside the screens: Stealth Rock (fails if `rocks`; else set on the opponent's
+- [X] T008 [US1] Moves, with `hzOn`, in `statusMove` beside the screens: Stealth Rock (fails if `rocks`; else set on the opponent's
       side) and Toxic Spikes (fails at 2; else +1); `lastMoveOk` on failure as the other status moves.
-- [ ] T009 [US1] Entry, with `hzOn`, in `doSwitch` for the incoming Pokemon with HP above 0, in the game's order (data-model): Magic
+- [X] T009 [US1] Entry, with `hzOn`, in `doSwitch` for the incoming Pokemon with HP above 0, in the game's order (data-model): Magic
       Guard; Toxic Spikes (grounded: not Flying, not Levitate; a Poison type clears the layers; Steel, statused, Immunity, Leaf Guard in
       sun: nothing; else `psn`, or `tox` with `tox = 0`; `lumCure`); Stealth Rock (Rock effectiveness → divisor 2/4/8/16/32,
       `max(1, floor(maxhp / d))`, HP floored at 0, `afterHpLoss`); `entered = true`; then the existing Intimidate and weather abilities
       only if HP is above 0.
-- [ ] T010 [US1] Leaf, with `hzOn` (R4): for each unfainted foe with `!entered` on a side with a hazard: the rock damage off its HP
+- [X] T010 [US1] Leaf, with `hzOn` (R4): for each unfainted foe with `!entered` on a side with a hazard: the rock damage off its HP
       fraction (a KO also drops its alive term); the poison penalty from the layers if it would be poisoned and no unentered grounded
       Poison type remains on that side. No weight.
-- [ ] T011 [US1] The AI's view, with `hzOn`: `shadowBattle` writes the predicted `stealthrock` and `toxicspikes` (with `layers`) side
+- [X] T011 [US1] The AI's view, with `hzOn`: `shadowBattle` writes the predicted `stealthrock` and `toxicspikes` (with `layers`) side
       conditions when they differ from the live ones. Header notes and KNOWN GAPS: hazards modelled under the knob; Spikes, Rapid Spin,
       Defog, U-turn's switch and Synchronize from hazards not modelled; the leaf value unweighted (retune).
-- [ ] T012 [US1] Player part of `sim/test/hazards.test.mjs`, constructed states for Story 1, scenarios 1 to 11: each move and its
+- [X] T012 [US1] Player part of `sim/test/hazards.test.mjs`, constructed states for Story 1, scenarios 1 to 11: each move and its
       failure; the entry results per League case (×4, Steel, airborne, Poison removal, statused, Magic Guard, a KO); the Shift prompt's
       entries through `scoreShift`; a voluntary AI switch onto the hazards; the leaf term (unentered Pokemon charged once; entered ones
       not; the Poison-type rule; a KO by the rocks); the shadow view; the knob parses and bad values are `invalid_policy`; `hazards:
       false` gives exactly today's results; a state without hazards has today's signature and leaf.
-- [ ] T013 [US1] Run the new test, `replay.test.mjs` and `expectimax2.test.mjs`. Then:
+- [X] T013 [US1] Run the new test, `replay.test.mjs` and `expectimax2.test.mjs`. Then:
       - the switch-off check: `hazards=0` on T003's four teams equals `main`'s log hashes;
       - the identity check: `hazards=1` equals them on bench, ref and b2-today (the check team differs);
       - `PLATSIM_X2_CHECK=1` and `PLATSIM_AI_CHECK=1` with `expectimax2-v4?hazards=1` on the benchmark set and, through the pool, on

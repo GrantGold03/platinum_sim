@@ -37,3 +37,59 @@
   it; the benchmark team came from the cache. The `--self` run gave 0 discordant pairs (identical logs).
 - **Today's player on the check team**: Stealth Rock 22 uses (10 failed, a second use with the rocks already up), Toxic Spikes 12
   (0 failed), over 200 gauntlets. Today's player treats both as doing nothing, so these are leftovers in its ranking.
+
+## T004 and T005 Engine against game (12:04 PM EST)
+
+`sim/test/hazards.test.mjs`, engine part (5 tests); every result agrees with research R1:
+- **H1a/H1b**: a second Stealth Rock fails; entries lose floor(maxHP / d), minimum 1, with d = 2 (Yanmega, Vespiquen), 4 (Houndoom,
+  Rapidash, Togekiss), 8 (Milotic), 16 (Garchomp), 32 (Lucario).
+- **H1d/H1f**: a faint replacement takes the rocks; a replacement at 1 HP faints to them and the trainer replaces it before the next
+  turn (the next one, Scizor, loses 1/8). The gauntlet's Shift offer (`sim/gauntlet.mjs` `shiftWanted`, `shiftOffer`) is made whenever
+  the trainer has a switch request and the player's active stands, so it is offered again for that replacement, as the game's
+  `ReplaceFainted` gate does (code reading).
+- **H2a-H2e**: one layer poisons Milotic; a third layer fails; two layers badly poison Garchomp; Togekiss (Flying), Lucario (Steel)
+  and Bronzong (Levitate) are untouched; a poisoned Pokemon keeps its status; Roserade and Drapion are not poisoned and remove the
+  layers.
+- **H3a/H3b**: rocks laid before the layers: Hippowdon loses 1/16 to the rocks and is badly poisoned (the game's result); the rocks'
+  damage line comes before Sand Stream's weather line. **H4**: the toxic counter resets when Hippowdon switches back in.
+- First runs failed on the test, not the engine: the turn's end adds the first toxic tick (the expected loss now includes it), and
+  Showdown reorders the party after each switch, so a stored party slot sent in Whiscash (the slot is now looked up each time).
+
+Ledger: four entries, accepted (`mech-toxic-spikes-synchronize-after-drag` with the 043/044 condition,
+`mech-toxic-spikes-magic-guard-poison-type`, `mech-toxic-spikes-mold-breaker`, `mech-hazard-order`). 85 entries, version
+sha256:cbcf87eed795b7fc → **sha256:5fb6fea51f6ce310**. `tests/integration/test_divergences.py`: 5 passed, exit 0.
+
+## T006 to T012 The model (knob `hazards`, absent from V4_OPTS = off)
+
+- Code: `sim/policy/expectimax2.mjs` (the side's `rocks` and `tspikes`, each Pokemon's `entered`; `rootState`, `signature`,
+  `statusMove`, `entryHazards` and `rockDamage` called from `doSwitch`, `pendingHazards` in `leafValue`, `shadowBattle`, header notes)
+  and `sim/gauntlet.mjs` (`CANDIDATE_KEYS.hazards`). Rock effectiveness comes from the game's type table already parsed by
+  `sim/damage.mjs` (`TYPE_CHART`; Rock: super-effective 20 against Fire, Ice, Flying, Bug; not very effective 5 against Fighting,
+  Ground, Steel; read 12:00 PM). `entered` is Showdown's `previouslySwitchedIn > 0`, which is set only in the Pokemon's constructor
+  and counts every switch-in, leads included (`pokemon-showdown/sim/pokemon.ts:476`, `sim/battle-actions.ts:151`).
+- `sim/test/hazards.test.mjs`: 12 tests (5 engine, 7 player), exit 0. The player tests call `doSwitch` directly for the entries;
+  the Shift prompt (`scoreShift`) and a voluntary AI switch (`resolveTurn`) reach the hazards through the same `doSwitch` (code
+  reading, EX `scoreShift` and `resolveTurn`), and the control-mode run below exercises them in real battles.
+
+## T013 Checks (12:06 to 12:15 PM EST, alone, all exit 0)
+
+- **Suites**: replay, expectimax2, hazards, drainheal, weather, policy_speedups: 69 pass, 0 fail. The replay matches (knob absent).
+- **Switch-off and identity** against `main`'s T003 hashes (200 gauntlets per team, master `042-switchoff`, every battle's log hash):
+
+  | Team | `hazards=0` = main | `hazards=1` = main | Clear on / off | Discordant (on / off) |
+  |---|---|---|---|---|
+  | benchmark | yes | yes | 0.9450 / 0.9450 | 0 / 0 |
+  | reference | yes | yes | 0.9850 / 0.9850 | 0 / 0 |
+  | today's B2 winner | yes | yes | 0.9400 / 0.9400 | 0 / 0 |
+  | check team | yes | no | 0.8950 / 0.8800 | 21 / 18 (p 0.75) |
+
+  Check team move uses (on / off): Stealth Rock 226 / 22, of which failed 43 / 10; Toxic Spikes 311 / 12, failed 0 / 0.
+- **The failed Stealth Rocks**: replayed two of them in-process (seeds `042-switchoff` 11 and 18) and scored the decision with the
+  knob on and off. In both, the knob-off player ranks the actions the same way: the do-nothing move first (turn 4 against a burned
+  Spiritomb at 66/143 HP: 1.246 on, 0.662 off, against 0.548 / -0.036 for Ice Beam). The model knows the second Stealth Rock fails;
+  it picks it as a pass, because today's leaf prefers keeping a weakened foe in to bringing in the next one. A pre-existing trait of
+  the player, not of 042; noted for the retune.
+- **Control modes** `PLATSIM_X2_CHECK=1 PLATSIM_AI_CHECK=1`, `expectimax2-v4?hazards=1`: the benchmark set (40 gauntlets): AI checks
+  20,832,782, merge checks 193,500, key checks 427,639, 0 mismatches. The check team through the pool (100 gauntlets, `--self`,
+  Stealth Rock 117 uses, Toxic Spikes 151): exit 0, 0 discordant pairs, 2.5 to 2.9 gauntlets/s (the modes were active).
+- **Greedy**: `sim/policy/greedy.mjs` unchanged (diff against `main` empty).

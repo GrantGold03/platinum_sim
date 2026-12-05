@@ -358,6 +358,64 @@ _ENTRIES: list[dict] = [
             "battle player (feature 041) never predicts a forced switch."),
         "test_id": "specs/041-drains-heals-in-player/research.md R1 L2e (read from the decomp; not reachable, no test battle)",
     },
+    {
+        "id": "mech-toxic-spikes-synchronize-after-drag",
+        "area": "mechanics",
+        "description": (
+            "Synchronize on poison from Toxic Spikes. Game: the poison sets the synchronize flag; on a voluntary switch or an "
+            "end-of-turn replacement the flag is cleared before it acts, but a Pokemon dragged in by Roar or Whirlwind is the "
+            "move's defender, so its Synchronize gives the attacker plain poison. Showdown: Synchronize never acts on Toxic Spikes."),
+        "decomp_ref": ("pokeplatinum/res/battle/scripts/subscripts/subscript_poison.s:63-64; subscript_badly_poison.s:83-84; "
+                       "src/battle/battle_lib.c:4493-4533; src/battle/battle_controller_player.c:3665-3670"),
+        "showdown_ref": "pokemon-showdown/data/mods/gen4/abilities.ts:470-478 (synchronize: returns on toxicspikes)",
+        "resolution": "accepted",
+        "impact": (
+            "None today: it needs the player's Roar or Whirlwind dragging Lucian's Espeon or Alakazam onto Toxic Spikes, and no "
+            "team carries Roar or Whirlwind (the optimizer offers no such move). Features 043 and 044 must not offer Roar or "
+            "Whirlwind without revisiting this entry."),
+        "test_id": "specs/042-hazards-in-player/research.md R1 H2i (read from the decomp; not reachable, no test battle)",
+    },
+    {
+        "id": "mech-toxic-spikes-magic-guard-poison-type",
+        "area": "mechanics",
+        "description": (
+            "A grounded Poison type with Magic Guard entering over Toxic Spikes. Game: Magic Guard skips the whole hazard check, "
+            "so the layers stay. Showdown: the Poison type removes the layers before the Magic Guard check."),
+        "decomp_ref": "pokeplatinum/res/battle/scripts/subscripts/subscript_hazards_check.s:5",
+        "showdown_ref": "pokemon-showdown/data/mods/gen4/moves.ts:1447-1452 (toxicspikes onEntryHazard)",
+        "resolution": "accepted",
+        "impact": "None: no League Pokemon has Magic Guard, and hazards are set only on the League's side.",
+        "test_id": "specs/042-hazards-in-player/research.md R1 H2d (read from the decomp; not reachable, no test battle)",
+    },
+    {
+        "id": "mech-toxic-spikes-mold-breaker",
+        "area": "mechanics",
+        "description": (
+            "Immunity and Leaf Guard against Toxic Spikes. Game: the poison path checks the ability without Mold Breaker's "
+            "bypass. Showdown: both abilities are breakable, so a Mold Breaker Pokemon on the setter's side would get through."),
+        "decomp_ref": "pokeplatinum/res/battle/scripts/subscripts/subscript_poison.s:5-10; subscript_badly_poison.s:5-10",
+        "showdown_ref": "pokemon-showdown/data/abilities.ts:2097-2111; data/mods/gen4/abilities.ts:235-243",
+        "resolution": "accepted",
+        "impact": "None: no League Pokemon has Immunity or Leaf Guard.",
+        "test_id": "specs/042-hazards-in-player/research.md R1 H2g (read from the decomp; not reachable, no test battle)",
+    },
+    {
+        "id": "mech-hazard-order",
+        "area": "mechanics",
+        "description": (
+            "The order of the hazards on entry. Game: Toxic Spikes, then Spikes, then Stealth Rock, fixed. Showdown: in the "
+            "order the hazards were laid. In the Shift double replacement the game runs every hazard before any entry ability; "
+            "Showdown runs each Pokemon's ability right after its own hazards (inferred from the code)."),
+        "decomp_ref": ("pokeplatinum/res/battle/scripts/subscripts/subscript_hazards_check.s:14, 65, 85; "
+                       "subscript_replace_fainted.s:33, 44, 58-62"),
+        "showdown_ref": "pokemon-showdown/sim/battle.ts:425-430, 793-794, 1223; data/mods/gen4/scripts.ts:18-37",
+        "resolution": "accepted",
+        "impact": (
+            "Message order only: the HP and status outcome is the same in every League case (a Pokemon the rocks KO is not "
+            "poisoned in either order; a grounded Poison type removes the layers in both), and no League entry ability changes "
+            "a hazard's result. Tested for rocks laid before layers in sim/test/hazards.test.mjs (H3a)."),
+        "test_id": "sim/test/hazards.test.mjs (engine H3a/H3b/H4)",
+    },
 ]
 
 
