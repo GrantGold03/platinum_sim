@@ -1,0 +1,20 @@
+vendored engine diff vs main: 0 lines (empty)
+ data/divergences.json               |  42 +++++-
+ sim/gauntlet.mjs                    |   1 +
+ sim/policy/expectimax2.mjs          | 103 +++++++++++++-
+ sim/test/expectimax2.test.mjs       |   2 +-
+ sim/test/hazards.test.mjs           | 263 ++++++++++++++++++++++++++++++++++++
+ src/platsim/divergence/mechanics.py |  58 ++++++++
+ src/platsim/report/csv_report.py    |  49 ++++++-
+ tests/unit/test_reports.py          |  16 +++
+ 8 files changed, 523 insertions(+), 11 deletions(-)
+sha256:7466511727d37822b11726f3857e5d0bffb52d3d80f2af7b62356ea1b2a372a9 sha256:ea869bd6b9ed20e0c3483be484068e4640d5227211e4b57b56cc5f7a4a9a0590
+ledger sha256:5fb6fea51f6ce310 (85 entries)
+Sat Dec  5 06:50:04 PM EST 2026
+node exit 0
+Sat Dec  5 06:52:16 PM EST 2026
+pytest exit 0
+Sat Dec  5 08:29:41 PM EST 2026
+# pass 535
+# fail 0
+709 passed, 4 xfailed, 1 warning in 5841.99s (1:37:21)

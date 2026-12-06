@@ -164,3 +164,15 @@ either move). Tests: replay, expectimax2, hazards, drainheal, weather: 63 pass, 
 
 README (the player description; a 042 block), FUTURE-FEATURES (042 done; the Roar / Whirlwind condition for 043 and 044; the
 turn-passing trait for the retune), RUN-STATE START HERE (older entries kept: 8 lines in, 5 out).
+
+## T021 Gates (6:50:04 to 8:29:41 PM EST, alone)
+
+- Vendored engine diff against `main` empty; the `sim`, `src`, `data` and `tests` diffs as planned (expectimax2, gauntlet, the new
+  test, the options pin, the ledger source and the regenerated ledger, the report and its test).
+- Hashes: sim sha256:74665117..., platsim sha256:ea869bd6...; ledger sha256:5fb6fea51f6ce310.
+- **Node** `npm test`: **535 pass, 0 fail, exit 0** (6:50:04 to 6:52:16 PM).
+- **Full pytest** `uv run pytest -q --durations=25`: **709 passed, 4 xfailed, 1 warning in 5,842 s (1 h 37 min), exit 0**. The
+  warning is the third-party Starlette / `httpx` deprecation, as at 040 and 041.
+- Record: `evidence/gates.txt`.
+
+**Merge rule holds** (T019, plus both gates pass): fast-forward `main` by the owner's rule.

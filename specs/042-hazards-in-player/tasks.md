@@ -109,10 +109,10 @@
 
 ## Phase 7: Polish & Gates
 
-- [ ] T021 Run the gates alone and record them in the validation log and `evidence/gates.txt`: the vendored engine diff empty; the
+- [X] T021 Run the gates alone and record them in the validation log and `evidence/gates.txt`: the vendored engine diff empty; the
       `sim`, `src` and `data` diffs as planned; hashes and the ledger version; `(cd sim && npm test)` exit 0; the full
       `uv run pytest -q --durations=25` exit 0.
-- [ ] T022 Commit `docs(042): gates recorded; feature closed on its branch`; push. Then, by the owner's rule, fast-forward `main`,
+- [X] T022 Commit `docs(042): gates recorded; feature closed on its branch`; push. Then, by the owner's rule, fast-forward `main`,
       push, record the merge in `RUN-STATE.md` and report to the owner. A stopped feature waits for the owner.
 
 ## Dependencies & Execution Order

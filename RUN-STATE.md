@@ -1,10 +1,11 @@
-# START HERE (updated 2026-12-05 6:55 PM EST; 042 built and accepted on its branch, gates next; then 043)
-- **042, Stealth Rock and Toxic Spikes in the player (branch `042-hazards-in-player`)**: T001 to T020 done.
+# START HERE (updated 2026-12-05 8:31 PM EST; 042 merged to main; next 043)
+- **042, Stealth Rock and Toxic Spikes in the player: done and merged** (2026-12-05). Gates: Node 535 pass; full pytest 709
+  passed, 4 xfailed in 1 h 37 min, exit 0.
   - Model behind the v4 knob `hazards`, on by default since e2cdebe; the replay unchanged. Ledger sha256:5fb6fea51f6ce310 (four
     accepted entries; the Synchronize one conditions 043/044: no Roar or Whirlwind offers without revisiting it).
   - Check team 0.8755 against 0.8430 (p 0.003). Standing teams identical (700 gauntlets each). Acceptance: identical; merge rule holds.
   - The report gained the delayed-evolution note (014's B2 Weavile corrected).
-  - Next: the gates (T021), then fast-forward `main` by the owner's rule, then 043's spec.
+  - **Next: 043's spec** (the optimizer offers status moves by each species' role), from `main`, through the full Spec Kit flow.
   - Trap: a `pgrep -f` watcher matches its own command line; wait with `run_in_background` on the job itself instead.
 - **041, drains and over-time heals in the player: done and merged** (2026-12-04). Gates: Node 523 pass; full pytest 708
   passed, 4 xfailed in 1 h 38 min, exit 0.
