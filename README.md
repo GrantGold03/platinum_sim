@@ -915,7 +915,8 @@ Leppa Berry: PP very likely never runs out in the League.
 
 Feature 040 (2026-12-04, `specs/040-weather-in-player/`): **weather in the battle player**, the first of the four status-move
 features the owner scoped on 2026-12-04 (040 weather, 041 drains and over-time heals, 042 status moves offered by each species'
-role, 043 the remaining offers with their items; then the v4 retune).
+role, 043 the remaining offers with their items; then the v4 retune). Renumbered the same day: 042 became Stealth Rock and Toxic
+Spikes, 043 the role-based offers, 044 the remaining offers.
 
 - **What changed**: the player's two-turn look-ahead used to hold the weather fixed at what the battle showed. Now a weather move
   sets it for 5 turns (8 with the matching rock), a weather ability sets it for good when its Pokemon comes in, it counts down and
@@ -1066,7 +1067,8 @@ Measured run times:
   - 48 "uncertain" entries are treated as unavailable.
 - `expectimax2-v2` keeps v1's model gaps (listed in the header of `sim/policy/expectimax2.mjs`):
   unmodelled status/setup moves, weather that never expires, hazards, and multi-hit moves. Its leaf
-  weights were fitted on greedy-played games.
+  weights were fitted on greedy-played games. (`expectimax2-v4`, the default, models weather, drains and over-time heals, and
+  Stealth Rock and Toxic Spikes: features 040 to 042.)
 - The after-battle items from Pickup and Honey Gather are not simulated (accepted divergence).
 - **Known gaps in the item/TM ledger**:
   - Some DP-leftover rooms (for example the old Hearthome gym leader room) are still reachable in

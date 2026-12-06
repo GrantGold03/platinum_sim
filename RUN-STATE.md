@@ -1,4 +1,41 @@
-# START HERE (updated 2026-12-05 8:31 PM EST; 042 merged to main; next 043)
+# START HERE (updated 2026-12-05 8:45 PM EST; end of session; next 043)
+- **RESUME (end of session 2026-12-04/05).**
+  - **Checkout**: `main` (80401df plus this save) is checked out in the main checkout, in sync with origin. Clean apart from the
+    owner's untracked files: `.specify/assessments/`, `.specify/extensions*`, `.claude/skills/speckit-assess-*`, `held_items.md`, and
+    the deleted `.claude/scheduled_tasks.lock`. Nothing is running; no stash. Feature branches 040, 041, 042 are merged and pushed.
+  - **Merged this session**: 040 weather in the player (4c394d3), 041 drains and over-time heals (1eb9ca7), 042 Stealth Rock and
+    Toxic Spikes (80401df). v4's knobs now: `weather`, `drainHeal`, `hazards`, all on in `V4_OPTS`
+    (`sim/policy/expectimax2.mjs`; pinned in `sim/test/expectimax2.test.mjs`). Ledger sha256:5fb6fea51f6ce310 (85 entries).
+  - **Session scratchpad**: copied to `runs/042-evidence/scratchpad-session-550e51a5/` (42 files, sha256 manifest verified).
+  - **Next, the owner's order**: 043, the optimizer offers status moves by each species' role (owner's examples: Garchomp at most
+    one setup move plus three attacks; Blissey Toxic, Softboiled, Protect, Stealth Rock). Then 044 (the remaining offers with their
+    items: weather moves with the rocks, screens with Light Clay, drains and heals with Big Root, Dream Eater), then the v4 retune.
+    Start 043 from `main` with `/speckit-specify`; clarify and analyze always run.
+  - **Conditions carried into 043/044** (FUTURE-FEATURES):
+    - no Roar or Whirlwind offer without revisiting the ledger entry `mech-toxic-spikes-synchronize-after-drag`;
+    - TM76 (Stealth Rock) has one copy: one member at most;
+    - a pre-evolution move may be offered; the report now prints "keep it as <Pre> until Lv N, then evolve" when the evolution is
+      player-timed (`src/platsim/report/csv_report.py` `delayed_evolution_note`).
+  - **Retune notes** (FUTURE-FEATURES, "For the v4 retune"): heals past the horizon (041); the reference team's Wish lean (p 0.15,
+    4,000 pairs); the unweighted hazard value for League Pokemon still to come (042, owner); the player sometimes prefers a move that
+    does nothing to attacking (a second Stealth Rock is one).
+  - **Working rules**: measurements and suites alone (`pgrep -a -x node; pgrep -a pytest` empty first); no edits to `sim/`, `src/`
+    or tracked docs during a run (stage in the scratchpad); times from `date`, in Eastern; never pipe a gating command into
+    `tail`/`head`; stage only the files meant; push every code commit; merge to `main` without asking once the feature's merge rule
+    and both gates (Node suite, full pytest, about 1 h 40 min) pass.
+  - **Method per player feature** (040 to 042): a knob off by default; the switch-off hashes against `main` on bench, ref,
+    today's B2 winner and a constructed check team; the control modes `PLATSIM_X2_CHECK=1 PLATSIM_AI_CHECK=1`; 2,000 paired
+    gauntlets under Shift on fresh seeds with `--self` first; identity at scale in both orders; flip the default; acceptance on both
+    codes (`specs/042-hazards-in-player/scripts/`).
+  - **Traps learned this session**:
+    - check the standing team files for the feature's moves before relying on identity (041: the reference team's Gardevoir knows
+      Wish);
+    - `paired_policies.py --self` plays only the first team; save `main`'s references with `--a X --b X` instead;
+    - Showdown reorders a side's party after each switch: look the slot up again before every `switch N` in tests;
+    - a `pgrep -f` wait loop matches its own command line and never ends (cost six idle hours on 2026-12-05): background the job
+      itself with `run_in_background` so its end notifies;
+    - RUN-STATE edits that slice by line have dropped older lines twice: rebuild from `git show HEAD:RUN-STATE.md` if a diff shows
+      deletions below the START HERE block.
 - **042, Stealth Rock and Toxic Spikes in the player: done and merged** (2026-12-05). Gates: Node 535 pass; full pytest 709
   passed, 4 xfailed in 1 h 37 min, exit 0.
   - Model behind the v4 knob `hazards`, on by default since e2cdebe; the replay unchanged. Ledger sha256:5fb6fea51f6ce310 (four
