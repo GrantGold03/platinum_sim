@@ -30,13 +30,17 @@ moves follows from the role. The role sets are tested the way the setup set is t
 
 ### The proposed split (owner asked Claude to propose it, 2026-12-07)
 
-Let *offence* be the higher of the species' base Attack and Special Attack.
+Let *offence* be the higher of the species' base Attack and Special Attack, with Attack doubled for a species that can have Huge Power or
+Pure Power (Azumarill and Marill, Thick Fat or Huge Power; Medicham and Meditite, Pure Power only; Azurill). Speed is not compared.
 
 | Role | Rule (base stats) | Status moves in a role set | Examples (allowed species) |
 |---|---|---|---|
-| **Attacker** | offence is the species' highest base stat (ties count) | at most **1**, with 3 attacks | Garchomp (Atk 130), Infernape, Staraptor, Weavile, Alakazam, Lucario, Gyarados, Roserade, Gardevoir, Togekiss, Rotom |
-| **Bulky attacker** | not an attacker, offence at least 80 | at most **2**, with at least 2 attacks | Snorlax (HP 160, Atk 110), Gliscor (Def 125, Atk 95), Milotic (SpD 125, SpA 100), Hippowdon, Bronzong, Skarmory (Atk 80) |
-| **Support** | not an attacker, offence below 80 | up to **4**, with at least 0 attacks | Blissey (HP 255, SpA 75) |
+| **Attacker** | offence at least the highest of base HP, Defence and Special Defence | at most **1**, with 3 attacks | Garchomp (Atk 130), Infernape, Staraptor, Weavile, Lucario, Gyarados, Roserade, Gardevoir, Togekiss, Rotom, Azumarill and Medicham (doubled Attack) |
+| **Bulky attacker** | not an attacker, offence at least 80 | at most **2**, with at least 2 attacks | Snorlax (HP 160, Atk 110), Gliscor (Def 125, Atk 95), Milotic (SpD 125, SpA 100), Hippowdon, Bronzong, Steelix, Spiritomb, Vaporeon |
+| **Support** | not an attacker, offence below 80 | up to **4**, with at least 0 attacks | Blissey (HP 255, SpA 75), Umbreon, Bastiodon, Probopass, Altaria, Uxie |
+
+Over the 88 final-stage species legal before the Champion (computed 2026-12-07 from the game data and the availability ledger):
+51 Attackers, 23 Bulky attackers, 14 Support. The rule applies to every stage (a pre-evolution is classed by its own stats).
 
 The thresholds are search tuning, not game facts; they are stated in the README and in every report, and FR-012 measures them.
 
@@ -65,6 +69,22 @@ Whirlwind (the 042 condition; the player does not model them either); every move
 Taunt, Encore, Substitute, Baton Pass, Trick Room, confusion, attraction, ...); one-stage foe drops (owner).
 
 ## Clarifications
+
+### Session 2026-12-07
+
+- Q: Which rule gives each member its role? (Options shown: A, the base-stat rule; B, A plus a bulk test HP+Def+SpD >= 2x offence
+  that moves bulky species to Support, shown to empty the Bulky role on the 88 final-stage legal species, 22 of 23 still at 2.5x; C,
+  no roles.) → A: rule A, with Speed left out of the comparison (Claude's correction: with Speed in, Infernape and Weavile were not
+  Attackers) and Attack doubled for Huge Power / Pure Power species (Azumarill, Medicham).
+- Q: How many role sets does the role check test per member? → A: up to 2 per Attacker (today's setup set counts as one of the two)
+  and up to 3 per Bulky attacker or Support member; the sets tested for one member differ in at least one status move. Estimated
+  cost per extra set (042's throughput, 12 to 17 v4 gauntlets/s on 16 workers): quick 6 to 8 s, standard 12 to 17 s, thorough 24 to
+  33 s, up to twice that for stall sets; none on the B2 team (all Attackers).
+- Q: How many paired runs does the role check use per role set? → A: C′, a sequential test: batches of the preset's ability-screen
+  count (quick 100, standard 200, thorough 400), up to 4 batches; after each batch adopt if McNemar exact p < 0.05 with the role set
+  ahead, stop (keep the current set) if p >= 0.5 or the role set is not ahead, else run the next batch. Simulated (evidence/power043.py,
+  4,000 trials per cell, discordance 8% and 15%): false adoption 2.7% to 3.2%; a 3-point gain adopted 25% to 36% of the time (B, a
+  fixed 2x: 14% to 25%); 125 to 185 runs per set on average (quick), 400 at most. Today's setup set keeps today's fixed count.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -153,7 +173,10 @@ rule (FR-014).
 
 ### Edge Cases
 
-- A species whose highest base stat is shared by offence and a defensive stat counts as an Attacker (ties count).
+- A species whose offence equals its highest of HP, Defence and Special Defence counts as an Attacker (ties count; e.g. doubled-Attack
+  Azumarill, 100 against HP 100).
+- The Marill line has Thick Fat or Huge Power; the role is decided before the ability screen, so the doubling applies because the
+  species can have Huge Power. The ability screen still picks the ability; a role set chosen with Thick Fat is still tested as usual.
 - An alternate form or NPC-trade variant has the same base stats as its species, so it has the same role.
 - A Support member that learns no attack still gets a role set, with up to four status moves; if it learns fewer than four legal
   moves in total, the set is shorter.
@@ -185,10 +208,14 @@ rule (FR-014).
   Route 212 South; checked 2026-12-07), unless a member learns the move by another source (level-up, tutor, pre-evolution); every
   other single-copy TM (e.g. TM51 Roost) and tutor limit is enforced as today (the team allocation and `resources.repair`).
 - **FR-007**: The role sets MUST be tested after the level bisection by a **role check** that extends today's setup check: paired
-  runs with the request's player policy on seeds derived from the request seed, McNemar exact, adoption only when significantly
-  better (alpha 0.05); a fixed member order; each comparison recorded in result.json.
-- **FR-008**: The number of role sets tested per member MUST be bounded (the bound is a clarify question) so that the quick preset's
-  run time grows by a stated amount, measured and recorded.
+  runs with the request's player policy on seeds derived from the request seed, McNemar exact, in a fixed member order. Each role
+  set is tested sequentially: batches of the preset's ability-screen count, at most 4; after each batch the set is adopted if
+  p < 0.05 with the role set ahead, and the test stops without adoption if p >= 0.5 or the role set is not ahead. Each comparison
+  (batches run, discordant counts, p-value at each look, verdict, adopted) is recorded in result.json. Today's setup set keeps
+  today's single fixed batch.
+- **FR-008**: The role check MUST test at most 2 role sets per Attacker (today's setup set counts as one) and at most 3 per Bulky
+  attacker or Support member, the best by the scoring rule (FR-005) among sets that differ pairwise in at least one status move; the
+  extra run time MUST be measured on the B2 quick run and on a team with a Support member, and recorded.
 - **FR-009**: The screen (greedy-v1) MUST be unchanged; role sets are not screened, as setup sets are not today.
 - **FR-010**: An option MUST turn the role offers off; with it, a request MUST give a result byte-identical to `main` before 043.
 - **FR-011**: The report (result.json, CSV, team.txt) MUST name each member's role, and for a chosen role set with a pre-evolution
@@ -226,7 +253,7 @@ rule (FR-014).
 
 - The battle player is not changed: every offered move is already modelled (040 to 042). Moves it models as having no effect are not
   offered (Constitution VII: a move counts only if a competent player would use it as the simulated player does).
-- The role thresholds (offence the highest stat; 80) are search tuning chosen from the allowed species' base stats; FR-012's
+- The role thresholds (offence at least the highest of HP, Defence and Special Defence; 80; the Huge Power / Pure Power doubling) are search tuning chosen from the allowed species' base stats; FR-012's
   measurement and the B2 run are their check. They may be tuned in the retune.
 - Evasion boosts (Double Team, Minimize) are in the player's setup table today and are offered as setup moves as today (unchanged by
   this feature).

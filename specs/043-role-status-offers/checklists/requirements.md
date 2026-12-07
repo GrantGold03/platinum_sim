@@ -14,7 +14,7 @@
 ## Requirement Completeness
 
 - [x] No [NEEDS CLARIFICATION] markers remain
-- [ ] Requirements are testable and unambiguous
+- [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
 - [x] All acceptance scenarios are defined
@@ -33,5 +33,5 @@
 
 - The project's specs name code files and tools (result.json, greedy-v1, expectimax2-v4) by project convention: the owner reads them as
   domain terms. Accepted as in 040 to 042.
-- "Requirements are testable and unambiguous" is open: FR-008 leaves the bound on role sets tested per member to clarify.
+- FR-008's bound was settled in clarify (2026-12-07).
 - Size: four stories, an estimated 25 to 30 tasks; the spec names the split (User Story 3) if the plan exceeds 30 tasks.
