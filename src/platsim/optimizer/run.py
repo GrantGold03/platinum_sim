@@ -32,6 +32,12 @@ code fingerprint matches - see _State; `--force-new` starts over)
    the team with that set vs the current team at the bisection levels, `ability_screen` paired runs
    (seeds derive_seed(f"{seed}|setup", i, 0)), McNemar exact; adopted only if significantly better
    (alpha 0.05), otherwise the attack set is kept (FR-019: not "better" without support).
+   043 role check (default; `--no-status-offers` restores the setup check above): each member's role sets
+   (candidates.py, roles), in shape order, at most 2 for an Attacker (its setup set counts, one fixed batch as above)
+   and 3 for a Bulky attacker or Support member; every other role set by a sequential test: batches of `ability_screen`
+   runs (batch b on seeds i in [b*N, (b+1)*N)), at most 4, adopted at McNemar exact p < 0.05 with the set ahead, stopped
+   at p >= 0.5 or when not ahead; a set the copies left cannot build is skipped (not counted); a member stops at its first
+   adoption; the held item by research R7 (specs/043-role-status-offers).
 6. confirm (evaluate.evaluate_team, the `platsim evaluate` path): the winner at its final levels,
    >= `confirm_min` expectimax2-v2 runs, more until the CI target is met and, for qualifying presets,
    more while the CI straddles the threshold (up to 4 x confirm_min); Cynthia top-up (T057); loss causes.
@@ -69,7 +75,7 @@ from platsim.optimizer.api import InvalidRequest, OptimizeRequest, OptimizeResul
 from platsim.optimizer.levels import LevelSearch, Point, team_key
 from platsim.optimizer.screen import ScreenResult, successive_halving
 from platsim.sim.seeds import SCHEME, derive_seed
-from platsim.stats import mcnemar_exact, wilson_ci
+from platsim.stats import mcnemar_exact, mcnemar_exact_p, wilson_ci
 from platsim.report.provenance import member_defaults_block
 
 STATE_VERSION = 3  # 2: balanced descent (levels.py); 3: strong player expectimax2-v2 (a v1 state is not resumed)
@@ -100,6 +106,8 @@ def job_fingerprint(consts: list[str], req: OptimizeRequest) -> dict:
         fp["floor"] = req.floor
     if req.battle_style != OptimizeRequest.battle_style:  # 023: same rule
         fp["battle_style"] = req.battle_style
+    if not req.status_offers:  # 043: same rule
+        fp["status_offers"] = False
     return fp
 
 
@@ -245,14 +253,15 @@ def _member_extra_options(mcs: dict) -> list[tuple[str, tuple[str, tuple, str | 
     return out
 
 
-def _build_cands(consts, led, ref_level: int) -> tuple[list[dict], dict]:
+def _build_cands(consts, led, ref_level: int, status_offers: bool = True) -> tuple[list[dict], dict]:
     """Every member's candidate lists, then the team's contested single-copy resources resolved (026, story 3:
-    optimizer/allocation.py); returns (cands, allocation record)."""
+    optimizer/allocation.py); returns (cands, allocation record). 043: with status_offers each member also gets its role sets."""
     from platsim.optimizer.allocation import allocate
 
     out = []
     for c in consts:
-        out.append({v.key: C.member_candidates(c, v, ref_level, led, team=tuple(consts)) for v in C.variants(c, led)})
+        out.append({v.key: C.member_candidates(c, v, ref_level, led, team=tuple(consts), status_offers=status_offers)
+                    for v in C.variants(c, led)})
     return allocate(consts, led, out)
 
 
@@ -283,9 +292,11 @@ def _check(results: list[dict]) -> None:
             raise RuntimeError(f"gauntlet failed: {r.get('error')}")
 
 
-def _paired(pool, team: list[dict], master: str, n: int, policy: str, battle_style: str = "set") -> list[bool]:
+def _paired(pool, team: list[dict], master: str, n: int, policy: str, battle_style: str = "set", start: int = 0) -> list[bool]:
+    """n gauntlets on seeds derive_seed(master, i, 0) for i in [start, start + n) (043: `start` for the role check's batches)."""
     reqs = [{"op": "gauntlet", "team": team, "seed": derive_seed(master, i, 0), "player_policy": policy,
-             "opponent_policy": OPPONENT, "stop_on_loss": True, "log": "none", "battle_style": battle_style} for i in range(n)]
+             "opponent_policy": OPPONENT, "stop_on_loss": True, "log": "none", "battle_style": battle_style}
+            for i in range(start, start + n)]
     rs = pool.map(reqs)
     _check(rs)
     for r in rs:
@@ -363,7 +374,7 @@ def _run(req, preset, led, consts, out: Path, state: _State, pool, prog) -> bool
     # -- 1-2: candidates pass A + calibration ---------------------------------------------------
     t0 = time.perf_counter()
     prog("prune", detail="building candidates (pass A, move legality at Lv 100)")
-    cands_a, _ = _build_cands(consts, led, 100)
+    cands_a, _ = _build_cands(consts, led, 100, req.status_offers)
     base_a = R.repair(_baseline(cands_a, consts), [100] * 6, led, _ranked(cands_a, _baseline(cands_a, consts)), required_hms=req.required_hms)
     if isinstance(base_a, R.Refusal):
         raise InvalidRequest(f"no legal team can be formed: {base_a.reason}")
@@ -398,7 +409,7 @@ def _run(req, preset, led, consts, out: Path, state: _State, pool, prog) -> bool
     u_g = cal["u_greedy"]
     ref = max(1, u_g - REF_MARGIN)
     prog("prune", detail=f"building candidates (pass B, move legality at Lv {ref}; screening level {u_g})")
-    cands, allocation = _build_cands(consts, led, ref)
+    cands, allocation = _build_cands(consts, led, ref, req.status_offers)
     screen_levels = [max(u_g, max(mc.ref_level for mc in mcs.values())) for mcs in cands]
     b = R.repair(_baseline(cands, consts), screen_levels, led, _ranked(cands, _baseline(cands, consts)), required_hms=req.required_hms)
     if isinstance(b, R.Refusal):
@@ -550,38 +561,44 @@ def _run(req, preset, led, consts, out: Path, state: _State, pool, prog) -> bool
                               "U = 100 (every member at Lv 100 or its floor) does not pass the level-search rule")
 
     levels = list(pt.levels)
-    # setup check (expectimax2) at the bisection levels
+    # setup check (expectimax2) at the bisection levels; 043: the role check when req.status_offers (research R5, R6)
     setup = ls_state.get("setup_check")
     if setup is None:
         setup = []
         n_set = preset.ability_screen
         cur_team = wteam(winner, levels)
-        cur = _paired(pool, cur_team, f"{seed}|setup", n_set, req.player_policy, req.battle_style)
-        for slot, s in enumerate(winner):
-            mc = cands[slot].get(s.variant)
-            if mc is None or not mc.setup_moveset or s.moves == mc.setup_moveset:
-                continue
-            alt = list(winner)
-            alt[slot] = R.MemberSpec(s.species, s.variant, mc.setup_moveset, s.item, s.ability, s.ability_reason)
-            alt = tuple(alt)
-            alt_team = wteam(alt, levels)
-            entry = {"slot": slot + 1, "moves": list(mc.setup_moveset), "levels": levels}
-            if alt_team is None:
-                entry["result"] = "not buildable at these levels with the copies left; skipped"
+        if not req.status_offers:  # the optimizer before 043, unchanged
+            cur = _paired(pool, cur_team, f"{seed}|setup", n_set, req.player_policy, req.battle_style)
+            for slot, s in enumerate(winner):
+                mc = cands[slot].get(s.variant)
+                if mc is None or not mc.setup_moveset or s.moves == mc.setup_moveset:
+                    continue
+                alt = list(winner)
+                alt[slot] = R.MemberSpec(s.species, s.variant, mc.setup_moveset, s.item, s.ability, s.ability_reason)
+                alt = tuple(alt)
+                alt_team = wteam(alt, levels)
+                entry = {"slot": slot + 1, "moves": list(mc.setup_moveset), "levels": levels}
+                if alt_team is None:
+                    entry["result"] = "not buildable at these levels with the copies left; skipped"
+                    setup.append(entry)
+                    continue
+                prog("setup_check", detail=f"slot {slot + 1}: {alt[slot].label()} vs current ({n_set} paired runs)")
+                alt_res = _paired(pool, alt_team, f"{seed}|setup", n_set, req.player_policy, req.battle_style)
+                cmp = mcnemar_exact(alt_res, cur)
+                entry.update({"n_paired": cmp.n, "clear_rate_setup": cmp.a_rate, "clear_rate_current": cmp.b_rate,
+                              "setup_only": cmp.a_only, "current_only": cmp.b_only, "p_value": cmp.p_value,
+                              "verdict": {"A": "setup better", "B": "current better"}.get(cmp.verdict, "indistinguishable")})
+                if cmp.verdict == "A":
+                    winner, cur = alt, alt_res
+                    entry["adopted"] = True
+                else:
+                    entry["adopted"] = False
                 setup.append(entry)
-                continue
-            prog("setup_check", detail=f"slot {slot + 1}: {alt[slot].label()} vs current ({n_set} paired runs)")
-            alt_res = _paired(pool, alt_team, f"{seed}|setup", n_set, req.player_policy, req.battle_style)
-            cmp = mcnemar_exact(alt_res, cur)
-            entry.update({"n_paired": cmp.n, "clear_rate_setup": cmp.a_rate, "clear_rate_current": cmp.b_rate,
-                          "setup_only": cmp.a_only, "current_only": cmp.b_only, "p_value": cmp.p_value,
-                          "verdict": {"A": "setup better", "B": "current better"}.get(cmp.verdict, "indistinguishable")})
-            if cmp.verdict == "A":
-                winner, cur = alt, alt_res
-                entry["adopted"] = True
-            else:
-                entry["adopted"] = False
-            setup.append(entry)
+        else:
+            entry_s: list[float] = []
+            winner = _role_check(pool, req, seed, winner, levels, cands, wteam, cur_team, n_set, led, consts, prog,
+                                 setup, entry_s)
+            state.data["timing"]["setup_check_entries_s"] = entry_s
         ls_state["setup_check"] = setup
         ls_state["winner_after_setup"] = R.spec_to_json(winner)
         state.save()
@@ -641,6 +658,131 @@ def _confirm_ok(rep, preset, thr) -> bool:
     hw = (rep.clear_ci95[1] - rep.clear_ci95[0]) / 2
     return (rep.clear_rate >= thr and not rep.borderline and rep.final_level_gap_max is not None
             and rep.final_level_gap_max <= 10 and (preset.ci_half_width is None or hw <= preset.ci_half_width))
+
+
+# ---------------------------------------------------------------------------------------------
+# 043: the role check (specs/043-role-status-offers, research R5 to R7; clarify Q2, Q3)
+
+ROLE_ALPHA = 0.05  # clarify Q3 (C′): adopt at p < 0.05 with the role set ahead
+ROLE_STOP_P = 0.5  # stop at p >= 0.5
+ROLE_MAX_BATCHES = 4
+
+
+def sequential_verdict(a_only: int, b_only: int, batches: int) -> str:
+    """After a batch, from the cumulative discordant counts (a = the role set cleared and the current team did not):
+    "adopt" | "stop" | "continue" (clarify Q3, C′)."""
+    p = mcnemar_exact_p(a_only, b_only)
+    if a_only > b_only and p < ROLE_ALPHA:
+        return "adopt"
+    if a_only <= b_only or p >= ROLE_STOP_P or batches >= ROLE_MAX_BATCHES:
+        return "stop"
+    return "continue"
+
+
+# R7: held items whose effect needs an attack in the set; a role set without the attack they act on is tested with its first
+# held-item candidate instead. Type boosters need an attack of their type; Choice items always change (a lock into a status
+# move); Big Root needs a move it boosts.
+_ATTACK_ITEM_EFFECTS = frozenset({C.POWER_UP_SE, C.ACCURACY_UP_EFFECT, C.CRITRATE_UP_EFFECT, C.HP_RESTORE_ON_DMG_EFFECT,
+                                  C.BOOST_REPEATED_EFFECT, C.ZOOM_LENS_EFFECT, C.FLINCH_ITEM_EFFECT, C.QUICK_CLAW_EFFECT})
+_CHOICE_EFFECTS = frozenset({C.CHOICE_SPATK_EFFECT, C.CHOICE_ATK_EFFECT, C.CHOICE_SPEED_EFFECT})
+
+
+def role_set_item(const: str, moves: tuple[str, ...], item: str | None, led, team, level: int) -> str | None:
+    """R7: the item a role set is tested with: the member's current item when it still acts on the set, else the set's first
+    held-item candidate (the HP berry first)."""
+    from platsim.decomp.items import load_items
+    from platsim.decomp.moves import load_moves
+
+    mv = load_moves()
+    atk = [m for m in moves if C.is_attack(mv[m]) or m in C.OFFERED_VARIABLE]
+    keep = item is not None
+    if keep:
+        he = next(it for it in load_items().values() if it.key == item).hold_effect
+        boosted = [t for t, effs in C.type_boost_items().items() if he in effs]
+        if he in _CHOICE_EFFECTS:
+            keep = False
+        elif boosted:
+            keep = any(mv[m].type in boosted for m in atk)
+        elif he in C.POWER_UP_BY_CLASS.values():
+            keep = any(C.POWER_UP_BY_CLASS.get(mv[m].category) == he for m in atk)
+        elif he in _ATTACK_ITEM_EFFECTS:
+            keep = bool(atk)
+        elif he == C.BIG_ROOT_EFFECT:
+            keep = any(m in C.BIG_ROOT_MOVES for m in moves)
+    return item if keep else C.held_item_candidates(const, moves, led, team, level)[0]
+
+
+def _role_check(pool, req, seed, winner, levels, cands, wteam, cur_team, n_set, led, consts, prog, entries, entry_s):
+    """Per member in slot order, its role sets in shape order, at most ROLE_BOUND[role] tested (unbuildable sets skipped and
+    not counted); today's setup set one fixed batch, every other role set the sequential test; a member stops at its first
+    adoption. Batch b uses seeds derive_seed(f"{seed}|setup", i, 0) for i in [b*N, (b+1)*N): batch 0 is today's seeds. The
+    current team's outcomes are extended batch by batch and kept while it is unchanged. Appends to `entries`; returns the
+    winner."""
+    master = f"{seed}|setup"
+    cur: list[bool] = []
+
+    def cur_upto(n: int) -> list[bool]:
+        if len(cur) < n:
+            cur.extend(_paired(pool, cur_team, master, n - len(cur), req.player_policy, req.battle_style, start=len(cur)))
+        return cur[:n]
+
+    for slot, s in enumerate(winner):
+        mc = cands[slot].get(s.variant)
+        if mc is None or not mc.role_sets:
+            continue
+        role = mc.role["role"]
+        tested = 0
+        for rs in mc.role_sets:
+            if tested >= C.ROLE_BOUND[role]:
+                break
+            if s.moves == rs.moves:
+                continue
+            kind = "setup" if rs.shape == "setup" else "role"
+            item = s.item if kind == "setup" else role_set_item(s.species, rs.moves, s.item, led, tuple(consts), levels[slot])
+            alt = list(winner)
+            alt[slot] = R.MemberSpec(s.species, s.variant, rs.moves, item, s.ability, s.ability_reason)
+            alt = tuple(alt)
+            alt_team = wteam(alt, levels)
+            entry = {"slot": slot + 1, "moves": list(rs.moves), "levels": levels, "kind": kind, "role": role,
+                     "shape": rs.shape, "item": item}
+            if alt_team is None:
+                entry["result"] = "not buildable at these levels with the copies left; skipped"
+                entries.append(entry)
+                continue
+            tested += 1
+            t0 = time.perf_counter()
+            if kind == "setup":
+                prog("setup_check", detail=f"slot {slot + 1}: {alt[slot].label()} vs current ({n_set} paired runs)")
+                alt_res = _paired(pool, alt_team, master, n_set, req.player_policy, req.battle_style)
+                cmp = mcnemar_exact(alt_res, cur_upto(n_set))
+                adopted = cmp.verdict == "A"
+                entry["batches"] = 1
+            else:
+                alt_res = []
+                looks = []
+                while True:
+                    b = len(looks)
+                    prog("setup_check", detail=f"slot {slot + 1}: {alt[slot].label()} vs current (role set, batch {b + 1})")
+                    alt_res += _paired(pool, alt_team, master, n_set, req.player_policy, req.battle_style, start=b * n_set)
+                    cmp = mcnemar_exact(alt_res, cur_upto(len(alt_res)))
+                    looks.append({"n": cmp.n, "setup_only": cmp.a_only, "current_only": cmp.b_only, "p": cmp.p_value})
+                    v = sequential_verdict(cmp.a_only, cmp.b_only, len(looks))
+                    if v != "continue":
+                        break
+                adopted = v == "adopt"
+                entry.update({"batches": len(looks), "looks": looks})
+            entry_s.append(round(time.perf_counter() - t0, 1))
+            entry.update({"n_paired": cmp.n, "clear_rate_setup": cmp.a_rate, "clear_rate_current": cmp.b_rate,
+                          "setup_only": cmp.a_only, "current_only": cmp.b_only, "p_value": cmp.p_value,
+                          "verdict": ("setup better" if adopted else "current better" if cmp.verdict == "B"
+                                      else "indistinguishable"),
+                          "adopted": adopted})
+            entries.append(entry)
+            if adopted:
+                winner, cur_team = alt, alt_team
+                cur[:] = alt_res
+                break
+    return winner
 
 
 def _confirm(req, preset, led, consts, out, state, pool, prog, winner, finalists, levels, cands, abilities, hello, wteam) -> bool:
@@ -753,7 +895,8 @@ def _optimizer_provenance(req, preset, state: _State, extra: dict | None = None)
         "request": {"species": state.data["fingerprint"]["species"], "min_clear": req.min_clear,
                     "seed": str(req.seed), "budget": preset.name, "legality_options": req.legality.to_dict(),
                     **({"required_hms": list(req.required_hms)} if req.required_hms else {}),
-                    "battle_style": req.battle_style},  # 023
+                    "battle_style": req.battle_style,  # 023
+                    **({} if req.status_offers else {"status_offers": False})},  # 043
         "budget_preset": {"name": preset.name, "screening_rounds": list(preset.screening_rounds),
                           "ability_screen": preset.ability_screen, "confirm_min": preset.confirm_min,
                           "ci_half_width": preset.ci_half_width, "qualifying": preset.qualifying},
@@ -773,7 +916,10 @@ def _optimizer_provenance(req, preset, state: _State, extra: dict | None = None)
                       "and is re-checked by the independent validator; the screen's capped list is built from the base "
                       "options and every appended option (024 variable-power sets, 025 item-conditioned sets, 025 "
                       "Wide Lens/Razor Claw on base sets) is screened beyond the cap as a single-slot deviation of the "
-                      "baseline (extras_screened by kind)",
+                      "baseline (extras_screened by kind)"
+                      + ("; 043: each member's role (base stats), its role sets (shapes per role) and the status-move values "
+                         "that fill them are search tuning, not game facts; a role set is adopted only by the role check's "
+                         "paired runs" if req.status_offers else ""),
     }
     if extra:
         d.update(extra)
@@ -817,6 +963,10 @@ def _report(req, preset, led, out, state, specs, real, rep, levels, comparison, 
                                                   if req.required_hms else specs)]})
     rep.provenance["validator"] = {"violations": 0, "final_levels_checked": finals}
     rep.member_notes = _member_notes(state, specs, led)  # 026 (FR-009a)
+    if req.status_offers:  # 043 (FR-011): each member's role, from the prune stage's summaries
+        members = (state.stage("prune") or {}).get("members") or []
+        rep.member_roles = [((members[i] if i < len(members) else {}).get(sp.variant) or {}).get("role", {}).get("role")
+                            or C.role_of(sp.species)["role"] for i, sp in enumerate(specs)]
     if req.required_hms:  # 006 FR-008: the constraint the result was made under
         rep.provenance["required_hms"] = list(req.required_hms)
     if comparison and comparison.get("verdict") == "indistinguishable":

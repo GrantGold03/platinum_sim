@@ -45,13 +45,16 @@ when any of the species' abilities is `ABILITY_HUGE_POWER` or `ABILITY_PURE_POWE
 summed over the League's mons with the existing opponent weights (Elite Four 1, Cynthia 2; `league_opponents()`). Ability rules use
 each League mon's own ability as `trainers.json` records it (`ability`), not the species' possible abilities:
 
-- **inflict**: sum of weight x accuracy (0 = never misses -> 1) x the leaf's status penalty (slp 0.25, par 0.15, brn 0.15 or 0.30 if the
-  opponent's base Atk > SpA, psn 0.08, tox 0.12; Yawn = slp x 0.5 for its delay) over the opponents it can land on (`_status_can_land`'s
-  type and ability rules applied to the opponent's species; Thunder Wave and Stun Spore against Ground and Grass as the player models:
-  Electric moves do not affect Ground types).
+- **inflict**: sum of weight x accuracy (0 = never misses -> 1) x (the leaf's status penalty + the residual damage over a stay of
+  STATUS_STAY = 4 turns) over the opponents it can land on. Penalties: slp 0.25, par 0.15, brn 0.15 or 0.30 if the opponent's base
+  Atk > SpA, psn 0.08, tox 0.12; Yawn = slp x 0.5 for its delay. Residuals: psn and brn 4 x 1/8, tox (1+2+3+4)/16, none for slp and
+  par. Type and ability rules: `_can_inflict` (Poison / Steel vs poison, Fire vs burn, Electric moves vs Ground, the mon's own
+  ability). **Amended in implementation (2026-12-07)**: with the leaf penalty alone Sing (55% x 0.25) outscored Toxic (90% x 0.12)
+  for Blissey, because the leaf sees two turns and not the poison that builds over a foe's stay; the residual term is search tuning,
+  stated in the README.
 - **rocks**: sum of weight x min(1/2, effectiveness of Rock against the opponent / 8) (the damage each League mon takes on its one
   entry; Magic Guard: none in the League, asserted by a test).
-- **tspikes**: per trainer, the sum of weight x 0.08 over its mons that are grounded (not Flying, not Levitate), not Poison or Steel
+- **tspikes**: per trainer, the sum of weight x (0.08 + 0.5, poison's penalty and residual) over its mons that are grounded (not Flying, not Levitate), not Poison or Steel
   and not Immunity, halved for a trainer whose party has a grounded Poison type (it clears the layers on entry: Aaron's Drapion and Cynthia's Roserade,
   read from trainers.json and asserted by a test). Search tuning; recorded.
 - **drop2**: sum of weight x 2 x the leaf's stage weight (Atk / SpA 0.10, Spe 0.05, Def / SpD 0.04) for a drop that matters:

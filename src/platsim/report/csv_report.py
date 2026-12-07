@@ -119,6 +119,13 @@ def _stats(stats: dict[str, int]) -> str:
     return "/".join(str(stats[k]) for k in STAT_KEYS)
 
 
+def team_headers(report: EvaluationReport) -> list[str]:
+    """043: TEAM_HEADERS, with a "Role" column after "Species" when the report carries member roles."""
+    if report.member_roles is None:
+        return list(TEAM_HEADERS)
+    return TEAM_HEADERS[:2] + ["Role"] + TEAM_HEADERS[2:]
+
+
 def _member_row(
     report: EvaluationReport, slot: int, b: Build, name_of: NameFn
 ) -> list[str | int | float]:
@@ -135,9 +142,11 @@ def _member_row(
     moves = [name_of("move", m.move) for m in b.moves]
     sources = [move_source(m, b.species) for m in b.moves]  # 042: with the delayed-evolution note
     pad = [""] * (4 - len(b.moves))
+    role = [] if report.member_roles is None else [report.member_roles[i] or ""]  # 043
     return [
         slot,
         name_of("species", b.species),
+        *role,
         obtained or NOT_RECORDED,
         b.start_level,
         final,
@@ -186,7 +195,7 @@ def team_rows(report: EvaluationReport, name_of: NameFn = _identity) -> list[lis
     "Species" cell states that no team qualified, the best clear rate and its levels (spec.md Edge
     Cases), so neither the CSV nor the sheet looks like an empty, silently failed result."""
     if report.team is None:
-        return [[""] * 1 + [no_qualifying_text(report)] + [""] * (len(TEAM_HEADERS) - 2)]
+        return [[""] * 1 + [no_qualifying_text(report)] + [""] * (len(team_headers(report)) - 2)]
     if any(len(b.moves) > 4 for b in report.team.builds):
         raise ValueError("a build has more than 4 moves")
     return [_member_row(report, s, b, name_of) for s, b in enumerate(report.team.builds, start=1)]
@@ -196,5 +205,5 @@ def write_csv(report: EvaluationReport, path: Path, name_of: NameFn = _identity)
     """Write `result.csv`: the Team sheet (same rows as `team_rows`)."""
     with Path(path).open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(TEAM_HEADERS)
+        w.writerow(team_headers(report))
         w.writerows(team_rows(report, name_of))

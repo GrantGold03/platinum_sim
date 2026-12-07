@@ -220,6 +220,9 @@ def _add_optimize(sub: argparse._SubParsersAction) -> None:
     p.add_argument("--battle-style", choices=("set", "shift"), default=_OR.battle_style,
                    help=f"battle style of every stage's battles (feature 023): shift (the game's default) or set "
                         f"(Showdown's behaviour); default {_OR.battle_style}")
+    p.add_argument("--no-status-offers", dest="status_offers", action="store_false",
+                   help="turn off feature 043's role-based status-move offers and role check (the optimizer as before 043: "
+                        "the setup check only)")
     _add_legality_flags(p)
     _add_hm_flags(p)
 
@@ -264,7 +267,8 @@ def optimize_request(args: argparse.Namespace):
                           budget=args.budget, workers=args.workers, out_dir=args.out,
                           force_new=args.force_new, legality=_legality(args),
                           required_hms=tuple(args.require_hm), player_policy=args.player_policy,
-                          sampling=args.sampling, floor=args.floor, battle_style=args.battle_style)
+                          sampling=args.sampling, floor=args.floor, battle_style=args.battle_style,
+                          status_offers=getattr(args, "status_offers", True))
 
 
 # serve, explain and report are appended below, each after its _add_* function.

@@ -113,7 +113,8 @@ def _coverage_of(mc: C.MemberCandidates, moveset) -> float:
 def _rebuild(const: str, mcs: dict, led, team, unavailable: frozenset) -> dict:
     out = {}
     for vkey, mc in mcs.items():
-        out[vkey] = C.member_candidates(const, mc.variant, mc.ref_level, led, team=team, unavailable=unavailable)
+        out[vkey] = C.member_candidates(const, mc.variant, mc.ref_level, led, team=team, unavailable=unavailable,
+                                        status_offers=getattr(mc, "status_offers", False))
     return out
 
 
@@ -138,7 +139,7 @@ def allocate(consts, led, cands: list[dict], max_rounds: int | None = None) -> t
                 vkey, mc = _first(cands[slot])
                 lost = moves_needing(consts[slot], mc.variant, mc.movesets[0], mc.ref_level, led, r)
                 alt = C.member_candidates(consts[slot], mc.variant, mc.ref_level, led, team=team,
-                                          unavailable=frozenset(unavailable[slot] | lost))
+                                          unavailable=frozenset(unavailable[slot] | lost), status_offers=False)  # 043: gains only
                 gain = _coverage_of(mc, mc.movesets[0]) - (_coverage_of(alt, alt.movesets[0]) if alt.movesets else 0.0)
                 gains.append((slot, gain))
             gains.sort(key=lambda sg: (-sg[1], sg[0]))

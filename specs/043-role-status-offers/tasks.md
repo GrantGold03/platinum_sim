@@ -14,22 +14,22 @@
 
 ## Phase 1: Setup (pre-feature evidence, before any code change)
 
-- [ ] T001 Start `specs/043-role-status-offers/validation-log.md` (both code hashes, the ledger version sha256:5fb6fea51f6ce310, the
+- [X] T001 Start `specs/043-role-status-offers/validation-log.md` (both code hashes, the ledger version sha256:5fb6fea51f6ce310, the
       branch's code equal to `main` 9ab976b). Copy 042's `acceptance.py` to `specs/043-role-status-offers/scripts/acceptance.py`
       (`runs/043-evidence`, seed `043-ident`) and give it the sides `main`, `branch`, `branch-off` (`--no-status-offers`) and `check` (a
       quick run on the six species of `runs/042-evidence/teams/check.json`), each printing the winner, levels, clear rate, the
       setup/role-check entries with runs and wall time; keep `strip_volatile` and the snapshot; a `compare` mode that checks FR-014
       and SC-003. Copy `paired_policies.py` and `build_check_team.py` from 042's `scripts/`.
-- [ ] T002 Run alone, on the unchanged code: `acceptance.py --side main --workers 16` (B2 quick) and `--side check` (named
+- [X] T002 Run alone, on the unchanged code: `acceptance.py --side main --workers 16` (B2 quick) and `--side check` (named
       `check-main`); copy the results to `specs/043-role-status-offers/evidence/pre/`. Log the times. Commit `docs(043): pre-feature
       evidence and scripts`; push.
 
 ## Phase 2: Foundational (the switch-off, before any offer)
 
-- [ ] T003 Add `status_offers: bool = True` to `OptimizeRequest` in `src/platsim/optimizer/api.py`; `--no-status-offers` in
+- [X] T003 Add `status_offers: bool = True` to `OptimizeRequest` in `src/platsim/optimizer/api.py`; `--no-status-offers` in
       `src/platsim/cli.py`; in `src/platsim/optimizer/run.py` put it in the job fingerprint and `provenance.optimizer.request` only when
       False (research R8); check `src/platsim/web/` for a request-options list and add it there only if one exists (log the finding).
-- [ ] T004 Create `tests/unit/test_role_offers.py` with the switch-off test (contract invariant 6): `member_candidates(...,
+- [X] T004 Create `tests/unit/test_role_offers.py` with the switch-off test (contract invariant 6): `member_candidates(...,
       status_offers=False)` gives a `summary()` equal to today's for Garchomp, Blissey and Gliscor (today's summaries captured from `main`
       into `tests/fixtures/role_offers_off_summaries.json` by a one-off script in `specs/043-role-status-offers/scripts/`), and the request's
       fingerprint without the option equals today's.
@@ -39,36 +39,36 @@
 **Goal**: roles, offered moves, values and role sets in the candidates. **Independent test**: `uv run pytest
 tests/unit/test_role_offers.py -q` with no battle.
 
-- [ ] T005 [US1] Tests for the role rule (R2) in `tests/unit/test_role_offers.py`: Garchomp, Infernape, Weavile, Rotom attacker;
+- [X] T005 [US1] Tests for the role rule (R2) in `tests/unit/test_role_offers.py`: Garchomp, Infernape, Weavile, Rotom attacker;
       Gliscor, Milotic, Snorlax bulky; Blissey, Umbreon support; Azumarill and Medicham attacker through the doubling (`doubled_by`
       set); the 88 final-stage legal species split 51 / 23 / 14.
-- [ ] T006 [US1] Implement `role_of(species) -> dict` (`role`, `offence`, `bulk_max`, `doubled_by`) and the constants
+- [X] T006 [US1] Implement `role_of(species) -> dict` (`role`, `offence`, `bulk_max`, `doubled_by`) and the constants
       `ROLE_BULKY_MIN = 80`, `DOUBLING_ABILITIES`, `ROLE_BOUND = {"attacker": 2, "bulky": 3, "support": 3}` in
       `src/platsim/optimizer/candidates.py`.
-- [ ] T007 [US1] Tests for the groups (R1): each group's effects read from `sim/policy/expectimax2.mjs` (`SELF_BOOSTS`, `FOE_DROPS`
+- [X] T007 [US1] Tests for the groups (R1): each group's effects read from `sim/policy/expectimax2.mjs` (`SELF_BOOSTS`, `FOE_DROPS`
       `_2` keys) plus the fixed ones; Roar, Whirlwind, the one-stage drops, Leech Seed, Ingrain, Aqua Ring, Wish, Dream Eater, weather,
       Reflect, Light Screen, Spikes, Taunt, Substitute never in a group; the positive control: Raichu's Thunder Wave (through Pichu) and
       Gardevoir's Calm Mind (through Kirlia) found, Luxray's Thunder Wave not (TM73 post-game).
-- [ ] T008 [US1] Implement `status_group(move) -> str | None` and `offered_status_moves(legal) -> dict[group, list[move]]` in
+- [X] T008 [US1] Implement `status_group(move) -> str | None` and `offered_status_moves(legal) -> dict[group, list[move]]` in
       `src/platsim/optimizer/candidates.py`, parsing the player's tables as `expectimax_self_boosts()` does.
-- [ ] T009 [US1] Tests for the values (R3): Blissey's Toxic beats Sing; Stealth Rock's value equals the hand sum over the League
+- [X] T009 [US1] Tests for the values (R3): Blissey's Toxic beats Sing; Stealth Rock's value equals the hand sum over the League
       (Aaron's Yanmega and Vespiquen 1/2, Flint's Fire types and Togekiss 1/4, Bertha's resisted ones 1/16 or 1/32 per the type chart);
       no League mon has Magic Guard (from `trainers.json` `ability`); Toxic Spikes halved for Aaron (Drapion) and Cynthia (Roserade);
       a status move scores 0 against an immune opponent (Toxic vs Scizor, Bronzong; Thunder Wave vs Gliscor, Hippowdon).
-- [ ] T010 [US1] Implement `status_value(const_member, move, level) -> float` (R3: inflict, rocks, tspikes, drop2; heal and protect
+- [X] T010 [US1] Implement `status_value(const_member, move, level) -> float` (R3: inflict, rocks, tspikes, drop2; heal and protect
       by fixed order; setup by `boost_score`), using each League mon's own ability from `trainers.json`, in
       `src/platsim/optimizer/candidates.py`; a move whose value is 0 (no League mon affected) is not offered (spec Edge Cases).
-- [ ] T011 [US1] Tests for the role sets (R4, contract invariants 1 to 5): Garchomp's sets each have at most 1 status move and 3
+- [X] T011 [US1] Tests for the role sets (R4, contract invariants 1 to 5): Garchomp's sets each have at most 1 status move and 3
       attacks, its first is today's setup set; Blissey's first Support set is {Softboiled, Toxic, Protect, Stealth Rock}; Gliscor's sets
       have at most 2 status moves; every set's moves legal at the reference level (`MS.sources`); sets of a member differ in a status
       move; at most six shapes kept; a species with no offered status move gets none and a reason; Roserade's Toxic Spikes (through
       Roselia, Lv 28) appears in a role set with a `pre_evo_level_up` source; SC-002: every role set of the species of the benchmark,
       reference, B2 and check teams and Blissey passes `realize` and the independent validator in a team.
-- [ ] T012 [US1] Implement the shapes `ROLE_SHAPES` and the role-set builder in `member_candidates` (new keyword `status_offers=True`):
+- [X] T012 [US1] Implement the shapes `ROLE_SHAPES` and the role-set builder in `member_candidates` (new keyword `status_offers=True`):
       attacks by the best-coverage subset with `_repaired`; `MemberCandidates.role`, `role_sets`, `status_values`; `summary()` adds them
       only when on; `setup_moveset` unchanged (an Attacker's first shape is it). Update the module docstring's step 6 in
       `src/platsim/optimizer/candidates.py`.
-- [ ] T013 [US1] Pass `req.status_offers` through `_build_cands` (pass A and B) and the allocation's rebuilds in
+- [X] T013 [US1] Pass `req.status_offers` through `_build_cands` (pass A and B) and the allocation's rebuilds in
       `src/platsim/optimizer/run.py` and `src/platsim/optimizer/allocation.py`; run `uv run pytest tests/unit/test_role_offers.py -q` and
       the existing candidate tests (`tests/unit/test_marginal_coverage.py` and the other `tests/unit/test_*candidate*` files); log.
 
@@ -76,21 +76,21 @@ tests/unit/test_role_offers.py -q` with no battle.
 
 **Goal**: the role check. **Independent test**: unit tests of the rule; a quick run's entries (T019, T022).
 
-- [ ] T014 [P] [US2] Tests in `tests/unit/test_role_offers.py`: the sequential rule `sequential_verdict(looks)` on constructed
+- [X] T014 [P] [US2] Tests in `tests/unit/test_role_offers.py`: the sequential rule `sequential_verdict(looks)` on constructed
       outcomes (adopt at p < 0.05 when ahead; stop at p >= 0.5; stop when not ahead; four batches at most; a tie never adopts); the item
       rule R7 (a Charcoal holder whose role set keeps no Fire move gets the set's first candidate; a Sitrus Berry holder keeps it);
       `_paired` with a start index reproduces seeds i in [N, 2N); FR-006: a constructed team whose two members' role sets both need
       TM76 (and two needing TM06) builds the first and records the second as "not buildable ... skipped", not counted toward the bound.
-- [ ] T015 [US2] Implement in `src/platsim/optimizer/run.py`: `_paired(..., start=0)`; `sequential_verdict`; the current team's
+- [X] T015 [US2] Implement in `src/platsim/optimizer/run.py`: `_paired(..., start=0)`; `sequential_verdict`; the current team's
       outcomes cached by batch while it is unchanged; `role_set_item(member, role_set, led)` (R7).
-- [ ] T016 [US2] Implement the role check in the `level_search` stage of `src/platsim/optimizer/run.py` (R5, R6): per member in slot
+- [X] T016 [US2] Implement the role check in the `level_search` stage of `src/platsim/optimizer/run.py` (R5, R6): per member in slot
       order, shapes in order, at most `ROLE_BOUND[role]` tested, skips not counted; the setup set one fixed batch (today's entry plus
       `kind`, `role`, `shape`, `item`, `batches`); role sets sequential with `looks`; first adoption ends the member; with
       `status_offers=False` the loop and entries are today's exactly. Update the module docstring's stage 5.
-- [ ] T017 [US2] Report: `role` in the member rows and the prune summaries; one sentence on roles, shapes and the scoring rule in
+- [X] T017 [US2] Report: `role` in the member rows and the prune summaries; one sentence on roles, shapes and the scoring rule in
       `provenance.optimizer.heuristics` (on only); the CSV's member rows gain a `Role` column (on only) in `src/platsim/report/`; tests
       in `tests/unit/test_role_offers.py` (or the existing report test file) for both settings.
-- [ ] T018 [US2] Run the existing optimizer and report tests (`uv run pytest tests/unit -q` and the optimizer integration tests by
+- [X] T018 [US2] Run the existing optimizer and report tests (`uv run pytest tests/unit -q` and the optimizer integration tests by
       name, including `tests/integration/test_optimize_small.py`'s determinism test, extended to assert that every setup-check entry
       carries `kind`); fix a fixture only where a stored candidate summary gains the new keys, each listed in the validation log. Commit
       `feat(043): role offers and the role check`; push.

@@ -69,6 +69,10 @@ def test_optimize_quick_deterministic_and_legal(tmp_path):
     assert r["player_policy"] == DEFAULT_PLAYER_POLICY and r["opponent_policy"] == "decomp-ai"
     for name in ("result.xlsx", "result.csv", "team.txt", "state.json"):
         assert (tmp_path / "a" / name).is_file(), name
+    # 043: every setup-check entry is a role-check entry (kind setup or role); roles named per member
+    checks = (opt["stages"].get("level_search") or {}).get("setup_check") or []
+    assert all(e.get("kind") in ("setup", "role") for e in checks), checks
+    assert r.get("member_roles") is None or len(r["member_roles"]) == 6
 
     if r["no_qualifying"] is not None:  # SC-001: an explicit report, never a failing team
         assert r["team"] is None and r["no_qualifying"]["best_levels"]

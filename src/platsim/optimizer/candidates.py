@@ -68,6 +68,14 @@ Move candidates (research R8 "Prune" + a coverage heuristic)
    status moves, so setup variants are NOT screened by greedy: they are tested with expectimax2-v2 in
    the optimizer's setup check (run.py), and kept only if significantly better.
    Fewer than 4 attacks available: the set is filled with the best boost move, then shortened.
+7. Roles and role sets (043, specs/043-role-status-offers; off with `status_offers=False`, the optimizer before 043):
+   each member's role from its base stats (`role_of`: Attacker if the higher of Attack (doubled for Huge Power / Pure
+   Power) and Special Attack is at least its highest of HP, Defence and Special Defence; else Bulky attacker at 80 or more;
+   else Support), and up to ROLE_KEEP role sets built from the role's shapes (ROLE_SHAPES): the status moves the battle
+   player models with an effect, by group (`status_group`: setup, inflict, heal, protect, rocks, tspikes, two-stage foe
+   drops), ranked by `status_value` over the League (leaf units: status penalty plus residual damage over a 4-turn stay,
+   Stealth Rock's entry damage, ...), the rest of the set the best-coverage attacks. An Attacker's first shape is the setup
+   set of step 6. Not screened by greedy (it never uses status moves): the role check in run.py plays them.
 
 Held-item candidates (FR-006, FR-006a)
 --------------------------------------
@@ -843,6 +851,12 @@ class MemberCandidates:
     unavailable: frozenset = frozenset()  # 026: moves the team allocation took away (story 3)
     filler_reasons: dict[tuple[str, ...], str] = field(default_factory=dict)  # 027: per offered set keeping a dead move
     dropped_extras: dict[str, dict] = field(default_factory=dict)  # 027: per extra kind offered fewer than k: {offered, reason}
+    # 043 (research R2 to R4): present only with status_offers on (R8); None / empty when off
+    status_offers: bool = False
+    role: dict | None = None
+    role_sets: list = field(default_factory=list)  # RoleSet, in shape order
+    status_values: dict[str, float] = field(default_factory=dict)
+    role_reason: str | None = None  # why a member has no role set
 
     def summary(self) -> dict:
         return {"species": self.species, "variant": self.variant.key, "ref_level": self.ref_level,
@@ -860,7 +874,10 @@ class MemberCandidates:
                 "items": {"|".join(k): v for k, v in self.items.items()},
                 "ranked_count": len(self.ranked),
                 "pool": self.pool, "pruned": self.pruned,
-                "scores": {k: round(v, 1) for k, v in self.scores.items()}}
+                "scores": {k: round(v, 1) for k, v in self.scores.items()},
+                **({"role": dict(self.role), "role_sets": [rs.to_json() for rs in self.role_sets],
+                    "status_values": {k: round(v, 3) for k, v in self.status_values.items()},
+                    "role_reason": self.role_reason} if self.status_offers else {})}
 
 
 _ITEM_COPIES: dict[tuple[int, str], int | str] = {}
@@ -1161,8 +1178,273 @@ def held_item_candidates(const_member: str, moveset: tuple[str, ...], led,
     return out or [None]
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# 043: roles and role-based status-move offers (specs/043-role-status-offers, research R1 to R5). Search tuning, not game facts:
+# the role rule, its thresholds, the move values and the set shapes only decide which sets the role check (run.py) plays;
+# adoption is decided by paired battles.
+
+ROLE_BULKY_MIN = 80  # R2: offence below this (and not the highest stat) makes a Support member
+DOUBLING_ABILITIES = frozenset({"ABILITY_HUGE_POWER", "ABILITY_PURE_POWER"})  # R2: Attack doubled for the role rule
+ROLE_BOUND = {"attacker": 2, "bulky": 3, "support": 3}  # clarify Q2: role sets tested per member (the setup set counts)
+ROLE_MAX_STATUS = {"attacker": 1, "bulky": 2, "support": 4}  # FR-003
+ROLE_KEEP = 6  # R4: shapes kept per member (the bound plus fallbacks for sets the copies make unbuildable)
+
+
+def role_of(const_member: str) -> dict:
+    """R2: Attacker if offence >= max(HP, Def, SpD); else Bulky attacker if offence >= ROLE_BULKY_MIN; else Support. Offence =
+    max(Atk', SpA), Atk' = 2 x Atk when the species can have Huge Power or Pure Power. Speed is not compared."""
+    sp = MS.by_constant()[const_member]
+    b = sp.base_stats
+    doubled = next((a for a in sp.abilities if a in DOUBLING_ABILITIES), None)
+    atk = 2 * b["atk"] if doubled else b["atk"]
+    offence = max(atk, b["spa"])
+    bulk = max(b["hp"], b["def"], b["spd"])
+    role = "attacker" if offence >= bulk else "bulky" if offence >= ROLE_BULKY_MIN else "support"
+    return {"role": role, "offence": offence, "bulk_max": bulk, "doubled_by": doubled}
+
+
+@cache
+def expectimax_foe_drops() -> dict[str, dict[str, int]]:
+    """Effect name (without BATTLE_EFFECT_) -> stat stages, parsed from expectimax2.mjs FOE_DROPS (as SELF_BOOSTS above)."""
+    text = EXPECTIMAX2.read_text()
+    body = text[text.index("const FOE_DROPS = {"):]
+    body = body[:body.index("};")]
+    out = {}
+    for name, stats in re.findall(r"(\w+): \{([^}]*)\}", body):
+        out[name] = {k: int(v) for k, v in re.findall(r"(\w+): (-?\d+)", stats)}
+    if not out:
+        raise RuntimeError("FOE_DROPS not found in sim/policy/expectimax2.mjs")
+    return out
+
+
+# R1: the status effects the battle player models with an effect, by group (decomp effect names without BATTLE_EFFECT_).
+INFLICT_STATUS = {"STATUS_SLEEP": "slp", "STATUS_PARALYZE": "par", "STATUS_POISON": "psn", "STATUS_BADLY_POISON": "tox",
+                  "STATUS_BURN": "brn", "STATUS_SLEEP_NEXT_TURN": "yawn"}
+HEAL_RANK = {"RESTORE_HALF_HP": 3, "HEAL_HALF_REMOVE_FLYING_TYPE": 3, "HEAL_HALF_MORE_IN_SUN": 2, "REST": 1}  # R3: fixed order
+PROTECT_RANK = {"MOVE_PROTECT": 2, "MOVE_DETECT": 1}  # R3: Protect (10 PP) before Detect (5 PP)
+# Leaf weights of sim/policy/expectimax2.mjs (LEAF EVALUATION), in full-HP-bar units: the status penalties and the stage weights.
+STATUS_PENALTY = {"slp": 0.25, "par": 0.15, "brn": 0.15, "psn": 0.08, "tox": 0.12}
+STAGE_WEIGHT = {"atk": 0.10, "spa": 0.10, "spe": 0.05, "def": 0.04, "spd": 0.04}
+# R3 (amended in implementation, 2026-12-07): the residual damage a status deals over STATUS_STAY turns of the foe's stay, added to
+# the leaf penalty, which alone ranks Sing above Toxic (the leaf sees only two turns): poison and burn 1/8 a turn, bad poison n/16.
+STATUS_STAY = 4
+STATUS_RESIDUAL = {"psn": STATUS_STAY / 8, "brn": STATUS_STAY / 8, "tox": sum(range(1, STATUS_STAY + 1)) / 16}
+_ABILITY_BLOCKS = {"slp": {"ABILITY_INSOMNIA", "ABILITY_VITAL_SPIRIT"}, "par": {"ABILITY_LIMBER"},
+                   "psn": {"ABILITY_IMMUNITY"}, "tox": {"ABILITY_IMMUNITY"}, "brn": {"ABILITY_WATER_VEIL"}}
+
+
+def status_group(move_const: str) -> str | None:
+    """R1: the move's group (setup, inflict, heal, protect, rocks, tspikes, drop2) or None (not offered by 043)."""
+    rec = load_moves()[move_const]
+    if rec.category != "CLASS_STATUS":
+        return None
+    e = rec.effect.removeprefix("BATTLE_EFFECT_")
+    if e in expectimax_self_boosts() or e == "MAX_ATK_LOSE_HALF_MAX_HP":
+        return "setup"
+    if e in INFLICT_STATUS:
+        return "inflict"
+    if e in HEAL_RANK:
+        return "heal"
+    if e == "PROTECT":
+        return "protect"
+    if e == "STEALTH_ROCK":
+        return "rocks"
+    if e == "TOXIC_SPIKES":
+        return "tspikes"
+    if e in expectimax_foe_drops() and e.endswith("_2"):  # owner: one-stage drops are not offered
+        return "drop2"
+    return None
+
+
+class _LeagueMon(NamedTuple):
+    trainer: str
+    species: str
+    types: tuple[str, ...]
+    ability: str | None
+    weight: float
+    base: dict
+
+
+@cache
+def _league_mons() -> tuple[_LeagueMon, ...]:
+    """The gauntlet's mons with their own ability as trainers.json records it (R3)."""
+    data = json.loads(TRAINERS_JSON.read_text())["trainers"]
+    by_key = {t["key"]: t for t in data}
+    out = []
+    for k in GAUNTLET_KEYS:
+        w = CHAMPION_WEIGHT if k.startswith("champion") else 1.0
+        for mon in by_key[k]["party"]:
+            sp = MS.by_constant()[mon["species"]]
+            out.append(_LeagueMon(k, mon["species"], tuple(sp.types), mon.get("ability"), w, dict(sp.base_stats)))
+    return tuple(out)
+
+
+def _grounded(o: _LeagueMon) -> bool:
+    return "TYPE_FLYING" not in o.types and o.ability != "ABILITY_LEVITATE"
+
+
+def _can_inflict(o: _LeagueMon, move_const: str, status: str) -> bool:
+    """The player's immunities (expectimax2.mjs statusMove / statusImmune) for the League mon's own ability."""
+    s = "slp" if status == "yawn" else status
+    if s in ("psn", "tox") and set(o.types) & {"TYPE_POISON", "TYPE_STEEL"}:
+        return False
+    if s == "brn" and "TYPE_FIRE" in o.types:
+        return False
+    if load_moves()[move_const].type == "TYPE_ELECTRIC" and "TYPE_GROUND" in o.types and s == "par":
+        return False
+    return o.ability not in _ABILITY_BLOCKS[s]
+
+
+def status_value(const_member: str, move_const: str, level: int = 100) -> float:
+    """R3: the move's value in leaf units summed over the League (Elite Four 1, Cynthia 2). Orders moves inside a group and picks
+    an Attacker's utility move; never decides adoption. 0 = no League mon affected (not offered)."""
+    rec = load_moves()[move_const]
+    e = rec.effect.removeprefix("BATTLE_EFFECT_")
+    g = status_group(move_const)
+    acc = 1.0 if rec.accuracy == 0 else rec.accuracy / 100
+    mons = _league_mons()
+    if g == "inflict":
+        st = INFLICT_STATUS[e]
+        tot = 0.0
+        for o in mons:
+            if not _can_inflict(o, move_const, st):
+                continue
+            pen = STATUS_PENALTY["slp"] * 0.5 if st == "yawn" else STATUS_PENALTY[st]
+            if st == "brn" and o.base["atk"] > o.base["spa"]:
+                pen = 0.30
+            tot += o.weight * acc * (pen + STATUS_RESIDUAL.get(st, 0.0))
+        return tot
+    if g == "rocks":
+        return sum(o.weight * min(0.5, type_mult("TYPE_ROCK", o.types) / 8) for o in mons if o.ability != "ABILITY_MAGIC_GUARD")
+    if g == "tspikes":
+        tot = 0.0
+        for k in GAUNTLET_KEYS:
+            party = [o for o in mons if o.trainer == k]
+            hit = sum(o.weight * (STATUS_PENALTY["psn"] + STATUS_RESIDUAL["psn"]) for o in party if _grounded(o)
+                      and not set(o.types) & {"TYPE_POISON", "TYPE_STEEL"} and o.ability not in ("ABILITY_IMMUNITY", "ABILITY_MAGIC_GUARD"))
+            clears = any(_grounded(o) and "TYPE_POISON" in o.types for o in party)
+            tot += hit / 2 if clears else hit
+        return tot
+    if g == "drop2":
+        (stat, stages), = expectimax_foe_drops()[e].items()
+        me = MS.by_constant()[const_member].base_stats
+        r = role_of(const_member)
+        physical = (2 * me["atk"] if r["doubled_by"] else me["atk"]) >= me["spa"]
+        w = STAGE_WEIGHT[stat] * -stages
+        if stat == "def":
+            return sum(o.weight * w * acc for o in mons) if physical else 0.0
+        if stat == "spd":
+            return 0.0 if physical else sum(o.weight * w * acc for o in mons)
+        if stat == "atk":
+            return sum(o.weight * w * acc for o in mons if o.base["atk"] > o.base["spa"])
+        if stat == "spe":
+            mine = _member_speed(const_member, level)
+            return sum(o.weight * w * acc for o, lo in zip(mons, league_opponents()) if _opponent_speed(lo) > mine)
+        return 0.0
+    if g == "heal":
+        return float(HEAL_RANK[e])
+    if g == "protect":
+        return float(PROTECT_RANK.get(move_const, 0))
+    if g == "setup":
+        return boost_score(const_member, move_const) or 0.0
+    return 0.0
+
+
+def offered_status_moves(const_member: str, legal, level: int) -> dict[str, list[str]]:
+    """R1/R3: the member's legal offered status moves by group, best first (value, then key); a move valued 0 is not offered
+    (no League mon affected; for setup: evasion, which today's scoring never chooses)."""
+    out: dict[str, list[tuple[float, str]]] = {}
+    for m in legal:
+        g = status_group(m)
+        if g is None:
+            continue
+        v = status_value(const_member, m, level)
+        if v > 0:
+            out.setdefault(g, []).append((v, m))
+    return {g: [m for _, m in sorted(xs, key=lambda x: (-x[0], x[1]))] for g, xs in out.items()}
+
+
+# R4: the shapes per role, in order. Slots: "setup", "heal", "protect", "inflict", "hazard" (the better of rocks / tspikes),
+# "drop2", "utility" / "utility2" (the best / second inflict, rocks or tspikes move by value). The number = attacks.
+ROLE_SHAPES = {
+    "attacker": [("setup",), ("utility",), ("utility2",)],
+    "bulky": [("heal", "utility"), ("heal", "setup"), ("utility", "protect"), ("heal", "protect"), ("utility2", "heal"),
+              ("utility",)],
+    "support": [("heal", "inflict", "protect", "hazard"), ("heal", "inflict", "protect"), ("heal", "inflict", "hazard"),
+                ("heal", "inflict", "drop2"), ("heal", "inflict"), ("heal", "protect")],
+}
+
+
+@dataclass(frozen=True)
+class RoleSet:
+    shape: str
+    moves: tuple[str, ...]
+    status: tuple[tuple[str, str], ...]  # (slot, move)
+
+    def to_json(self) -> dict:
+        return {"shape": self.shape, "moves": list(self.moves), "status": {s: m for s, m in self.status}}
+
+
+def _slot_moves(const_member: str, offered: dict[str, list[str]], level: int) -> dict[str, str]:
+    """The move filling each shape slot (R4), or no entry when the member cannot fill it."""
+    out: dict[str, str] = {}
+    for g in ("setup", "heal", "protect", "inflict", "drop2"):
+        if offered.get(g):
+            out[g] = offered[g][0]
+    hz = [(status_value(const_member, offered[g][0], level), offered[g][0]) for g in ("rocks", "tspikes") if offered.get(g)]
+    if hz:
+        out["hazard"] = sorted(hz, key=lambda x: (-x[0], x[1]))[0][1]
+    util = sorted(((status_value(const_member, m, level), m) for g in ("inflict", "rocks", "tspikes") for m in offered.get(g, [])),
+                  key=lambda x: (-x[0], x[1]))
+    if util:
+        out["utility"] = util[0][1]
+    if len(util) > 1:
+        out["utility2"] = util[1][1]
+    return out
+
+
+def _best_attacks(n: int, pool: list[str], cands, vals, scores) -> tuple[str, ...]:
+    """The best-coverage n-move subset of the member's attack pool, dead moves repaired (today's setup set's rule, 026)."""
+    n = min(n, len(pool))
+    if n <= 0:
+        return ()
+    best = min(((-coverage([vals[m] for m in c]), c) for c in itertools.combinations(sorted(pool), n)))[1]
+    return _repaired(best, cands, vals, scores) if n >= 2 else tuple(best)
+
+
+def _role_sets(const: str, role: str, offered: dict[str, list[str]], pool, cands, vals, scores, setup, level: int) -> list[RoleSet]:
+    """R4: the member's role sets, shape by shape; a shape the member cannot fill is skipped; sets equal in status moves to an
+    earlier one, or naming one move twice, are dropped; at most ROLE_KEEP. An Attacker's setup shape is today's setup set."""
+    slots = _slot_moves(const, offered, level)
+    out: list[RoleSet] = []
+    seen: set[frozenset] = set()
+    for shape in ROLE_SHAPES[role]:
+        if role == "attacker" and shape == ("setup",):
+            if setup:
+                boost = next(m for m in setup if status_group(m) == "setup")
+                key = frozenset({boost})
+                if key not in seen:
+                    seen.add(key)
+                    out.append(RoleSet("setup", tuple(setup), (("setup", boost),)))
+            continue
+        if any(x not in slots for x in shape):
+            continue
+        st = tuple((x, slots[x]) for x in shape)
+        key = frozenset(m for _, m in st)
+        if len(key) < len(st) or key in seen:
+            continue
+        seen.add(key)
+        atk = _best_attacks(4 - len(st), pool, cands, vals, scores)
+        moves = tuple(sorted(atk, key=lambda m: (-scores.get(m, 0), m))) + tuple(m for _, m in st)
+        out.append(RoleSet("+".join(shape), moves, st))
+        if len(out) >= ROLE_KEEP:
+            break
+    return out
+
+
 def member_candidates(const: str, variant: Variant, ref_level: int, led, k: int = K_MOVESETS,
-                      team: tuple[str, ...] | None = None, unavailable: frozenset = frozenset()) -> MemberCandidates:
+                      team: tuple[str, ...] | None = None, unavailable: frozenset = frozenset(),
+                      status_offers: bool = True) -> MemberCandidates:
     level = max(ref_level, min(o.min_level for o in variant.options(led)))
     legal = [m for m in legal_moves(variant, level, led) if m not in unavailable]
     attacks, dropped = prune(legal)
@@ -1363,13 +1645,27 @@ def member_candidates(const: str, variant: Variant, ref_level: int, led, k: int 
     by_kind: dict[str, int] = {}
     for kind in extra_kind.values():
         by_kind[kind] = by_kind.get(kind, 0) + 1
-    return MemberCandidates(const, variant, level, movesets, setup, items, ranked, pool, dropped,
+    # 043 (research R4): the role sets, after every existing list (nothing above changes with status_offers)
+    role = role_sets = status_values = role_reason = None
+    if status_offers:
+        role = role_of(const)
+        offered = offered_status_moves(const, legal, level)
+        status_values = {m: status_value(const, m, level) for ms in offered.values() for m in ms}
+        role_sets = _role_sets(const, role["role"], offered, pool, cands, vals, scores, setup, level)
+        if not role_sets:
+            role_reason = ("no offered status move is legal" if not offered else
+                           "no shape of its role can be filled from its offered status moves")
+    out = MemberCandidates(const, variant, level, movesets, setup, items, ranked, pool, dropped,
                             {m: scores[m] for m in pool + variable + [m for c, _, _ in item_sets for m in c] if m in scores},
                             variable_offered=variable, extras=len(extras) + len(item_sets),
                             items_extra=items_extra, item_extras=item_extras, extra_kind=extra_kind, extras_by_kind=by_kind,
                             dead_moves=dead, no_live_reason=no_live_reason,
                             one_apart=[tuple(sorted(c, key=lambda m: (-scores.get(m, 0), m))) for c in one_apart + extra_one_apart],
                             unavailable=frozenset(unavailable), filler_reasons=filler_reasons, dropped_extras=dropped_extras)
+    if status_offers:
+        out.status_offers, out.role, out.role_sets, out.status_values, out.role_reason = (
+            True, role, role_sets, status_values, role_reason)
+    return out
 
 
 __all__ = ["MemberCandidates", "Variant", "candidate_move_consts", "choose_sets", "coverage", "dead_moves", "display_name", "dominates",

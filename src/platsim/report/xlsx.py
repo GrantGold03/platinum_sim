@@ -16,7 +16,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Font
 from openpyxl.worksheet.worksheet import Worksheet
 
-from .csv_report import NOT_RECORDED, TEAM_HEADERS, NameFn, _identity, no_qualifying_text, team_rows
+from .csv_report import NOT_RECORDED, NameFn, _identity, no_qualifying_text, team_headers, team_rows
 from .json_report import EvaluationReport
 
 SHEET_NAMES = ("Team", "Evaluation", "Resources", "Provenance", "Divergences")
@@ -68,7 +68,7 @@ def _warnings(ws: Worksheet, r: EvaluationReport) -> None:
 
 
 def _team_sheet(ws: Worksheet, r: EvaluationReport, name_of: NameFn) -> None:
-    _header(ws, TEAM_HEADERS)
+    _header(ws, team_headers(r))
     for row in team_rows(r, name_of):
         ws.append(row)
 

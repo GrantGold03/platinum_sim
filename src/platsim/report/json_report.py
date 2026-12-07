@@ -237,6 +237,7 @@ class EvaluationReport:
     no_qualifying: NoQualifying | None = None
     warnings: list[str] = field(default_factory=list)
     member_notes: list[str] = field(default_factory=list)  # 026: one line per member whose chosen set carries filler moves
+    member_roles: list[str] | None = None  # 043: each member's role (optimizer results with status offers on); absent otherwise
     provenance: dict[str, Any] = field(default_factory=dict)
     sampling: str = "full"  # 021: "full" (the reference) or "adaptive"
     sampling_detail: dict[str, Any] | None = None  # 021: run mix and the composite's parts; None for full
@@ -314,6 +315,7 @@ class EvaluationReport:
             "sampling": self.sampling,
             "sampling_detail": dict(self.sampling_detail) if self.sampling_detail is not None else None,
             "battle_style": self.battle_style,
+            **({"member_roles": list(self.member_roles)} if self.member_roles is not None else {}),  # 043
         }
 
     @classmethod
@@ -358,6 +360,7 @@ class EvaluationReport:
             else None,
             warnings=list(d.get("warnings", [])),
             member_notes=list(d.get("member_notes", [])),  # 026: absent in files before 026
+            member_roles=list(d["member_roles"]) if d.get("member_roles") is not None else None,  # 043
             provenance=dict(d.get("provenance", {})),
             sampling=d.get("sampling", "full"),
             sampling_detail=dict(d["sampling_detail"]) if d.get("sampling_detail") else None,

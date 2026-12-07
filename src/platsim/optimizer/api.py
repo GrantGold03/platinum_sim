@@ -42,6 +42,9 @@ class OptimizeRequest:
     # In the fingerprint only when non-default; named in the result's provenance. Default shift since the user's
     # decision of 2026-11-04 (specs/023-shift-battle-style/validation-log.md T022).
     battle_style: str = "shift"
+    # 043: role-based status-move offers and the role check (specs/043-role-status-offers). False reproduces the optimizer
+    # before 043 (the setup check only). In the fingerprint and the result's request only when False.
+    status_offers: bool = True
 
     def __post_init__(self) -> None:
         if self.battle_style not in ("set", "shift"):
