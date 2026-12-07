@@ -39,30 +39,31 @@
 **Goal**: roles, offered moves, values and role sets in the candidates. **Independent test**: `uv run pytest
 tests/unit/test_role_offers.py -q` with no battle.
 
-- [ ] T005 [P] [US1] Tests for the role rule (R2) in `tests/unit/test_role_offers.py`: Garchomp, Infernape, Weavile, Rotom attacker;
+- [ ] T005 [US1] Tests for the role rule (R2) in `tests/unit/test_role_offers.py`: Garchomp, Infernape, Weavile, Rotom attacker;
       Gliscor, Milotic, Snorlax bulky; Blissey, Umbreon support; Azumarill and Medicham attacker through the doubling (`doubled_by`
       set); the 88 final-stage legal species split 51 / 23 / 14.
 - [ ] T006 [US1] Implement `role_of(species) -> dict` (`role`, `offence`, `bulk_max`, `doubled_by`) and the constants
       `ROLE_BULKY_MIN = 80`, `DOUBLING_ABILITIES`, `ROLE_BOUND = {"attacker": 2, "bulky": 3, "support": 3}` in
       `src/platsim/optimizer/candidates.py`.
-- [ ] T007 [P] [US1] Tests for the groups (R1): each group's effects read from `sim/policy/expectimax2.mjs` (`SELF_BOOSTS`, `FOE_DROPS`
+- [ ] T007 [US1] Tests for the groups (R1): each group's effects read from `sim/policy/expectimax2.mjs` (`SELF_BOOSTS`, `FOE_DROPS`
       `_2` keys) plus the fixed ones; Roar, Whirlwind, the one-stage drops, Leech Seed, Ingrain, Aqua Ring, Wish, Dream Eater, weather,
       Reflect, Light Screen, Spikes, Taunt, Substitute never in a group; the positive control: Raichu's Thunder Wave (through Pichu) and
       Gardevoir's Calm Mind (through Kirlia) found, Luxray's Thunder Wave not (TM73 post-game).
 - [ ] T008 [US1] Implement `status_group(move) -> str | None` and `offered_status_moves(legal) -> dict[group, list[move]]` in
       `src/platsim/optimizer/candidates.py`, parsing the player's tables as `expectimax_self_boosts()` does.
-- [ ] T009 [P] [US1] Tests for the values (R3): Blissey's Toxic beats Sing; Stealth Rock's value equals the hand sum over the League
+- [ ] T009 [US1] Tests for the values (R3): Blissey's Toxic beats Sing; Stealth Rock's value equals the hand sum over the League
       (Aaron's Yanmega and Vespiquen 1/2, Flint's Fire types and Togekiss 1/4, Bertha's resisted ones 1/16 or 1/32 per the type chart);
       no League mon has Magic Guard (from `trainers.json` `ability`); Toxic Spikes halved for Aaron (Drapion) and Cynthia (Roserade);
       a status move scores 0 against an immune opponent (Toxic vs Scizor, Bronzong; Thunder Wave vs Gliscor, Hippowdon).
 - [ ] T010 [US1] Implement `status_value(const_member, move, level) -> float` (R3: inflict, rocks, tspikes, drop2; heal and protect
       by fixed order; setup by `boost_score`), using each League mon's own ability from `trainers.json`, in
-      `src/platsim/optimizer/candidates.py`.
-- [ ] T011 [P] [US1] Tests for the role sets (R4, contract invariants 1 to 5): Garchomp's sets each have at most 1 status move and 3
+      `src/platsim/optimizer/candidates.py`; a move whose value is 0 (no League mon affected) is not offered (spec Edge Cases).
+- [ ] T011 [US1] Tests for the role sets (R4, contract invariants 1 to 5): Garchomp's sets each have at most 1 status move and 3
       attacks, its first is today's setup set; Blissey's first Support set is {Softboiled, Toxic, Protect, Stealth Rock}; Gliscor's sets
       have at most 2 status moves; every set's moves legal at the reference level (`MS.sources`); sets of a member differ in a status
       move; at most six shapes kept; a species with no offered status move gets none and a reason; Roserade's Toxic Spikes (through
-      Roselia, Lv 28) appears in a role set with a `pre_evo_level_up` source.
+      Roselia, Lv 28) appears in a role set with a `pre_evo_level_up` source; SC-002: every role set of the species of the benchmark,
+      reference, B2 and check teams and Blissey passes `realize` and the independent validator in a team.
 - [ ] T012 [US1] Implement the shapes `ROLE_SHAPES` and the role-set builder in `member_candidates` (new keyword `status_offers=True`):
       attacks by the best-coverage subset with `_repaired`; `MemberCandidates.role`, `role_sets`, `status_values`; `summary()` adds them
       only when on; `setup_moveset` unchanged (an Attacker's first shape is it). Update the module docstring's step 6 in
@@ -78,7 +79,8 @@ tests/unit/test_role_offers.py -q` with no battle.
 - [ ] T014 [P] [US2] Tests in `tests/unit/test_role_offers.py`: the sequential rule `sequential_verdict(looks)` on constructed
       outcomes (adopt at p < 0.05 when ahead; stop at p >= 0.5; stop when not ahead; four batches at most; a tie never adopts); the item
       rule R7 (a Charcoal holder whose role set keeps no Fire move gets the set's first candidate; a Sitrus Berry holder keeps it);
-      `_paired` with a start index reproduces seeds i in [N, 2N).
+      `_paired` with a start index reproduces seeds i in [N, 2N); FR-006: a constructed team whose two members' role sets both need
+      TM76 (and two needing TM06) builds the first and records the second as "not buildable ... skipped", not counted toward the bound.
 - [ ] T015 [US2] Implement in `src/platsim/optimizer/run.py`: `_paired(..., start=0)`; `sequential_verdict`; the current team's
       outcomes cached by batch while it is unchanged; `role_set_item(member, role_set, led)` (R7).
 - [ ] T016 [US2] Implement the role check in the `level_search` stage of `src/platsim/optimizer/run.py` (R5, R6): per member in slot
@@ -89,7 +91,8 @@ tests/unit/test_role_offers.py -q` with no battle.
       `provenance.optimizer.heuristics` (on only); the CSV's member rows gain a `Role` column (on only) in `src/platsim/report/`; tests
       in `tests/unit/test_role_offers.py` (or the existing report test file) for both settings.
 - [ ] T018 [US2] Run the existing optimizer and report tests (`uv run pytest tests/unit -q` and the optimizer integration tests by
-      name); fix a fixture only where a stored candidate summary gains the new keys, each listed in the validation log. Commit
+      name, including `tests/integration/test_optimize_small.py`'s determinism test, extended to assert that every setup-check entry
+      carries `kind`); fix a fixture only where a stored candidate summary gains the new keys, each listed in the validation log. Commit
       `feat(043): role offers and the role check`; push.
 - [ ] T019 [US2] Run alone: `acceptance.py --side branch-off --workers 16`; `compare` against `evidence/pre/` main: identical without
       the volatile fields (SC-003). Log.
@@ -120,7 +123,8 @@ tests/unit/test_role_offers.py -q` with no battle.
       (post-game TMs, 044, Roar/Whirlwind), the role check and its sequential test, `--no-status-offers`, the measured cost (FR-013).
 - [ ] T025 [P] FUTURE-FEATURES.md (043 done; the stall gap and any role threshold finding under "For the v4 retune"), RUN-STATE.md
       START HERE; the validation log's summary.
-- [ ] T026 Gates, alone: `npm test` and `uv run pytest -q --durations=25`; record in `specs/043-role-status-offers/evidence/gates.txt`
+- [ ] T026 Gates, alone: `git diff main -- sim/` empty (FR-015, FR-009; the replay tests run inside `npm test`), then `npm test` and
+      `uv run pytest -q --durations=25`; record in `specs/043-role-status-offers/evidence/gates.txt`
       and the validation log. Commit `docs(043): gates recorded`; push.
 - [ ] T027 If FR-014 and both gates pass: fast-forward `main` to the branch, push, record the merge in RUN-STATE. Otherwise report to
       the owner and stop.

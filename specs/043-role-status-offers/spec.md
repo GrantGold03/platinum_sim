@@ -219,12 +219,13 @@ rule (FR-014).
   (batches run, discordant counts, p-value at each look, verdict, adopted) is recorded in result.json. Today's setup set keeps
   today's single fixed batch.
 - **FR-008**: The role check MUST test at most 2 role sets per Attacker (today's setup set counts as one) and at most 3 per Bulky
-  attacker or Support member, the best by the scoring rule (FR-005) among sets that differ pairwise in at least one status move; the
+  attacker or Support member, in the shape order of research R4 (status moves chosen by the scoring rule, FR-005) among sets that
+  differ pairwise in at least one status move; the
   extra run time MUST be measured on the B2 quick run and on a team with a Support member, and recorded.
 - **FR-009**: The screen (greedy-v1) MUST be unchanged; role sets are not screened, as setup sets are not today.
 - **FR-010**: An option MUST turn the role offers off; with it, a request MUST give a result identical to `main` before 043 once the volatile fields (code versions, timings) are removed.
-- **FR-011**: The report (result.json, CSV, team.txt) MUST name each member's role, and for a chosen role set with a pre-evolution
-  move the existing delayed-evolution note MUST appear.
+- **FR-011**: The report (result.json and the CSV) MUST name each member's role (team.txt, the Showdown export, has no field for it
+  and is unchanged), and for a chosen role set with a pre-evolution move the existing delayed-evolution note MUST appear.
 - **FR-012**: The stall gap MUST be measured (User Story 3) and recorded in the validation log and in FUTURE-FEATURES' retune notes.
 - **FR-013**: The README MUST describe the roles, the thresholds, the offered moves, what is not offered and why, and the role check.
 - **FR-014** (merge rule): on the B2 quick request, either the result equals `main`'s (winners, levels, attack sets; no role set
