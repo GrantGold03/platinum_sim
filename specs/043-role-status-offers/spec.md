@@ -57,12 +57,17 @@ What a role set may hold, by role:
 
 | Group | Moves (examples) |
 |---|---|
-| setup (today's) | Swords Dance, Dragon Dance, Calm Mind, Nasty Plot, Bulk Up, Agility, ... (the player's SELF_BOOSTS table) |
-| status-inflicting | Toxic, Thunder Wave, Will-O-Wisp, Hypnosis, Spore, Sleep Powder, Stun Spore, Glare, Yawn, ... |
-| heals | Softboiled, Recover, Roost, Slack Off, Milk Drink, Moonlight, Morning Sun, Synthesis, Rest |
-| protection | Protect, Detect |
-| hazards | Stealth Rock (TM76, one copy), Toxic Spikes |
-| two-stage foe drops | Screech, Charm, Scary Face, Metal Sound, Fake Tears, Feather Dance, Cotton Spore, ... (owner rule: one-stage drops are not offered) |
+| setup (today's) | Swords Dance (23), Agility (11), Rock Polish (8), Nasty Plot (7), Amnesia (7), Calm Mind (4, by level-up only), Dragon Dance (2), Belly Drum (1), ... (the player's SELF_BOOSTS table) |
+| status-inflicting | Toxic (87), Yawn (7), Hypnosis (6), Thunder Wave (5, by level-up only), Sing (5), Stun Spore (3), Grass Whistle (3), Poison Powder (2), Sleep Powder (1) |
+| heals | Rest (87), Roost (14), Synthesis (9), Recover (3), Moonlight (3), Morning Sun (2), Softboiled (1), Heal Order (1) |
+| protection | Protect (87), Detect (5) |
+| hazards | Stealth Rock (19; TM76, one copy), Toxic Spikes (3) |
+| two-stage foe drops | Screech (15), Charm (9), Scary Face (6), Metal Sound (3), Feather Dance (1), Fake Tears (1) (owner rule: one-stage drops are not offered) |
+
+The counts are final-stage species legal before the Champion that can learn the move (computed 2026-12-07, research R1). TM04 (Calm
+Mind), TM08 (Bulk Up), TM61 (Will-O-Wisp) and TM73 (Thunder Wave) are Battle Frontier items (post-game), so those moves come only by
+level-up; Spore, Glare, Milk Drink, Slack Off, Dark Void, Lovely Kiss and Cotton Spore have no final-stage learner among the allowed
+species.
 
 **Not offered by 043**: weather moves, Reflect and Light Screen, Leech Seed, Ingrain, Aqua Ring, Wish, Dream Eater (044); Roar and
 Whirlwind (the 042 condition; the player does not model them either); every move the player models as having no effect (Spikes,
@@ -217,7 +222,7 @@ rule (FR-014).
   attacker or Support member, the best by the scoring rule (FR-005) among sets that differ pairwise in at least one status move; the
   extra run time MUST be measured on the B2 quick run and on a team with a Support member, and recorded.
 - **FR-009**: The screen (greedy-v1) MUST be unchanged; role sets are not screened, as setup sets are not today.
-- **FR-010**: An option MUST turn the role offers off; with it, a request MUST give a result byte-identical to `main` before 043.
+- **FR-010**: An option MUST turn the role offers off; with it, a request MUST give a result identical to `main` before 043 once the volatile fields (code versions, timings) are removed.
 - **FR-011**: The report (result.json, CSV, team.txt) MUST name each member's role, and for a chosen role set with a pre-evolution
   move the existing delayed-evolution note MUST appear.
 - **FR-012**: The stall gap MUST be measured (User Story 3) and recorded in the validation log and in FUTURE-FEATURES' retune notes.
@@ -243,7 +248,7 @@ rule (FR-014).
   Rock as a role set (unit tests on the candidates, no battle run).
 - **SC-002**: Every role set the optimizer can output passes the independent validator (test over the standing teams' species and the
   owner's two examples).
-- **SC-003**: With the option off, the B2 quick result is byte-identical to `main`'s.
+- **SC-003**: With the option off, the B2 quick result is identical to `main`'s once the volatile fields are removed.
 - **SC-004**: The stall-gap measurement exists: 2,000 paired gauntlets, the clear rates, p-value, per-trainer tally and move-use
   counts recorded.
 - **SC-005**: The merge rule (FR-014) holds on the B2 quick request; the quick preset's extra run time is measured and stated.
@@ -255,8 +260,8 @@ rule (FR-014).
   offered (Constitution VII: a move counts only if a competent player would use it as the simulated player does).
 - The role thresholds (offence at least the highest of HP, Defence and Special Defence; 80; the Huge Power / Pure Power doubling) are search tuning chosen from the allowed species' base stats; FR-012's
   measurement and the B2 run are their check. They may be tuned in the retune.
-- Evasion boosts (Double Team, Minimize) are in the player's setup table today and are offered as setup moves as today (unchanged by
-  this feature).
+- Evasion boosts (Double Team, Minimize) are in the player's setup table but score 0 in today's setup scoring, so they are never
+  offered (unchanged by this feature).
 - The standing teams' players do not change: no battle on a fixed team changes, because only the optimizer's offers change.
 - PP is assumed never to run out in the League (owner, 037), so a stall set is not limited by PP in the model or the offer.
 - Per the size rule this feature is near the limit (four stories, an estimated 25 to 30 tasks, one layer: the optimizer); if the plan
