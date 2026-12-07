@@ -1,0 +1,185 @@
+{
+ "side": "check-main",
+ "start": "2026-12-07 6:19:52 PM EST",
+ "wall_s": 646.0,
+ "winner": {
+  "dir": "check-main",
+  "species": [
+   "roserade",
+   "blissey",
+   "gliscor",
+   "milotic",
+   "gardevoir",
+   "lucario"
+  ],
+  "moves": [
+   [
+    "grass_knot",
+    "magical_leaf",
+    "shadow_ball",
+    "poison_jab"
+   ],
+   [
+    "ice_beam",
+    "fire_blast",
+    "psychic",
+    "thunder"
+   ],
+   [
+    "earthquake",
+    "aerial_ace",
+    "stone_edge",
+    "ice_fang"
+   ],
+   [
+    "hydro_pump",
+    "surf",
+    "ice_beam",
+    "dragon_pulse"
+   ],
+   [
+    "psychic",
+    "thunderbolt",
+    "icy_wind",
+    "magical_leaf"
+   ],
+   [
+    "close_combat",
+    "psychic",
+    "rock_slide",
+    "shadow_claw"
+   ]
+  ],
+  "items": [
+   "meadow_plate",
+   "sitrus_berry",
+   "sitrus_berry",
+   "expert_belt",
+   "sitrus_berry",
+   "sitrus_berry"
+  ],
+  "levels": [
+   57,
+   56,
+   59,
+   59,
+   58,
+   59
+  ],
+  "roles": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "clear_rate": 0.968,
+  "clear_ci95": [
+   0.9486551309545582,
+   0.9802084863734289
+  ],
+  "n_runs": 500,
+  "qualified": false,
+  "expected_avg_final_level": 58.53546831955923,
+  "setup_check": [
+   {
+    "slot": 1,
+    "kind": null,
+    "role": null,
+    "shape": null,
+    "moves": [
+     "MOVE_GRASS_KNOT",
+     "MOVE_GIGA_DRAIN",
+     "MOVE_SLUDGE_BOMB",
+     "MOVE_GROWTH"
+    ],
+    "item": null,
+    "batches": null,
+    "n_paired": 100,
+    "clear_rate_setup": 0.82,
+    "clear_rate_current": 0.83,
+    "p_value": 1.0,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 2,
+    "kind": null,
+    "role": null,
+    "shape": null,
+    "moves": [
+     "MOVE_ICE_BEAM",
+     "MOVE_FIRE_BLAST",
+     "MOVE_THUNDERBOLT",
+     "MOVE_DEFENSE_CURL"
+    ],
+    "item": null,
+    "batches": null,
+    "n_paired": 100,
+    "clear_rate_setup": 0.82,
+    "clear_rate_current": 0.83,
+    "p_value": 1.0,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 3,
+    "kind": null,
+    "role": null,
+    "shape": null,
+    "moves": [
+     "MOVE_EARTHQUAKE",
+     "MOVE_AERIAL_ACE",
+     "MOVE_STONE_EDGE",
+     "MOVE_SWORDS_DANCE"
+    ],
+    "item": null,
+    "batches": null,
+    "n_paired": 100,
+    "clear_rate_setup": 0.73,
+    "clear_rate_current": 0.83,
+    "p_value": 0.11018416518345475,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 5,
+    "kind": null,
+    "role": null,
+    "shape": null,
+    "moves": [
+     "MOVE_PSYCHIC",
+     "MOVE_THUNDERBOLT",
+     "MOVE_MAGICAL_LEAF",
+     "MOVE_CALM_MIND"
+    ],
+    "item": null,
+    "batches": null,
+    "n_paired": 100,
+    "clear_rate_setup": 0.7,
+    "clear_rate_current": 0.83,
+    "p_value": 0.010622024536132812,
+    "verdict": "current better",
+    "adopted": false,
+    "result": null
+   }
+  ],
+  "adopted": [],
+  "timing": {
+   "ability_screen": 9.8,
+   "calibrate": 14.0,
+   "confirm": 97.8,
+   "level_search": 130.3,
+   "screen": 346.3,
+   "total_s_this_session": 645.0
+  },
+  "entry_seconds": null,
+  "sim_code_hash": "sha256:7466511727d37822b11726f3857e5d0bffb52d3d80f2af7b62356ea1b2a372a9",
+  "platsim_code_hash": "sha256:ea869bd6b9ed20e0c3483be484068e4640d5227211e4b57b56cc5f7a4a9a0590"
+ },
+ "end": "2026-12-07 6:30:38 PM EST"
+}
