@@ -123,10 +123,10 @@ tests/unit/test_role_offers.py -q` with no battle.
       (post-game TMs, 044, Roar/Whirlwind), the role check and its sequential test, `--no-status-offers`, the measured cost (FR-013).
 - [X] T025 [P] FUTURE-FEATURES.md (043 done; the stall gap and any role threshold finding under "For the v4 retune"), RUN-STATE.md
       START HERE; the validation log's summary.
-- [ ] T026 Gates, alone: `git diff main -- sim/` empty (FR-015, FR-009; the replay tests run inside `npm test`), then `npm test` and
+- [X] T026 Gates, alone: `git diff main -- sim/` empty (FR-015, FR-009; the replay tests run inside `npm test`), then `npm test` and
       `uv run pytest -q --durations=25`; record in `specs/043-role-status-offers/evidence/gates.txt`
       and the validation log. Commit `docs(043): gates recorded`; push.
-- [ ] T027 If FR-014 and both gates pass: fast-forward `main` to the branch, push, record the merge in RUN-STATE. Otherwise report to
+- [X] T027 If FR-014 and both gates pass: fast-forward `main` to the branch, push, record the merge in RUN-STATE. Otherwise report to
       the owner and stop.
 
 ## Dependencies

@@ -82,3 +82,11 @@
   - Reading: the role check works as specified (an adoption only on paired evidence; the copy limit resolved by skipping), but on this
     team the adopted set did not survive the final comparison, and the lower levels come from the runner-up riding the new winner's
     descent. Whether a status set should be carried into the runner-up comparison is not in 043's scope; noted for 044.
+
+## T026 Gates (7:48 to 9:35 PM EST), T027 merge
+
+- `git diff main -- sim/`: empty (FR-015, FR-009).
+- Node `npm test` (in `sim/`): **535 pass, 0 fail, exit 0** (7:48 to 7:50 PM).
+- Full `uv run pytest -q --durations=25`: **770 passed, 4 xfailed, 1 warning in 1 h 44 min, exit 0** (7:50 to 9:35 PM).
+  Record: `evidence/gates.txt`, `evidence/pytest-gate.txt`.
+- Merge rule: FR-014 passed (T022) and both gates passed: merged to `main`.
