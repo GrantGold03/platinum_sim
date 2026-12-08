@@ -120,7 +120,9 @@ def winner_row(d: Path) -> dict:
             "setup_check": [{k: e.get(k) for k in ("slot", "kind", "role", "shape", "weather", "setters", "value", "moves", "item",
                                                     "team_changes", "batches", "n_paired", "clear_rate_setup",
                                                     "clear_rate_current", "p_value", "verdict", "adopted", "result")} for e in ent],
-            "field_entry_seconds": [s for e, s in zip(ent, (st.get("timing") or {}).get("setup_check_entries_s") or [])
+            # entry_s holds one time per played entry (those with n_paired), in entry order
+            "field_entry_seconds": [sec for e, sec in zip([e for e in ent if "n_paired" in e],
+                                                          (st.get("timing") or {}).get("setup_check_entries_s") or [])
                                     if e.get("kind") in FIELD_KINDS],
             "adopted": [e for e in ent if e.get("adopted")],
             "timing": st.get("timing"), "entry_seconds": (st.get("timing") or {}).get("setup_check_entries_s"),

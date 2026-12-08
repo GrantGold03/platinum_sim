@@ -1,0 +1,1466 @@
+{
+ "check_summaries": {
+  "SPECIES_BLISSEY": {
+   "dead_moves": {
+    "MOVE_BLIZZARD|MOVE_FLAMETHROWER|MOVE_GRASS_KNOT|MOVE_SHADOW_BALL": [],
+    "MOVE_FIRE_BLAST|MOVE_BLIZZARD|MOVE_GRASS_KNOT|MOVE_PSYCHIC": [],
+    "MOVE_FIRE_BLAST|MOVE_BLIZZARD|MOVE_GRASS_KNOT|MOVE_SHADOW_BALL": [],
+    "MOVE_FIRE_BLAST|MOVE_BLIZZARD|MOVE_GRASS_KNOT|MOVE_THUNDERBOLT": [],
+    "MOVE_FIRE_BLAST|MOVE_BLIZZARD|MOVE_GRASS_KNOT|MOVE_WATER_PULSE": [],
+    "MOVE_ICE_BEAM|MOVE_FIRE_BLAST|MOVE_GRASS_KNOT|MOVE_FOCUS_BLAST": [],
+    "MOVE_ICE_BEAM|MOVE_FIRE_BLAST|MOVE_GRASS_KNOT|MOVE_PSYCHIC": [],
+    "MOVE_ICE_BEAM|MOVE_FIRE_BLAST|MOVE_GRASS_KNOT|MOVE_SHADOW_BALL": [],
+    "MOVE_ICE_BEAM|MOVE_FIRE_BLAST|MOVE_GRASS_KNOT|MOVE_THUNDERBOLT": [],
+    "MOVE_ICE_BEAM|MOVE_FIRE_BLAST|MOVE_GRASS_KNOT|MOVE_WATER_PULSE": [],
+    "MOVE_ICE_BEAM|MOVE_FLAMETHROWER|MOVE_GRASS_KNOT|MOVE_FOCUS_BLAST": [],
+    "MOVE_ICE_BEAM|MOVE_FLAMETHROWER|MOVE_GRASS_KNOT|MOVE_SHADOW_BALL": [],
+    "MOVE_ICE_BEAM|MOVE_FLAMETHROWER|MOVE_GRASS_KNOT|MOVE_WATER_PULSE": []
+   },
+   "dropped_extras": {
+    "flinch_item": {
+     "offered": 0,
+     "reason": "MOVE_DOUBLE_SLAP is dead in the League"
+    }
+   },
+   "extras": 10,
+   "extras_by_kind": {
+    "accuracy_item": 3,
+    "choice_item": 1,
+    "crit_item": 3,
+    "variable_power": 3
+   },
+   "filler_reasons": {},
+   "item_extras": {
+    "MOVE_BLIZZARD|MOVE_FLAMETHROWER|MOVE_GRASS_KNOT|MOVE_SHADOW_BALL": "wide_lens",
+    "MOVE_FIRE_BLAST|MOVE_BLIZZARD|MOVE_GRASS_KNOT|MOVE_PSYCHIC": "wide_lens",
+    "MOVE_FIRE_BLAST|MOVE_BLIZZARD|MOVE_GRASS_KNOT|MOVE_THUNDERBOLT": "razor_claw",
+    "MOVE_ICE_BEAM|MOVE_FIRE_BLAST|MOVE_GRASS_KNOT|MOVE_FOCUS_BLAST": "wide_lens",
+    "MOVE_ICE_BEAM|MOVE_FIRE_BLAST|MOVE_GRASS_KNOT|MOVE_PSYCHIC": "razor_claw",
+    "MOVE_ICE_BEAM|MOVE_FIRE_BLAST|MOVE_GRASS_KNOT|MOVE_THUNDERBOLT": "choice_specs",
+    "MOVE_ICE_BEAM|MOVE_FLAMETHROWER|MOVE_GRASS_KNOT|MOVE_FOCUS_BLAST": "razor_claw"
+   },
+   "items": {
+    "MOVE_BLIZZARD|MOVE_FLAMETHROWER|MOVE_GRASS_KNOT|MOVE_SHADOW_BALL": [
+     "wide_lens",
+     "sitrus_berry",
+     "icicle_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_FIRE_BLAST|MOVE_BLIZZARD|MOVE_GRASS_KNOT|MOVE_PSYCHIC": [
+     "wide_lens",
+     "sitrus_berry",
+     "flame_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_FIRE_BLAST|MOVE_BLIZZARD|MOVE_GRASS_KNOT|MOVE_SHADOW_BALL": [
+     "sitrus_berry",
+     "flame_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_FIRE_BLAST|MOVE_BLIZZARD|MOVE_GRASS_KNOT|MOVE_THUNDERBOLT": [
+     "razor_claw",
+     "sitrus_berry",
+     "flame_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_FIRE_BLAST|MOVE_BLIZZARD|MOVE_GRASS_KNOT|MOVE_WATER_PULSE": [
+     "sitrus_berry",
+     "flame_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_ICE_BEAM|MOVE_FIRE_BLAST|MOVE_GRASS_KNOT|MOVE_DEFENSE_CURL": [
+     "sitrus_berry",
+     "icicle_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_ICE_BEAM|MOVE_FIRE_BLAST|MOVE_GRASS_KNOT|MOVE_FOCUS_BLAST": [
+     "wide_lens",
+     "sitrus_berry",
+     "icicle_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_ICE_BEAM|MOVE_FIRE_BLAST|MOVE_GRASS_KNOT|MOVE_PSYCHIC": [
+     "razor_claw",
+     "sitrus_berry",
+     "icicle_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_ICE_BEAM|MOVE_FIRE_BLAST|MOVE_GRASS_KNOT|MOVE_SHADOW_BALL": [
+     "sitrus_berry",
+     "icicle_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_ICE_BEAM|MOVE_FIRE_BLAST|MOVE_GRASS_KNOT|MOVE_THUNDERBOLT": [
+     "choice_specs",
+     "sitrus_berry",
+     "icicle_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_ICE_BEAM|MOVE_FIRE_BLAST|MOVE_GRASS_KNOT|MOVE_WATER_PULSE": [
+     "sitrus_berry",
+     "icicle_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_ICE_BEAM|MOVE_FLAMETHROWER|MOVE_GRASS_KNOT|MOVE_FOCUS_BLAST": [
+     "razor_claw",
+     "sitrus_berry",
+     "icicle_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_ICE_BEAM|MOVE_FLAMETHROWER|MOVE_GRASS_KNOT|MOVE_SHADOW_BALL": [
+     "sitrus_berry",
+     "icicle_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_ICE_BEAM|MOVE_FLAMETHROWER|MOVE_GRASS_KNOT|MOVE_WATER_PULSE": [
+     "sitrus_berry",
+     "icicle_plate",
+     "expert_belt",
+     "wise_glasses"
+    ]
+   },
+   "items_extra": {
+    "MOVE_FIRE_BLAST|MOVE_BLIZZARD|MOVE_GRASS_KNOT|MOVE_SHADOW_BALL": [
+     "wide_lens",
+     "razor_claw",
+     "shell_bell",
+     "chople_berry",
+     "chilan_berry",
+     "kings_rock",
+     "lum_berry",
+     "choice_specs",
+     "metronome",
+     "zoom_lens",
+     "quick_claw"
+    ],
+    "MOVE_FIRE_BLAST|MOVE_BLIZZARD|MOVE_GRASS_KNOT|MOVE_WATER_PULSE": [
+     "wide_lens",
+     "razor_claw",
+     "shell_bell",
+     "chople_berry",
+     "chilan_berry",
+     "kings_rock",
+     "lum_berry",
+     "choice_specs",
+     "metronome",
+     "zoom_lens",
+     "quick_claw"
+    ],
+    "MOVE_ICE_BEAM|MOVE_FIRE_BLAST|MOVE_GRASS_KNOT|MOVE_SHADOW_BALL": [
+     "wide_lens",
+     "razor_claw",
+     "shell_bell",
+     "chople_berry",
+     "chilan_berry",
+     "kings_rock",
+     "lum_berry",
+     "choice_specs",
+     "metronome",
+     "zoom_lens",
+     "quick_claw"
+    ],
+    "MOVE_ICE_BEAM|MOVE_FIRE_BLAST|MOVE_GRASS_KNOT|MOVE_WATER_PULSE": [
+     "wide_lens",
+     "razor_claw",
+     "shell_bell",
+     "chople_berry",
+     "chilan_berry",
+     "kings_rock",
+     "lum_berry",
+     "choice_specs",
+     "metronome",
+     "zoom_lens",
+     "quick_claw"
+    ],
+    "MOVE_ICE_BEAM|MOVE_FLAMETHROWER|MOVE_GRASS_KNOT|MOVE_SHADOW_BALL": [
+     "razor_claw",
+     "shell_bell",
+     "chople_berry",
+     "chilan_berry",
+     "kings_rock",
+     "lum_berry",
+     "choice_specs",
+     "metronome",
+     "quick_claw"
+    ],
+    "MOVE_ICE_BEAM|MOVE_FLAMETHROWER|MOVE_GRASS_KNOT|MOVE_WATER_PULSE": [
+     "razor_claw",
+     "shell_bell",
+     "chople_berry",
+     "chilan_berry",
+     "kings_rock",
+     "lum_berry",
+     "choice_specs",
+     "metronome",
+     "quick_claw"
+    ]
+   },
+   "movesets": [
+    [
+     "MOVE_ICE_BEAM",
+     "MOVE_FIRE_BLAST",
+     "MOVE_GRASS_KNOT",
+     "MOVE_SHADOW_BALL"
+    ],
+    [
+     "MOVE_FIRE_BLAST",
+     "MOVE_BLIZZARD",
+     "MOVE_GRASS_KNOT",
+     "MOVE_WATER_PULSE"
+    ],
+    [
+     "MOVE_ICE_BEAM",
+     "MOVE_FLAMETHROWER",
+     "MOVE_GRASS_KNOT",
+     "MOVE_WATER_PULSE"
+    ],
+    [
+     "MOVE_ICE_BEAM",
+     "MOVE_FIRE_BLAST",
+     "MOVE_GRASS_KNOT",
+     "MOVE_WATER_PULSE"
+    ],
+    [
+     "MOVE_ICE_BEAM",
+     "MOVE_FLAMETHROWER",
+     "MOVE_GRASS_KNOT",
+     "MOVE_SHADOW_BALL"
+    ],
+    [
+     "MOVE_FIRE_BLAST",
+     "MOVE_BLIZZARD",
+     "MOVE_GRASS_KNOT",
+     "MOVE_SHADOW_BALL"
+    ],
+    [
+     "MOVE_ICE_BEAM",
+     "MOVE_FIRE_BLAST",
+     "MOVE_GRASS_KNOT",
+     "MOVE_FOCUS_BLAST"
+    ],
+    [
+     "MOVE_FIRE_BLAST",
+     "MOVE_BLIZZARD",
+     "MOVE_GRASS_KNOT",
+     "MOVE_PSYCHIC"
+    ],
+    [
+     "MOVE_BLIZZARD",
+     "MOVE_FLAMETHROWER",
+     "MOVE_GRASS_KNOT",
+     "MOVE_SHADOW_BALL"
+    ],
+    [
+     "MOVE_ICE_BEAM",
+     "MOVE_FIRE_BLAST",
+     "MOVE_GRASS_KNOT",
+     "MOVE_PSYCHIC"
+    ],
+    [
+     "MOVE_FIRE_BLAST",
+     "MOVE_BLIZZARD",
+     "MOVE_GRASS_KNOT",
+     "MOVE_THUNDERBOLT"
+    ],
+    [
+     "MOVE_ICE_BEAM",
+     "MOVE_FLAMETHROWER",
+     "MOVE_GRASS_KNOT",
+     "MOVE_FOCUS_BLAST"
+    ],
+    [
+     "MOVE_ICE_BEAM",
+     "MOVE_FIRE_BLAST",
+     "MOVE_GRASS_KNOT",
+     "MOVE_THUNDERBOLT"
+    ]
+   ],
+   "no_live_reason": null,
+   "one_apart": [],
+   "pool": [
+    "MOVE_ICE_BEAM",
+    "MOVE_FIRE_BLAST",
+    "MOVE_GRASS_KNOT",
+    "MOVE_SHADOW_BALL",
+    "MOVE_WATER_PULSE",
+    "MOVE_PSYCHIC",
+    "MOVE_FOCUS_BLAST",
+    "MOVE_BLIZZARD",
+    "MOVE_FLAMETHROWER",
+    "MOVE_THUNDERBOLT"
+   ],
+   "pruned": {},
+   "ranked_count": 411,
+   "ref_level": 55,
+   "role": {
+    "bulk_max": 255,
+    "doubled_by": null,
+    "offence": 75,
+    "role": "support"
+   },
+   "role_reason": null,
+   "role_sets": [
+    {
+     "moves": [
+      "MOVE_SOFTBOILED",
+      "MOVE_TOXIC",
+      "MOVE_PROTECT",
+      "MOVE_STEALTH_ROCK"
+     ],
+     "shape": "heal+inflict+protect+hazard",
+     "status": {
+      "hazard": "MOVE_STEALTH_ROCK",
+      "heal": "MOVE_SOFTBOILED",
+      "inflict": "MOVE_TOXIC",
+      "protect": "MOVE_PROTECT"
+     }
+    },
+    {
+     "moves": [
+      "MOVE_ICE_BEAM",
+      "MOVE_SOFTBOILED",
+      "MOVE_TOXIC",
+      "MOVE_PROTECT"
+     ],
+     "shape": "heal+inflict+protect",
+     "status": {
+      "heal": "MOVE_SOFTBOILED",
+      "inflict": "MOVE_TOXIC",
+      "protect": "MOVE_PROTECT"
+     }
+    },
+    {
+     "moves": [
+      "MOVE_ICE_BEAM",
+      "MOVE_SOFTBOILED",
+      "MOVE_TOXIC",
+      "MOVE_STEALTH_ROCK"
+     ],
+     "shape": "heal+inflict+hazard",
+     "status": {
+      "hazard": "MOVE_STEALTH_ROCK",
+      "heal": "MOVE_SOFTBOILED",
+      "inflict": "MOVE_TOXIC"
+     }
+    },
+    {
+     "moves": [
+      "MOVE_ICE_BEAM",
+      "MOVE_SOFTBOILED",
+      "MOVE_TOXIC",
+      "MOVE_CHARM"
+     ],
+     "shape": "heal+inflict+drop2",
+     "status": {
+      "drop2": "MOVE_CHARM",
+      "heal": "MOVE_SOFTBOILED",
+      "inflict": "MOVE_TOXIC"
+     }
+    },
+    {
+     "moves": [
+      "MOVE_ICE_BEAM",
+      "MOVE_FIRE_BLAST",
+      "MOVE_SOFTBOILED",
+      "MOVE_TOXIC"
+     ],
+     "shape": "heal+inflict",
+     "status": {
+      "heal": "MOVE_SOFTBOILED",
+      "inflict": "MOVE_TOXIC"
+     }
+    },
+    {
+     "moves": [
+      "MOVE_ICE_BEAM",
+      "MOVE_FIRE_BLAST",
+      "MOVE_SOFTBOILED",
+      "MOVE_PROTECT"
+     ],
+     "shape": "heal+protect",
+     "status": {
+      "heal": "MOVE_SOFTBOILED",
+      "protect": "MOVE_PROTECT"
+     }
+    }
+   ],
+   "scores": {
+    "MOVE_BLIZZARD": 297871.9,
+    "MOVE_FIRE_BLAST": 300740.6,
+    "MOVE_FLAMETHROWER": 280101.6,
+    "MOVE_FOCUS_BLAST": 197465.6,
+    "MOVE_GRASS_KNOT": 237468.8,
+    "MOVE_ICE_BEAM": 336878.9,
+    "MOVE_PSYCHIC": 209777.3,
+    "MOVE_RETURN": 43891.9,
+    "MOVE_SHADOW_BALL": 200812.5,
+    "MOVE_THUNDERBOLT": 227109.4,
+    "MOVE_WATER_PULSE": 205593.8
+   },
+   "setup_moveset": [
+    "MOVE_ICE_BEAM",
+    "MOVE_FIRE_BLAST",
+    "MOVE_GRASS_KNOT",
+    "MOVE_DEFENSE_CURL"
+   ],
+   "species": "SPECIES_BLISSEY",
+   "status_values": {
+    "MOVE_CHARM": 2.8,
+    "MOVE_DEFENSE_CURL": 0.25,
+    "MOVE_PROTECT": 2.0,
+    "MOVE_REST": 1.0,
+    "MOVE_SING": 4.4,
+    "MOVE_SOFTBOILED": 3.0,
+    "MOVE_STEALTH_ROCK": 4.812,
+    "MOVE_TOXIC": 15.831
+   },
+   "unavailable": [],
+   "variable_offered": [
+    "MOVE_RETURN",
+    "MOVE_GRASS_KNOT"
+   ],
+   "variant": "own"
+  }
+ },
+ "check_team": [
+  "SPECIES_ROSERADE",
+  "SPECIES_BLISSEY",
+  "SPECIES_GLISCOR",
+  "SPECIES_MILOTIC",
+  "SPECIES_GARDEVOIR",
+  "SPECIES_LUCARIO"
+ ],
+ "level": 55,
+ "summaries": {
+  "SPECIES_FLOATZEL": {
+   "dead_moves": {
+    "MOVE_SURF|MOVE_ICE_BEAM|MOVE_CRUNCH|MOVE_BRICK_BREAK": [],
+    "MOVE_SURF|MOVE_ICE_PUNCH|MOVE_RETURN|MOVE_CRUNCH": [],
+    "MOVE_WATERFALL|MOVE_BLIZZARD|MOVE_CRUNCH|MOVE_BRICK_BREAK": [],
+    "MOVE_WATERFALL|MOVE_ICE_BEAM|MOVE_CRUNCH|MOVE_BRICK_BREAK": [],
+    "MOVE_WATERFALL|MOVE_ICE_BEAM|MOVE_CRUNCH|MOVE_ROCK_TOMB": [],
+    "MOVE_WATERFALL|MOVE_ICE_BEAM|MOVE_RETURN|MOVE_BRICK_BREAK": [],
+    "MOVE_WATERFALL|MOVE_ICE_BEAM|MOVE_RETURN|MOVE_CRUNCH": [],
+    "MOVE_WATERFALL|MOVE_ICE_BEAM|MOVE_RETURN|MOVE_ROCK_TOMB": [],
+    "MOVE_WATERFALL|MOVE_ICE_PUNCH|MOVE_BRICK_BREAK|MOVE_ROCK_TOMB": [],
+    "MOVE_WATERFALL|MOVE_ICE_PUNCH|MOVE_CRUNCH|MOVE_BRICK_BREAK": [],
+    "MOVE_WATERFALL|MOVE_ICE_PUNCH|MOVE_RETURN|MOVE_BRICK_BREAK": [],
+    "MOVE_WATERFALL|MOVE_ICE_PUNCH|MOVE_RETURN|MOVE_CRUNCH": []
+   },
+   "dropped_extras": {},
+   "extras": 9,
+   "extras_by_kind": {
+    "accuracy_item": 3,
+    "crit_item": 3,
+    "variable_power": 3
+   },
+   "filler_reasons": {},
+   "item_extras": {
+    "MOVE_SURF|MOVE_ICE_BEAM|MOVE_CRUNCH|MOVE_BRICK_BREAK": "razor_claw",
+    "MOVE_WATERFALL|MOVE_BLIZZARD|MOVE_CRUNCH|MOVE_BRICK_BREAK": "wide_lens",
+    "MOVE_WATERFALL|MOVE_ICE_BEAM|MOVE_CRUNCH|MOVE_ROCK_TOMB": "wide_lens",
+    "MOVE_WATERFALL|MOVE_ICE_BEAM|MOVE_RETURN|MOVE_BRICK_BREAK": "razor_claw",
+    "MOVE_WATERFALL|MOVE_ICE_PUNCH|MOVE_BRICK_BREAK|MOVE_ROCK_TOMB": "wide_lens",
+    "MOVE_WATERFALL|MOVE_ICE_PUNCH|MOVE_CRUNCH|MOVE_BRICK_BREAK": "razor_claw"
+   },
+   "items": {
+    "MOVE_SURF|MOVE_ICE_BEAM|MOVE_CRUNCH|MOVE_BRICK_BREAK": [
+     "razor_claw",
+     "sitrus_berry",
+     "splash_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_SURF|MOVE_ICE_PUNCH|MOVE_RETURN|MOVE_CRUNCH": [
+     "sitrus_berry",
+     "splash_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_WATERFALL|MOVE_BLIZZARD|MOVE_CRUNCH|MOVE_BRICK_BREAK": [
+     "wide_lens",
+     "sitrus_berry",
+     "splash_plate",
+     "expert_belt"
+    ],
+    "MOVE_WATERFALL|MOVE_ICE_BEAM|MOVE_CRUNCH|MOVE_AGILITY": [
+     "sitrus_berry",
+     "splash_plate",
+     "expert_belt"
+    ],
+    "MOVE_WATERFALL|MOVE_ICE_BEAM|MOVE_CRUNCH|MOVE_BRICK_BREAK": [
+     "sitrus_berry",
+     "splash_plate",
+     "expert_belt"
+    ],
+    "MOVE_WATERFALL|MOVE_ICE_BEAM|MOVE_CRUNCH|MOVE_ROCK_TOMB": [
+     "wide_lens",
+     "sitrus_berry",
+     "splash_plate",
+     "expert_belt"
+    ],
+    "MOVE_WATERFALL|MOVE_ICE_BEAM|MOVE_RETURN|MOVE_BRICK_BREAK": [
+     "razor_claw",
+     "sitrus_berry",
+     "splash_plate",
+     "expert_belt"
+    ],
+    "MOVE_WATERFALL|MOVE_ICE_BEAM|MOVE_RETURN|MOVE_CRUNCH": [
+     "sitrus_berry",
+     "splash_plate",
+     "expert_belt"
+    ],
+    "MOVE_WATERFALL|MOVE_ICE_BEAM|MOVE_RETURN|MOVE_ROCK_TOMB": [
+     "sitrus_berry",
+     "splash_plate",
+     "expert_belt"
+    ],
+    "MOVE_WATERFALL|MOVE_ICE_PUNCH|MOVE_BRICK_BREAK|MOVE_ROCK_TOMB": [
+     "wide_lens",
+     "sitrus_berry",
+     "splash_plate",
+     "expert_belt"
+    ],
+    "MOVE_WATERFALL|MOVE_ICE_PUNCH|MOVE_CRUNCH|MOVE_BRICK_BREAK": [
+     "razor_claw",
+     "sitrus_berry",
+     "splash_plate",
+     "expert_belt"
+    ],
+    "MOVE_WATERFALL|MOVE_ICE_PUNCH|MOVE_RETURN|MOVE_BRICK_BREAK": [
+     "sitrus_berry",
+     "splash_plate",
+     "expert_belt"
+    ],
+    "MOVE_WATERFALL|MOVE_ICE_PUNCH|MOVE_RETURN|MOVE_CRUNCH": [
+     "sitrus_berry",
+     "splash_plate",
+     "expert_belt"
+    ]
+   },
+   "items_extra": {
+    "MOVE_SURF|MOVE_ICE_PUNCH|MOVE_RETURN|MOVE_CRUNCH": [
+     "razor_claw",
+     "shell_bell",
+     "rindo_berry",
+     "wacan_berry",
+     "kings_rock",
+     "lum_berry",
+     "choice_specs",
+     "metronome",
+     "quick_claw"
+    ],
+    "MOVE_WATERFALL|MOVE_ICE_BEAM|MOVE_CRUNCH|MOVE_BRICK_BREAK": [
+     "razor_claw",
+     "shell_bell",
+     "rindo_berry",
+     "wacan_berry",
+     "kings_rock",
+     "lum_berry",
+     "metronome",
+     "quick_claw"
+    ],
+    "MOVE_WATERFALL|MOVE_ICE_BEAM|MOVE_RETURN|MOVE_CRUNCH": [
+     "razor_claw",
+     "shell_bell",
+     "rindo_berry",
+     "wacan_berry",
+     "kings_rock",
+     "lum_berry",
+     "metronome",
+     "quick_claw"
+    ],
+    "MOVE_WATERFALL|MOVE_ICE_BEAM|MOVE_RETURN|MOVE_ROCK_TOMB": [
+     "wide_lens",
+     "razor_claw",
+     "shell_bell",
+     "rindo_berry",
+     "wacan_berry",
+     "kings_rock",
+     "lum_berry",
+     "metronome",
+     "zoom_lens",
+     "quick_claw"
+    ],
+    "MOVE_WATERFALL|MOVE_ICE_PUNCH|MOVE_RETURN|MOVE_BRICK_BREAK": [
+     "razor_claw",
+     "shell_bell",
+     "rindo_berry",
+     "wacan_berry",
+     "kings_rock",
+     "lum_berry",
+     "metronome",
+     "quick_claw"
+    ],
+    "MOVE_WATERFALL|MOVE_ICE_PUNCH|MOVE_RETURN|MOVE_CRUNCH": [
+     "razor_claw",
+     "shell_bell",
+     "rindo_berry",
+     "wacan_berry",
+     "kings_rock",
+     "lum_berry",
+     "metronome",
+     "quick_claw"
+    ]
+   },
+   "movesets": [
+    [
+     "MOVE_WATERFALL",
+     "MOVE_ICE_BEAM",
+     "MOVE_CRUNCH",
+     "MOVE_BRICK_BREAK"
+    ],
+    [
+     "MOVE_WATERFALL",
+     "MOVE_ICE_PUNCH",
+     "MOVE_RETURN",
+     "MOVE_CRUNCH"
+    ],
+    [
+     "MOVE_WATERFALL",
+     "MOVE_ICE_BEAM",
+     "MOVE_RETURN",
+     "MOVE_ROCK_TOMB"
+    ],
+    [
+     "MOVE_WATERFALL",
+     "MOVE_ICE_BEAM",
+     "MOVE_RETURN",
+     "MOVE_CRUNCH"
+    ],
+    [
+     "MOVE_WATERFALL",
+     "MOVE_ICE_PUNCH",
+     "MOVE_RETURN",
+     "MOVE_BRICK_BREAK"
+    ],
+    [
+     "MOVE_SURF",
+     "MOVE_ICE_PUNCH",
+     "MOVE_RETURN",
+     "MOVE_CRUNCH"
+    ],
+    [
+     "MOVE_WATERFALL",
+     "MOVE_ICE_BEAM",
+     "MOVE_CRUNCH",
+     "MOVE_ROCK_TOMB"
+    ],
+    [
+     "MOVE_WATERFALL",
+     "MOVE_BLIZZARD",
+     "MOVE_CRUNCH",
+     "MOVE_BRICK_BREAK"
+    ],
+    [
+     "MOVE_WATERFALL",
+     "MOVE_ICE_PUNCH",
+     "MOVE_BRICK_BREAK",
+     "MOVE_ROCK_TOMB"
+    ],
+    [
+     "MOVE_WATERFALL",
+     "MOVE_ICE_PUNCH",
+     "MOVE_CRUNCH",
+     "MOVE_BRICK_BREAK"
+    ],
+    [
+     "MOVE_WATERFALL",
+     "MOVE_ICE_BEAM",
+     "MOVE_RETURN",
+     "MOVE_BRICK_BREAK"
+    ],
+    [
+     "MOVE_SURF",
+     "MOVE_ICE_BEAM",
+     "MOVE_CRUNCH",
+     "MOVE_BRICK_BREAK"
+    ]
+   ],
+   "no_live_reason": null,
+   "one_apart": [],
+   "pool": [
+    "MOVE_WATERFALL",
+    "MOVE_ICE_BEAM",
+    "MOVE_CRUNCH",
+    "MOVE_BRICK_BREAK",
+    "MOVE_RETURN",
+    "MOVE_ROCK_TOMB",
+    "MOVE_SURF",
+    "MOVE_BRINE",
+    "MOVE_ICE_PUNCH",
+    "MOVE_WATER_PULSE"
+   ],
+   "pruned": {
+    "MOVE_DIVE": "dominated by MOVE_WATERFALL (same type/category; at least as good on power, accuracy, priority, PP, effect; better: PP, effect)"
+   },
+   "ranked_count": 292,
+   "ref_level": 55,
+   "role": {
+    "bulk_max": 85,
+    "doubled_by": null,
+    "offence": 105,
+    "role": "attacker"
+   },
+   "role_reason": null,
+   "role_sets": [
+    {
+     "moves": [
+      "MOVE_WATERFALL",
+      "MOVE_ICE_BEAM",
+      "MOVE_CRUNCH",
+      "MOVE_AGILITY"
+     ],
+     "shape": "setup",
+     "status": {
+      "setup": "MOVE_AGILITY"
+     }
+    },
+    {
+     "moves": [
+      "MOVE_WATERFALL",
+      "MOVE_ICE_BEAM",
+      "MOVE_CRUNCH",
+      "MOVE_TOXIC"
+     ],
+     "shape": "utility",
+     "status": {
+      "utility": "MOVE_TOXIC"
+     }
+    }
+   ],
+   "scores": {
+    "MOVE_BLIZZARD": 337588.1,
+    "MOVE_BRICK_BREAK": 246832.0,
+    "MOVE_BRINE": 378635.2,
+    "MOVE_CRUNCH": 276675.0,
+    "MOVE_ICE_BEAM": 381796.1,
+    "MOVE_ICE_PUNCH": 372339.8,
+    "MOVE_RETURN": 307243.1,
+    "MOVE_ROCK_TOMB": 171806.2,
+    "MOVE_SURF": 553389.8,
+    "MOVE_WATERFALL": 575662.5,
+    "MOVE_WATER_PULSE": 349509.4
+   },
+   "setup_moveset": [
+    "MOVE_WATERFALL",
+    "MOVE_ICE_BEAM",
+    "MOVE_CRUNCH",
+    "MOVE_AGILITY"
+   ],
+   "species": "SPECIES_FLOATZEL",
+   "status_values": {
+    "MOVE_AGILITY": 1.0,
+    "MOVE_PROTECT": 2.0,
+    "MOVE_REST": 1.0,
+    "MOVE_TOXIC": 15.831
+   },
+   "unavailable": [],
+   "variable_offered": [
+    "MOVE_RETURN"
+   ],
+   "variant": "own"
+  },
+  "SPECIES_GARCHOMP": {
+   "dead_moves": {
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_CLAW|MOVE_ROCK_SLIDE|MOVE_FIRE_BLAST": [],
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_CLAW|MOVE_STONE_EDGE|MOVE_AERIAL_ACE": [],
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_CLAW|MOVE_STONE_EDGE|MOVE_CRUNCH": [],
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_CLAW|MOVE_STONE_EDGE|MOVE_FIRE_BLAST": [],
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_RUSH|MOVE_ROCK_SLIDE|MOVE_FIRE_BLAST": [],
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_RUSH|MOVE_STONE_EDGE|MOVE_AERIAL_ACE": [],
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_RUSH|MOVE_STONE_EDGE|MOVE_FIRE_BLAST": [],
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_RUSH|MOVE_STONE_EDGE|MOVE_SHADOW_CLAW": [],
+    "MOVE_EARTHQUAKE|MOVE_RETURN|MOVE_DRAGON_PULSE|MOVE_CRUNCH": [],
+    "MOVE_EARTHQUAKE|MOVE_RETURN|MOVE_ROCK_SLIDE|MOVE_FIRE_BLAST": [],
+    "MOVE_EARTHQUAKE|MOVE_STONE_EDGE|MOVE_AERIAL_ACE|MOVE_FIRE_BLAST": [],
+    "MOVE_EARTHQUAKE|MOVE_STONE_EDGE|MOVE_RETURN|MOVE_AERIAL_ACE": []
+   },
+   "dropped_extras": {},
+   "extras": 9,
+   "extras_by_kind": {
+    "accuracy_item": 3,
+    "crit_item": 3,
+    "variable_power": 3
+   },
+   "filler_reasons": {},
+   "item_extras": {
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_CLAW|MOVE_STONE_EDGE|MOVE_CRUNCH": "razor_claw",
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_CLAW|MOVE_STONE_EDGE|MOVE_FIRE_BLAST": "wide_lens",
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_RUSH|MOVE_ROCK_SLIDE|MOVE_FIRE_BLAST": "wide_lens",
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_RUSH|MOVE_STONE_EDGE|MOVE_AERIAL_ACE": "wide_lens",
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_RUSH|MOVE_STONE_EDGE|MOVE_SHADOW_CLAW": "razor_claw",
+    "MOVE_EARTHQUAKE|MOVE_STONE_EDGE|MOVE_AERIAL_ACE|MOVE_FIRE_BLAST": "razor_claw"
+   },
+   "items": {
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_CLAW|MOVE_ROCK_SLIDE|MOVE_FIRE_BLAST": [
+     "sitrus_berry",
+     "earth_plate",
+     "expert_belt"
+    ],
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_CLAW|MOVE_STONE_EDGE|MOVE_AERIAL_ACE": [
+     "sitrus_berry",
+     "earth_plate",
+     "expert_belt"
+    ],
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_CLAW|MOVE_STONE_EDGE|MOVE_CRUNCH": [
+     "razor_claw",
+     "sitrus_berry",
+     "earth_plate",
+     "expert_belt"
+    ],
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_CLAW|MOVE_STONE_EDGE|MOVE_FIRE_BLAST": [
+     "wide_lens",
+     "sitrus_berry",
+     "earth_plate",
+     "expert_belt"
+    ],
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_CLAW|MOVE_STONE_EDGE|MOVE_SWORDS_DANCE": [
+     "sitrus_berry",
+     "earth_plate",
+     "expert_belt"
+    ],
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_RUSH|MOVE_ROCK_SLIDE|MOVE_FIRE_BLAST": [
+     "wide_lens",
+     "sitrus_berry",
+     "earth_plate",
+     "expert_belt"
+    ],
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_RUSH|MOVE_STONE_EDGE|MOVE_AERIAL_ACE": [
+     "wide_lens",
+     "sitrus_berry",
+     "earth_plate",
+     "expert_belt"
+    ],
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_RUSH|MOVE_STONE_EDGE|MOVE_FIRE_BLAST": [
+     "sitrus_berry",
+     "earth_plate",
+     "expert_belt"
+    ],
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_RUSH|MOVE_STONE_EDGE|MOVE_SHADOW_CLAW": [
+     "razor_claw",
+     "sitrus_berry",
+     "earth_plate",
+     "expert_belt"
+    ],
+    "MOVE_EARTHQUAKE|MOVE_RETURN|MOVE_DRAGON_PULSE|MOVE_CRUNCH": [
+     "sitrus_berry",
+     "earth_plate",
+     "expert_belt"
+    ],
+    "MOVE_EARTHQUAKE|MOVE_RETURN|MOVE_ROCK_SLIDE|MOVE_FIRE_BLAST": [
+     "sitrus_berry",
+     "earth_plate",
+     "expert_belt"
+    ],
+    "MOVE_EARTHQUAKE|MOVE_STONE_EDGE|MOVE_AERIAL_ACE|MOVE_FIRE_BLAST": [
+     "razor_claw",
+     "sitrus_berry",
+     "earth_plate",
+     "expert_belt"
+    ],
+    "MOVE_EARTHQUAKE|MOVE_STONE_EDGE|MOVE_RETURN|MOVE_AERIAL_ACE": [
+     "sitrus_berry",
+     "earth_plate",
+     "expert_belt"
+    ]
+   },
+   "items_extra": {
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_CLAW|MOVE_ROCK_SLIDE|MOVE_FIRE_BLAST": [
+     "wide_lens",
+     "razor_claw",
+     "shell_bell",
+     "yache_berry",
+     "haban_berry",
+     "kings_rock",
+     "lum_berry",
+     "metronome",
+     "zoom_lens",
+     "quick_claw"
+    ],
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_CLAW|MOVE_STONE_EDGE|MOVE_AERIAL_ACE": [
+     "wide_lens",
+     "razor_claw",
+     "shell_bell",
+     "yache_berry",
+     "haban_berry",
+     "kings_rock",
+     "lum_berry",
+     "metronome",
+     "zoom_lens",
+     "quick_claw"
+    ],
+    "MOVE_EARTHQUAKE|MOVE_DRAGON_RUSH|MOVE_STONE_EDGE|MOVE_FIRE_BLAST": [
+     "wide_lens",
+     "razor_claw",
+     "shell_bell",
+     "yache_berry",
+     "haban_berry",
+     "kings_rock",
+     "lum_berry",
+     "metronome",
+     "zoom_lens",
+     "quick_claw"
+    ],
+    "MOVE_EARTHQUAKE|MOVE_RETURN|MOVE_DRAGON_PULSE|MOVE_CRUNCH": [
+     "razor_claw",
+     "shell_bell",
+     "yache_berry",
+     "haban_berry",
+     "kings_rock",
+     "lum_berry",
+     "metronome",
+     "quick_claw"
+    ],
+    "MOVE_EARTHQUAKE|MOVE_RETURN|MOVE_ROCK_SLIDE|MOVE_FIRE_BLAST": [
+     "wide_lens",
+     "razor_claw",
+     "shell_bell",
+     "yache_berry",
+     "haban_berry",
+     "kings_rock",
+     "lum_berry",
+     "metronome",
+     "zoom_lens",
+     "quick_claw"
+    ],
+    "MOVE_EARTHQUAKE|MOVE_STONE_EDGE|MOVE_RETURN|MOVE_AERIAL_ACE": [
+     "wide_lens",
+     "razor_claw",
+     "shell_bell",
+     "yache_berry",
+     "haban_berry",
+     "kings_rock",
+     "lum_berry",
+     "metronome",
+     "zoom_lens",
+     "quick_claw"
+    ]
+   },
+   "movesets": [
+    [
+     "MOVE_EARTHQUAKE",
+     "MOVE_DRAGON_CLAW",
+     "MOVE_STONE_EDGE",
+     "MOVE_AERIAL_ACE"
+    ],
+    [
+     "MOVE_EARTHQUAKE",
+     "MOVE_DRAGON_RUSH",
+     "MOVE_STONE_EDGE",
+     "MOVE_FIRE_BLAST"
+    ],
+    [
+     "MOVE_EARTHQUAKE",
+     "MOVE_DRAGON_CLAW",
+     "MOVE_ROCK_SLIDE",
+     "MOVE_FIRE_BLAST"
+    ],
+    [
+     "MOVE_EARTHQUAKE",
+     "MOVE_STONE_EDGE",
+     "MOVE_RETURN",
+     "MOVE_AERIAL_ACE"
+    ],
+    [
+     "MOVE_EARTHQUAKE",
+     "MOVE_RETURN",
+     "MOVE_ROCK_SLIDE",
+     "MOVE_FIRE_BLAST"
+    ],
+    [
+     "MOVE_EARTHQUAKE",
+     "MOVE_RETURN",
+     "MOVE_DRAGON_PULSE",
+     "MOVE_CRUNCH"
+    ],
+    [
+     "MOVE_EARTHQUAKE",
+     "MOVE_DRAGON_CLAW",
+     "MOVE_STONE_EDGE",
+     "MOVE_FIRE_BLAST"
+    ],
+    [
+     "MOVE_EARTHQUAKE",
+     "MOVE_DRAGON_RUSH",
+     "MOVE_STONE_EDGE",
+     "MOVE_AERIAL_ACE"
+    ],
+    [
+     "MOVE_EARTHQUAKE",
+     "MOVE_DRAGON_RUSH",
+     "MOVE_ROCK_SLIDE",
+     "MOVE_FIRE_BLAST"
+    ],
+    [
+     "MOVE_EARTHQUAKE",
+     "MOVE_DRAGON_CLAW",
+     "MOVE_STONE_EDGE",
+     "MOVE_CRUNCH"
+    ],
+    [
+     "MOVE_EARTHQUAKE",
+     "MOVE_STONE_EDGE",
+     "MOVE_AERIAL_ACE",
+     "MOVE_FIRE_BLAST"
+    ],
+    [
+     "MOVE_EARTHQUAKE",
+     "MOVE_DRAGON_RUSH",
+     "MOVE_STONE_EDGE",
+     "MOVE_SHADOW_CLAW"
+    ]
+   ],
+   "no_live_reason": null,
+   "one_apart": [],
+   "pool": [
+    "MOVE_EARTHQUAKE",
+    "MOVE_STONE_EDGE",
+    "MOVE_DRAGON_CLAW",
+    "MOVE_AERIAL_ACE",
+    "MOVE_FIRE_BLAST",
+    "MOVE_CRUNCH",
+    "MOVE_DRAGON_RUSH",
+    "MOVE_RETURN",
+    "MOVE_DRAGON_PULSE",
+    "MOVE_ROCK_SLIDE"
+   ],
+   "pruned": {
+    "MOVE_DIG": "dominated by MOVE_EARTHQUAKE (same type/category; at least as good on power, accuracy, priority, PP, effect; better: power, effect)",
+    "MOVE_TAKE_DOWN": "dominated by MOVE_ROCK_CLIMB (same type/category; at least as good on power, accuracy, priority, PP, effect; better: effect)"
+   },
+   "ranked_count": 294,
+   "ref_level": 55,
+   "role": {
+    "bulk_max": 108,
+    "doubled_by": null,
+    "offence": 130,
+    "role": "attacker"
+   },
+   "role_reason": null,
+   "role_sets": [
+    {
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_DRAGON_CLAW",
+      "MOVE_STONE_EDGE",
+      "MOVE_SWORDS_DANCE"
+     ],
+     "shape": "setup",
+     "status": {
+      "setup": "MOVE_SWORDS_DANCE"
+     }
+    },
+    {
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_DRAGON_CLAW",
+      "MOVE_STONE_EDGE",
+      "MOVE_TOXIC"
+     ],
+     "shape": "utility",
+     "status": {
+      "utility": "MOVE_TOXIC"
+     }
+    },
+    {
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_DRAGON_CLAW",
+      "MOVE_STONE_EDGE",
+      "MOVE_STEALTH_ROCK"
+     ],
+     "shape": "utility2",
+     "status": {
+      "utility2": "MOVE_STEALTH_ROCK"
+     }
+    }
+   ],
+   "scores": {
+    "MOVE_AERIAL_ACE": 327356.2,
+    "MOVE_CRUNCH": 342550.0,
+    "MOVE_DRAGON_CLAW": 530400.0,
+    "MOVE_DRAGON_PULSE": 367200.0,
+    "MOVE_DRAGON_RUSH": 497250.0,
+    "MOVE_EARTHQUAKE": 776953.1,
+    "MOVE_FIRE_BLAST": 320790.0,
+    "MOVE_RETURN": 380396.2,
+    "MOVE_ROCK_SLIDE": 358952.3,
+    "MOVE_SHADOW_CLAW": 322481.2,
+    "MOVE_STONE_EDGE": 450450.0
+   },
+   "setup_moveset": [
+    "MOVE_EARTHQUAKE",
+    "MOVE_DRAGON_CLAW",
+    "MOVE_STONE_EDGE",
+    "MOVE_SWORDS_DANCE"
+   ],
+   "species": "SPECIES_GARCHOMP",
+   "status_values": {
+    "MOVE_PROTECT": 2.0,
+    "MOVE_REST": 1.0,
+    "MOVE_STEALTH_ROCK": 4.812,
+    "MOVE_SWORDS_DANCE": 2.0,
+    "MOVE_TOXIC": 15.831
+   },
+   "unavailable": [],
+   "variable_offered": [
+    "MOVE_RETURN"
+   ],
+   "variant": "own"
+  },
+  "SPECIES_ROTOM": {
+   "dead_moves": {
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DARK_PULSE|MOVE_CHARGE_BEAM": [
+     "MOVE_DARK_PULSE",
+     "MOVE_CHARGE_BEAM"
+    ],
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DARK_PULSE|MOVE_THUNDER_SHOCK": [
+     "MOVE_DARK_PULSE",
+     "MOVE_THUNDER_SHOCK"
+    ],
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DISCHARGE|MOVE_CHARGE_BEAM": [
+     "MOVE_CHARGE_BEAM",
+     "MOVE_DISCHARGE"
+    ],
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DISCHARGE|MOVE_OMINOUS_WIND": [
+     "MOVE_DISCHARGE",
+     "MOVE_OMINOUS_WIND"
+    ],
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DISCHARGE|MOVE_SHOCK_WAVE": [
+     "MOVE_DISCHARGE",
+     "MOVE_SHOCK_WAVE"
+    ],
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_OMINOUS_WIND|MOVE_SHOCK_WAVE": [
+     "MOVE_OMINOUS_WIND",
+     "MOVE_SHOCK_WAVE"
+    ],
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_THUNDER|MOVE_DISCHARGE": [
+     "MOVE_THUNDER",
+     "MOVE_DISCHARGE"
+    ],
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_THUNDER|MOVE_OMINOUS_WIND": [
+     "MOVE_OMINOUS_WIND",
+     "MOVE_THUNDER"
+    ],
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_THUNDER|MOVE_SHOCK_WAVE": [
+     "MOVE_SHOCK_WAVE",
+     "MOVE_THUNDER"
+    ]
+   },
+   "dropped_extras": {
+    "accuracy_item": {
+     "offered": 2,
+     "reason": "no further set the item changes"
+    },
+    "variable_power": {
+     "offered": 0,
+     "reason": "no further set whose variable move is live"
+    }
+   },
+   "extras": 6,
+   "extras_by_kind": {
+    "accuracy_item": 2,
+    "choice_item": 1,
+    "crit_item": 3
+   },
+   "filler_reasons": {
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DARK_PULSE|MOVE_CHARGE_BEAM": "no better option: its two strongest moves cover every League opponent",
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DARK_PULSE|MOVE_THUNDER_SHOCK": "no better option: its two strongest moves cover every League opponent",
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DISCHARGE|MOVE_CHARGE_BEAM": "no live replacement left: the set's other moves already cover every League opponent; nothing else it learns is the best choice against any of them",
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DISCHARGE|MOVE_OMINOUS_WIND": "no better option: its two strongest moves cover every League opponent",
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DISCHARGE|MOVE_SHOCK_WAVE": "no better option: its two strongest moves cover every League opponent",
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_OMINOUS_WIND|MOVE_SHOCK_WAVE": "no better option: its two strongest moves cover every League opponent",
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_THUNDER|MOVE_DISCHARGE": "no better option: its two strongest moves cover every League opponent",
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_THUNDER|MOVE_OMINOUS_WIND": "no live replacement left: the set's other moves already cover every League opponent; nothing else it learns is the best choice against any of them",
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_THUNDER|MOVE_SHOCK_WAVE": "no better option: its two strongest moves cover every League opponent"
+   },
+   "item_extras": {
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DARK_PULSE|MOVE_THUNDER_SHOCK": "razor_claw",
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DISCHARGE|MOVE_CHARGE_BEAM": "wide_lens",
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DISCHARGE|MOVE_OMINOUS_WIND": "razor_claw",
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DISCHARGE|MOVE_SHOCK_WAVE": "choice_specs",
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_THUNDER|MOVE_OMINOUS_WIND": "wide_lens",
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_THUNDER|MOVE_SHOCK_WAVE": "razor_claw"
+   },
+   "items": {
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_CHARGE_BEAM|MOVE_CHARGE": [
+     "sitrus_berry",
+     "zap_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DARK_PULSE|MOVE_CHARGE_BEAM": [
+     "sitrus_berry",
+     "zap_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DARK_PULSE|MOVE_THUNDER_SHOCK": [
+     "razor_claw",
+     "sitrus_berry",
+     "zap_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DISCHARGE|MOVE_CHARGE_BEAM": [
+     "wide_lens",
+     "sitrus_berry",
+     "zap_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DISCHARGE|MOVE_OMINOUS_WIND": [
+     "razor_claw",
+     "sitrus_berry",
+     "zap_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DISCHARGE|MOVE_SHOCK_WAVE": [
+     "choice_specs",
+     "sitrus_berry",
+     "zap_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_OMINOUS_WIND|MOVE_SHOCK_WAVE": [
+     "sitrus_berry",
+     "zap_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_THUNDER|MOVE_DISCHARGE": [
+     "sitrus_berry",
+     "zap_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_THUNDER|MOVE_OMINOUS_WIND": [
+     "wide_lens",
+     "sitrus_berry",
+     "zap_plate",
+     "expert_belt",
+     "wise_glasses"
+    ],
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_THUNDER|MOVE_SHOCK_WAVE": [
+     "razor_claw",
+     "sitrus_berry",
+     "zap_plate",
+     "expert_belt",
+     "wise_glasses"
+    ]
+   },
+   "items_extra": {
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_DARK_PULSE|MOVE_CHARGE_BEAM": [
+     "wide_lens",
+     "razor_claw",
+     "shell_bell",
+     "colbur_berry",
+     "kasib_berry",
+     "kings_rock",
+     "lum_berry",
+     "choice_specs",
+     "metronome",
+     "zoom_lens",
+     "quick_claw"
+    ],
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_OMINOUS_WIND|MOVE_SHOCK_WAVE": [
+     "razor_claw",
+     "shell_bell",
+     "colbur_berry",
+     "kasib_berry",
+     "kings_rock",
+     "lum_berry",
+     "choice_specs",
+     "metronome",
+     "quick_claw"
+    ],
+    "MOVE_THUNDERBOLT|MOVE_SHADOW_BALL|MOVE_THUNDER|MOVE_DISCHARGE": [
+     "wide_lens",
+     "razor_claw",
+     "shell_bell",
+     "colbur_berry",
+     "kasib_berry",
+     "kings_rock",
+     "lum_berry",
+     "choice_specs",
+     "metronome",
+     "zoom_lens",
+     "quick_claw"
+    ]
+   },
+   "movesets": [
+    [
+     "MOVE_THUNDERBOLT",
+     "MOVE_SHADOW_BALL",
+     "MOVE_THUNDER",
+     "MOVE_DISCHARGE"
+    ],
+    [
+     "MOVE_THUNDERBOLT",
+     "MOVE_SHADOW_BALL",
+     "MOVE_OMINOUS_WIND",
+     "MOVE_SHOCK_WAVE"
+    ],
+    [
+     "MOVE_THUNDERBOLT",
+     "MOVE_SHADOW_BALL",
+     "MOVE_DARK_PULSE",
+     "MOVE_CHARGE_BEAM"
+    ],
+    [
+     "MOVE_THUNDERBOLT",
+     "MOVE_SHADOW_BALL",
+     "MOVE_THUNDER",
+     "MOVE_OMINOUS_WIND"
+    ],
+    [
+     "MOVE_THUNDERBOLT",
+     "MOVE_SHADOW_BALL",
+     "MOVE_DISCHARGE",
+     "MOVE_CHARGE_BEAM"
+    ],
+    [
+     "MOVE_THUNDERBOLT",
+     "MOVE_SHADOW_BALL",
+     "MOVE_THUNDER",
+     "MOVE_SHOCK_WAVE"
+    ],
+    [
+     "MOVE_THUNDERBOLT",
+     "MOVE_SHADOW_BALL",
+     "MOVE_DISCHARGE",
+     "MOVE_OMINOUS_WIND"
+    ],
+    [
+     "MOVE_THUNDERBOLT",
+     "MOVE_SHADOW_BALL",
+     "MOVE_DARK_PULSE",
+     "MOVE_THUNDER_SHOCK"
+    ],
+    [
+     "MOVE_THUNDERBOLT",
+     "MOVE_SHADOW_BALL",
+     "MOVE_DISCHARGE",
+     "MOVE_SHOCK_WAVE"
+    ]
+   ],
+   "no_live_reason": "no better option: its two strongest moves cover every League opponent",
+   "one_apart": [],
+   "pool": [
+    "MOVE_THUNDERBOLT",
+    "MOVE_SHADOW_BALL",
+    "MOVE_THUNDER",
+    "MOVE_DISCHARGE",
+    "MOVE_OMINOUS_WIND",
+    "MOVE_SHOCK_WAVE",
+    "MOVE_DARK_PULSE",
+    "MOVE_CHARGE_BEAM",
+    "MOVE_THUNDER_SHOCK",
+    "MOVE_SWIFT"
+   ],
+   "pruned": {},
+   "ranked_count": 330,
+   "ref_level": 55,
+   "role": {
+    "bulk_max": 77,
+    "doubled_by": null,
+    "offence": 95,
+    "role": "attacker"
+   },
+   "role_reason": null,
+   "role_sets": [
+    {
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_SHADOW_BALL",
+      "MOVE_CHARGE_BEAM",
+      "MOVE_CHARGE"
+     ],
+     "shape": "setup",
+     "status": {
+      "setup": "MOVE_CHARGE"
+     }
+    },
+    {
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_SHADOW_BALL",
+      "MOVE_CHARGE_BEAM",
+      "MOVE_TOXIC"
+     ],
+     "shape": "utility",
+     "status": {
+      "utility": "MOVE_TOXIC"
+     }
+    },
+    {
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_SHADOW_BALL",
+      "MOVE_CHARGE_BEAM",
+      "MOVE_THUNDER_WAVE"
+     ],
+     "shape": "utility2",
+     "status": {
+      "utility2": "MOVE_THUNDER_WAVE"
+     }
+    }
+   ],
+   "scores": {
+    "MOVE_CHARGE_BEAM": 204398.4,
+    "MOVE_DARK_PULSE": 250325.0,
+    "MOVE_DISCHARGE": 363375.0,
+    "MOVE_OMINOUS_WIND": 286157.8,
+    "MOVE_RETURN": 146306.2,
+    "MOVE_SHADOW_BALL": 381543.8,
+    "MOVE_SHOCK_WAVE": 272531.2,
+    "MOVE_SWIFT": 163518.8,
+    "MOVE_THUNDER": 381543.8,
+    "MOVE_THUNDERBOLT": 431507.8,
+    "MOVE_THUNDER_SHOCK": 181687.5
+   },
+   "setup_moveset": [
+    "MOVE_THUNDERBOLT",
+    "MOVE_SHADOW_BALL",
+    "MOVE_CHARGE_BEAM",
+    "MOVE_CHARGE"
+   ],
+   "species": "SPECIES_ROTOM",
+   "status_values": {
+    "MOVE_CHARGE": 0.25,
+    "MOVE_PROTECT": 2.0,
+    "MOVE_REST": 1.0,
+    "MOVE_THUNDER_WAVE": 3.75,
+    "MOVE_TOXIC": 15.831
+   },
+   "unavailable": [],
+   "variable_offered": [
+    "MOVE_RETURN"
+   ],
+   "variant": "own"
+  }
+ },
+ "team": [
+  "SPECIES_GARCHOMP",
+  "SPECIES_INFERNAPE",
+  "SPECIES_STARAPTOR",
+  "SPECIES_ROTOM",
+  "SPECIES_FLOATZEL",
+  "SPECIES_WEAVILE"
+ ]
+}

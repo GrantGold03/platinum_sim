@@ -18,7 +18,7 @@ code fingerprint matches - see _State; `--force-new` starts over)
 2. calibrate (greedy-v1): the lowest uniform level U_g at which the baseline clears >= 50% with
    greedy-v1 (bisection; `rounds[0]` runs per point; seeds derive_seed(f"{seed}|calibrate", i, 0)),
    so the screen is run where candidates differ. Pass B then rebuilds the candidates with move legality
-   at ref = U_g - 5 (heuristic: expectimax2-v2 needs fewer levels than greedy-v1, R7, and the level
+   at ref = U_g - 5 (heuristic: the strong player needs fewer levels than greedy-v1, R7, and the level
    search will go below U_g; moves are kept legal there). Screening vector: max(U_g, member minimum).
 3. ability_screen (abilities.choose_ability, T060, greedy-v1, FR-008c) on the pass-B baseline, per
    member; the result applies to every candidate with that member's source variant. A finalist member
@@ -26,9 +26,10 @@ code fingerprint matches - see _State; `--force-new` starts over)
 4. screen (screen.py, greedy-v1): successive halving over up to N_CANDIDATES teams = the baseline,
    every single-member variation (moveset x item x source variant), then seeded random combinations;
    rounds and the top-third rule from the budget preset; finalists = best two.
-5. level_search (levels.py, expectimax2-v2): bisection on the uniform level, then the setup check,
-   then the balanced per-member descent; each point PASS/FAIL by the sequential rule in levels.py.
-   setup check (expectimax2-v2): for each member with a modelled setup moveset (candidates.py step 6),
+5. level_search (levels.py; the strong player `req.player_policy`, default expectimax2-v4 since 018): bisection on the
+   uniform level, then the setup check, then the balanced per-member descent; each point PASS/FAIL by the sequential rule
+   in levels.py.
+   setup check (the strong player): for each member with a modelled setup moveset (candidates.py step 6),
    the team with that set vs the current team at the bisection levels, `ability_screen` paired runs
    (seeds derive_seed(f"{seed}|setup", i, 0)), McNemar exact; adopted only if significantly better
    (alpha 0.05), otherwise the attack set is kept (FR-019: not "better" without support).
@@ -38,9 +39,18 @@ code fingerprint matches - see _State; `--force-new` starts over)
    runs (batch b on seeds i in [b*N, (b+1)*N)), at most 4, adopted at McNemar exact p < 0.05 with the set ahead, stopped
    at p >= 0.5 or when not ahead; a set the copies left cannot build is skipped (not counted); a member stops at its first
    adoption; the held item by research R7 (specs/043-role-status-offers).
+   044a field phase (default; `--no-field-offers` restores 043's role check): after the role sets, on the team they leave,
+   by the same sequential test, seeds and outcome cache (specs/044-field-effect-offers, research R5, R6): the weathers in
+   order of their scoring value (candidates.field_plan), each on up to two setters, each played as a weather team (the
+   setter's weather set with its rock, every teammate's attacks re-ranked under the weather, status moves and items kept by
+   R7); the second setter on top of the first when the first was adopted; once a weather is adopted the others are
+   skipped; then one screen setter (Reflect, Light Screen or both with Light Clay). Members adopted among the role sets are
+   not field setters; unbuildable teams are skipped and the next-placed member takes the place. Every entry, skip and
+   teammate change is recorded with the role check's entries.
 6. confirm (evaluate.evaluate_team, the `platsim evaluate` path): the winner at its final levels,
-   >= `confirm_min` expectimax2-v2 runs, more until the CI target is met and, for qualifying presets,
-   more while the CI straddles the threshold (up to 4 x confirm_min); Cynthia top-up (T057); loss causes.
+   `confirm_min` runs of the strong player; a preset with a CI target (`ci_half_width`) runs more until the target is met and
+   while the CI straddles the threshold (the straddle extension capped at the preset's `borderline_max_runs`), up
+   to max(DEFAULT_MAX_RUNS, 4 x confirm_min) runs in all; Cynthia top-up (T057); loss causes.
    If the confirmed rate misses the threshold or is borderline, every start level is raised by 1; if
    only the final gap (> 10) fails, the lowest members are raised by 1; the confirm is repeated at most
    MAX_CONFIRM_BUMPS times; then "no qualifying team". The runner-up is played on the SAME seeds at the same levels (raised to its floors if needed)
@@ -108,6 +118,8 @@ def job_fingerprint(consts: list[str], req: OptimizeRequest) -> dict:
         fp["battle_style"] = req.battle_style
     if not req.status_offers:  # 043: same rule
         fp["status_offers"] = False
+    if not req.field_offers:  # 044a: same rule
+        fp["field_offers"] = False
     return fp
 
 
@@ -253,14 +265,16 @@ def _member_extra_options(mcs: dict) -> list[tuple[str, tuple[str, tuple, str | 
     return out
 
 
-def _build_cands(consts, led, ref_level: int, status_offers: bool = True) -> tuple[list[dict], dict]:
+def _build_cands(consts, led, ref_level: int, status_offers: bool = True, field_offers: bool = True) -> tuple[list[dict], dict]:
     """Every member's candidate lists, then the team's contested single-copy resources resolved (026, story 3:
-    optimizer/allocation.py); returns (cands, allocation record). 043: with status_offers each member also gets its role sets."""
+    optimizer/allocation.py); returns (cands, allocation record). 043: with status_offers each member also gets its role sets;
+    044a: with both on, its field offers."""
     from platsim.optimizer.allocation import allocate
 
     out = []
     for c in consts:
-        out.append({v.key: C.member_candidates(c, v, ref_level, led, team=tuple(consts), status_offers=status_offers)
+        out.append({v.key: C.member_candidates(c, v, ref_level, led, team=tuple(consts), status_offers=status_offers,
+                                                 field_offers=field_offers)
                     for v in C.variants(c, led)})
     return allocate(consts, led, out)
 
@@ -374,7 +388,7 @@ def _run(req, preset, led, consts, out: Path, state: _State, pool, prog) -> bool
     # -- 1-2: candidates pass A + calibration ---------------------------------------------------
     t0 = time.perf_counter()
     prog("prune", detail="building candidates (pass A, move legality at Lv 100)")
-    cands_a, _ = _build_cands(consts, led, 100, req.status_offers)
+    cands_a, _ = _build_cands(consts, led, 100, req.status_offers, req.field_offers)
     base_a = R.repair(_baseline(cands_a, consts), [100] * 6, led, _ranked(cands_a, _baseline(cands_a, consts)), required_hms=req.required_hms)
     if isinstance(base_a, R.Refusal):
         raise InvalidRequest(f"no legal team can be formed: {base_a.reason}")
@@ -409,7 +423,7 @@ def _run(req, preset, led, consts, out: Path, state: _State, pool, prog) -> bool
     u_g = cal["u_greedy"]
     ref = max(1, u_g - REF_MARGIN)
     prog("prune", detail=f"building candidates (pass B, move legality at Lv {ref}; screening level {u_g})")
-    cands, allocation = _build_cands(consts, led, ref, req.status_offers)
+    cands, allocation = _build_cands(consts, led, ref, req.status_offers, req.field_offers)
     screen_levels = [max(u_g, max(mc.ref_level for mc in mcs.values())) for mcs in cands]
     b = R.repair(_baseline(cands, consts), screen_levels, led, _ranked(cands, _baseline(cands, consts)), required_hms=req.required_hms)
     if isinstance(b, R.Refusal):
@@ -597,7 +611,7 @@ def _run(req, preset, led, consts, out: Path, state: _State, pool, prog) -> bool
         else:
             entry_s: list[float] = []
             winner = _role_check(pool, req, seed, winner, levels, cands, wteam, cur_team, n_set, led, consts, prog,
-                                 setup, entry_s)
+                                 setup, entry_s, field=req.field_offers)
             state.data["timing"]["setup_check_entries_s"] = entry_s
         ls_state["setup_check"] = setup
         ls_state["winner_after_setup"] = R.spec_to_json(winner)
@@ -712,12 +726,14 @@ def role_set_item(const: str, moves: tuple[str, ...], item: str | None, led, tea
     return item if keep else C.held_item_candidates(const, moves, led, team, level)[0]
 
 
-def _role_check(pool, req, seed, winner, levels, cands, wteam, cur_team, n_set, led, consts, prog, entries, entry_s):
+def _role_check(pool, req, seed, winner, levels, cands, wteam, cur_team, n_set, led, consts, prog, entries, entry_s,
+                field: bool = False):
     """Per member in slot order, its role sets in shape order, at most ROLE_BOUND[role] tested (unbuildable sets skipped and
     not counted); today's setup set one fixed batch, every other role set the sequential test; a member stops at its first
     adoption. Batch b uses seeds derive_seed(f"{seed}|setup", i, 0) for i in [b*N, (b+1)*N): batch 0 is today's seeds. The
     current team's outcomes are extended batch by batch and kept while it is unchanged. Appends to `entries`; returns the
-    winner."""
+    winner. 044a: with `field`, the field phase (_field_phase) follows on the team this loop leaves, with the same seeds, test
+    and outcome cache."""
     master = f"{seed}|setup"
     cur: list[bool] = []
 
@@ -726,6 +742,7 @@ def _role_check(pool, req, seed, winner, levels, cands, wteam, cur_team, n_set, 
             cur.extend(_paired(pool, cur_team, master, n - len(cur), req.player_policy, req.battle_style, start=len(cur)))
         return cur[:n]
 
+    adopted_slots: set[int] = set()  # 044a: phase-1 adoptions (not field setters)
     for slot, s in enumerate(winner):
         mc = cands[slot].get(s.variant)
         if mc is None or not mc.role_sets:
@@ -781,7 +798,164 @@ def _role_check(pool, req, seed, winner, levels, cands, wteam, cur_team, n_set, 
             if adopted:
                 winner, cur_team = alt, alt_team
                 cur[:] = alt_res
+                adopted_slots.add(slot)
                 break
+    if not field:
+        return winner
+
+    def play(alt, alt_team, label):
+        """044a: the sequential test of one field set against the current team (043's rule, seeds and cache)."""
+        nonlocal cur_team
+        t0 = time.perf_counter()
+        alt_res: list[bool] = []
+        looks = []
+        while True:
+            b = len(looks)
+            prog("setup_check", detail=f"{label} vs current (field set, batch {b + 1})")
+            alt_res += _paired(pool, alt_team, master, n_set, req.player_policy, req.battle_style, start=b * n_set)
+            cmp = mcnemar_exact(alt_res, cur_upto(len(alt_res)))
+            looks.append({"n": cmp.n, "setup_only": cmp.a_only, "current_only": cmp.b_only, "p": cmp.p_value})
+            v = sequential_verdict(cmp.a_only, cmp.b_only, len(looks))
+            if v != "continue":
+                break
+        adopted = v == "adopt"
+        sec = round(time.perf_counter() - t0, 1)
+        entry_s.append(sec)
+        fields = {"batches": len(looks), "looks": looks, "n_paired": cmp.n, "clear_rate_setup": cmp.a_rate,
+                  "clear_rate_current": cmp.b_rate, "setup_only": cmp.a_only, "current_only": cmp.b_only,
+                  "p_value": cmp.p_value, "verdict": ("setup better" if adopted else "current better" if cmp.verdict == "B"
+                                                      else "indistinguishable"),
+                  "adopted": adopted}  # the time goes to state.json only (entry_s): result.json carries no wall-clock time
+        if adopted:
+            cur_team = alt_team
+            cur[:] = alt_res
+        return fields, adopted, alt_res
+
+    return _field_phase(play, winner, cands, levels, led, consts, wteam, adopted_slots, entries)
+
+
+# ---------------------------------------------------------------------------------------------
+# 044a: the field phase of the role check (specs/044-field-effect-offers, research R5, R6; contracts/field-check.md)
+
+def _status_moves(moves) -> tuple[str, ...]:
+    from platsim.decomp.moves import load_moves
+
+    mv = load_moves()
+    return tuple(m for m in moves if not (C.is_attack(mv[m]) or m in C.OFFERED_VARIABLE))
+
+
+def weather_team(winner, cands, weather: str, setters, levels, led, consts, wteam):
+    """R6: the team as the field phase plays `weather`: each setter in `setters` (slots) holds its weather set with the rock;
+    every other member keeps its status moves and gets its best attacks under the weather for the other slots, its item kept
+    while it acts on them (043's rule R7), else its first held-item candidate. Built setters first (a refused setter makes the
+    whole team unbuildable: returns None), then teammates in slot order; a teammate whose re-ranked set the copies refuse keeps
+    its set (`kept`). Returns (specs, worker team, team_changes) or None."""
+    rock = C.field_item(weather, led)
+    alt = list(winner)
+    for slot in setters:
+        s = winner[slot]
+        mc = cands[slot][s.variant]
+        alt[slot] = R.MemberSpec(s.species, s.variant, mc.weather_sets[weather], rock, s.ability, s.ability_reason)
+    team = wteam(tuple(alt), levels)
+    if team is None:
+        return None
+    changes = []
+    for slot, s in enumerate(winner):
+        if slot in setters:
+            continue
+        mc = cands[slot].get(s.variant)
+        if mc is None or not mc.field_offers:
+            continue
+        st = _status_moves(s.moves)
+        n = 4 - len(st)
+        atk = mc.weather_attacks[weather].get(n, ()) if n > 0 else ()
+        moves = tuple(atk) + st
+        if not moves or moves == s.moves or set(moves) == set(s.moves):
+            continue
+        item = role_set_item(s.species, moves, s.item, led, tuple(consts), levels[slot])
+        trial = list(alt)
+        trial[slot] = R.MemberSpec(s.species, s.variant, moves, item, s.ability, s.ability_reason)
+        t_team = wteam(tuple(trial), levels)
+        ch = {"slot": slot + 1, "moves_before": list(s.moves), "moves_after": list(moves), "item_before": s.item,
+              "item_after": item, "kept": t_team is None}
+        if t_team is not None:
+            alt, team = trial, t_team
+        else:
+            ch["moves_after"], ch["item_after"] = list(s.moves), s.item
+        changes.append(ch)
+    for slot in setters:
+        s = winner[slot]
+        changes.append({"slot": slot + 1, "moves_before": list(s.moves), "moves_after": list(alt[slot].moves),
+                        "item_before": s.item, "item_after": alt[slot].item, "kept": False, "setter": True})
+    changes.sort(key=lambda c: c["slot"])
+    return tuple(alt), team, changes
+
+
+def _field_phase(play, winner, cands, levels, led, consts, wteam, adopted_slots: set, entries) -> tuple:
+    """R5: after 043's loop. `play(alt_team, label)` runs the sequential test against the current team and returns
+    (entry fields, adopted, alt outcomes); the caller replaces the current team's outcomes on adoption. Weathers in order of
+    their best value: for each, its setters in order (skipping members adopted in phase 1 and unbuildable teams, the next-placed
+    member taking their place), at most two tested; the second against the team as it then stands (on top of the first when it
+    was adopted); once a weather is adopted the rest are skipped. Then the best-placed screen setter that is neither adopted in
+    phase 1 nor an adopted weather setter. Returns the winner."""
+    mcs = [cands[slot].get(s.variant) for slot, s in enumerate(winner)]
+    plan = C.field_plan(mcs, [s.species for s in winner])
+    weather_done = None
+    setters_adopted: list[int] = []
+    for w, best, setters in plan.weathers:
+        if weather_done is not None:
+            entries.append({"kind": "weather", "weather": w, "value": best, "result": f"skipped: weather {weather_done} adopted"})
+            continue
+        tested = 0
+        for slot, value in setters:
+            if tested >= 2:
+                break
+            s = winner[slot]
+            base = {"slot": slot + 1, "kind": "weather", "weather": w, "value": value, "levels": levels,
+                    "moves": list(mcs[slot].weather_sets[w]), "item": C.field_item(w, led)}
+            if slot in adopted_slots:
+                entries.append({**base, "result": "skipped: member adopted in phase 1"})
+                continue
+            setters_now = tuple(setters_adopted) + (slot,)
+            built = weather_team(winner, cands, w, setters_now, levels, led, consts, wteam)
+            if built is None:
+                entries.append({**base, "setters": [x + 1 for x in setters_now],
+                                "result": "not buildable at these levels with the copies left; skipped"})
+                continue
+            alt, alt_team, changes = built
+            tested += 1
+            fields, adopted, _ = play(alt, alt_team, f"slot {slot + 1}: {w} ({len(setters_now)} setter(s))")
+            entries.append({**base, "setters": [x + 1 for x in setters_now], "team_changes": changes, **fields})
+            if adopted:
+                winner = alt
+                setters_adopted.append(slot)
+                weather_done = w
+        # a weather counts as done once any setter of it was adopted (the loop above already tested its second setter)
+    for slot, moves, score in plan.screens:
+        if slot in adopted_slots or slot in setters_adopted:
+            entries.append({"slot": slot + 1, "kind": "screen", "moves": list(moves), "value": score, "levels": levels,
+                            "item": C.field_item("screens", led),
+                            "result": "skipped: member adopted in phase 1" if slot in adopted_slots
+                            else "skipped: member adopted as a weather setter"})
+            continue
+        s = winner[slot]
+        item = C.field_item("screens", led)
+        if weather_done is not None:  # the screen setter's attacks under the adopted weather, as its teammates' are
+            scr = tuple(m for m in moves if C.is_screen(m))
+            moves = tuple(cands[slot][s.variant].weather_attacks[weather_done].get(4 - len(scr), ())) + scr
+        alt = list(winner)
+        alt[slot] = R.MemberSpec(s.species, s.variant, tuple(moves), item, s.ability, s.ability_reason)
+        alt = tuple(alt)
+        alt_team = wteam(alt, levels)
+        base = {"slot": slot + 1, "kind": "screen", "moves": list(moves), "value": score, "levels": levels, "item": item}
+        if alt_team is None:
+            entries.append({**base, "result": "not buildable at these levels with the copies left; skipped"})
+            continue
+        fields, adopted, _ = play(alt, alt_team, f"slot {slot + 1}: screens")
+        entries.append({**base, **fields})
+        if adopted:
+            winner = alt
+        break  # one screen setter tested per team (clarify Q2)
     return winner
 
 
@@ -896,7 +1070,8 @@ def _optimizer_provenance(req, preset, state: _State, extra: dict | None = None)
                     "seed": str(req.seed), "budget": preset.name, "legality_options": req.legality.to_dict(),
                     **({"required_hms": list(req.required_hms)} if req.required_hms else {}),
                     "battle_style": req.battle_style,  # 023
-                    **({} if req.status_offers else {"status_offers": False})},  # 043
+                    **({} if req.status_offers else {"status_offers": False}),  # 043
+                    **({} if req.field_offers else {"field_offers": False})},  # 044a
         "budget_preset": {"name": preset.name, "screening_rounds": list(preset.screening_rounds),
                           "ability_screen": preset.ability_screen, "confirm_min": preset.confirm_min,
                           "ci_half_width": preset.ci_half_width, "qualifying": preset.qualifying},
@@ -919,7 +1094,11 @@ def _optimizer_provenance(req, preset, state: _State, extra: dict | None = None)
                       "baseline (extras_screened by kind)"
                       + ("; 043: each member's role (base stats), its role sets (shapes per role) and the status-move values "
                          "that fill them are search tuning, not game facts; a role set is adopted only by the role check's "
-                         "paired runs" if req.status_offers else ""),
+                         "paired runs" if req.status_offers else "")
+                      + ("; 044a: the field offers' scoring rule (unitless coverage gains under each weather for the setter and "
+                         "its teammates, the League's Fire / Water and sand / hail chip terms; a screen's halved League damage "
+                         "share minus the attack it displaces) only orders weathers, setters and screen sets; a field set is "
+                         "adopted only by the role check's paired runs" if req.status_offers and req.field_offers else ""),
     }
     if extra:
         d.update(extra)

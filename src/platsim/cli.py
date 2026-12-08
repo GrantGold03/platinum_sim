@@ -223,6 +223,9 @@ def _add_optimize(sub: argparse._SubParsersAction) -> None:
     p.add_argument("--no-status-offers", dest="status_offers", action="store_false",
                    help="turn off feature 043's role-based status-move offers and role check (the optimizer as before 043: "
                         "the setup check only)")
+    p.add_argument("--no-field-offers", dest="field_offers", action="store_false",
+                   help="turn off feature 044a's field-effect offers (weather moves with their rocks, Reflect / Light Screen with "
+                        "Light Clay) and the role check's field phase (the optimizer as after 043)")
     _add_legality_flags(p)
     _add_hm_flags(p)
 
@@ -268,7 +271,8 @@ def optimize_request(args: argparse.Namespace):
                           force_new=args.force_new, legality=_legality(args),
                           required_hms=tuple(args.require_hm), player_policy=args.player_policy,
                           sampling=args.sampling, floor=args.floor, battle_style=args.battle_style,
-                          status_offers=getattr(args, "status_offers", True))
+                          status_offers=getattr(args, "status_offers", True),
+                          field_offers=getattr(args, "field_offers", True))
 
 
 # serve, explain and report are appended below, each after its _add_* function.

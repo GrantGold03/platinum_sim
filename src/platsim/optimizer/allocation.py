@@ -114,7 +114,8 @@ def _rebuild(const: str, mcs: dict, led, team, unavailable: frozenset) -> dict:
     out = {}
     for vkey, mc in mcs.items():
         out[vkey] = C.member_candidates(const, mc.variant, mc.ref_level, led, team=team, unavailable=unavailable,
-                                        status_offers=getattr(mc, "status_offers", False))
+                                        status_offers=getattr(mc, "status_offers", False),
+                                        field_offers=getattr(mc, "field_offers", False))
     return out
 
 

@@ -45,6 +45,10 @@ class OptimizeRequest:
     # 043: role-based status-move offers and the role check (specs/043-role-status-offers). False reproduces the optimizer
     # before 043 (the setup check only). In the fingerprint and the result's request only when False.
     status_offers: bool = True
+    # 044a: the field-effect offers (weather moves with their rocks, Reflect / Light Screen with Light Clay) and the role check's
+    # field phase (specs/044-field-effect-offers). False reproduces the optimizer after 043. Active only with status_offers.
+    # In the fingerprint and the result's request only when False.
+    field_offers: bool = True
 
     def __post_init__(self) -> None:
         if self.battle_style not in ("set", "shift"):

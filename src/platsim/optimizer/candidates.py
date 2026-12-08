@@ -76,6 +76,14 @@ Move candidates (research R8 "Prune" + a coverage heuristic)
    drops), ranked by `status_value` over the League (leaf units: status penalty plus residual damage over a 4-turn stay,
    Stealth Rock's entry damage, ...), the rest of the set the best-coverage attacks. An Attacker's first shape is the setup
    set of step 6. Not screened by greedy (it never uses status moves): the role check in run.py plays them.
+8. Field offers (044a, specs/044-field-effect-offers; off with `field_offers=False` or `status_offers=False`): each attack
+   re-valued under each weather as the battle player computes it (`move_value(..., weather=)`: Fire / Water x1.5 or x0.5,
+   Solar Beam, Thunder / Blizzard accuracy, sand's Rock Special Defence), the best 1 to 4 attacks under each weather
+   (`weather_attacks`, for a teammate of a setter), a weather set per weather move the member can learn and its abilities do
+   not give (the move plus the best 3 attacks under it, held with its rock), and its screen options (Reflect, Light Screen or
+   both plus the best other attacks, held with Light Clay). `field_plan` orders the weathers, their setters and the screen
+   setters by the stated scoring rule (unitless coverage gains, the League's Fire / Water and sand / hail chip terms; screen
+   value minus the attack it displaces): search tuning. Not screened: the role check's field phase (run.py) plays them.
 
 Held-item candidates (FR-006, FR-006a)
 --------------------------------------
@@ -558,12 +566,14 @@ def _accuracy_up_param() -> int:
     return ACCURACY_UP_PARAM_DEFAULT
 
 
-def move_value(const_member: str, move_const: str, member_level: int = 100, item_effect: str | None = None) -> list[float]:
+def move_value(const_member: str, move_const: str, member_level: int = 100, item_effect: str | None = None,
+               weather: str | None = None) -> list[float]:
     """v(m, o) for every League opponent mon (module doc, step 4), in league_opponents() order. 024: the power is
     the data power for fixed-power moves and the game's computed power per opponent for the offered variable-power
     moves (`variable_power`), which is why the member's level is needed (Gyro Ball). 025: every value carries the
     critical-hit term of the move's crit stage; under `item_effect` the valuation is item-conditioned: HOLD_EFFECT_ACCURACY_UP
-    raises the accuracy factor (capped at 1), HOLD_EFFECT_CRITRATE_UP raises the crit stage."""
+    raises the accuracy factor (capped at 1), HOLD_EFFECT_CRITRATE_UP raises the crit stage. 044a: under `weather` the value is
+    the one the battle player computes in that weather (_weather_factor, _weather_accuracy); None is today's path, unchanged."""
     m = load_moves()[move_const]
     sp = MS.by_constant()[const_member]
     acc = 1.0 if m.accuracy == 0 else m.accuracy / 100
@@ -573,6 +583,15 @@ def move_value(const_member: str, move_const: str, member_level: int = 100, item
     stab = STAB_WEIGHT if m.type in sp.types else 1.0
     stat = sp.base_stats["atk"] if m.category == "CLASS_PHYSICAL" else sp.base_stats["spa"]
     effw = EFFECT_WEIGHT.get(m.effect, 1.0)
+    if weather is not None:  # 044a (research R2): a separate path, so the values without a weather stay bit-identical
+        acc_w = _weather_accuracy(m, weather, acc, item_effect)
+        effw_w = 1.0 if (m.effect == "BATTLE_EFFECT_SKIP_CHARGE_TURN_IN_SUN" and weather == "sun") else effw
+        out_w = []
+        for opp in league_opponents():
+            power = variable_power(move_const, const_member, member_level, opp)
+            base = (m.power if power is None else power) * acc_w * stab * stat * effw_w
+            out_w.append(opp.weight * base * type_mult(m.type, opp.types) * crit * _weather_factor(m, weather, opp.types))
+        return out_w
     out = []
     for opp in league_opponents():
         power = variable_power(move_const, const_member, member_level, opp)
@@ -857,6 +876,13 @@ class MemberCandidates:
     role_sets: list = field(default_factory=list)  # RoleSet, in shape order
     status_values: dict[str, float] = field(default_factory=dict)
     role_reason: str | None = None  # why a member has no role set
+    # 044a (research R3, R4; data-model.md): present only with field_offers on; empty when off
+    field_offers: bool = False
+    weather_sets: dict[str, tuple[str, ...]] = field(default_factory=dict)  # weather -> the move last, three attacks first
+    weather_attacks: dict[str, dict[int, tuple[str, ...]]] = field(default_factory=dict)  # weather -> n -> best n attacks
+    weather_gain: dict[str, float] = field(default_factory=dict)  # g_w
+    setter_gain: dict[str, float] = field(default_factory=dict)  # s_w
+    screen_options: list = field(default_factory=list)  # [(moves, value, loss)], best value - loss first
 
     def summary(self) -> dict:
         return {"species": self.species, "variant": self.variant.key, "ref_level": self.ref_level,
@@ -877,7 +903,12 @@ class MemberCandidates:
                 "scores": {k: round(v, 1) for k, v in self.scores.items()},
                 **({"role": dict(self.role), "role_sets": [rs.to_json() for rs in self.role_sets],
                     "status_values": {k: round(v, 3) for k, v in self.status_values.items()},
-                    "role_reason": self.role_reason} if self.status_offers else {})}
+                    "role_reason": self.role_reason} if self.status_offers else {}),
+                **({"weather_sets": {w: list(m) for w, m in self.weather_sets.items()},
+                    "weather_attacks": {w: {str(n): list(m) for n, m in d.items()} for w, d in self.weather_attacks.items()},
+                    "weather_gain": {w: round(v, 4) for w, v in self.weather_gain.items()},
+                    "setter_gain": {w: round(v, 4) for w, v in self.setter_gain.items()},
+                    "screen_options": [[list(m), v, lo] for m, v, lo in self.screen_options]} if self.field_offers else {})}
 
 
 _ITEM_COPIES: dict[tuple[int, str], int | str] = {}
@@ -1444,7 +1475,7 @@ def _role_sets(const: str, role: str, offered: dict[str, list[str]], pool, cands
 
 def member_candidates(const: str, variant: Variant, ref_level: int, led, k: int = K_MOVESETS,
                       team: tuple[str, ...] | None = None, unavailable: frozenset = frozenset(),
-                      status_offers: bool = True) -> MemberCandidates:
+                      status_offers: bool = True, field_offers: bool = True) -> MemberCandidates:
     level = max(ref_level, min(o.min_level for o in variant.options(led)))
     legal = [m for m in legal_moves(variant, level, led) if m not in unavailable]
     attacks, dropped = prune(legal)
@@ -1665,7 +1696,221 @@ def member_candidates(const: str, variant: Variant, ref_level: int, led, k: int 
     if status_offers:
         out.status_offers, out.role, out.role_sets, out.status_values, out.role_reason = (
             True, role, role_sets, status_values, role_reason)
+    if status_offers and field_offers and pool:  # 044a (research R3): after every existing list, which it does not change
+        fo = _field_offers(const, legal, level, cands, vals, scores, pool, chosen[0])
+        out.field_offers = True
+        out.weather_sets, out.weather_attacks = fo["weather_sets"], fo["weather_attacks"]
+        out.weather_gain, out.setter_gain, out.screen_options = fo["weather_gain"], fo["setter_gain"], fo["screen_options"]
     return out
+
+
+# ---- 044a: the field-effect offers (specs/044-field-effect-offers, research R1 to R4) -------------------------------
+WEATHERS = ("rain", "sun", "hail", "sand")
+WEATHER_MOVE_EFFECT = {"rain": "BATTLE_EFFECT_WEATHER_RAIN", "sun": "BATTLE_EFFECT_WEATHER_SUN",
+                       "hail": "BATTLE_EFFECT_WEATHER_HAIL", "sand": "BATTLE_EFFECT_WEATHER_SANDSTORM"}
+WEATHER_ROCK_EFFECT = {"rain": "HOLD_EFFECT_EXTEND_RAIN", "sun": "HOLD_EFFECT_EXTEND_SUN", "hail": "HOLD_EFFECT_EXTEND_HAIL",
+                       "sand": "HOLD_EFFECT_EXTEND_SANDSTORM"}
+WEATHER_ABILITY = {"ABILITY_DRIZZLE": "rain", "ABILITY_DROUGHT": "sun", "ABILITY_SAND_STREAM": "sand", "ABILITY_SNOW_WARNING": "hail"}
+SCREEN_EFFECTS = {"BATTLE_EFFECT_SET_REFLECT": "CLASS_PHYSICAL", "BATTLE_EFFECT_SET_LIGHT_SCREEN": "CLASS_SPECIAL"}
+LIGHT_CLAY_EFFECT = "HOLD_EFFECT_EXTEND_SCREENS"
+FIELD_TURNS = 8  # a weather or screen with its item (5 + the item's param 3)
+CHIP = {"sand": 1 / 16, "hail": 1 / 16}
+CHIP_IMMUNE_TYPES = {"sand": {"TYPE_ROCK", "TYPE_STEEL", "TYPE_GROUND"}, "hail": {"TYPE_ICE"}}
+CHIP_IMMUNE_ABILITIES = {"sand": {"ABILITY_SAND_VEIL", "ABILITY_MAGIC_GUARD"},
+                         "hail": {"ABILITY_SNOW_CLOAK", "ABILITY_ICE_BODY", "ABILITY_MAGIC_GUARD"}}
+
+
+def weather_move(move_const: str) -> str | None:
+    """The weather a move sets (R1, by decomp effect), or None."""
+    e = load_moves()[move_const].effect
+    return next((w for w, eff in WEATHER_MOVE_EFFECT.items() if eff == e), None)
+
+
+def is_screen(move_const: str) -> bool:
+    return load_moves()[move_const].effect in SCREEN_EFFECTS
+
+
+def field_item(kind: str, led) -> str | None:
+    """The item a field set is held with: the weather's rock, or Light Clay for `screens` (R1, by hold effect)."""
+    return _item_for_effect(LIGHT_CLAY_EFFECT if kind == "screens" else WEATHER_ROCK_EFFECT[kind], led)
+
+
+def _weather_factor(m, weather: str, opp_types=()) -> float:
+    """R2: what the weather multiplies a move's damage by against `opp`, as the player and the shared damage code compute it
+    (040 W8, W9, W11): Fire and Water x1.5 / x0.5 in sun and rain; Solar Beam x0.5 in rain, sand and hail; a special move
+    against a Rock type x2/3 in sand (its Special Defence x1.5). Accuracy and Solar Beam's charge turn are in move_value."""
+    f = 1.0
+    if weather in ("rain", "sun"):
+        good, bad = ("TYPE_WATER", "TYPE_FIRE") if weather == "rain" else ("TYPE_FIRE", "TYPE_WATER")
+        f *= 1.5 if m.type == good else 0.5 if m.type == bad else 1.0
+    if m.effect == "BATTLE_EFFECT_SKIP_CHARGE_TURN_IN_SUN" and weather in ("rain", "sand", "hail"):
+        f *= 0.5
+    if weather == "sand" and m.category == "CLASS_SPECIAL" and "TYPE_ROCK" in opp_types:
+        f *= 2 / 3
+    return f
+
+
+def _weather_accuracy(m, weather: str, acc: float, item_effect: str | None) -> float:
+    """R2 (040 W12): Thunder always hits in rain and has 50 accuracy in sun; Blizzard always hits in hail."""
+    if m.effect == "BATTLE_EFFECT_THUNDER" and weather == "rain":
+        return 1.0
+    if m.effect == "BATTLE_EFFECT_BLIZZARD" and weather == "hail":
+        return 1.0
+    if m.effect == "BATTLE_EFFECT_THUNDER" and weather == "sun":
+        a = 0.5
+        if item_effect == ACCURACY_UP_EFFECT:
+            a = min(1.0, a * (100 + _accuracy_up_param()) / 100)
+        return a
+    return acc
+
+
+def _chip_immune(types, abilities, weather: str) -> bool:
+    if set(types) & CHIP_IMMUNE_TYPES[weather]:
+        return True
+    abilities = [a for a in abilities if a]
+    return bool(abilities) and all(a in CHIP_IMMUNE_ABILITIES[weather] for a in abilities)
+
+
+@cache
+def league_weather_terms() -> dict[str, tuple[float, float]]:
+    """R4: per weather, (league_w, the League's chip share): league_w is minus the relative change of the League's damage from
+    its Fire and Water moves under rain or sun (weights as everywhere, Cynthia 2), positive when the weather weakens the League;
+    the chip share is FIELD_TURNS x 1/16 for each League mon not immune to sand or hail, weighted and averaged."""
+    mv = load_moves()
+    data = json.loads(TRAINERS_JSON.read_text())["trainers"]
+    by_key = {t["key"]: t for t in data}
+    out: dict[str, tuple[float, float]] = {}
+    for w in WEATHERS:
+        num = den = chip = 0.0
+        for k in GAUNTLET_KEYS:
+            wt = CHAMPION_WEIGHT if k.startswith("champion") else 1.0
+            for mon in by_key[k]["party"]:
+                sp = MS.by_constant()[mon["species"]]
+                atks = [mv[m] for m in mon.get("moves") or [] if m in mv and is_attack(mv[m])]
+                if atks:
+                    num += wt * sum(_weather_factor(r, w) if w in ("rain", "sun") else 1.0 for r in atks) / len(atks)
+                    den += wt
+                if w in CHIP and not _chip_immune(sp.types, [mon.get("ability")], w):
+                    chip += wt * FIELD_TURNS * CHIP[w]
+        total_w = sum((CHAMPION_WEIGHT if k.startswith("champion") else 1.0) * len(by_key[k]["party"]) for k in GAUNTLET_KEYS)
+        out[w] = (-(num / den - 1) if den else 0.0, chip / total_w)
+    return out
+
+
+@cache
+def screen_values() -> dict[str, float]:
+    """R4: per screen effect, half the weighted share of the League's damaging moves in its category (Cynthia 2)."""
+    mv = load_moves()
+    data = json.loads(TRAINERS_JSON.read_text())["trainers"]
+    by_key = {t["key"]: t for t in data}
+    acc = {c: 0.0 for c in SCREEN_EFFECTS.values()}
+    den = 0.0
+    for k in GAUNTLET_KEYS:
+        wt = CHAMPION_WEIGHT if k.startswith("champion") else 1.0
+        for mon in by_key[k]["party"]:
+            atks = [mv[m] for m in mon.get("moves") or [] if m in mv and is_attack(mv[m])]
+            if not atks:
+                continue
+            den += wt
+            for c in acc:
+                acc[c] += wt * sum(r.category == c for r in atks) / len(atks)
+    return {e: (0.5 * acc[c] / den if den else 0.0) for e, c in SCREEN_EFFECTS.items()}
+
+
+def team_chip(consts, weather: str) -> float:
+    """R4: FIELD_TURNS x 1/16 for each team member not immune to the weather's chip, averaged over the team."""
+    if weather not in CHIP or not consts:
+        return 0.0
+    n = sum(not _chip_immune(MS.by_constant()[c].types, MS.by_constant()[c].abilities, weather) for c in consts)
+    return FIELD_TURNS * CHIP[weather] * n / len(consts)
+
+
+def _field_offers(const: str, legal: list[str], level: int, cands, vals, scores, pool, chosen0) -> dict:
+    """R3: the member's attacks re-valued under each weather (best 1 to 4 attacks), its weather sets (the move plus the best 3
+    attacks under it) for each weather move it can learn and its abilities do not already give, its own and setter gains, and
+    its screen options (R4), best first."""
+    me = MS.by_constant()[const]
+    base = [m for m in chosen0 if m in vals]
+    cov0 = coverage([vals[m] for m in base]) if base else 0.0
+    own = {WEATHER_ABILITY[a] for a in me.abilities if a in WEATHER_ABILITY}
+    w_moves = {}
+    for m in sorted(legal):
+        w = weather_move(m)
+        if w and w not in own and w not in w_moves:
+            w_moves[w] = m
+    weather_attacks: dict[str, dict[int, tuple[str, ...]]] = {}
+    weather_sets: dict[str, tuple[str, ...]] = {}
+    weather_gain: dict[str, float] = {}
+    setter_gain: dict[str, float] = {}
+    for w in WEATHERS:
+        vals_w = {m: move_value(const, m, level, weather=w) for m in cands}
+        sc_w = {m: sum(v) for m, v in vals_w.items()}
+        pool_w = pool_by_marginal(cands, vals_w, sc_w) if cands else []
+        weather_attacks[w] = {n: tuple(sorted(_best_attacks(n, pool_w, cands, vals_w, sc_w), key=lambda m: (-sc_w[m], m)))
+                              for n in (1, 2, 3, 4)}
+        cov4 = coverage([vals_w[m] for m in weather_attacks[w][4]])
+        weather_gain[w] = cov4 / cov0 - 1 if cov0 else 0.0
+        if w in w_moves:
+            atk3 = weather_attacks[w][3]
+            weather_sets[w] = atk3 + (w_moves[w],)
+            setter_gain[w] = coverage([vals_w[m] for m in atk3]) / cov0 - 1 if cov0 else 0.0
+    screens = sorted(m for m in legal if is_screen(m))
+    sv = screen_values()
+    cov4 = coverage([vals[m] for m in _best_attacks(4, pool, cands, vals, scores)]) if pool else 0.0
+    options = []
+    for r in (1, 2):
+        for combo in itertools.combinations(screens, r):
+            atk = _best_attacks(4 - r, pool, cands, vals, scores)
+            loss = 1 - coverage([vals[m] for m in atk]) / cov4 if cov4 else 0.0
+            value = sum(sv[load_moves()[m].effect] for m in combo)
+            moves = tuple(sorted(atk, key=lambda m: (-scores.get(m, 0), m))) + combo
+            options.append((moves, round(value, 6), round(loss, 6)))
+    options.sort(key=lambda o: (-(o[1] - o[2]), len(o[0]), o[0]))
+    return {"weather_attacks": weather_attacks, "weather_sets": weather_sets, "weather_gain": weather_gain,
+            "setter_gain": setter_gain, "screen_options": options}
+
+
+@dataclass
+class FieldPlan:
+    """R4 over the current team: `weathers` [(weather, best value, [(slot, value)] setters by value)], weathers with no
+    positive value left out; `screens` [(slot, moves, score)] by score; `league_terms` {weather: (league_w, chip_w)}."""
+    weathers: list
+    screens: list
+    league_terms: dict
+
+
+def field_plan(mcs: list, consts) -> FieldPlan:
+    """R4: order the weathers by their best team value V_w(setter) = s_w(setter) + the other members' g_w + league_w + chip_w,
+    each weather's setters by V_w (ties to the lower slot), and the screen setters by their best option's value minus loss.
+    `mcs[slot]` is the member's MemberCandidates (or None)."""
+    terms = league_weather_terms()
+    lt = {}
+    weathers = []
+    for w in WEATHERS:
+        league_w, chip_league = terms[w]
+        chip_w = chip_league - team_chip(consts, w)
+        lt[w] = (round(league_w, 6), round(chip_w, 6))
+        setters = []
+        for slot, mc in enumerate(mcs):
+            if mc is None or not mc.field_offers or w not in mc.weather_sets:
+                continue
+            others = sum(o.weather_gain.get(w, 0.0) for j, o in enumerate(mcs) if j != slot and o is not None and o.field_offers)
+            v = mc.setter_gain[w] + others + league_w + chip_w
+            if v > 0:
+                setters.append((slot, round(v, 6)))
+        setters.sort(key=lambda sv: (-sv[1], sv[0]))
+        if setters:
+            weathers.append((w, setters[0][1], setters))
+    weathers.sort(key=lambda x: (-x[1], WEATHERS.index(x[0])))
+    screens = []
+    for slot, mc in enumerate(mcs):
+        if mc is None or not mc.field_offers or not mc.screen_options:
+            continue
+        moves, value, loss = mc.screen_options[0]
+        if value - loss > 0:
+            screens.append((slot, moves, round(value - loss, 6)))
+    screens.sort(key=lambda x: (-x[2], x[0]))
+    return FieldPlan(weathers, screens, lt)
 
 
 __all__ = ["MemberCandidates", "Variant", "candidate_move_consts", "choose_sets", "coverage", "dead_moves", "display_name", "dominates",
