@@ -85,6 +85,7 @@ README.md, FUTURE-FEATURES.md, RUN-STATE.md
 |---|---|---|
 | R4's scoring rule (unitless gains, League and chip terms, screen value minus loss) | the screen cannot value status moves; the rule only orders weathers, setters and screen options | none; adoption is decided by battles (Principle IV); stated as search tuning in the README and every report |
 | Weather teams (every teammate re-ranked) | the owner's decision (clarify Q1): a weather changes the whole team's move choices | none needed: the role check plays the whole team |
+| The weather valuation (`move_value(..., weather)`, R2) | approximates the player's damage and accuracy under a weather to rank sets; no reference (the player cannot rank sets) | none; labelled unverified (Principle V); it only orders sets, the role check's battles decide |
 | Two setters per weather; one weather; one screen setter | owner's choices (clarify Q2, Q4, Q5) | none |
 
 ## Risks

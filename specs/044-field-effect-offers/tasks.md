@@ -58,13 +58,14 @@ tests/unit/test_field_offers.py -q`, no battle.
       plus three attacks re-ranked under the weather and held with Damp Rock / Icy Rock; Garchomp's Sandstorm by level-up only; a species
       that learns Sandstorm only by TM37 offered none (TM37 has 0 copies); a member whose ability sets weather w is not a setter of w;
       `weather_attacks[w]` has four attacks for every member and weather; Rotom's `screen_options` holds Reflect, Light Screen and both,
-      each with Light Clay, best first; every weather set and screen option passes `realize` and the independent validator in a team
+      each with Light Clay, best first; FR-009: no field set enters the screen's pool (`_member_options` and `_member_extra_options`
+      in `run.py` return the same options with the field offers on and off); every weather set and screen option passes `realize` and the independent validator in a team
       (SC-002) for the B2, benchmark, reference and check teams' species.
 - [ ] T008 [US1] Implement the sets in `member_candidates` (`field_offers=True`) in `src/platsim/optimizer/candidates.py`: per weather,
       the attacks re-valued and run through `pool_by_marginal` / `rank_sets` / `choose_sets` (k = 1) with `_repaired`, giving
       `weather_attacks[w]` (four) and, for a learner, `weather_sets[w]` (the move plus three); `screen_options` (each learnable subset of
-      {Reflect, Light Screen} plus the best 4 - k attacks); `MemberCandidates` fields of data-model.md; `summary()` adds them only when on.
-      Update the module docstring's step 8.
+      {Reflect, Light Screen} plus the best 4 - k attacks); `MemberCandidates` fields of data-model.md; `summary()` adds them only when on;
+      field sets are never added to the screened options (FR-009). Update the module docstring's step 8.
 - [ ] T009 [P] [US1] Tests for the scoring rule (R4): `g_w`, `s_w` on hand-computed coverage for Floatzel under rain; the League term
       positive for rain (Flint's Fire moves) and its sign for sun; the chip term for sand and hail from the League's non-immune mons
       (Rock, Steel, Ground, Sand Veil; Ice, Snow Cloak, Ice Body; Magic Guard) minus the team's; a weather with `V_w <= 0` for every setter
@@ -97,10 +98,13 @@ tests/unit/test_field_offers.py -q`, no battle.
       weather, two setters, one screen setter in the final team; every entry carries the data-model.md keys.
 - [ ] T014 [US2] Implement `_field_check` in `src/platsim/optimizer/run.py`, called by `_role_check` after its loop when the field offers
       are on (R5, contracts/field-check.md): the current team's outcome cache carried over; 043's `sequential_verdict` and batch scheme on
-      master `<seed>|setup`; the entries of data-model.md appended after phase 1's. Update the module docstring's stage 5.
+      master `<seed>|setup`; the entries of data-model.md appended to the same `entries` list after phase 1's (stored in
+      `ls_state["setup_check"]`, so resume works unchanged), their times in `entry_s`, progress as `prog("setup_check", ...)` (the
+      web's ETA stage), and `winner_after_setup` checkpointed after the field phase. Update the module docstring's stage 5.
 - [ ] T015 [US2] Report (FR-010, R8): the field entries render in `src/platsim/report/` wherever role-check entries render (kind, weather
       or screens, item, value, setters, team changes, skips); one sentence on R4's scoring rule as search tuning in
-      `provenance.optimizer.heuristics` (on only); tests for both settings in `tests/unit/test_field_offers.py`.
+      `provenance.optimizer.heuristics` (on only); an adopted rock or Light Clay carries its item source label in the member rows
+      (FR-010); tests for both settings in `tests/unit/test_field_offers.py`.
 - [ ] T016 [US2] Run the existing optimizer and report tests (`uv run pytest tests/unit -q` and the optimizer integration tests by name,
       including `tests/integration/test_optimize_small.py`'s determinism test); fix a fixture only where a stored candidate summary gains
       the new keys, each listed in the validation log. Commit `feat(044a): field offers and the field phase`; push.
@@ -120,7 +124,7 @@ tests/unit/test_field_offers.py -q`, no battle.
 
 - [ ] T020 [P] README.md (FR-011): the field offers; the weather team (every teammate re-ranked); the two-phase role check, two setters
       per weather, one weather, one screen setter; R4's scoring rule as search tuning; not offered and why (TM37 post-game, Weather Ball,
-      speed abilities not valued); `--no-field-offers`; the measured cost.
+      speed abilities not valued; the League's own weather abilities not scored); `--no-field-offers`; the measured cost.
 - [ ] T021 [P] FUTURE-FEATURES.md (044a done; 044b next; any finding under "For the v4 retune"), RUN-STATE.md START HERE; fix the stale
       docstrings RUN-STATE lists for `run.py` (v2 named; "4 x confirm_min") since this feature edits that file; the validation log's
       summary.

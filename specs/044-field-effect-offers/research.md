@@ -68,6 +68,8 @@ battles.
   Today's numbers: the League 50 physical / 40 special, Cynthia 5 / 18, so Light Screen leads unless the member's attacks lose much.
 - **Ability weather**: a member whose ability sets weather w on entry is never a setter of w (it has it already). A team with such a
   member is still offered the other weathers; the role check plays the conflict.
+- **Not scored** (a limitation, in the README): the League's own weather abilities (Bertha's Hippowdon, Sand Stream) replace the team's
+  weather when they enter; the role check's battles play it.
 - **Alternatives**: a value in the player's leaf units (043's R3): rejected for weather, because the owner's re-ranking makes coverage
   the natural unit; a reference version would need the player to value multi-turn plans, which it does not (043's stall gap).
 
@@ -103,7 +105,7 @@ battles.
 
 ## R8. The report
 
-- Role-check entries gain `kind` `weather` or `screen`, plus `field_move` (or the screen moves), `item`, `value` (R4), `setters` for a
+- Role-check entries (result.json, under `setup_check`, as 043's) gain `kind` `weather` or `screen`, plus `field_move` (or the screen moves), `item`, `value` (R4), `setters` for a
   two-setter test, `team_changes`, and skipped entries with their reason. The CSV and spreadsheet need no new column (the adopted moves
   and item are in the member rows). The heuristics sentence names R4's rule as search tuning. README: a 044a section.
 

@@ -74,8 +74,8 @@ the optimizer offers, and which sets the role check plays, change.
 
 The user asks for a team. Each member that can legally learn a weather move or a screen at its level, and for which the move would
 matter in the League, is offered one or more **field sets**: the move, held with its item, beside attacks. For a weather set the
-attacks are re-ranked under the weather; for a screen set they are the member's usual best attacks. The number of status moves in a
-field set respects the member's role (043's bounds).
+attacks are re-ranked under the weather; for a screen set they are the member's usual best attacks. A weather set respects the
+member's role bound (043); screens are exempt from it (FR-002).
 
 **Why this priority**: it is the feature's content. Without the offers nothing can be tested or reported.
 
@@ -87,8 +87,8 @@ items and their attacks are checked against hand-derived expectations.
 1. **Given** Floatzel (Attacker, learns Rain Dance), **When** its candidates are built, **Then** it is offered a Rain Dance set held
    with Damp Rock whose three attacks are the best coverage under rain (its Water attacks valued x1.5), which may differ from its
    usual best attacks.
-2. **Given** a member whose attacks gain nothing from a weather and whose weather changes nothing for the League it faces, **When** its
-   candidates are built, **Then** that weather move is not offered (a move that does nothing for the player is never offered,
+2. **Given** a weather whose team value (FR-005: the setter's attacks, its teammates' re-ranked attacks and the League moves it
+   changes) is not positive for any setter, **When** the field plan is built, **Then** that weather is not offered (a move that does nothing for the player is never offered,
    Constitution VII).
 3. **Given** a member that learns Reflect and Light Screen (Rotom, an Attacker), **When** its candidates are built, **Then** it is
    offered a screen set held with Light Clay holding Reflect, Light Screen or both, whichever scores best, with its usual best attacks
@@ -121,8 +121,8 @@ member's field set is played on a quick run and its record checked.
    of it, and no other weather is tested.
 4. **Given** a field set that needs a single-copy TM another member already uses (TM07, TM11, TM18), **When** the role check reaches
    it, **Then** it is skipped as not buildable and recorded, as 043 does for TM06 and TM76.
-5. **Given** a field set adopted, **When** the result is reported, **Then** result.json and the CSV name the set, its item and its
-   role-check record, and the independent validator passes the team.
+5. **Given** a field set adopted, **When** the result is reported, **Then** result.json holds its role-check record and the CSV's
+   member rows name its moves and item, and the independent validator passes the team.
 
 ---
 
@@ -175,7 +175,8 @@ check team with a screen or weather user run on both codes, with the extra run t
   legality code like any set; a teammate that cannot be rebuilt keeps its current set, and the record says so.
 - **FR-004**: A screen set's attacks MUST be the member's usual best-coverage attacks (a screen changes no attack).
 - **FR-005**: Field moves MUST be chosen by a stated scoring rule over the League's parties (search tuning, named as such in the
-  README and every report): a weather by what it changes for the member's attacks and for the League moves it faces; a screen by the
+  README and every report): a weather by what it changes for the setter's and its teammates' attacks and for the League moves it
+  faces (a team value per setter; a weather with no positive value for any setter is not offered); a screen by the
   League damage of its category it would halve (Cynthia weighted 2, as everywhere). A field move that scores nothing is not offered.
 - **FR-006**: The role check MUST run in two phases.
   1. **The 043 phase, unchanged**: each member's 043 role sets in slot order, with 043's order, bounds and sequential test.
@@ -195,8 +196,9 @@ check team with a screen or weather user run on both codes, with the extra run t
 - **FR-008**: An option MUST turn the field offers off; with it, a request MUST give a result identical to `main` after 043 once the
   volatile fields (code versions, timings) are removed. `--no-status-offers` MUST keep reproducing the optimizer before 043.
 - **FR-009**: The screen (greedy-v1) MUST be unchanged; field sets are not screened, as role sets are not.
-- **FR-010**: The report (result.json and the CSV) MUST record each tested field set with its move, item, attacks, scoring value and
-  role-check record; an adopted one is reported like any set, with its item's source.
+- **FR-010**: result.json MUST record each tested field set (and each skip) with its move, item, attacks, scoring value, team changes
+  and role-check record, as 043's role-check entries are recorded; an adopted one is reported like any set in result.json, the CSV and
+  the spreadsheet, with its item's source.
 - **FR-011**: The README MUST describe the field offers, the re-ranking under weather, the scoring rule, what is not offered and why.
 - **FR-012**: The battle player (expectimax2 v1, v2, v4), the trainer-AI port and the replay MUST be unchanged (`sim/` not edited).
 - **FR-013** (merge rule): on the B2 quick request, either the result equals `main`'s (winner, levels, sets; no field set adopted), or
@@ -208,12 +210,12 @@ check team with a screen or weather user run on both codes, with the extra run t
 ### Key Entities
 
 - **Field move**: one of the six moves; its kind (weather or screen), its item, its scoring value for a member.
-- **Field set**: a role set holding one weather move or the screens (both when learnable) with its item; for a weather, attacks re-ranked under the weather; carries its
+- **Field set**: a role set holding one weather move, or one or two screens (whichever scores best), with its item; for a weather, attacks re-ranked under the weather; carries its
   legality sources.
 - **Weather team**: the team as the role check plays a weather set: the setter's weather set and each teammate's attacks re-ranked
   under that weather (with what changed per teammate recorded).
 - **Role-check entry**: as in 043 (slot, set, item, levels, batches, discordant counts, p-values, verdict, adopted), with the set's
-  kind (field) and the field move's scoring value.
+  kind (`weather` or `screen`), the field move's scoring value and, for a weather, the team changes.
 
 ## Success Criteria *(mandatory)*
 
