@@ -42,6 +42,12 @@ retune.
   Stealth Rock. Expected risk: the player looks two turns ahead, so long stall plans are undervalued; 043 measures that gap.
 - **044 (was 043), offer the rest, with their items**: weather moves with the rocks, the screens with Light Clay, the drains and over-time
   heals with Big Root, Dream Eater.
+  **Owner's decisions (2026-12-08)**: 044 is split into **two** features, not three. A weather set **re-ranks the member's attacks
+  under its weather** (as 025's item-conditioned sets re-rank them under an item), rather than adding weather as one more utility
+  slot on today's attack choice. Proposed grouping, awaiting the owner's confirmation: **044a**, the field effects with their
+  items: weather moves with the rocks, and Reflect / Light Screen with Light Clay. **044b**, the drains and over-time heals with
+  Big Root (Leech Seed, Ingrain, Aqua Ring, Wish) and Dream Eater (an attack excluded from coverage today, so it only makes sense
+  beside a sleep move).
 - **For the v4 retune** (from 043, 2026-12-07): **the stall gap**. On 042's check team, Blissey with Softboiled, Toxic, Protect and
   Stealth Rock clears 0.7125 [0.692, 0.732] against 0.8855 [0.871, 0.899] with Ice Beam, Fire Blast, Thunderbolt, Stealth Rock
   (2,000 paired gauntlets, master `043-stall`, 147 / 493 discordant, p 1.4e-44; losses at Cynthia 562 against 222). Blissey's moves:

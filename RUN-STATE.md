@@ -1,4 +1,13 @@
 # START HERE (updated 2026-12-07 9:39 PM EST; end of session; next 044)
+- **2026-12-08 (new builder session, Claude took over from the retired session).** Code studied, nothing changed in `src/`
+  or `sim/`. Fast mode on `main`: 738 passed, 32 deselected, 4 xfailed in 733 s, exit 0 (9:40 to 9:52 AM EST). Doc-only commit:
+  stale README items fixed, `docs/ARCHITECTURE.md` added, the owner's 044 decisions recorded in FUTURE-FEATURES (split into two
+  features; weather sets re-rank attacks). Open with the owner: the grouping of the two halves, the runner-up question, and
+  whether v1/v2 should keep the 028 to 037 item models (README, Known limitations). Stale docstrings left for the next feature
+  that touches each file (they change the code hashes): `optimizer/run.py` and `levels.py` (name v2, "4 x confirm_min"),
+  `optimizer/api.py` (`out_dir`), `legality/validator.py` ("both OFF"), `sim/policy/expectimax2.mjs` (Quick Claw "not
+  triggered"; default policy named as v2), `sim/gauntlet.mjs`, `sim/policy/greedy.mjs`, `sim/test/replay.test.mjs`,
+  `sim/test/determinism.test.mjs`.
 - **RESUME (end of session 2026-12-07).**
   - **Checkout**: `main` (043 merged, plus this save) in the main checkout, in sync with origin. Clean apart from the owner's
     untracked files (`.specify/assessments/`, `.specify/extensions*`, `.claude/skills/speckit-assess-*`, `held_items.md`, the

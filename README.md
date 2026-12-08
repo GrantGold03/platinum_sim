@@ -15,6 +15,8 @@ nature, IVs of 15 in every stat (the middle of 0 to 31), EVs of 85 in every stat
 evenly, as ordinary play does), and maximum friendship. A team with better natures or IVs needs
 slightly lower levels than the tool reports; a careless player needs higher ones.
 
+How the pieces fit, the invariants and where they are enforced: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
 Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimizer/), mainly
 `spec.md`, `research.md` and `validation-log.md`. Principles: [`.specify/memory/constitution.md`](.specify/memory/constitution.md).
 
@@ -139,7 +141,7 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
     Poison-type member (036; unlimited copies; the battle player models all three), then **Light Ball** for every set of a Pikachu
     (unlimited, held by wild Pikachu in the Trophy Garden) and **Big Root** for a set with Absorb, Mega Drain, Giga Drain, Leech Life,
     Drain Punch, Dream Eater, Leech Seed, Ingrain or Aqua Ring (1 copy, Route 214; the battle player values it on the five draining
-    attacks only, until the status-move work) (037). Items are picked by hold effect from the decomp. A held
+    attacks since 037, and on Leech Seed, Ingrain, Aqua Ring and Dream Eater since 041) (037). Items are picked by hold effect from the decomp. A held
     item the battle uses up when it triggers is never offered unless it is a berry (013; today Focus Sash,
     White Herb, Mental Herb, Power Herb, Berry Juice).
   - **Candidate move sets** (026): each member's ten-move pool is built by marginal coverage (each next move is the one
@@ -199,7 +201,8 @@ only use is confirming the revision hash.
 ## Commands
 
 All commands print progress to stderr. Exit codes: **0** success, **2** invalid input (an illegal team
-or unknown species, with reasons), **1** internal error. For the full flag list, run
+or unknown species, with reasons), **1** internal error. One exception: `validate` exits **1** when the team file is
+missing or unreadable (`evaluate` exits 2 for a missing file). For the full flag list, run
 `uv run platsim <cmd> --help`.
 
 | Command | What it does | Main flags |
@@ -229,8 +232,8 @@ $ uv run platsim extract --check
 platsim extract --check: .../data/generated is up to date (10 files)                      # exit 0
 
 $ uv run platsim divergences --check
-.../data/divergences.json is up to date: 73 entries (ai/corrected=2, data/accepted=51, data/corrected=5,
-exp/corrected=3, mechanics/accepted=10, mechanics/corrected=2); 5 Dex patches; version sha256:8fc3728d461fba56
+.../data/divergences.json is up to date: 85 entries (ai/corrected=2, data/accepted=51, data/corrected=5,
+exp/corrected=3, mechanics/accepted=20, mechanics/corrected=4); 5 Dex patches; version sha256:5fb6fea51f6ce310
 
 $ uv run platsim validate tests/fixtures/reference_team.json
 legality options: allow_egg_moves=off, allow_trade_evolutions=off
@@ -401,8 +404,12 @@ picker lists the web jobs the server knows about, up to 50. Command-line runs su
     `unobtainable_pokemon` `=1` for availability under those rules. Each item includes `sprite_icon`.
   - `POST /api/jobs` with `{"species": [...6], "budget": "quick" | "standard" | "thorough",
     "seed": "...", "min_clear": 0.75, "allow_egg_moves": false, "allow_trade_evolutions": false,
-    "allow_post_game_pokemon": false, "allow_post_game_items": false, "allow_unobtainable_pokemon": false}`.
-    - A non-boolean flag gives 422.
+    "allow_post_game_pokemon": false, "allow_post_game_items": false, "allow_unobtainable_pokemon": false}`,
+    plus an optional `"required_hms": ["surf", ...]` (006).
+    - A non-boolean flag gives 422, and so does a required HM no member can learn.
+    - The job always runs with the optimizer's defaults for everything else: player `expectimax2-v4`, Shift, full
+      confirmation sampling, role offers on, every CPU. Other keys (for example `battle_style`) are ignored, not refused.
+      The page does not show the members' roles; the report files do.
     - A team with an unusable species is refused with 422 and a reason per species.
   - `GET /api/jobs`: the newest 50, each with a `label`, `elapsed_s` and (while running) `eta_s`.
   - `GET /api/jobs/{id}`: once done, it adds `summary`, `per_trainer`, `team` and `downloads`.
@@ -411,6 +418,7 @@ picker lists the web jobs the server knows about, up to 50. Command-line runs su
     - 202 for a running one, which then becomes `cancelled`;
     - 409 once finished.
   - `GET /api/sprites/{species}/{front|icon}.png`.
+  - `GET /api/hms`: the eight HMs (key, name, item), for the required-HM step (006).
   - `GET /api/league`: the five first-run League trainers with their party's pokemon keys (003).
   - `GET /api/trainer-sprites/{aaron|bertha|flint|lucian|cynthia}.png` (003).
   - `GET /api/jobs/{id}/{result.json|result.xlsx|result.csv|team.txt}`: 409 until the job is done.
@@ -471,7 +479,7 @@ picker lists the web jobs the server knows about, up to 50. Command-line runs su
 
 ## Budget presets and run times
 
-| Preset | Screening rounds (greedy-v1) | Ability screen | Confirm per finalist (expectimax2-v2) | CI half-width target | Borderline cap (total runs) |
+| Preset | Screening rounds (greedy-v1) | Ability screen | Confirm per finalist (the request's player, `expectimax2-v4` by default) | CI half-width target | Borderline cap (total runs) |
 |---|---|---|---|---|---|
 | `standard` (default) | 100 → 200 → 400 | 200 | ≥ 2,000, more until the target is met | ±2 points | 4,000 |
 | `thorough` | 200 → 400 → 800 | 400 | ≥ 5,000, more until the target is met | ±1.5 points | 10,000 |
@@ -1103,6 +1111,11 @@ Measured run times:
   unmodelled status/setup moves, weather that never expires, hazards, and multi-hit moves. Its leaf
   weights were fitted on greedy-played games. (`expectimax2-v4`, the default, models weather, drains and over-time heals, and
   Stealth Rock and Toxic Spikes: features 040 to 042.)
+- **`expectimax2-v1` and `-v2` are unchanged only for teams without held items** (found 2026-12-08, reading the code). The
+  held-item models of features 028 to 037 (Shell Bell, resist berries, Lum Berry, the Choice lock, Metronome, Quick Claw, Zoom
+  Lens, Black Sludge, Big Root) are on unless a policy turns them off, and v1's and v2's options do not
+  (`sim/policy/expectimax2.mjs`, `V2_OPTS`). The replay fixture's teams hold no items and the League holds only Sitrus Berries, so
+  the pinned v1/v2 digests cannot show it. A v2 run on an optimizer team that holds one of these items plays with the newer model.
 - The after-battle items from Pickup and Honey Gather are not simulated (accepted divergence).
 - **Known gaps in the item/TM ledger**:
   - Some DP-leftover rooms (for example the old Hearthome gym leader room) are still reachable in
@@ -1147,15 +1160,15 @@ uv run pytest -q                                           # Python suites (incl
 uv run pytest -q -m "not battle_sim"                       # fast mode: every test that does not start the battle worker
 uv run pytest -q -m battle_sim                             # only the tests that start the battle worker
 uv run pytest -q -m browser tests/browser/                 # web page in the system Chrome (about 1 min)
-uv run pytest -q --ignore=tests/integration/test_policy_strength.py -k "not v7"   # skips the two long ones
-(cd sim && npm test)                                       # Node suites (467 tests, about 3 min)
+uv run pytest -q --ignore=tests/integration/test_policy_strength.py -k "not v7"   # skips the policy benchmark and V7; the two quick optimizes still run
+(cd sim && npm test)                                       # Node suites (535 tests at 043's gate, about 3 min)
 uv run pytest -q --durations=25                            # full suite with the 25 slowest tests listed (merge gate when the battle worker is affected)
 ```
 
 The full pytest run includes long tests: the policy-strength benchmark (2,000 paired gauntlets ×
 3 policies, plus 400 × 2 on the reversal team), the V7 evaluate determinism check (2 × 2,000
 gauntlets) and two `quick` optimizes.
-- **Full pytest:** the last full run was on 2026-12-02 (feature 039 merge gate): `uv run pytest -q --durations=25` gave
+- **Full pytest:** the last full run was on 2026-12-07 (feature 043 merge gate): `uv run pytest -q --durations=25` gave
   **770 passed, 4 xfailed in 6,269 s (1 h 44 min)** (feature 043's gate, 2026-12-07; 042's gate 709 passed in 1 h 37 min; 041's gate 708 passed in 1 h 38 min; 040's gate 708 passed in 1 h 40 min; 039's gate 708 passed in 1 h 45 min; 038's gate 708 passed in 1 h 45 min; 037's gate 708 passed in 1 h 47 min, 036's gate 696 passed in 1 h 47 min, 035's gate 693 passed in 1 h 45 min, 034's gate 691 passed in 1 h 43 min, 033's gate 687 passed in 1 h 46 min, 031's gate 682 passed in 1 h 34 min, 030's gate 675 passed, 029's 669, both about 1 h 34 min). On 2026-11-04
   (feature 023 merge gate) it gave 614 passed, 4 xfailed in 4,936 s (1 h 22 min) plus 2 unit tests whose fake pool
   did not echo the battle style, fixed (test file only) and rerun green; 616 tests in all. Earlier: 2026-11-03 (018 gate)
@@ -1178,13 +1191,13 @@ gauntlets) and two `quick` optimizes.
   worker start, an unmarked test that starts the worker fails at its teardown, and an unmarked test using a
   fixture that started it, a start outside any test, or a marked test that never reached the worker fail the
   session. The "battle split" section at the end of each run lists the counts and each marked test's route.
-  On 2026-12-02 the fast mode gave 676 passed, 32 deselected, 4 xfailed in 711 s (12 min; feature 037; 664 at feature 036, 661 at feature 035, 659 at feature 034, 655 at feature 033, 650 at feature 032's gate, 649 on 2026-11-24, 583 on 2026-11-04, 535 on 2026-11-02,
+  On 2026-12-08 (on `main` after 043) the fast mode gave 738 passed, 32 deselected, 4 xfailed in 733 s (12 min); on 2026-12-02 it gave 676 passed in 711 s (feature 037; 664 at feature 036, 661 at feature 035, 659 at feature 034, 655 at feature 033, 650 at feature 032's gate, 649 on 2026-11-24, 583 on 2026-11-04, 535 on 2026-11-02,
   528 before feature 018); its slowest test
   is `test_extract.py::test_extract_twice_identical_check_and_corruption` (220 s). The battle set is 32 tests
   (counted 2026-11-30; 26 before features 015 and 016 added the bench tests).
 - **Browser tests** need Google Chrome installed (`google-chrome` on `PATH`) and skip with a reason
   otherwise. Playwright drives it with `channel="chrome"`, so no Playwright browser download is needed.
-- **Node suite:** on 2026-12-02 `npm test` gave **535 pass, 0 fail, exit 0** (feature 043's gate, 2026-12-07, run inside `sim/`; the same at 042's, 2026-12-05; 523 at 041's; 502 at 040's; 482 at 039's; 478 at 038's; 472 at 037's; 467 at 036's; 459 at 035's; 449 at 034's; 431 at 033's; 418 five runs in a row at 032's);
+- **Node suite:** on 2026-12-07 `npm test` gave **535 pass, 0 fail, exit 0** (feature 043's gate, 2026-12-07, run inside `sim/`; the same at 042's, 2026-12-05; 523 at 041's; 502 at 040's; 482 at 039's; 478 at 038's; 472 at 037's; 467 at 036's; 459 at 035's; 449 at 034's; 431 at 033's; 418 five runs in a row at 032's);
   on 2026-11-24 it gave 418 as well, but that count came from a bare `node --test`, which also counts the helper module
   `test/ai_fixtures.mjs` as a test file: the same code had 417 real tests (032 validation log, T001). (351 on 2026-11-02, 347 before feature 018, 334
   before 017, 314 before 015 and 016; the replay test now covers three policies, 120 gauntlets, 20-45 s on 16 worker
