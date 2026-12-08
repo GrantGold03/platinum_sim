@@ -89,8 +89,20 @@
   Floatzel. The role check decides adoption either way; noted for the retune.
 - Copies in `evidence/` (b2-branch, b2-branch-off, check-branch, check-branch-off, the acceptance records).
 
-## T020, T021 Docs (2:45 to 3:00 PM EST)
+## T020, T021 Docs (2:40 to 2:44 PM EST)
 
 - README: the 044a section (offers, weather teams, screens, the field phase, the scoring rule as search tuning, what is not valued,
   the measured result and cost, `--no-field-offers`, the v1/v2 note), the flag in the commands table, the 043 bullet's "not offered"
   list updated, a Known-limitations bullet. FUTURE-FEATURES: 044a done, next 044b; a retune note. RUN-STATE: START HERE.
+
+## T022 Gates (2:44 to 4:41 PM EST)
+
+- `git diff main -- sim/`: empty (FR-012; greedy and the player unchanged, FR-009).
+- `(cd sim && npm test)`: **535 tests, 535 pass, 0 fail, exit 0** (2:44 to 2:46 PM).
+- `uv run pytest -q --durations=25`: **794 passed, 4 xfailed, 1 warning in 6,908 s (1 h 55 min), exit 0** (2:46 to 4:41 PM). The
+  warning is a third-party deprecation (`fastapi/testclient.py`: Starlette's httpx client). 794 = 770 at 043's gate plus 24 new
+  tests in `test_field_offers.py`. Record: `evidence/gates.txt`.
+
+## T023 Merge
+
+- FR-013, SC-003 and both gates pass: `main` fast-forwarded to the branch and pushed (owner's standing merge rule).

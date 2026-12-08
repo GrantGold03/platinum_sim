@@ -1,7 +1,8 @@
-# START HERE (updated 2026-12-08 3:00 PM EST; 044a at its gates on branch `044-field-effect-offers`)
-- **044a (2026-12-08, branch `044-field-effect-offers`)**: implemented and accepted (288061e code). SC-003 identical on B2 and the
-  check team; FR-013 pass (nothing adopted; 51.69 = main). Next: gates (T022: `git diff main -- sim/` empty, `npm test` in `sim/`,
-  full pytest), then fast-forward `main` (T023). Log: `specs/044-field-effect-offers/validation-log.md`; evidence
+# START HERE (updated 2026-12-08 4:45 PM EST; 044a merged; next 044b)
+- **044a done and merged 2026-12-08** (288061e code). SC-003 identical on B2 and the check team; FR-013 pass (nothing adopted;
+  51.69 = main). Gates: `git diff main -- sim/` empty; Node 535 pass (inside `sim/`); full pytest 794 passed, 4 xfailed in
+  1 h 55 min, exit 0. **Next: 044b** (Leech Seed, Ingrain, Aqua Ring, Wish, Dream Eater with Big Root), from `main` with
+  `/speckit-specify`; clarify and analyze always run. Log: `specs/044-field-effect-offers/validation-log.md`; evidence
   `runs/044-evidence/` (copies in the spec's `evidence/`). Trap: role-check entries are copied into result.json, so they must carry
   no wall time (the first T016 run failed determinism on a `seconds` key; times live in state.json `setup_check_entries_s`).
   Stale `run.py` docstring items fixed here; the other files' stale items (list below) remain.

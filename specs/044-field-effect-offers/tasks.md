@@ -128,10 +128,10 @@ tests/unit/test_field_offers.py -q`, no battle.
 - [X] T021 [P] FUTURE-FEATURES.md (044a done; 044b next; any finding under "For the v4 retune"), RUN-STATE.md START HERE; fix the stale
       docstrings RUN-STATE lists for `run.py` (v2 named; "4 x confirm_min") since this feature edits that file; the validation log's
       summary.
-- [ ] T022 Gates, alone: `git diff main -- sim/` empty (FR-012, FR-009), then `(cd sim && npm test)` and `uv run pytest -q
+- [X] T022 Gates, alone: `git diff main -- sim/` empty (FR-012, FR-009), then `(cd sim && npm test)` and `uv run pytest -q
       --durations=25`; record in `specs/044-field-effect-offers/evidence/gates.txt` and the validation log. Commit `docs(044a): gates
       recorded`; push.
-- [ ] T023 If FR-013, SC-003 and both gates pass: fast-forward `main` to the branch, push, record the merge in RUN-STATE. Otherwise report
+- [X] T023 If FR-013, SC-003 and both gates pass: fast-forward `main` to the branch, push, record the merge in RUN-STATE. Otherwise report
       to the owner and stop.
 
 ## Dependencies

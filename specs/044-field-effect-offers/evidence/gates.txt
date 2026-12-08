@@ -1,0 +1,38 @@
+044a gates, 2026-12-08 (branch 044-field-effect-offers at 8ecd223)
+git diff main -- sim/ : 0 lines
+Tue Dec  8 02:44:07 PM EST 2026
+npm exit 0
+Tue Dec  8 02:46:36 PM EST 2026
+pytest exit 0
+Tue Dec  8 04:41:47 PM EST 2026
+# tests 535
+# pass 535
+# fail 0
+794 passed, 4 xfailed, 1 warning in 6908.07s (1:55:08)
+============================= slowest 25 durations =============================
+2558.16s call     tests/integration/test_optimize_adaptive.py::test_quick_optimize_with_adaptive_confirmation_is_deterministic_and_records_the_mix
+1835.60s call     tests/integration/test_optimize_small.py::test_optimize_quick_deterministic_and_legal
+601.01s call     tests/integration/test_policy_strength.py::test_expectimax2_beats_greedy_paired
+377.91s call     tests/integration/test_evaluate.py::test_v7_reference_team_2000_runs
+226.84s call     tests/integration/test_extract.py::test_extract_twice_identical_check_and_corruption
+203.60s call     tests/integration/test_evaluate_adaptive.py::test_adaptive_sampling_switches_is_deterministic_and_equals_full_at_floor_1
+146.47s call     tests/integration/test_evaluate_shift.py::test_default_is_shift_and_the_set_flag_names_set
+100.08s call     tests/integration/test_evaluate.py::test_determinism_fast
+97.32s call     tests/integration/test_evaluate_shift.py::test_shift_is_deterministic_across_worker_counts_and_named_in_the_report
+91.59s call     tests/integration/test_extract.py::test_real_default_dir_is_current
+70.75s call     tests/integration/test_policy_strength.py::test_expectimax2_v2_not_worse_than_greedy_on_reversal_team
+54.99s call     tests/integration/test_web_process_determinism.py::test_child_process_matches_in_process
+46.43s call     tests/integration/test_extract.py::test_known_values_in_output
+41.80s call     tests/integration/test_evaluate.py::test_egg_move_team_exits_2_without_the_flag
+40.11s call     tests/integration/test_evaluate.py::test_illegal_fixture_exits_2
+40.02s setup    tests/browser/test_page.py::test_page_walkthrough
+37.30s call     tests/unit/test_validator.py::test_validator_does_not_import_optimizer
+19.00s call     tests/browser/test_page.py::test_page_walkthrough
+18.01s call     tests/unit/test_lum_berry.py::test_snapshot_only_gains_a_trailing_lum_and_no_single_status_berry
+11.50s call     tests/integration/test_web.py::test_full_name_search_returns_that_pokemon_first
+9.21s call     tests/unit/test_shell_bell.py::test_only_the_appended_items_change_over_the_36_members
+9.15s call     tests/unit/test_battle_items.py::test_the_snapshot_only_gains_the_trailing_h5_items
+8.99s call     tests/unit/test_resist_berries.py::test_only_the_appended_items_change_over_the_36_members
+8.98s call     tests/unit/test_light_ball_big_root.py::test_the_snapshot_only_gains_the_trailing_items
+8.96s call     tests/unit/test_choice_items.py::test_no_choice_band_or_scarf_by_default_and_the_snapshot_only_gains_specs
+794 passed, 4 xfailed, 1 warning in 6908.07s (1:55:08)
