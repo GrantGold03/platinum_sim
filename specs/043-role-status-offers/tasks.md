@@ -94,34 +94,34 @@ tests/unit/test_role_offers.py -q` with no battle.
       name, including `tests/integration/test_optimize_small.py`'s determinism test, extended to assert that every setup-check entry
       carries `kind`); fix a fixture only where a stored candidate summary gains the new keys, each listed in the validation log. Commit
       `feat(043): role offers and the role check`; push.
-- [ ] T019 [US2] Run alone: `acceptance.py --side branch-off --workers 16`; `compare` against `evidence/pre/` main: identical without
+- [X] T019 [US2] Run alone: `acceptance.py --side branch-off --workers 16`; `compare` against `evidence/pre/` main: identical without
       the volatile fields (SC-003). Log.
 
 ## Phase 5: User Story 3 — the stall gap is measured (P2)
 
 **Goal**: the measurement (FR-012). **Independent test**: the run and its record.
 
-- [ ] T020 [US3] Build the stall team with `specs/043-role-status-offers/scripts/build_check_team.py`: 042's check team with Blissey's
+- [X] T020 [US3] Build the stall team with `specs/043-role-status-offers/scripts/build_check_team.py`: 042's check team with Blissey's
       set → Softboiled, Toxic, Protect, Stealth Rock (`realize`, the independent validator, `load_and_validate`); write
       `runs/043-evidence/teams/stall.json`; log both teams' Blissey lines.
-- [ ] T021 [US3] Write `specs/043-role-status-offers/scripts/stall_gap.py` (from `paired_policies.py`: the same policy
+- [X] T021 [US3] Write `specs/043-role-status-offers/scripts/stall_gap.py` (from `paired_policies.py`: the same policy
       `expectimax2-v4`, the two teams as the arms, Shift, master `043-stall`, a pairing control, the per-trainer tally, use counts of
       Softboiled, Toxic, Protect, Stealth Rock and Blissey's attacks); run alone, 2,000 pairs, 16 workers; record clear rates, p, the
       tally and the counts in the validation log and `evidence/stall/`.
 
 ## Phase 6: User Story 4 — accepted on both codes (P3)
 
-- [ ] T022 [US4] Run alone: `acceptance.py --side branch --workers 16`; `compare` against main: FR-014 (identical winner, levels and
+- [X] T022 [US4] Run alone: `acceptance.py --side branch --workers 16`; `compare` against main: FR-014 (identical winner, levels and
       attack sets with no role set adopted, or a role set adopted and the final average level not higher); the role-check entries'
       runs and wall times; log.
-- [ ] T023 [US4] Run alone: `acceptance.py --side check --workers 16` on the branch; compare with `check-main` (T002): the roles, the
+- [X] T023 [US4] Run alone: `acceptance.py --side check --workers 16` on the branch; compare with `check-main` (T002): the roles, the
       sets tested, adoptions, final levels and the extra time with Support and Bulky members (SC-005); log.
 
 ## Phase 7: Polish
 
-- [ ] T024 [P] README.md: the roles and their rule, the thresholds as search tuning, the offered and not-offered moves with reasons
+- [X] T024 [P] README.md: the roles and their rule, the thresholds as search tuning, the offered and not-offered moves with reasons
       (post-game TMs, 044, Roar/Whirlwind), the role check and its sequential test, `--no-status-offers`, the measured cost (FR-013).
-- [ ] T025 [P] FUTURE-FEATURES.md (043 done; the stall gap and any role threshold finding under "For the v4 retune"), RUN-STATE.md
+- [X] T025 [P] FUTURE-FEATURES.md (043 done; the stall gap and any role threshold finding under "For the v4 retune"), RUN-STATE.md
       START HERE; the validation log's summary.
 - [ ] T026 Gates, alone: `git diff main -- sim/` empty (FR-015, FR-009; the replay tests run inside `npm test`), then `npm test` and
       `uv run pytest -q --durations=25`; record in `specs/043-role-status-offers/evidence/gates.txt`

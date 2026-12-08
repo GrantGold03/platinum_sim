@@ -210,7 +210,7 @@ or unknown species, with reasons), **1** internal error. For the full flag list,
 | `evaluate TEAM` | Battle-tests a fixed team over the full gauntlet | `--runs` (min, default 2000), `--seed` (default `0`), `--workers` (default: CPU count), `--player-policy` (default `expectimax2-v4`; `expectimax2-v2` is the reference), `--budget {quick,standard,thorough}`, `--min-clear` (default 0.75), `--max-runs` (default 20000), `--out` (default `runs/evaluate-<time>-<hash>/`), the five `--allow-...` rule flags, `--require-hm`, `--sampling {full,adaptive}` (default `adaptive` since feature 021 on the user's decision; `full` is the reference), `--floor` (adaptive only, default 0.98), `--battle-style {set,shift}` (feature 023: `shift`, the game's default, a free switch after a KO, is the default since 2026-11-04; `set` is the reference) |
 | `explain SUBJECT` | Traces a fact to the decomp | `tmNN`, `hmNN`, `species:<key>`, `item:<key>`, `move:<key>`, `trainer:<key>`, `divergence:<id>`; `--json`, `--level` (`move:` only, default 100) |
 | `serve` | Local web UI and HTTP API on 127.0.0.1 | `--port` (default 8000), `--runs-dir` (default `runs/`) |
-| `optimize S1 … S6` | Finds the lowest-level qualifying build for six species and writes the same four reports plus a resumable `state.json` | `--min-clear` (default 0.75), `--seed` (default `default`), `--workers` (default: CPU count; never changes results), `--budget {quick,standard,thorough}` (default `standard`), `--player-policy` (default `expectimax2-v4`; the strong player for the level search, setup check and confirmation, feature 018; the screening stages keep `greedy-v1`), `--out` (default `runs/optimize-<hash of the request>/`; rerunning resumes), `--force-new`, the five `--allow-...` rule flags, `--require-hm`, `--sampling {full,adaptive}` (the confirmation stage's sampling, feature 022; default `full`), `--floor` (adaptive only, default 0.98), `--battle-style {set,shift}` (every stage's battles, feature 023; default `shift` since 2026-11-04, `set` is the reference) |
+| `optimize S1 … S6` | Finds the lowest-level qualifying build for six species and writes the same four reports plus a resumable `state.json` | `--min-clear` (default 0.75), `--seed` (default `default`), `--workers` (default: CPU count; never changes results), `--budget {quick,standard,thorough}` (default `standard`), `--player-policy` (default `expectimax2-v4`; the strong player for the level search, setup check and confirmation, feature 018; the screening stages keep `greedy-v1`), `--out` (default `runs/optimize-<hash of the request>/`; rerunning resumes), `--force-new`, the five `--allow-...` rule flags, `--require-hm`, `--sampling {full,adaptive}` (the confirmation stage's sampling, feature 022; default `full`), `--floor` (adaptive only, default 0.98), `--battle-style {set,shift}` (every stage's battles, feature 023; default `shift` since 2026-11-04, `set` is the reference), `--no-status-offers` (043: no role sets and no role check; the optimizer before 043) |
 | `bench` | Times the battle player on the fixed 40-gauntlet seed set, single process and worker pool, and checks both halves ran the same battles (feature 015; `node sim/bench.mjs` alone gives the single-process figures and records the replay fixture; since feature 017 the single-process half also reports the trainer-AI interpreter step count) | `--policy` (default `expectimax2-v4`), `--n` (default 20 per team), `--block` (default `a`), `--teams` (default `bench,ref`), `--trainers`, `--workers` (default: CPU count), `--no-single`, `--json` |
 | `report --rerender RUN_DIR` | Re-renders an existing run's report with the current source-text code. No battle is re-run, the numbers are copied unchanged, and the validator runs again | `--out` (default `<RUN_DIR>-rerendered`; never overwrites existing report files; `RUN_DIR` is never modified) |
 
@@ -1006,6 +1006,40 @@ retune).
 - **What this changes in the measurement** (constitution Principle VII): nothing for a team without these moves. The benchmark team,
   the reference team and today's B2 winner play identically (700 gauntlets each), at the same speed; B2 quick picks the same winner
   at the same levels. The optimizer offers neither move yet (043).
+
+Feature 043 (2026-12-07, `specs/043-role-status-offers/`): **the optimizer offers status moves by each species' role**, the fourth of
+the status-move features (then 044 the remaining offers with their items, then the v4 retune).
+
+- **Roles** (search tuning, not game facts): offence is the higher of Attack (doubled when the species can have Huge Power or Pure
+  Power) and Special Attack. A member is an **Attacker** if its offence is at least its highest of HP, Defence and Special Defence
+  (Speed is not compared); otherwise a **Bulky attacker** if its offence is 80 or more; otherwise **Support**. Over the 88 final-stage
+  species allowed before the Champion: 51 Attackers, 23 Bulky attackers, 14 Support.
+- **Offered status moves**: only moves the battle player plays with an effect, in seven groups: setup (stat boosts), inflict (Toxic,
+  Thunder Wave, the sleep moves, ...), heal (Recover, Roost, Softboiled, Rest, ...), Protect and Detect, Stealth Rock, Toxic Spikes,
+  and two-stage foe drops (Screech, Charm, ...). Each is valued over the League's 26 Pokemon (who it can affect, by type and ability;
+  for an inflicted status the residual damage over a four-turn stay). **Not offered**: one-stage foe drops (owner rule); weather,
+  screens, Leech Seed, Ingrain, Aqua Ring, Wish, Dream Eater (044); Roar and Whirlwind (they would need the Synchronize ledger
+  entry revisited, 042); post-game TMs unless post-game items are allowed; anything the player treats as doing nothing.
+- **Role sets** fill the rest of the set with the member's best attacks: an Attacker gets at most one status move (its setup set
+  first, then one utility move such as Toxic or Stealth Rock); a Bulky attacker at most two (a heal with a utility move or a setup
+  move, Protect, ...); Support up to four (a heal, a status move, Protect, a hazard: Blissey's first set is Softboiled, Toxic,
+  Protect, Stealth Rock). The result's spreadsheet and CSV gain a **Role** column.
+- **The role check** replaces the setup check after the level bisection. Per member it tests at most 2 sets for an Attacker (the
+  setup set is one, as before: 100 paired runs at the `quick` budget) and 3 for the others. Every other role set is tested
+  sequentially: batches of 100 paired runs, up to 4, adopted when McNemar's exact test gives p < 0.05 with the role set ahead,
+  stopped at p >= 0.5 or when it is not ahead. A set the copies left cannot build (TM06 Toxic and TM76 Stealth Rock have one copy
+  each) is skipped and does not count. The held item is kept unless it acts on an attack the set no longer has.
+  `--no-status-offers` restores the optimizer before 043 exactly.
+- **What it changes**: today's B2 winner is unchanged (all six are Attackers; their setup and Toxic sets are indistinguishable from
+  the attack sets): same team, same levels, about 35 s more level search. On a team with Bulky and Support members (Roserade,
+  Blissey, Gliscor, Milotic, Gardevoir, Lucario) the role check adopted Milotic's Hydro Pump, Ice Beam, Recover, Toxic (0.887 against
+  0.813 over 300 paired runs), but at confirmation the existing runner-up comparison found the runner-up (all attacks) better, so the
+  reported team carries no status move; its expected average final level is 58.06 against 58.54 before 043, at a cost of about
+  140 s more level search.
+- **The stall gap** (measured for the retune): on 042's check team, Blissey with Softboiled, Toxic, Protect and Stealth Rock clears
+  **0.7125 against 0.8855** with its attacks (2,000 paired gauntlets, p 1e-44; almost every extra loss at Cynthia). The two-turn
+  player uses Protect most (2,854 times) and Toxic about once per battle: it plays the moves but not the plan. With today's player
+  a Support set is unlikely to be adopted; the gap is a question for the v4 retune.
 
 Measured run times:
 

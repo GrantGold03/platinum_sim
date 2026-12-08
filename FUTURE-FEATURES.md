@@ -36,12 +36,22 @@ retune.
   Spikes is skipped: no allowed species learns it outside egg moves. No League Pokemon sets or removes hazards. About 12 to 18 tasks.
   **Pre-evolution moves** (owner, 2026-12-04): a move only a pre-evolution learns may be offered, and the report must say that
   evolution is delayed to that level (the existing `pre_evo_level_up` move source; confirm it covers this and reaches the report).
-- **043 (was 042), the optimizer offers status moves, by each species' role** (owner): every one of the six members is examined for the most
+- **043 (was 042), the optimizer offers status moves, by each species' role** (owner; **done 2026-12-07**: B2 unchanged; on the check team the role check adopted Milotic's Recover + Toxic, which then lost the runner-up comparison; stall gap 0.7125 against 0.8855): every one of the six members is examined for the most
   useful way to use that species, and the number of status moves offered follows from it. Examples from the owner: Garchomp gets
   at most one setup move (Dragon Dance or Swords Dance) with three attacks; Blissey is best as Toxic, Softboiled, Protect and
   Stealth Rock. Expected risk: the player looks two turns ahead, so long stall plans are undervalued; 043 measures that gap.
 - **044 (was 043), offer the rest, with their items**: weather moves with the rocks, the screens with Light Clay, the drains and over-time
   heals with Big Root, Dream Eater.
+- **For the v4 retune** (from 043, 2026-12-07): **the stall gap**. On 042's check team, Blissey with Softboiled, Toxic, Protect and
+  Stealth Rock clears 0.7125 [0.692, 0.732] against 0.8855 [0.871, 0.899] with Ice Beam, Fire Blast, Thunderbolt, Stealth Rock
+  (2,000 paired gauntlets, master `043-stall`, 147 / 493 discordant, p 1.4e-44; losses at Cynthia 562 against 222). Blissey's moves:
+  Protect 2,854, Soft-Boiled 2,169 (265 failed at full HP), Toxic 1,012, Stealth Rock 736. The two-turn player protects for the safe
+  turn and heals at full HP: it values each move's next turn, not the poison-and-heal plan. A retune that values residual damage
+  past the horizon should be measured on this team (`specs/043-role-status-offers/scripts/stall_gap.py`).
+- **For 044** (from 043, 2026-12-07): on the check team the role check's adopted set (Milotic Recover + Toxic, p 0.018 over 300
+  pairs at the bisection levels) lost the confirmation's runner-up comparison (an all-attack finalist, 0.920 against 0.846 at the
+  confirmed levels). The role check runs only on the bisection winner; whether role sets should also be tried on the runner-up, or
+  after the descent, is open.
 - **For the v4 retune** (from 042, 2026-12-05): the player sometimes prefers a move that does nothing to attacking (keeping a weakened
   foe in rather than bringing in the next one); a second Stealth Rock is one such move (15% of the model's uses on the check team).
 - **For the v4 retune** (from 042's clarify, owner 2026-12-05): the hazard value for League Pokemon still to come (each counted
