@@ -1,17 +1,36 @@
-# START HERE (updated 2026-12-07 9:37 PM EST; 043 merged; next 044)
-- **043, the optimizer offers status moves by each species' role** (branch `043-role-status-offers`, 2026-12-07).
-  - Clarify: role rule A (Attacker if max(Atk', SpA) >= max(HP, Def, SpD), Atk' doubled for Huge/Pure Power; else Bulky at 80; else
-    Support; 51/23/14); at most 2 sets tested per Attacker (setup set counts) and 3 per Bulky/Support; C' sequential test (batches of
-    `ability_screen`, up to 4, adopt p < 0.05 ahead, stop p >= 0.5 or not ahead).
-  - Code: `candidates.py` (roles, groups, values, role sets), `run.py` (`_role_check`, `sequential_verdict`, `role_set_item`,
-    `_paired(start=)`), report `member_roles` and the CSV/xlsx Role column, `--no-status-offers`. Commit b12a0a9 (pushed).
-  - Measured: branch-off identical to main (SC-003); B2 winner and levels identical with offers on (FR-014 pass); check team: Milotic
-    Recover + Toxic adopted, then lost the runner-up comparison (reported team all attacks, average final 58.06 vs 58.54); stall gap
-    0.7125 vs 0.8855 (p 1.4e-44). Details: `specs/043-role-status-offers/validation-log.md`; evidence `runs/043-evidence/`.
-  - **Merged to `main` 2026-12-07.** Gates: Node 535 pass (run `npm test` inside `sim/`); full pytest 770 passed, 4 xfailed in
-    1 h 44 min, exit 0. **Next: 044** (the remaining offers with their items; also open: role sets tried on the runner-up).
-  - Traps: the battle log names the player's mons in capitals (`p1a: BLISSEY`) and Showdown spells `Soft-Boiled`; a test fake of
-    `member_candidates` must accept `status_offers`.
+# START HERE (updated 2026-12-07 9:39 PM EST; end of session; next 044)
+- **RESUME (end of session 2026-12-07).**
+  - **Checkout**: `main` (043 merged, plus this save) in the main checkout, in sync with origin. Clean apart from the owner's
+    untracked files (`.specify/assessments/`, `.specify/extensions*`, `.claude/skills/speckit-assess-*`, `held_items.md`, the
+    deleted `.claude/scheduled_tasks.lock`). Nothing is running; no stash. Branches 040 to 043 merged and pushed.
+  - **043 done and merged 2026-12-07** (b12a0a9 code, d5b8540 gates). Gates: Node 535 pass (`npm test` inside `sim/`, not the repo
+    root); full pytest 770 passed, 4 xfailed in 1 h 44 min, exit 0. `git diff main -- sim/` was empty: the player is unchanged.
+    - Roles (rule A: Attacker if max(Atk', SpA) >= max(HP, Def, SpD), Atk' doubled for Huge/Pure Power; else Bulky at 80; else
+      Support; 51/23/14 over 88 species). Role sets in `candidates.py`; the role check in `run.py` (`_role_check`: at most 2 sets per
+      Attacker, 3 otherwise; batches of `ability_screen` runs, up to 4, adopt p < 0.05 ahead, stop p >= 0.5 or not ahead).
+      `--no-status-offers` = the optimizer before 043. Report: `member_roles`, Role column.
+    - Measured: B2 winner and levels identical (FR-014); check team: Milotic Recover + Toxic adopted, then lost the existing runner-up
+      comparison (reported team all attacks, average final 58.06 against 58.54); stall gap 0.7125 against 0.8855 (p 1.4e-44).
+    - Details: `specs/043-role-status-offers/validation-log.md`; evidence `runs/043-evidence/` (not tracked; session scratchpad
+      copied to `runs/043-evidence/scratchpad-session-550e51a5/`, 15 files, sha256 manifest verified).
+  - **Next, the owner's order**: **044**, offer the remaining status moves with their items (weather moves with the rocks, screens
+    with Light Clay, drains and over-time heals with Big Root, Dream Eater), then the **v4 retune**. Start 044 from `main` with
+    `/speckit-specify`; clarify and analyze always run. Open question for 044 (FUTURE-FEATURES): role sets are tried only on the
+    bisection winner, never on the runner-up the confirmation may switch to.
+  - **Conditions carried**: no Roar or Whirlwind offer without revisiting ledger entry `mech-toxic-spikes-synchronize-after-drag`;
+    TM06 (Toxic) and TM76 (Stealth Rock) one copy each; pre-evolution moves allowed with the delayed-evolution note.
+  - **Retune notes** (FUTURE-FEATURES, "For the v4 retune"): the stall gap (043, `scripts/stall_gap.py`); heals past the horizon and
+    the reference team's Wish lean (041); the unweighted hazard value (042); moves that do nothing preferred to attacking (042).
+  - **Working rules**: measurements and suites alone (`pgrep -a -x node; pgrep -a pytest` empty first); no edits to `sim/`, `src/`
+    or tracked docs during a run; times from `date`, in Eastern; never pipe a gating command into `tail`/`head`; stage only the files
+    meant; push every code commit; merge to `main` without asking once the feature's merge rule and both gates pass; wait on jobs
+    with `run_in_background` on the job itself, never a `pgrep -f` loop.
+  - **Hand checks on resume**: `git status -sb` shows `main...origin/main` with no ahead/behind; `git log --oneline -3` shows the
+    043 save on top; `pgrep -a -x node; pgrep -a pytest` empty.
+  - **Traps learned (043)**: the battle log names the player's Pokemon in capitals (`p1a: BLISSEY`) and Showdown spells
+    `Soft-Boiled`: a move counter that matches neither counts nothing (run a positive control); item keys in `load_items()` are
+    `ITEM_*` (look up by `.key`); test fakes of `member_candidates` must accept `status_offers`; a starting team built by hand can
+    be unbuildable (two members on one TM26): build it with allocation and repair.
 
 - **Earlier resume block (end of session 2026-12-04/05).**
   - **Checkout**: `main` (80401df plus this save) is checked out in the main checkout, in sync with origin. Clean apart from the
