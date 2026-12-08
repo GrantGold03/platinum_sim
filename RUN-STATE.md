@@ -1,4 +1,10 @@
-# START HERE (updated 2026-12-07 9:39 PM EST; end of session; next 044)
+# START HERE (updated 2026-12-08 3:00 PM EST; 044a at its gates on branch `044-field-effect-offers`)
+- **044a (2026-12-08, branch `044-field-effect-offers`)**: implemented and accepted (288061e code). SC-003 identical on B2 and the
+  check team; FR-013 pass (nothing adopted; 51.69 = main). Next: gates (T022: `git diff main -- sim/` empty, `npm test` in `sim/`,
+  full pytest), then fast-forward `main` (T023). Log: `specs/044-field-effect-offers/validation-log.md`; evidence
+  `runs/044-evidence/` (copies in the spec's `evidence/`). Trap: role-check entries are copied into result.json, so they must carry
+  no wall time (the first T016 run failed determinism on a `seconds` key; times live in state.json `setup_check_entries_s`).
+  Stale `run.py` docstring items fixed here; the other files' stale items (list below) remain.
 - **2026-12-08 (new builder session, Claude took over from the retired session).** Code studied, nothing changed in `src/`
   or `sim/`. Fast mode on `main`: 738 passed, 32 deselected, 4 xfailed in 733 s, exit 0 (9:40 to 9:52 AM EST). Doc-only commit:
   stale README items fixed, `docs/ARCHITECTURE.md` added, the owner's 044 decisions recorded in FUTURE-FEATURES (split into two

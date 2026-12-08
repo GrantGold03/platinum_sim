@@ -59,3 +59,38 @@
   failed 043's own assertion that every role-check entry has kind `setup` or `role`. The assertion is extended to the field kinds
   (field entries after the role sets', none carrying `seconds`); the rest of that test (the final team's legality) runs at the
   full gate (T022). The unit files: `test_field_offers.py` and `test_marginal_coverage.py` 44 passed.
+
+## T017 The switch-off (1:43 to 2:13 PM EST)
+
+- `acceptance.py --side branch-off` (B2, `--no-field-offers`): 52/51/50/50/50/53, clear 0.9280, average 51.69, 787 s.
+- `acceptance.py --side check-off`: 58/57/58/59/58/55, clear 0.9200, average 58.06, 976 s (Milotic's role set adopted as on main).
+- `--compare`: **SC-003 b2-branch-off vs b2-main: identical; check-branch-off vs check-main: identical** (without the volatile
+  fields; exit 0). FR-008's second half: `tests/unit/test_role_offers.py` (043's `--no-status-offers` switch-off among them) 61
+  passed.
+
+## T018, T019 Acceptance with the offers on (2:13 to 2:43 PM EST)
+
+- `acceptance.py --side branch` (B2): 52/51/50/50/50/53, clear 0.9280, average 51.69, 785 s (level search 229.8 s against 176.5 s
+  on main). Phase 1 as on main (twelve sets, none adopted). Field phase, seven entries, 100 paired runs each, none adopted: rain on
+  Staraptor (value 0.355; Return, Aerial Ace, Close Combat, Rain Dance) and Rotom (0.355; Thunder, Shadow Ball, Charge Beam, Rain
+  Dance), both indistinguishable; hail on Floatzel (0.155) indistinguishable and Weavile (0.133) current better; sun on Infernape
+  (0.052) and Staraptor, current better; Rotom's screens (Thunderbolt, Shadow Ball, Light Screen, Reflect, Light Clay; 0.5)
+  indistinguishable. Field entries' play time 45.3 s in all (6.3 to 6.6 s each).
+- `acceptance.py --side check`: 58/57/58/59/58/55, clear 0.9200, average 58.06, 970 s (level search 357.2 s against 295.5 s).
+  Phase 1 as on main (Milotic's Recover/Toxic set adopted). Field phase: rain on Milotic skipped (adopted in phase 1), then Blissey
+  (0.430; Ice Beam, Water Pulse, Thunder, Rain Dance) and Roserade (0.428), indistinguishable; hail on Milotic skipped, Blissey
+  (0.186) indistinguishable after 4 batches (400 runs); sun on Roserade (Solar Beam set) current better and Blissey
+  indistinguishable; Gardevoir's screens (0.400) indistinguishable. Field play time 69.3 s.
+- `--compare`: SC-003 identical on both teams; **FR-013 pass** (winner, levels, moves and items identical; no field set adopted;
+  51.69 against 51.69). Extra run time (FR-014, SC-005): about 45 s of field tests on B2 (+53 s level search) and 69 s on the check
+  team (+62 s level search), one quick run each on a shared machine, so the level-search deltas carry run-to-run noise.
+- Finding (search tuning, R4): a setter whose own attacks lose nothing ties with the members the weather helps, since the team
+  value counts everyone's gain; ties go to the lower slot, so Staraptor (gain 0) was B2's first rain setter ahead of Rotom and
+  Floatzel. The role check decides adoption either way; noted for the retune.
+- Copies in `evidence/` (b2-branch, b2-branch-off, check-branch, check-branch-off, the acceptance records).
+
+## T020, T021 Docs (2:45 to 3:00 PM EST)
+
+- README: the 044a section (offers, weather teams, screens, the field phase, the scoring rule as search tuning, what is not valued,
+  the measured result and cost, `--no-field-offers`, the v1/v2 note), the flag in the commands table, the 043 bullet's "not offered"
+  list updated, a Known-limitations bullet. FUTURE-FEATURES: 044a done, next 044b; a retune note. RUN-STATE: START HERE.

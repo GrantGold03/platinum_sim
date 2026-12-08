@@ -48,6 +48,13 @@ retune.
   items: weather moves with the rocks, and Reflect / Light Screen with Light Clay. **044b**, the drains and over-time heals with
   Big Root (Leech Seed, Ingrain, Aqua Ring, Wish) and Dream Eater (an attack excluded from coverage today, so it only makes sense
   beside a sleep move).
+  **044a done 2026-12-08** (`specs/044-field-effect-offers/`): weather teams (every member re-ranked under the weather), up to two
+  setters per weather, one weather and one screen setter per team, a field phase after 043's role sets. Nothing adopted on B2 or
+  043's check team (seven and six field tests). **Next: 044b.**
+- **For the v4 retune** (from 044a, 2026-12-08): no weather or screen set was adopted on either acceptance team; like the stall gap,
+  the two-turn player may undervalue an 8-turn field effect. The field-offer scoring (coverage gains) ties a setter that loses
+  nothing with the members a weather helps (Staraptor was B2's first rain setter); a retune that values field turns should revisit
+  the setter order. Measure on B2 and 043's check team with `specs/044-field-effect-offers/scripts/acceptance.py`.
 - **For the v4 retune** (from 043, 2026-12-07): **the stall gap**. On 042's check team, Blissey with Softboiled, Toxic, Protect and
   Stealth Rock clears 0.7125 [0.692, 0.732] against 0.8855 [0.871, 0.899] with Ice Beam, Fire Blast, Thunderbolt, Stealth Rock
   (2,000 paired gauntlets, master `043-stall`, 147 / 493 discordant, p 1.4e-44; losses at Cynthia 562 against 222). Blissey's moves:

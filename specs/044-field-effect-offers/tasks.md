@@ -108,24 +108,24 @@ tests/unit/test_field_offers.py -q`, no battle.
 - [X] T016 [US2] Run the existing optimizer and report tests (`uv run pytest tests/unit -q` and the optimizer integration tests by name,
       including `tests/integration/test_optimize_small.py`'s determinism test); fix a fixture only where a stored candidate summary gains
       the new keys, each listed in the validation log. Commit `feat(044a): field offers and the field phase`; push.
-- [ ] T017 [US2] Run alone: `acceptance.py --side branch-off --workers 16` and `--side check-off --workers 16`; `--compare`: identical
+- [X] T017 [US2] Run alone: `acceptance.py --side branch-off --workers 16` and `--side check-off --workers 16`; `--compare`: identical
       to `main` / `check-main` without the volatile fields (SC-003, FR-008). Also confirm `--no-status-offers` still reproduces the
       pre-043 result with the 043 test `tests/unit/test_role_offers.py`'s switch-off. Log.
 
 ## Phase 5: User Story 3 — accepted on both codes (P2)
 
-- [ ] T018 [US3] Run alone: `acceptance.py --side branch --workers 16`; `--compare` against `main`: FR-013 (identical winner, levels and
+- [X] T018 [US3] Run alone: `acceptance.py --side branch --workers 16`; `--compare` against `main`: FR-013 (identical winner, levels and
       sets with no field set adopted, or a field set adopted and the final average level not higher); every field entry with its runs and
       wall time; the extra role-check time on B2 (FR-014). Log.
-- [ ] T019 [US3] Run alone: `acceptance.py --side check --workers 16`; compare with `check-main`: the weathers and screens tested, setters,
+- [X] T019 [US3] Run alone: `acceptance.py --side check --workers 16`; compare with `check-main`: the weathers and screens tested, setters,
       team changes, adoptions, final levels and the extra time (FR-014, SC-005). Log, with each adoption's or rejection's p-value.
 
 ## Phase 6: Polish
 
-- [ ] T020 [P] README.md (FR-011): the field offers; the weather team (every teammate re-ranked); the two-phase role check, two setters
+- [X] T020 [P] README.md (FR-011): the field offers; the weather team (every teammate re-ranked); the two-phase role check, two setters
       per weather, one weather, one screen setter; R4's scoring rule as search tuning; not offered and why (TM37 post-game, Weather Ball,
       speed abilities not valued; the League's own weather abilities not scored); `--no-field-offers`; the measured cost.
-- [ ] T021 [P] FUTURE-FEATURES.md (044a done; 044b next; any finding under "For the v4 retune"), RUN-STATE.md START HERE; fix the stale
+- [X] T021 [P] FUTURE-FEATURES.md (044a done; 044b next; any finding under "For the v4 retune"), RUN-STATE.md START HERE; fix the stale
       docstrings RUN-STATE lists for `run.py` (v2 named; "4 x confirm_min") since this feature edits that file; the validation log's
       summary.
 - [ ] T022 Gates, alone: `git diff main -- sim/` empty (FR-012, FR-009), then `(cd sim && npm test)` and `uv run pytest -q

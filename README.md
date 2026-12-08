@@ -213,7 +213,7 @@ missing or unreadable (`evaluate` exits 2 for a missing file). For the full flag
 | `evaluate TEAM` | Battle-tests a fixed team over the full gauntlet | `--runs` (min, default 2000), `--seed` (default `0`), `--workers` (default: CPU count), `--player-policy` (default `expectimax2-v4`; `expectimax2-v2` is the reference), `--budget {quick,standard,thorough}`, `--min-clear` (default 0.75), `--max-runs` (default 20000), `--out` (default `runs/evaluate-<time>-<hash>/`), the five `--allow-...` rule flags, `--require-hm`, `--sampling {full,adaptive}` (default `adaptive` since feature 021 on the user's decision; `full` is the reference), `--floor` (adaptive only, default 0.98), `--battle-style {set,shift}` (feature 023: `shift`, the game's default, a free switch after a KO, is the default since 2026-11-04; `set` is the reference) |
 | `explain SUBJECT` | Traces a fact to the decomp | `tmNN`, `hmNN`, `species:<key>`, `item:<key>`, `move:<key>`, `trainer:<key>`, `divergence:<id>`; `--json`, `--level` (`move:` only, default 100) |
 | `serve` | Local web UI and HTTP API on 127.0.0.1 | `--port` (default 8000), `--runs-dir` (default `runs/`) |
-| `optimize S1 … S6` | Finds the lowest-level qualifying build for six species and writes the same four reports plus a resumable `state.json` | `--min-clear` (default 0.75), `--seed` (default `default`), `--workers` (default: CPU count; never changes results), `--budget {quick,standard,thorough}` (default `standard`), `--player-policy` (default `expectimax2-v4`; the strong player for the level search, setup check and confirmation, feature 018; the screening stages keep `greedy-v1`), `--out` (default `runs/optimize-<hash of the request>/`; rerunning resumes), `--force-new`, the five `--allow-...` rule flags, `--require-hm`, `--sampling {full,adaptive}` (the confirmation stage's sampling, feature 022; default `full`), `--floor` (adaptive only, default 0.98), `--battle-style {set,shift}` (every stage's battles, feature 023; default `shift` since 2026-11-04, `set` is the reference), `--no-status-offers` (043: no role sets and no role check; the optimizer before 043) |
+| `optimize S1 … S6` | Finds the lowest-level qualifying build for six species and writes the same four reports plus a resumable `state.json` | `--min-clear` (default 0.75), `--seed` (default `default`), `--workers` (default: CPU count; never changes results), `--budget {quick,standard,thorough}` (default `standard`), `--player-policy` (default `expectimax2-v4`; the strong player for the level search, setup check and confirmation, feature 018; the screening stages keep `greedy-v1`), `--out` (default `runs/optimize-<hash of the request>/`; rerunning resumes), `--force-new`, the five `--allow-...` rule flags, `--require-hm`, `--sampling {full,adaptive}` (the confirmation stage's sampling, feature 022; default `full`), `--floor` (adaptive only, default 0.98), `--battle-style {set,shift}` (every stage's battles, feature 023; default `shift` since 2026-11-04, `set` is the reference), `--no-status-offers` (043: no role sets and no role check; the optimizer before 043), `--no-field-offers` (044a: no weather or screen sets; the optimizer after 043) |
 | `bench` | Times the battle player on the fixed 40-gauntlet seed set, single process and worker pool, and checks both halves ran the same battles (feature 015; `node sim/bench.mjs` alone gives the single-process figures and records the replay fixture; since feature 017 the single-process half also reports the trainer-AI interpreter step count) | `--policy` (default `expectimax2-v4`), `--n` (default 20 per team), `--block` (default `a`), `--teams` (default `bench,ref`), `--trainers`, `--workers` (default: CPU count), `--no-single`, `--json` |
 | `report --rerender RUN_DIR` | Re-renders an existing run's report with the current source-text code. No battle is re-run, the numbers are copied unchanged, and the validator runs again | `--out` (default `<RUN_DIR>-rerendered`; never overwrites existing report files; `RUN_DIR` is never modified) |
 
@@ -1026,7 +1026,7 @@ the status-move features (then 044 the remaining offers with their items, then t
   Thunder Wave, the sleep moves, ...), heal (Recover, Roost, Softboiled, Rest, ...), Protect and Detect, Stealth Rock, Toxic Spikes,
   and two-stage foe drops (Screech, Charm, ...). Each is valued over the League's 26 Pokemon (who it can affect, by type and ability;
   for an inflicted status the residual damage over a four-turn stay). **Not offered**: one-stage foe drops (owner rule); weather,
-  screens, Leech Seed, Ingrain, Aqua Ring, Wish, Dream Eater (044); Roar and Whirlwind (they would need the Synchronize ledger
+  screens (offered since 044a), Leech Seed, Ingrain, Aqua Ring, Wish, Dream Eater (044b); Roar and Whirlwind (they would need the Synchronize ledger
   entry revisited, 042); post-game TMs unless post-game items are allowed; anything the player treats as doing nothing.
 - **Role sets** fill the rest of the set with the member's best attacks: an Attacker gets at most one status move (its setup set
   first, then one utility move such as Toxic or Stealth Rock); a Bulky attacker at most two (a heal with a utility move or a setup
@@ -1048,6 +1048,42 @@ the status-move features (then 044 the remaining offers with their items, then t
   **0.7125 against 0.8855** with its attacks (2,000 paired gauntlets, p 1e-44; almost every extra loss at Cynthia). The two-turn
   player uses Protect most (2,854 times) and Toxic about once per battle: it plays the moves but not the plan. With today's player
   a Support set is unlikely to be adopted; the gap is a question for the v4 retune.
+
+Feature 044a (2026-12-08, `specs/044-field-effect-offers/`): **the optimizer offers the weather moves with their rocks and the
+screens with Light Clay**, the first half of 044 (044b: Leech Seed, Ingrain, Aqua Ring, Wish and Dream Eater with Big Root).
+
+- **Offered**: Rain Dance (TM18, one copy) with Damp Rock, Sunny Day (TM11, one copy) with Heat Rock, Hail (TM07, one copy) with Icy
+  Rock, Sandstorm (level-up only: Steelix, Garchomp, Probopass; TM37 is post-game) with Smooth Rock, and Reflect and Light Screen
+  (TM33, TM16, unlimited) with Light Clay. The items are unlimited before the Champion and make the weather or screen last 8 turns.
+  A member whose ability sets a weather (Sand Stream, Drizzle, ...) is never offered the move for that weather.
+- **A weather changes the whole team** (owner's decision): every move is valued as the battle player computes it in that weather
+  (Fire and Water x1.5 or x0.5, Solar Beam with no charge in sun and halved in rain, sand and hail, Thunder sure to hit in rain and
+  50% in sun, Blizzard sure to hit in hail, Rock types' Special Defence x1.5 in sand). The setter's set is the weather move plus its
+  best three attacks in that weather; every teammate's attacks are chosen again in that weather (a Thunder learner may now carry
+  Thunder), keeping its status moves and, while it still acts on the new attacks, its item. This **weather team** is what is played.
+- **Screens**: any member may carry none, one or both (screens are exempt from 043's status-move limits); its other slots keep its
+  best attacks. One screen setter per team.
+- **The field phase** follows 043's role sets in the role check, on the team they leave, with the same sequential test and seeds:
+  the weathers in order of their score, each on up to two setters (the second on top of the first when the first was adopted), one
+  weather per team (the rest are skipped once one is adopted), then one screen setter. A member adopted among the role sets is not a
+  field setter; a team the copies cannot build (two TM18 setters) is skipped and the next-placed member takes the place. Every test,
+  skip and teammate change is recorded in result.json with the role check's entries.
+- **The scoring rule is search tuning**, not a game fact; it only orders weathers, setters and screen sets, and a set is adopted only
+  by the role check's paired runs. A weather's value for a setter: the setter's coverage gain from its three attacks in the weather
+  (a negative number when the fourth attack mattered), plus every teammate's coverage gain in the weather, plus a League term (rain:
+  +0.026, Flint's Fire moves weakened; sun: -0.017) and a chip term for sand and hail (8 turns x 1/16 for each non-immune League
+  Pokemon, minus the same for the team). A weather with no positive value for any setter is not offered. A screen set's value: half
+  the League's (Cynthia weighted 2) share of damaging moves of its category (Light Screen 0.264, Reflect 0.236) minus the relative
+  coverage lost with the attack it displaces. Not valued: Swift Swim and Chlorophyll speed, the League's own weather abilities
+  (Bertha's Hippowdon replaces the team's weather on entry; the battles play it); Weather Ball stays not offered (024).
+- **What it changes**: nothing yet on the two acceptance teams. B2 quick: seven field sets tested (rain on Staraptor and Rotom, hail
+  on Floatzel and Weavile, sun on Infernape and Staraptor, Rotom's two screens), none adopted; same team and levels (51.69), about
+  45 s more level search. The 043 check team: Blissey's and Roserade's rain, Blissey's hail and sun, Roserade's sun and Gardevoir's
+  screens tested (Milotic, adopted among the role sets, skipped), none adopted; about 70 s more. Like 043's stall gap, the
+  two-turn player may undervalue an 8-turn weather or screen; a low adoption rate is a question for the v4 retune.
+- `--no-field-offers` restores the optimizer after 043 exactly (checked on both teams). With `--player-policy` v1 or v2 the field
+  sets are still offered and played, but those players model weather as having no effect (040's knob is v4 only), so they would
+  rarely use the weather moves.
 
 Measured run times:
 
@@ -1086,6 +1122,9 @@ Measured run times:
 
 ## Known limitations and UNVERIFIED items
 
+- **044a's field-offer scoring is search tuning (UNVERIFIED as a ranking).** The coverage-based weather values and the screen values
+  only order what the role check plays; there is no reference ranking (the two-turn player cannot rank multi-turn plans), and a setter
+  whose own attacks lose nothing ties with the members a weather helps (ties to the lower slot). See feature 044a above.
 - **Battle style is Shift by default since 2026-11-04 (feature 023).** Platinum's default is Shift (after the
   trainer's Pokemon faints and yours does not, the trainer's next Pokemon is named and you may switch for free before
   it enters). `--battle-style set` keeps Showdown's behaviour as the reference; every result made before 2026-11-04
