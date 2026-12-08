@@ -44,7 +44,7 @@ retune.
   heals with Big Root, Dream Eater.
   **Owner's decisions (2026-12-08)**: 044 is split into **two** features, not three. A weather set **re-ranks the member's attacks
   under its weather** (as 025's item-conditioned sets re-rank them under an item), rather than adding weather as one more utility
-  slot on today's attack choice. Proposed grouping, awaiting the owner's confirmation: **044a**, the field effects with their
+  slot on today's attack choice. Grouping confirmed by the owner (2026-12-08): **044a**, the field effects with their
   items: weather moves with the rocks, and Reflect / Light Screen with Light Clay. **044b**, the drains and over-time heals with
   Big Root (Leech Seed, Ingrain, Aqua Ring, Wish) and Dream Eater (an attack excluded from coverage today, so it only makes sense
   beside a sleep move).
@@ -58,6 +58,10 @@ retune.
   pairs at the bisection levels) lost the confirmation's runner-up comparison (an all-attack finalist, 0.920 against 0.846 at the
   confirmed levels). The role check runs only on the bisection winner; whether role sets should also be tried on the runner-up, or
   after the descent, is open.
+  **Owner (2026-12-08): wait; revisit after the v4 retune.**
+- **v1 and v2 after the retune** (owner, 2026-12-08): v4 stays the default after the retune; v1 and v2 are kept for posterity and
+  completeness, not as a reference player. So the held-item models of 028 to 037 being on for v1 and v2 (README, Known
+  limitations) is accepted and needs no feature.
 - **For the v4 retune** (from 042, 2026-12-05): the player sometimes prefers a move that does nothing to attacking (keeping a weakened
   foe in rather than bringing in the next one); a second Stealth Rock is one such move (15% of the model's uses on the check team).
 - **For the v4 retune** (from 042's clarify, owner 2026-12-05): the hazard value for League Pokemon still to come (each counted

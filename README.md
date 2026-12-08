@@ -1116,6 +1116,8 @@ Measured run times:
   Lens, Black Sludge, Big Root) are on unless a policy turns them off, and v1's and v2's options do not
   (`sim/policy/expectimax2.mjs`, `V2_OPTS`). The replay fixture's teams hold no items and the League holds only Sitrus Berries, so
   the pinned v1/v2 digests cannot show it. A v2 run on an optimizer team that holds one of these items plays with the newer model.
+  Accepted by the owner (2026-12-08): v4 stays the default after the v4 retune, and v1 and v2 are kept for posterity and
+  completeness, not as a reference player.
 - The after-battle items from Pickup and Honey Gather are not simulated (accepted divergence).
 - **Known gaps in the item/TM ledger**:
   - Some DP-leftover rooms (for example the old Hearthome gym leader room) are still reachable in
