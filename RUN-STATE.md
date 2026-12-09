@@ -1,4 +1,14 @@
-# START HERE (updated 2026-12-08 11:20 PM EST; end of session before a reboot; 044a merged; next 044b)
+# START HERE (updated 2026-12-09 1:10 PM EST; 045 (was 044b) implemented and accepted; gates running)
+- **IN PROGRESS (2026-12-09).** Branch `045-drain-heal-offers` (pushed): spec, clarify (4 owner answers: every member one set,
+  including those adopted earlier; the added move exempt from the role bound but at least two attacks; members by score, Big Root
+  to the first adopted user, else 043's item; Dream Eater only beside the member's own sleep move), plan, tasks (17), analyze (8
+  fixed), code cca7502, acceptance done (SC-003 identical on both teams; FR-012 pass, B2 identical; check team: Roserade Leech
+  Seed, Blissey Sing + Dream Eater, Gardevoir Wish tested, none adopted, +21.8 s). Remaining: T017 gates (`npm test` in `sim/`,
+  full pytest about 2 h), record in `specs/045-drain-heal-offers/evidence/gates.txt`, README gate counts, merge to `main`, push.
+  Then the **v4 retune**; after it, the owner's new item: retune move and set choice (FUTURE-FEATURES).
+  Details: `specs/045-drain-heal-offers/validation-log.md`.
+
+## Earlier (2026-12-08 11:20 PM EST; 044a merged)
 - **RESUME (end of session 2026-12-08).** Read this block first; the older blocks below are history.
   - **Checkout**: `main` in the main checkout, in sync with origin (044a merged, plus this save on top). Clean apart from the
     owner's untracked files (`.specify/assessments/`, `.specify/extensions*`, `.claude/skills/speckit-assess-*`, `held_items.md`, the
