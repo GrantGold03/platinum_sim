@@ -1,0 +1,6 @@
+045 gates (2026-12-09, run alone on branch 045-drain-heal-offers at the docs commit after cca7502; nothing else running)
+
+git diff main -- sim/        : empty (0 lines)
+(cd sim && npm test)         : 1:02:48 PM to 1:05:18 PM EST; tests 535, pass 535, fail 0; exit 0
+uv run pytest -q --durations=25 : 1:05 PM to 3:04 PM EST; 811 passed, 4 xfailed, 1 warning in 7124.67s (1:58:44); exit 0
+                               (794 at 044a's gate + 17 in tests/unit/test_heal_offers.py)

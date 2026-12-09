@@ -213,7 +213,7 @@ missing or unreadable (`evaluate` exits 2 for a missing file). For the full flag
 | `evaluate TEAM` | Battle-tests a fixed team over the full gauntlet | `--runs` (min, default 2000), `--seed` (default `0`), `--workers` (default: CPU count), `--player-policy` (default `expectimax2-v4`; `expectimax2-v2` is the reference), `--budget {quick,standard,thorough}`, `--min-clear` (default 0.75), `--max-runs` (default 20000), `--out` (default `runs/evaluate-<time>-<hash>/`), the five `--allow-...` rule flags, `--require-hm`, `--sampling {full,adaptive}` (default `adaptive` since feature 021 on the user's decision; `full` is the reference), `--floor` (adaptive only, default 0.98), `--battle-style {set,shift}` (feature 023: `shift`, the game's default, a free switch after a KO, is the default since 2026-11-04; `set` is the reference) |
 | `explain SUBJECT` | Traces a fact to the decomp | `tmNN`, `hmNN`, `species:<key>`, `item:<key>`, `move:<key>`, `trainer:<key>`, `divergence:<id>`; `--json`, `--level` (`move:` only, default 100) |
 | `serve` | Local web UI and HTTP API on 127.0.0.1 | `--port` (default 8000), `--runs-dir` (default `runs/`) |
-| `optimize S1 … S6` | Finds the lowest-level qualifying build for six species and writes the same four reports plus a resumable `state.json` | `--min-clear` (default 0.75), `--seed` (default `default`), `--workers` (default: CPU count; never changes results), `--budget {quick,standard,thorough}` (default `standard`), `--player-policy` (default `expectimax2-v4`; the strong player for the level search, setup check and confirmation, feature 018; the screening stages keep `greedy-v1`), `--out` (default `runs/optimize-<hash of the request>/`; rerunning resumes), `--force-new`, the five `--allow-...` rule flags, `--require-hm`, `--sampling {full,adaptive}` (the confirmation stage's sampling, feature 022; default `full`), `--floor` (adaptive only, default 0.98), `--battle-style {set,shift}` (every stage's battles, feature 023; default `shift` since 2026-11-04, `set` is the reference), `--no-status-offers` (043: no role sets and no role check; the optimizer before 043), `--no-field-offers` (044a: no weather or screen sets; the optimizer after 043) |
+| `optimize S1 … S6` | Finds the lowest-level qualifying build for six species and writes the same four reports plus a resumable `state.json` | `--min-clear` (default 0.75), `--seed` (default `default`), `--workers` (default: CPU count; never changes results), `--budget {quick,standard,thorough}` (default `standard`), `--player-policy` (default `expectimax2-v4`; the strong player for the level search, setup check and confirmation, feature 018; the screening stages keep `greedy-v1`), `--out` (default `runs/optimize-<hash of the request>/`; rerunning resumes), `--force-new`, the five `--allow-...` rule flags, `--require-hm`, `--sampling {full,adaptive}` (the confirmation stage's sampling, feature 022; default `full`), `--floor` (adaptive only, default 0.98), `--battle-style {set,shift}` (every stage's battles, feature 023; default `shift` since 2026-11-04, `set` is the reference), `--no-status-offers` (043: no role sets and no role check; the optimizer before 043), `--no-field-offers` (044a: no weather or screen sets; the optimizer after 043), `--no-heal-offers` (045: no heal or sleep sets; the optimizer after 044a) |
 | `bench` | Times the battle player on the fixed 40-gauntlet seed set, single process and worker pool, and checks both halves ran the same battles (feature 015; `node sim/bench.mjs` alone gives the single-process figures and records the replay fixture; since feature 017 the single-process half also reports the trainer-AI interpreter step count) | `--policy` (default `expectimax2-v4`), `--n` (default 20 per team), `--block` (default `a`), `--teams` (default `bench,ref`), `--trainers`, `--workers` (default: CPU count), `--no-single`, `--json` |
 | `report --rerender RUN_DIR` | Re-renders an existing run's report with the current source-text code. No battle is re-run, the numbers are copied unchanged, and the validator runs again | `--out` (default `<RUN_DIR>-rerendered`; never overwrites existing report files; `RUN_DIR` is never modified) |
 
@@ -986,7 +986,7 @@ each species' role, 044 the remaining offers with their items, then the v4 retun
 - **What this changes in the measurement** (constitution Principle VII): nothing for a team without these moves. The benchmark team
   and today's B2 winner play identically (700 gauntlets each, every battle log equal), at the same speed. B2 quick picks the same
   winner at the same levels. A team that carries Dream Eater, Leech Seed, Ingrain, Aqua Ring or Wish is now played as a competent
-  player would play it. The optimizer does not offer these moves yet (044b; 043 offers the other status moves by role, 044a the weather moves and screens).
+  player would play it. The optimizer offers them since 045 (043 offers the other status moves by role, 044a the weather moves and screens).
 
 Feature 042 (2026-12-05, `specs/042-hazards-in-player/`): **Stealth Rock and Toxic Spikes in the battle player**, the third of the
 status-move features (then 043 status moves offered by each species' role, 044 the remaining offers with their items, then the v4
@@ -1026,7 +1026,7 @@ the status-move features (then 044 the remaining offers with their items, then t
   Thunder Wave, the sleep moves, ...), heal (Recover, Roost, Softboiled, Rest, ...), Protect and Detect, Stealth Rock, Toxic Spikes,
   and two-stage foe drops (Screech, Charm, ...). Each is valued over the League's 26 Pokemon (who it can affect, by type and ability;
   for an inflicted status the residual damage over a four-turn stay). **Not offered**: one-stage foe drops (owner rule); weather,
-  screens (offered since 044a), Leech Seed, Ingrain, Aqua Ring, Wish, Dream Eater (044b); Roar and Whirlwind (they would need the Synchronize ledger
+  screens (offered since 044a), Leech Seed, Ingrain, Aqua Ring, Wish, Dream Eater (offered since 045); Roar and Whirlwind (they would need the Synchronize ledger
   entry revisited, 042); post-game TMs unless post-game items are allowed; anything the player treats as doing nothing.
 - **Role sets** fill the rest of the set with the member's best attacks: an Attacker gets at most one status move (its setup set
   first, then one utility move such as Toxic or Stealth Rock); a Bulky attacker at most two (a heal with a utility move or a setup
@@ -1050,7 +1050,8 @@ the status-move features (then 044 the remaining offers with their items, then t
   a Support set is unlikely to be adopted; the gap is a question for the v4 retune.
 
 Feature 044a (2026-12-08, `specs/044-field-effect-offers/`): **the optimizer offers the weather moves with their rocks and the
-screens with Light Clay**, the first half of 044 (044b: Leech Seed, Ingrain, Aqua Ring, Wish and Dream Eater with Big Root).
+screens with Light Clay**, the first half of 044 (the second, 044b, became 045: Leech Seed, Ingrain, Aqua Ring, Wish and Dream
+Eater with Big Root).
 
 - **Offered**: Rain Dance (TM18, one copy) with Damp Rock, Sunny Day (TM11, one copy) with Heat Rock, Hail (TM07, one copy) with Icy
   Rock, Sandstorm (level-up only: Steelix, Garchomp, Probopass; TM37 is post-game) with Smooth Rock, and Reflect and Light Screen
@@ -1084,6 +1085,41 @@ screens with Light Clay**, the first half of 044 (044b: Leech Seed, Ingrain, Aqu
 - `--no-field-offers` restores the optimizer after 043 exactly (checked on both teams). With `--player-policy` v1 or v2 the field
   sets are still offered and played, but those players model weather as having no effect (040's knob is v4 only), so they would
   rarely use the weather moves.
+
+Feature 045 (2026-12-09, `specs/045-drain-heal-offers/`; planned as 044b): **the optimizer offers the drain and over-time heal
+moves, and Dream Eater beside a sleep move**, the second half of 044.
+
+- **Offered**: Leech Seed (Torterra, Roserade, Cherrim), Ingrain (Roserade, Carnivine, Abomasnow, Tangrowth), Aqua Ring (Seaking,
+  Azumarill, Vaporeon, Mantine, Milotic, Lumineon) and Wish (Gardevoir, Togekiss), all by level-up or the move relearner; and a
+  **sleep set**, the member's own best sleep move (Sing, Hypnosis, Grass Whistle, Sleep Powder or Yawn) with Dream Eater (TM85, one
+  copy), for a member that learns both at its level (12 of the 88 final-stage allowed species at Lv 100). Dream Eater is still never
+  an ordinary attack: on an awake target it fails, so it enters a set only beside its member's own sleep move (owner; the two-turn
+  player cannot plan a teammate's sleep across a switch).
+- **Big Root** (one copy, Route 214) raises Leech Seed's drain, Ingrain, Aqua Ring and Dream Eater by 30%, not Wish (the game's rule,
+  041). A set the game raises is tested with Big Root while no other member holds it; after that, with the item 043's rule gives it
+  (never Big Root). A Wish set always gets 043's item.
+- **The set rule**: every member's set is built on its current set (after 043's role sets and 044a's field phase): its status moves
+  kept, the new move added (for a sleep set the sleep move, unless it already has one, and Dream Eater), the other slots its best
+  attacks (in the adopted weather, if any). The added move is exempt from 043's status-move limits (owner), but every set keeps at
+  least two attacks (Dream Eater counts); a member that cannot is skipped and recorded.
+- **The heal phase** comes last in the role check, with the same sequential test and seeds: each member at most once, its best heal
+  or sleep set, the members in order of that set's score. Every test and skip is recorded in result.json with the role check's
+  entries (no wall time).
+- **The scoring rule is search tuning**, not a game fact; it orders the members (and so who is offered Big Root first), and a set is
+  adopted only by the role check's paired runs. Values in full-HP-bar units averaged over the League's 26 Pokemon (Cynthia's
+  weighted 2) over a four-turn stay: Aqua Ring and Ingrain 4/16 (x1.3 with Big Root); Wish 1/2; Leech Seed 0.9 x (4/8 drained + 4/8
+  healed, x1.3) on a foe it can seed (not Grass); a sleep set the sleep move's chance to land x (043's sleep value 0.25 + Dream
+  Eater's assumed half-bar hit + its heal of half that, x1.3), halved for Yawn. Score = value minus the share of coverage the set's
+  attacks give up.
+- **Switch**: `--no-heal-offers` (the optimizer after 044a). `--no-field-offers` turns off only 044a's field phase; `--no-status-offers`
+  turns off every role offer.
+- **What it changes**: nothing yet on the two acceptance teams. B2 quick: no member learns any of these moves; identical to `main`
+  (51.69), no extra time. The 043 check team: Roserade's Leech Seed with Big Root, Blissey's Sing + Dream Eater with Big Root
+  (Roserade's was not adopted, so Big Root was still free) and Gardevoir's Wish tested, none adopted (p 0.83, 1.0, 0.24); Milotic,
+  holding Recover and Toxic from the role sets, skipped (one attack would be left); same team and levels (58.06), 21.8 s more.
+  Gardevoir has no sleep set at Lv 55: it learns Hypnosis at Lv 60. Like 043's stall gap, the two-turn player sees a heal only
+  within its look-ahead (041); a low adoption rate is a question for the v4 retune.
+- `--no-heal-offers` restores the optimizer after 044a exactly (checked on both teams).
 
 Measured run times:
 
@@ -1125,6 +1161,9 @@ Measured run times:
 - **044a's field-offer scoring is search tuning (UNVERIFIED as a ranking).** The coverage-based weather values and the screen values
   only order what the role check plays; there is no reference ranking (the two-turn player cannot rank multi-turn plans), and a setter
   whose own attacks lose nothing ties with the members a weather helps (ties to the lower slot). See feature 044a above.
+- **045's heal and sleep-set scoring is search tuning (UNVERIFIED as a ranking).** The heal values (a four-turn stay, Dream Eater's
+  assumed half-bar hit) only order the members and so decide who is offered Big Root first; the battles decide adoption. See
+  feature 045 above.
 - **Battle style is Shift by default since 2026-11-04 (feature 023).** Platinum's default is Shift (after the
   trainer's Pokemon faints and yours does not, the trainer's next Pokemon is named and you may switch for free before
   it enters). `--battle-style set` keeps Showdown's behaviour as the reference; every result made before 2026-11-04
@@ -1202,7 +1241,7 @@ uv run pytest -q -m "not battle_sim"                       # fast mode: every te
 uv run pytest -q -m battle_sim                             # only the tests that start the battle worker
 uv run pytest -q -m browser tests/browser/                 # web page in the system Chrome (about 1 min)
 uv run pytest -q --ignore=tests/integration/test_policy_strength.py -k "not v7"   # skips the policy benchmark and V7; the two quick optimizes still run
-(cd sim && npm test)                                       # Node suites (535 tests at 044a's gate, about 3 min)
+(cd sim && npm test)                                       # Node suites (535 tests at 045's gate, about 3 min)
 uv run pytest -q --durations=25                            # full suite with the 25 slowest tests listed (merge gate when the battle worker is affected)
 ```
 
@@ -1210,7 +1249,7 @@ The full pytest run includes long tests: the policy-strength benchmark (2,000 pa
 3 policies, plus 400 × 2 on the reversal team), the V7 evaluate determinism check (2 × 2,000
 gauntlets) and two `quick` optimizes.
 - **Full pytest:** the last full run was on 2026-12-07 (feature 043 merge gate): `uv run pytest -q --durations=25` gave
-  **794 passed, 4 xfailed in 6,908 s (1 h 55 min)** (feature 044a's gate, 2026-12-08; one third-party deprecation warning from fastapi's test client; 043's gate 770 passed in 1 h 44 min; 042's gate 709 passed in 1 h 37 min; 041's gate 708 passed in 1 h 38 min; 040's gate 708 passed in 1 h 40 min; 039's gate 708 passed in 1 h 45 min; 038's gate 708 passed in 1 h 45 min; 037's gate 708 passed in 1 h 47 min, 036's gate 696 passed in 1 h 47 min, 035's gate 693 passed in 1 h 45 min, 034's gate 691 passed in 1 h 43 min, 033's gate 687 passed in 1 h 46 min, 031's gate 682 passed in 1 h 34 min, 030's gate 675 passed, 029's 669, both about 1 h 34 min). On 2026-11-04
+  **811 passed, 4 xfailed in 7,125 s (1 h 59 min)** (feature 045's gate, 2026-12-09; 044a's gate 794 passed in 1 h 55 min, 2026-12-08; one third-party deprecation warning from fastapi's test client; 043's gate 770 passed in 1 h 44 min; 042's gate 709 passed in 1 h 37 min; 041's gate 708 passed in 1 h 38 min; 040's gate 708 passed in 1 h 40 min; 039's gate 708 passed in 1 h 45 min; 038's gate 708 passed in 1 h 45 min; 037's gate 708 passed in 1 h 47 min, 036's gate 696 passed in 1 h 47 min, 035's gate 693 passed in 1 h 45 min, 034's gate 691 passed in 1 h 43 min, 033's gate 687 passed in 1 h 46 min, 031's gate 682 passed in 1 h 34 min, 030's gate 675 passed, 029's 669, both about 1 h 34 min). On 2026-11-04
   (feature 023 merge gate) it gave 614 passed, 4 xfailed in 4,936 s (1 h 22 min) plus 2 unit tests whose fake pool
   did not echo the battle style, fixed (test file only) and rerun green; 616 tests in all. Earlier: 2026-11-03 (018 gate)
   561 passed in 55 min plus 2 tests that pinned the old default player name, fixed and rerun green. The same suite took 2 h 09 min on 2026-10-30
@@ -1238,7 +1277,7 @@ gauntlets) and two `quick` optimizes.
   (counted 2026-11-30; 26 before features 015 and 016 added the bench tests).
 - **Browser tests** need Google Chrome installed (`google-chrome` on `PATH`) and skip with a reason
   otherwise. Playwright drives it with `channel="chrome"`, so no Playwright browser download is needed.
-- **Node suite:** on 2026-12-08 `npm test` gave **535 pass, 0 fail, exit 0** (feature 044a's gate, run inside `sim/`; the same at 043's, 2026-12-07, and 042's, 2026-12-05; 523 at 041's; 502 at 040's; 482 at 039's; 478 at 038's; 472 at 037's; 467 at 036's; 459 at 035's; 449 at 034's; 431 at 033's; 418 five runs in a row at 032's);
+- **Node suite:** on 2026-12-09 `npm test` gave **535 pass, 0 fail, exit 0** (feature 045's gate, run inside `sim/`; the same at 044a's, 2026-12-08; the same at 043's, 2026-12-07, and 042's, 2026-12-05; 523 at 041's; 502 at 040's; 482 at 039's; 478 at 038's; 472 at 037's; 467 at 036's; 459 at 035's; 449 at 034's; 431 at 033's; 418 five runs in a row at 032's);
   on 2026-11-24 it gave 418 as well, but that count came from a bare `node --test`, which also counts the helper module
   `test/ai_fixtures.mjs` as a test file: the same code had 417 real tests (032 validation log, T001). (351 on 2026-11-02, 347 before feature 018, 334
   before 017, 314 before 015 and 016; the replay test now covers three policies, 120 gauntlets, 20-45 s on 16 worker

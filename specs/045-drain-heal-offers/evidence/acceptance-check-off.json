@@ -1,0 +1,1076 @@
+{
+ "side": "check-off",
+ "start": "2026-12-09 12:46:25 PM EST",
+ "wall_s": 926.7,
+ "winner": {
+  "dir": "check-branch-off",
+  "species": [
+   "roserade",
+   "blissey",
+   "gliscor",
+   "milotic",
+   "gardevoir",
+   "lucario"
+  ],
+  "moves": [
+   [
+    "grass_knot",
+    "magical_leaf",
+    "shadow_ball",
+    "poison_jab"
+   ],
+   [
+    "ice_beam",
+    "fire_blast",
+    "psychic",
+    "thunder"
+   ],
+   [
+    "earthquake",
+    "aerial_ace",
+    "stone_edge",
+    "ice_fang"
+   ],
+   [
+    "hydro_pump",
+    "surf",
+    "ice_beam",
+    "dragon_pulse"
+   ],
+   [
+    "psychic",
+    "thunderbolt",
+    "icy_wind",
+    "magical_leaf"
+   ],
+   [
+    "close_combat",
+    "psychic",
+    "rock_slide",
+    "shadow_claw"
+   ]
+  ],
+  "items": [
+   "meadow_plate",
+   "sitrus_berry",
+   "sitrus_berry",
+   "expert_belt",
+   "sitrus_berry",
+   "sitrus_berry"
+  ],
+  "levels": [
+   58,
+   57,
+   58,
+   59,
+   58,
+   55
+  ],
+  "roles": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "clear_rate": 0.92,
+  "clear_ci95": [
+   0.8928936834221488,
+   0.9407018705901475
+  ],
+  "n_runs": 500,
+  "qualified": false,
+  "expected_avg_final_level": 58.05543478260869,
+  "setup_check": [
+   {
+    "slot": 1,
+    "kind": "setup",
+    "role": "attacker",
+    "shape": "setup",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_GRASS_KNOT",
+     "MOVE_GIGA_DRAIN",
+     "MOVE_SLUDGE_BOMB",
+     "MOVE_GROWTH"
+    ],
+    "item": "sitrus_berry",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.82,
+    "clear_rate_current": 0.83,
+    "p_value": 1.0,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 1,
+    "kind": "role",
+    "role": "attacker",
+    "shape": "utility",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_GRASS_KNOT",
+     "MOVE_GIGA_DRAIN",
+     "MOVE_SLUDGE_BOMB",
+     "MOVE_TOXIC"
+    ],
+    "item": "sitrus_berry",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.83,
+    "clear_rate_current": 0.83,
+    "p_value": 1.0,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 2,
+    "kind": "role",
+    "role": "support",
+    "shape": "heal+inflict+protect+hazard",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_SOFTBOILED",
+     "MOVE_TOXIC",
+     "MOVE_PROTECT",
+     "MOVE_STEALTH_ROCK"
+    ],
+    "item": "sitrus_berry",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.66,
+    "clear_rate_current": 0.83,
+    "p_value": 0.0059881205670535564,
+    "verdict": "current better",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 2,
+    "kind": "role",
+    "role": "support",
+    "shape": "heal+inflict+protect",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_ICE_BEAM",
+     "MOVE_SOFTBOILED",
+     "MOVE_TOXIC",
+     "MOVE_PROTECT"
+    ],
+    "item": "sitrus_berry",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.75,
+    "clear_rate_current": 0.83,
+    "p_value": 0.21532714972272515,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 2,
+    "kind": "role",
+    "role": "support",
+    "shape": "heal+inflict+hazard",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_ICE_BEAM",
+     "MOVE_SOFTBOILED",
+     "MOVE_TOXIC",
+     "MOVE_STEALTH_ROCK"
+    ],
+    "item": "sitrus_berry",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.78,
+    "clear_rate_current": 0.83,
+    "p_value": 0.45825831964612007,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 3,
+    "kind": "role",
+    "role": "bulky",
+    "shape": "heal+utility",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_EARTHQUAKE",
+     "MOVE_STONE_EDGE",
+     "MOVE_ROOST",
+     "MOVE_TOXIC"
+    ],
+    "item": "sitrus_berry",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.73,
+    "clear_rate_current": 0.83,
+    "p_value": 0.12144948495551944,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 3,
+    "kind": "role",
+    "role": "bulky",
+    "shape": "heal+setup",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_EARTHQUAKE",
+     "MOVE_STONE_EDGE",
+     "MOVE_ROOST",
+     "MOVE_SWORDS_DANCE"
+    ],
+    "item": "sitrus_berry",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.75,
+    "clear_rate_current": 0.83,
+    "p_value": 0.1849333420395851,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 3,
+    "kind": "role",
+    "role": "bulky",
+    "shape": "utility+protect",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_EARTHQUAKE",
+     "MOVE_STONE_EDGE",
+     "MOVE_TOXIC",
+     "MOVE_PROTECT"
+    ],
+    "item": "sitrus_berry",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.79,
+    "clear_rate_current": 0.83,
+    "p_value": 0.584664711728692,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 4,
+    "kind": "role",
+    "role": "bulky",
+    "shape": "heal+utility",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_HYDRO_PUMP",
+     "MOVE_ICE_BEAM",
+     "MOVE_RECOVER",
+     "MOVE_TOXIC"
+    ],
+    "item": "sitrus_berry",
+    "team_changes": null,
+    "batches": 3,
+    "n_paired": 300,
+    "clear_rate_setup": 0.8866666666666667,
+    "clear_rate_current": 0.8133333333333334,
+    "p_value": 0.018316097516916315,
+    "verdict": "setup better",
+    "adopted": true,
+    "result": null
+   },
+   {
+    "slot": 5,
+    "kind": "setup",
+    "role": "attacker",
+    "shape": "setup",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_PSYCHIC",
+     "MOVE_THUNDERBOLT",
+     "MOVE_MAGICAL_LEAF",
+     "MOVE_CALM_MIND"
+    ],
+    "item": "sitrus_berry",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.78,
+    "clear_rate_current": 0.88,
+    "p_value": 0.0308837890625,
+    "verdict": "current better",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 5,
+    "kind": "role",
+    "role": "attacker",
+    "shape": "utility",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_PSYCHIC",
+     "MOVE_THUNDERBOLT",
+     "MOVE_MAGICAL_LEAF",
+     "MOVE_TOXIC"
+    ],
+    "item": "sitrus_berry",
+    "team_changes": null,
+    "batches": null,
+    "n_paired": null,
+    "clear_rate_setup": null,
+    "clear_rate_current": null,
+    "p_value": null,
+    "verdict": null,
+    "adopted": null,
+    "result": "not buildable at these levels with the copies left; skipped"
+   },
+   {
+    "slot": 6,
+    "kind": "role",
+    "role": "attacker",
+    "shape": "utility",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_CLOSE_COMBAT",
+     "MOVE_FLASH_CANNON",
+     "MOVE_ICE_PUNCH",
+     "MOVE_TOXIC"
+    ],
+    "item": "fist_plate",
+    "team_changes": null,
+    "batches": null,
+    "n_paired": null,
+    "clear_rate_setup": null,
+    "clear_rate_current": null,
+    "p_value": null,
+    "verdict": null,
+    "adopted": null,
+    "result": "not buildable at these levels with the copies left; skipped"
+   },
+   {
+    "slot": 4,
+    "kind": "weather",
+    "role": null,
+    "shape": null,
+    "weather": "rain",
+    "setters": null,
+    "value": 0.445581,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_HYDRO_PUMP",
+     "MOVE_AQUA_TAIL",
+     "MOVE_ICE_BEAM",
+     "MOVE_RAIN_DANCE"
+    ],
+    "item": "damp_rock",
+    "team_changes": null,
+    "batches": null,
+    "n_paired": null,
+    "clear_rate_setup": null,
+    "clear_rate_current": null,
+    "p_value": null,
+    "verdict": null,
+    "adopted": null,
+    "result": "skipped: member adopted in phase 1"
+   },
+   {
+    "slot": 2,
+    "kind": "weather",
+    "role": null,
+    "shape": null,
+    "weather": "rain",
+    "setters": [
+     2
+    ],
+    "value": 0.429631,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_ICE_BEAM",
+     "MOVE_WATER_PULSE",
+     "MOVE_THUNDER",
+     "MOVE_RAIN_DANCE"
+    ],
+    "item": "damp_rock",
+    "team_changes": [
+     {
+      "item_after": "damp_rock",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_ICE_BEAM",
+       "MOVE_WATER_PULSE",
+       "MOVE_THUNDER",
+       "MOVE_RAIN_DANCE"
+      ],
+      "moves_before": [
+       "MOVE_ICE_BEAM",
+       "MOVE_FIRE_BLAST",
+       "MOVE_THUNDERBOLT",
+       "MOVE_WATER_PULSE"
+      ],
+      "setter": true,
+      "slot": 2
+     },
+     {
+      "item_after": "fist_plate",
+      "item_before": "fist_plate",
+      "kept": false,
+      "moves_after": [
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_FLASH_CANNON",
+       "MOVE_ICE_PUNCH",
+       "MOVE_ROCK_SLIDE"
+      ],
+      "moves_before": [
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_ICE_PUNCH",
+       "MOVE_PSYCHIC",
+       "MOVE_DARK_PULSE"
+      ],
+      "slot": 6
+     }
+    ],
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.88,
+    "clear_rate_current": 0.88,
+    "p_value": 1.0,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 1,
+    "kind": "weather",
+    "role": null,
+    "shape": null,
+    "weather": "rain",
+    "setters": [
+     1
+    ],
+    "value": 0.427536,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_GRASS_KNOT",
+     "MOVE_GIGA_DRAIN",
+     "MOVE_SLUDGE_BOMB",
+     "MOVE_RAIN_DANCE"
+    ],
+    "item": "damp_rock",
+    "team_changes": [
+     {
+      "item_after": "damp_rock",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_GRASS_KNOT",
+       "MOVE_GIGA_DRAIN",
+       "MOVE_SLUDGE_BOMB",
+       "MOVE_RAIN_DANCE"
+      ],
+      "moves_before": [
+       "MOVE_GRASS_KNOT",
+       "MOVE_GIGA_DRAIN",
+       "MOVE_SLUDGE_BOMB",
+       "MOVE_SHADOW_BALL"
+      ],
+      "setter": true,
+      "slot": 1
+     },
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_ICE_BEAM",
+       "MOVE_WATER_PULSE",
+       "MOVE_THUNDER",
+       "MOVE_FOCUS_BLAST"
+      ],
+      "moves_before": [
+       "MOVE_ICE_BEAM",
+       "MOVE_FIRE_BLAST",
+       "MOVE_THUNDERBOLT",
+       "MOVE_WATER_PULSE"
+      ],
+      "slot": 2
+     },
+     {
+      "item_after": "fist_plate",
+      "item_before": "fist_plate",
+      "kept": false,
+      "moves_after": [
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_FLASH_CANNON",
+       "MOVE_ICE_PUNCH",
+       "MOVE_ROCK_SLIDE"
+      ],
+      "moves_before": [
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_ICE_PUNCH",
+       "MOVE_PSYCHIC",
+       "MOVE_DARK_PULSE"
+      ],
+      "slot": 6
+     }
+    ],
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.9,
+    "clear_rate_current": 0.88,
+    "p_value": 0.8145294189453125,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 4,
+    "kind": "weather",
+    "role": null,
+    "shape": null,
+    "weather": "hail",
+    "setters": null,
+    "value": 0.206969,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_HYDRO_PUMP",
+     "MOVE_BLIZZARD",
+     "MOVE_DRAGON_PULSE",
+     "MOVE_HAIL"
+    ],
+    "item": "icy_rock",
+    "team_changes": null,
+    "batches": null,
+    "n_paired": null,
+    "clear_rate_setup": null,
+    "clear_rate_current": null,
+    "p_value": null,
+    "verdict": null,
+    "adopted": null,
+    "result": "skipped: member adopted in phase 1"
+   },
+   {
+    "slot": 2,
+    "kind": "weather",
+    "role": null,
+    "shape": null,
+    "weather": "hail",
+    "setters": [
+     2
+    ],
+    "value": 0.186202,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_BLIZZARD",
+     "MOVE_FIRE_BLAST",
+     "MOVE_THUNDERBOLT",
+     "MOVE_HAIL"
+    ],
+    "item": "icy_rock",
+    "team_changes": [
+     {
+      "item_after": "icy_rock",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_BLIZZARD",
+       "MOVE_FIRE_BLAST",
+       "MOVE_THUNDERBOLT",
+       "MOVE_HAIL"
+      ],
+      "moves_before": [
+       "MOVE_ICE_BEAM",
+       "MOVE_FIRE_BLAST",
+       "MOVE_THUNDERBOLT",
+       "MOVE_WATER_PULSE"
+      ],
+      "setter": true,
+      "slot": 2
+     },
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_HYDRO_PUMP",
+       "MOVE_BLIZZARD",
+       "MOVE_RECOVER",
+       "MOVE_TOXIC"
+      ],
+      "moves_before": [
+       "MOVE_HYDRO_PUMP",
+       "MOVE_ICE_BEAM",
+       "MOVE_RECOVER",
+       "MOVE_TOXIC"
+      ],
+      "slot": 4
+     },
+     {
+      "item_after": "fist_plate",
+      "item_before": "fist_plate",
+      "kept": false,
+      "moves_after": [
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_FLASH_CANNON",
+       "MOVE_ICE_PUNCH",
+       "MOVE_ROCK_SLIDE"
+      ],
+      "moves_before": [
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_ICE_PUNCH",
+       "MOVE_PSYCHIC",
+       "MOVE_DARK_PULSE"
+      ],
+      "slot": 6
+     }
+    ],
+    "batches": 4,
+    "n_paired": 400,
+    "clear_rate_setup": 0.9175,
+    "clear_rate_current": 0.895,
+    "p_value": 0.2806097176983542,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 1,
+    "kind": "weather",
+    "role": null,
+    "shape": null,
+    "weather": "sun",
+    "setters": [
+     1
+    ],
+    "value": 0.053424,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_SOLAR_BEAM",
+     "MOVE_GIGA_DRAIN",
+     "MOVE_SLUDGE_BOMB",
+     "MOVE_SUNNY_DAY"
+    ],
+    "item": "heat_rock",
+    "team_changes": [
+     {
+      "item_after": "heat_rock",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_SOLAR_BEAM",
+       "MOVE_GIGA_DRAIN",
+       "MOVE_SLUDGE_BOMB",
+       "MOVE_SUNNY_DAY"
+      ],
+      "moves_before": [
+       "MOVE_GRASS_KNOT",
+       "MOVE_GIGA_DRAIN",
+       "MOVE_SLUDGE_BOMB",
+       "MOVE_SHADOW_BALL"
+      ],
+      "setter": true,
+      "slot": 1
+     },
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_FIRE_BLAST",
+       "MOVE_ICE_BEAM",
+       "MOVE_THUNDERBOLT",
+       "MOVE_PSYCHIC"
+      ],
+      "moves_before": [
+       "MOVE_ICE_BEAM",
+       "MOVE_FIRE_BLAST",
+       "MOVE_THUNDERBOLT",
+       "MOVE_WATER_PULSE"
+      ],
+      "slot": 2
+     },
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_EARTHQUAKE",
+       "MOVE_FIRE_FANG",
+       "MOVE_STONE_EDGE",
+       "MOVE_ICE_FANG"
+      ],
+      "moves_before": [
+       "MOVE_EARTHQUAKE",
+       "MOVE_AERIAL_ACE",
+       "MOVE_STONE_EDGE",
+       "MOVE_ICE_FANG"
+      ],
+      "slot": 3
+     },
+     {
+      "item_after": "fist_plate",
+      "item_before": "fist_plate",
+      "kept": false,
+      "moves_after": [
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_FLASH_CANNON",
+       "MOVE_ICE_PUNCH",
+       "MOVE_ROCK_SLIDE"
+      ],
+      "moves_before": [
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_ICE_PUNCH",
+       "MOVE_PSYCHIC",
+       "MOVE_DARK_PULSE"
+      ],
+      "slot": 6
+     }
+    ],
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.74,
+    "clear_rate_current": 0.88,
+    "p_value": 0.016124801710247993,
+    "verdict": "current better",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 2,
+    "kind": "weather",
+    "role": null,
+    "shape": null,
+    "weather": "sun",
+    "setters": [
+     2
+    ],
+    "value": 0.039302,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_FIRE_BLAST",
+     "MOVE_ICE_BEAM",
+     "MOVE_THUNDERBOLT",
+     "MOVE_SUNNY_DAY"
+    ],
+    "item": "heat_rock",
+    "team_changes": [
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_SOLAR_BEAM",
+       "MOVE_GRASS_KNOT",
+       "MOVE_GIGA_DRAIN",
+       "MOVE_SLUDGE_BOMB"
+      ],
+      "moves_before": [
+       "MOVE_GRASS_KNOT",
+       "MOVE_GIGA_DRAIN",
+       "MOVE_SLUDGE_BOMB",
+       "MOVE_SHADOW_BALL"
+      ],
+      "slot": 1
+     },
+     {
+      "item_after": "heat_rock",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_FIRE_BLAST",
+       "MOVE_ICE_BEAM",
+       "MOVE_THUNDERBOLT",
+       "MOVE_SUNNY_DAY"
+      ],
+      "moves_before": [
+       "MOVE_ICE_BEAM",
+       "MOVE_FIRE_BLAST",
+       "MOVE_THUNDERBOLT",
+       "MOVE_WATER_PULSE"
+      ],
+      "setter": true,
+      "slot": 2
+     },
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_EARTHQUAKE",
+       "MOVE_FIRE_FANG",
+       "MOVE_STONE_EDGE",
+       "MOVE_ICE_FANG"
+      ],
+      "moves_before": [
+       "MOVE_EARTHQUAKE",
+       "MOVE_AERIAL_ACE",
+       "MOVE_STONE_EDGE",
+       "MOVE_ICE_FANG"
+      ],
+      "slot": 3
+     },
+     {
+      "item_after": "fist_plate",
+      "item_before": "fist_plate",
+      "kept": false,
+      "moves_after": [
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_FLASH_CANNON",
+       "MOVE_ICE_PUNCH",
+       "MOVE_ROCK_SLIDE"
+      ],
+      "moves_before": [
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_ICE_PUNCH",
+       "MOVE_PSYCHIC",
+       "MOVE_DARK_PULSE"
+      ],
+      "slot": 6
+     }
+    ],
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.8,
+    "clear_rate_current": 0.88,
+    "p_value": 0.16863754391670227,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 5,
+    "kind": "screen",
+    "role": null,
+    "shape": null,
+    "weather": null,
+    "setters": null,
+    "value": 0.399944,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_PSYCHIC",
+     "MOVE_THUNDERBOLT",
+     "MOVE_LIGHT_SCREEN",
+     "MOVE_REFLECT"
+    ],
+    "item": "light_clay",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.84,
+    "clear_rate_current": 0.88,
+    "p_value": 0.5034446716308594,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   }
+  ],
+  "heal_entry_seconds": [],
+  "adopted": [
+   {
+    "adopted": true,
+    "batches": 3,
+    "clear_rate_current": 0.8133333333333334,
+    "clear_rate_setup": 0.8866666666666667,
+    "current_only": 29,
+    "item": "sitrus_berry",
+    "kind": "role",
+    "levels": [
+     58,
+     58,
+     58,
+     58,
+     58,
+     58
+    ],
+    "looks": [
+     {
+      "current_only": 10,
+      "n": 100,
+      "p": 0.42435622215270996,
+      "setup_only": 15
+     },
+     {
+      "current_only": 19,
+      "n": 200,
+      "p": 0.09191454981585423,
+      "setup_only": 32
+     },
+     {
+      "current_only": 29,
+      "n": 300,
+      "p": 0.018316097516916315,
+      "setup_only": 51
+     }
+    ],
+    "moves": [
+     "MOVE_HYDRO_PUMP",
+     "MOVE_ICE_BEAM",
+     "MOVE_RECOVER",
+     "MOVE_TOXIC"
+    ],
+    "n_paired": 300,
+    "p_value": 0.018316097516916315,
+    "role": "bulky",
+    "setup_only": 51,
+    "shape": "heal+utility",
+    "slot": 4,
+    "verdict": "setup better"
+   }
+  ],
+  "timing": {
+   "ability_screen": 10.7,
+   "calibrate": 15.6,
+   "confirm": 146.0,
+   "level_search": 334.6,
+   "screen": 369.0,
+   "setup_check_entries_s": [
+    12.7,
+    6.1,
+    6.9,
+    6.5,
+    6.3,
+    6.9,
+    6.4,
+    6.1,
+    32.7,
+    6.6,
+    7.1,
+    6.8,
+    30.6,
+    7.1,
+    6.5,
+    6.6
+   ],
+   "total_s_this_session": 925.7
+  },
+  "entry_seconds": [
+   12.7,
+   6.1,
+   6.9,
+   6.5,
+   6.3,
+   6.9,
+   6.4,
+   6.1,
+   32.7,
+   6.6,
+   7.1,
+   6.8,
+   30.6,
+   7.1,
+   6.5,
+   6.6
+  ],
+  "sim_code_hash": "sha256:7466511727d37822b11726f3857e5d0bffb52d3d80f2af7b62356ea1b2a372a9",
+  "platsim_code_hash": "sha256:c4267abc942e7e5b617b5d962c381c6d8e22c4b04e3181549ef79ad76b3825ed"
+ },
+ "end": "2026-12-09 1:01:52 PM EST"
+}

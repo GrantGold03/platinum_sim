@@ -1,4 +1,18 @@
-# START HERE (updated 2026-12-08 11:20 PM EST; end of session before a reboot; 044a merged; next 044b)
+# START HERE (updated 2026-12-09 3:10 PM EST; 045 (was 044b) merged; next the v4 retune)
+- **045 done and merged 2026-12-09** (code cca7502). Spec, clarify (4 owner answers: every member one set, including those adopted
+  earlier; the added move exempt from the role bound but at least two attacks; members by score, Big Root to the first adopted user,
+  else 043's item; Dream Eater only beside the member's own sleep move), plan, tasks (17), analyze (8 fixed). Acceptance: SC-003
+  identical on both teams; FR-012 pass (B2 identical, no learner); check team: Roserade Leech Seed, Blissey Sing + Dream Eater,
+  Gardevoir Wish tested, none adopted, +21.8 s; Milotic skipped (two attacks rule). Gates: `git diff main -- sim/` empty; Node 535
+  pass; full pytest 811 passed, 4 xfailed in 1 h 59 min, exit 0. Details: `specs/045-drain-heal-offers/validation-log.md`; evidence
+  `runs/045-evidence/` (copies in the spec's `evidence/`). The `main` sides were 044a's branch runs (same code hashes).
+- **Next, the owner's order**: the **v4 retune** (notes in FUTURE-FEATURES, "For the v4 retune", now including 045's nothing-adopted
+  result); after it, the owner's new item (2026-12-09): **retune how moves and sets are chosen**.
+- **Trap learned (045)**: each offer switch turns off only its own phase; reproducing an older feature's candidates needs every
+  later switch off too (044a's switch-off test now passes `heal_offers=False`). `is_attack` is False for Dream Eater.
+- The working rules, hand checks, stale docstrings and 044a traps of the block below still hold.
+
+## Earlier (2026-12-08 11:20 PM EST; 044a merged)
 - **RESUME (end of session 2026-12-08).** Read this block first; the older blocks below are history.
   - **Checkout**: `main` in the main checkout, in sync with origin (044a merged, plus this save on top). Clean apart from the
     owner's untracked files (`.specify/assessments/`, `.specify/extensions*`, `.claude/skills/speckit-assess-*`, `held_items.md`, the

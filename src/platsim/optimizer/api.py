@@ -49,6 +49,10 @@ class OptimizeRequest:
     # field phase (specs/044-field-effect-offers). False reproduces the optimizer after 043. Active only with status_offers.
     # In the fingerprint and the result's request only when False.
     field_offers: bool = True
+    # 045: the drain, heal and sleep-set offers (Leech Seed, Ingrain, Aqua Ring, Wish; Dream Eater beside the member's own sleep
+    # move; Big Root) and the role check's heal phase (specs/045-drain-heal-offers). False reproduces the optimizer after 044a.
+    # Active only with status_offers. In the fingerprint and the result's request only when False.
+    heal_offers: bool = True
 
     def __post_init__(self) -> None:
         if self.battle_style not in ("set", "shift"):

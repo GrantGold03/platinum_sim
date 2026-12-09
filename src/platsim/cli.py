@@ -226,6 +226,10 @@ def _add_optimize(sub: argparse._SubParsersAction) -> None:
     p.add_argument("--no-field-offers", dest="field_offers", action="store_false",
                    help="turn off feature 044a's field-effect offers (weather moves with their rocks, Reflect / Light Screen with "
                         "Light Clay) and the role check's field phase (the optimizer as after 043)")
+    p.add_argument("--no-heal-offers", dest="heal_offers", action="store_false",
+                   help="turn off feature 045's drain, heal and sleep-set offers (Leech Seed, Ingrain, Aqua Ring, Wish; Dream "
+                        "Eater beside the member's own sleep move; Big Root) and the role check's heal phase (the optimizer as "
+                        "after 044a)")
     _add_legality_flags(p)
     _add_hm_flags(p)
 
@@ -272,7 +276,8 @@ def optimize_request(args: argparse.Namespace):
                           required_hms=tuple(args.require_hm), player_policy=args.player_policy,
                           sampling=args.sampling, floor=args.floor, battle_style=args.battle_style,
                           status_offers=getattr(args, "status_offers", True),
-                          field_offers=getattr(args, "field_offers", True))
+                          field_offers=getattr(args, "field_offers", True),
+                          heal_offers=getattr(args, "heal_offers", True))
 
 
 # serve, explain and report are appended below, each after its _add_* function.
