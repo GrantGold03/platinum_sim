@@ -48,16 +48,19 @@ def _val(const, move, level=55, **kw):
 # ------------------------------------------------------------------------------------------------------- the switch-off
 
 def test_switch_off_reproduces_todays_summaries():
-    """Contract invariant 1: with field_offers off the candidates are 043's (main d135027) exactly."""
+    """Contract invariant 1: with field_offers off the candidates are 043's (main d135027) exactly (045: with its heal offers
+    off too; they are a separate switch)."""
     data = json.loads(SUMMARIES.read_text())
     t = tuple(data["team"])
     for const, want in data["summaries"].items():
         v = C.variants(const, led())[0]
-        got = C.member_candidates(const, v, data["level"], led(), team=t, field_offers=False).summary()
+        got = C.member_candidates(const, v, data["level"], led(), team=t, field_offers=False,
+                                  heal_offers=False).summary()
         assert json.loads(json.dumps(got, sort_keys=True)) == want, const
     t = tuple(data["check_team"])
     for const, want in data["check_summaries"].items():
-        got = C.member_candidates(const, C.variants(const, led())[0], data["level"], led(), team=t, field_offers=False).summary()
+        got = C.member_candidates(const, C.variants(const, led())[0], data["level"], led(), team=t, field_offers=False,
+                                  heal_offers=False).summary()
         assert json.loads(json.dumps(got, sort_keys=True)) == want, const
 
 

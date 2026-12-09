@@ -45,7 +45,7 @@ the foe's stay (043's horizon), with Big Root's factor `br` = 1.3 (its param 30)
 | Aqua Ring, Ingrain | 4 x 1/16 x br |
 | Wish | 1/2 (one wish per foe faced; Big Root does not raise it) |
 | Leech Seed | 0.9 x (4 x 1/8 + 4 x 1/8 x br) when o is not Grass, else 0 |
-| Sleep set | p(o) x (0.25 + 0.5 + 0.5 x 0.5 x br), p(o) = the sleep move's accuracy when it can land on o (043's `_can_inflict`), else 0 |
+| Sleep set | p(o) x (0.25 + 0.5 + 0.5 x 0.5 x br), p(o) = the sleep move's accuracy when it can land on o (043's `_can_inflict`), else 0; halved for Yawn as 043 does |
 
 The sleep set's terms are the sleep (043's leaf penalty 0.25), Dream Eater's damage for an assumed half bar, and its heal of half that
 damage. **Score** = value minus `loss`, where loss = 1 -

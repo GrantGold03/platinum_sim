@@ -84,6 +84,12 @@ Move candidates (research R8 "Prune" + a coverage heuristic)
    both plus the best other attacks, held with Light Clay). `field_plan` orders the weathers, their setters and the screen
    setters by the stated scoring rule (unitless coverage gains, the League's Fire / Water and sand / hail chip terms; screen
    value minus the attack it displaces): search tuning. Not screened: the role check's field phase (run.py) plays them.
+9. Heal and sleep offers (045, specs/045-drain-heal-offers; off with `heal_offers=False` or `status_offers=False`): the
+   member's legal heal moves (`heal_kind`: Leech Seed, Ingrain, Aqua Ring, Wish), each valued by `heal_value` over the League
+   (full-HP-bar units averaged with Cynthia weighted 2, over a 4-turn stay, Big Root's factor where the game applies it), its
+   sleep offer (its best sleep move by 043's value, paired with Dream Eater, only when it learns both; `sleep_value`), and its
+   best 1 to 3 attacks (`best_attacks`). Dream Eater stays out of every attack pool. The sets are built in the role check's
+   heal phase (run.py) on the member's current set; the values only order them (search tuning).
 
 Held-item candidates (FR-006, FR-006a)
 --------------------------------------
@@ -883,6 +889,11 @@ class MemberCandidates:
     weather_gain: dict[str, float] = field(default_factory=dict)  # g_w
     setter_gain: dict[str, float] = field(default_factory=dict)  # s_w
     screen_options: list = field(default_factory=list)  # [(moves, value, loss)], best value - loss first
+    # 045 (research R1 to R4; data-model.md): present only with heal_offers (and status_offers) on; empty when off
+    heal_offers: bool = False
+    heal_moves: list = field(default_factory=list)  # [(move, value at Big Root's factor; Wish unraised)], best first
+    sleep_offer: tuple | None = None  # (best sleep move, the sleep set's value at Big Root's factor) when it learns Dream Eater
+    best_attacks: dict[int, tuple[str, ...]] = field(default_factory=dict)  # n -> its best n attacks (no weather), n = 1 to 3
 
     def summary(self) -> dict:
         return {"species": self.species, "variant": self.variant.key, "ref_level": self.ref_level,
@@ -908,7 +919,10 @@ class MemberCandidates:
                     "weather_attacks": {w: {str(n): list(m) for n, m in d.items()} for w, d in self.weather_attacks.items()},
                     "weather_gain": {w: round(v, 4) for w, v in self.weather_gain.items()},
                     "setter_gain": {w: round(v, 4) for w, v in self.setter_gain.items()},
-                    "screen_options": [[list(m), v, lo] for m, v, lo in self.screen_options]} if self.field_offers else {})}
+                    "screen_options": [[list(m), v, lo] for m, v, lo in self.screen_options]} if self.field_offers else {}),
+                **({"heal_moves": [[m, v] for m, v in self.heal_moves],
+                    "sleep_offer": list(self.sleep_offer) if self.sleep_offer else None,
+                    "best_attacks": {str(n): list(m) for n, m in self.best_attacks.items()}} if self.heal_offers else {})}
 
 
 _ITEM_COPIES: dict[tuple[int, str], int | str] = {}
@@ -1475,7 +1489,7 @@ def _role_sets(const: str, role: str, offered: dict[str, list[str]], pool, cands
 
 def member_candidates(const: str, variant: Variant, ref_level: int, led, k: int = K_MOVESETS,
                       team: tuple[str, ...] | None = None, unavailable: frozenset = frozenset(),
-                      status_offers: bool = True, field_offers: bool = True) -> MemberCandidates:
+                      status_offers: bool = True, field_offers: bool = True, heal_offers: bool = True) -> MemberCandidates:
     level = max(ref_level, min(o.min_level for o in variant.options(led)))
     legal = [m for m in legal_moves(variant, level, led) if m not in unavailable]
     attacks, dropped = prune(legal)
@@ -1701,6 +1715,10 @@ def member_candidates(const: str, variant: Variant, ref_level: int, led, k: int 
         out.field_offers = True
         out.weather_sets, out.weather_attacks = fo["weather_sets"], fo["weather_attacks"]
         out.weather_gain, out.setter_gain, out.screen_options = fo["weather_gain"], fo["setter_gain"], fo["screen_options"]
+    if status_offers and heal_offers and pool:  # 045 (research R1 to R4): after every existing list, which it does not change
+        ho = _heal_offers(const, legal, level, cands, vals, scores, pool)
+        out.heal_offers = True
+        out.heal_moves, out.sleep_offer, out.best_attacks = ho["heal_moves"], ho["sleep_offer"], ho["best_attacks"]
     return out
 
 
@@ -1917,3 +1935,99 @@ __all__ = ["MemberCandidates", "Variant", "candidate_move_consts", "choose_sets"
            "cost_tier", "filler_reason", "live_moves", "marginal", "pool_by_marginal", "prefer_cost_free", "rank_sets", "takeover",
            "held_item_candidates", "league_opponents", "legal_moves", "member_candidates", "prune",
            "resolve_species", "type_chart", "type_mult", "unavailable_reason", "variants"]
+
+
+# ---- 045: the drain, heal and sleep-set offers (specs/045-drain-heal-offers, research R1 to R5) ---------------------------
+HEAL_EFFECTS = frozenset({"BATTLE_EFFECT_STATUS_LEECH_SEED", "BATTLE_EFFECT_GROUND_TRAP_USER_CONTINUOUS_HEAL",
+                          "BATTLE_EFFECT_RESTORE_HP_EVERY_TURN", "BATTLE_EFFECT_HEAL_IN_3_TURNS"})
+DREAM_EATER_EFFECT = "BATTLE_EFFECT_RECOVER_DAMAGE_SLEEP"
+LEECH_SEED_EFFECT = "BATTLE_EFFECT_STATUS_LEECH_SEED"
+WISH_EFFECT = "BATTLE_EFFECT_HEAL_IN_3_TURNS"
+DREAM_EATER_HIT = 0.5  # R4 (search tuning): Dream Eater's damage assumed half a bar; it heals half of that
+
+
+def heal_kind(move_const: str) -> str | None:
+    """R1: 'heal' for Leech Seed, Ingrain, Aqua Ring and Wish (by decomp effect), else None. 043's status_group is unchanged."""
+    return "heal" if load_moves()[move_const].effect in HEAL_EFFECTS else None
+
+
+def is_dream_eater(move_const: str) -> bool:
+    return load_moves()[move_const].effect == DREAM_EATER_EFFECT
+
+
+@cache
+def big_root_factor() -> float:
+    """Big Root's heal factor from its hold-effect param (30 -> 1.3; 037's x130/100)."""
+    it = next(i for i in load_items().values() if i.hold_effect == BIG_ROOT_EFFECT)
+    return 1 + it.effect_param / 100
+
+
+def big_root_raises(move_const: str) -> bool:
+    """The game raises Leech Seed's drain, Ingrain, Aqua Ring and Dream Eater with Big Root, not Wish (041)."""
+    return move_const in BIG_ROOT_MOVES
+
+
+def _league_mean(per) -> float:
+    mons = _league_mons()
+    return sum(o.weight * per(o) for o in mons) / sum(o.weight for o in mons)
+
+
+def heal_value(move_const: str, br: float = 1.0, mons=None) -> float:
+    """R4 (search tuning): the heal move's value in full-HP-bar units averaged over the League (Cynthia 2), over STATUS_STAY
+    turns: Aqua Ring and Ingrain 1/16 a turn x br; Wish 1/2 (one per foe faced; never raised); Leech Seed its accuracy x (1/8 a
+    turn drained + 1/8 a turn healed x br) on a foe it can seed (not Grass). `mons` replaces the League (tests)."""
+    rec = load_moves()[move_const]
+    e = rec.effect
+    if e == WISH_EFFECT:
+        per = lambda o: 0.5  # noqa: E731
+    elif e == LEECH_SEED_EFFECT:
+        acc = rec.accuracy / 100 if rec.accuracy else 1.0
+        per = lambda o: 0.0 if "TYPE_GRASS" in o.types else acc * STATUS_STAY * (1 / 8 + br / 8)  # noqa: E731
+    elif e in HEAL_EFFECTS:
+        per = lambda o: STATUS_STAY * br / 16  # noqa: E731
+    else:
+        return 0.0
+    if mons is None:
+        return _league_mean(per)
+    return sum(o.weight * per(o) for o in mons) / sum(o.weight for o in mons) if mons else 0.0
+
+
+def sleep_moves(legal) -> list[str]:
+    """043's inflict moves that put the target to sleep (or drowsy: Yawn)."""
+    out = []
+    for m in legal:
+        if status_group(m) == "inflict" and INFLICT_STATUS[load_moves()[m].effect.removeprefix("BATTLE_EFFECT_")] in ("slp", "yawn"):
+            out.append(m)
+    return out
+
+
+def sleep_value(sleep_move: str, br: float = 1.0) -> float:
+    """R4 (search tuning): p(o) x (043's sleep penalty + Dream Eater's assumed half-bar hit + its heal of half that x br),
+    averaged over the League; p(o) = the move's accuracy when it can land on o (043's `_can_inflict`), halved for Yawn as 043
+    does."""
+    rec = load_moves()[sleep_move]
+    st = INFLICT_STATUS[rec.effect.removeprefix("BATTLE_EFFECT_")]
+    acc = 1.0 if rec.accuracy == 0 else rec.accuracy / 100
+    if st == "yawn":
+        acc *= 0.5
+    term = STATUS_PENALTY["slp"] + DREAM_EATER_HIT + DREAM_EATER_HIT * 0.5 * br
+    return _league_mean(lambda o: acc * term if _can_inflict(o, sleep_move, st) else 0.0)
+
+
+def _heal_offers(const: str, legal: list[str], level: int, cands, vals, scores, pool) -> dict:
+    """R1 to R4: the member's legal heal moves with their values (at Big Root's factor where the game applies it), its sleep
+    offer (best sleep move by 043's value, only when Dream Eater is legal too), and its best 1 to 3 attacks."""
+    br = big_root_factor()
+    heal = sorted(((heal_value(m, br if big_root_raises(m) else 1.0), m) for m in legal if heal_kind(m)),
+                  key=lambda x: (-x[0], x[1]))
+    heal_moves = [(m, round(v, 6)) for v, m in heal if v > 0]
+    sleep_offer = None
+    if any(is_dream_eater(m) for m in legal):
+        sl = sorted(sleep_moves(legal), key=lambda m: (-status_value(const, m, level), m))
+        if sl:
+            v = sleep_value(sl[0], br)
+            if v > 0:
+                sleep_offer = (sl[0], round(v, 6))
+    best = {n: tuple(sorted(_best_attacks(n, pool, cands, vals, scores), key=lambda m: (-scores.get(m, 0), m)))
+            for n in (1, 2, 3)}
+    return {"heal_moves": heal_moves, "sleep_offer": sleep_offer, "best_attacks": best}

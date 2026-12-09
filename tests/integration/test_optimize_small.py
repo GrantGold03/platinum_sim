@@ -70,12 +70,15 @@ def test_optimize_quick_deterministic_and_legal(tmp_path):
     for name in ("result.xlsx", "result.csv", "team.txt", "state.json"):
         assert (tmp_path / "a" / name).is_file(), name
     # 043: every setup-check entry is a role-check entry (kind setup or role); roles named per member. 044a: the field phase's
-    # entries (kind weather or screen) follow the role sets', and no entry carries a wall time (determinism)
+    # entries (kind weather or screen) follow the role sets', and no entry carries a wall time (determinism). 045: the heal
+    # phase's entries (kind heal or sleep) come last
     checks = (opt["stages"].get("level_search") or {}).get("setup_check") or []
     kinds = [e.get("kind") for e in checks]
-    assert all(k in ("setup", "role", "weather", "screen") for k in kinds), checks
+    assert all(k in ("setup", "role", "weather", "screen", "heal", "sleep") for k in kinds), checks
     n_role = sum(k in ("setup", "role") for k in kinds)
     assert all(k in ("setup", "role") for k in kinds[:n_role]), kinds
+    n_heal = sum(k in ("heal", "sleep") for k in kinds)
+    assert all(k in ("heal", "sleep") for k in kinds[len(kinds) - n_heal:]), kinds
     assert not any("seconds" in e for e in checks)
     assert r.get("member_roles") is None or len(r["member_roles"]) == 6
 

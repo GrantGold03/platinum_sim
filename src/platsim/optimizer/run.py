@@ -47,6 +47,12 @@ code fingerprint matches - see _State; `--force-new` starts over)
    skipped; then one screen setter (Reflect, Light Screen or both with Light Clay). Members adopted among the role sets are
    not field setters; unbuildable teams are skipped and the next-placed member takes the place. Every entry, skip and
    teammate change is recorded with the role check's entries.
+   045 heal phase (default; `--no-heal-offers` restores 044a's role check): last, on the team the earlier phases leave, by the
+   same test, seeds and cache (specs/045-drain-heal-offers, research R3 to R6): each member's best heal set (Leech Seed,
+   Ingrain, Aqua Ring or Wish) or sleep set (its own sleep move and Dream Eater), built on its current set (status moves kept,
+   the remaining slots its best attacks, under the adopted weather if any; at least two attacks; the added move exempt from
+   the role bound), the members in order of the set's score; Big Root to a set the game raises while no other member holds
+   it, else 043's item rule without Big Root. Each member is tested once; skips are recorded.
 6. confirm (evaluate.evaluate_team, the `platsim evaluate` path): the winner at its final levels,
    `confirm_min` runs of the strong player; a preset with a CI target (`ci_half_width`) runs more until the target is met and
    while the CI straddles the threshold (the straddle extension capped at the preset's `borderline_max_runs`), up
@@ -120,6 +126,8 @@ def job_fingerprint(consts: list[str], req: OptimizeRequest) -> dict:
         fp["status_offers"] = False
     if not req.field_offers:  # 044a: same rule
         fp["field_offers"] = False
+    if not req.heal_offers:  # 045: same rule
+        fp["heal_offers"] = False
     return fp
 
 
@@ -265,16 +273,17 @@ def _member_extra_options(mcs: dict) -> list[tuple[str, tuple[str, tuple, str | 
     return out
 
 
-def _build_cands(consts, led, ref_level: int, status_offers: bool = True, field_offers: bool = True) -> tuple[list[dict], dict]:
+def _build_cands(consts, led, ref_level: int, status_offers: bool = True, field_offers: bool = True,
+                 heal_offers: bool = True) -> tuple[list[dict], dict]:
     """Every member's candidate lists, then the team's contested single-copy resources resolved (026, story 3:
     optimizer/allocation.py); returns (cands, allocation record). 043: with status_offers each member also gets its role sets;
-    044a: with both on, its field offers."""
+    044a: with both on, its field offers. 045: with status_offers and heal_offers on, its heal and sleep offers."""
     from platsim.optimizer.allocation import allocate
 
     out = []
     for c in consts:
         out.append({v.key: C.member_candidates(c, v, ref_level, led, team=tuple(consts), status_offers=status_offers,
-                                                 field_offers=field_offers)
+                                                 field_offers=field_offers, heal_offers=heal_offers)
                     for v in C.variants(c, led)})
     return allocate(consts, led, out)
 
@@ -388,7 +397,7 @@ def _run(req, preset, led, consts, out: Path, state: _State, pool, prog) -> bool
     # -- 1-2: candidates pass A + calibration ---------------------------------------------------
     t0 = time.perf_counter()
     prog("prune", detail="building candidates (pass A, move legality at Lv 100)")
-    cands_a, _ = _build_cands(consts, led, 100, req.status_offers, req.field_offers)
+    cands_a, _ = _build_cands(consts, led, 100, req.status_offers, req.field_offers, req.heal_offers)
     base_a = R.repair(_baseline(cands_a, consts), [100] * 6, led, _ranked(cands_a, _baseline(cands_a, consts)), required_hms=req.required_hms)
     if isinstance(base_a, R.Refusal):
         raise InvalidRequest(f"no legal team can be formed: {base_a.reason}")
@@ -423,7 +432,7 @@ def _run(req, preset, led, consts, out: Path, state: _State, pool, prog) -> bool
     u_g = cal["u_greedy"]
     ref = max(1, u_g - REF_MARGIN)
     prog("prune", detail=f"building candidates (pass B, move legality at Lv {ref}; screening level {u_g})")
-    cands, allocation = _build_cands(consts, led, ref, req.status_offers, req.field_offers)
+    cands, allocation = _build_cands(consts, led, ref, req.status_offers, req.field_offers, req.heal_offers)
     screen_levels = [max(u_g, max(mc.ref_level for mc in mcs.values())) for mcs in cands]
     b = R.repair(_baseline(cands, consts), screen_levels, led, _ranked(cands, _baseline(cands, consts)), required_hms=req.required_hms)
     if isinstance(b, R.Refusal):
@@ -611,7 +620,7 @@ def _run(req, preset, led, consts, out: Path, state: _State, pool, prog) -> bool
         else:
             entry_s: list[float] = []
             winner = _role_check(pool, req, seed, winner, levels, cands, wteam, cur_team, n_set, led, consts, prog,
-                                 setup, entry_s, field=req.field_offers)
+                                 setup, entry_s, field=req.field_offers, heal=req.heal_offers)
             state.data["timing"]["setup_check_entries_s"] = entry_s
         ls_state["setup_check"] = setup
         ls_state["winner_after_setup"] = R.spec_to_json(winner)
@@ -727,13 +736,13 @@ def role_set_item(const: str, moves: tuple[str, ...], item: str | None, led, tea
 
 
 def _role_check(pool, req, seed, winner, levels, cands, wteam, cur_team, n_set, led, consts, prog, entries, entry_s,
-                field: bool = False):
+                field: bool = False, heal: bool = False):
     """Per member in slot order, its role sets in shape order, at most ROLE_BOUND[role] tested (unbuildable sets skipped and
     not counted); today's setup set one fixed batch, every other role set the sequential test; a member stops at its first
     adoption. Batch b uses seeds derive_seed(f"{seed}|setup", i, 0) for i in [b*N, (b+1)*N): batch 0 is today's seeds. The
     current team's outcomes are extended batch by batch and kept while it is unchanged. Appends to `entries`; returns the
     winner. 044a: with `field`, the field phase (_field_phase) follows on the team this loop leaves, with the same seeds, test
-    and outcome cache."""
+    and outcome cache. 045: with `heal`, the heal phase (_heal_phase) follows last, the same way."""
     master = f"{seed}|setup"
     cur: list[bool] = []
 
@@ -800,18 +809,19 @@ def _role_check(pool, req, seed, winner, levels, cands, wteam, cur_team, n_set, 
                 cur[:] = alt_res
                 adopted_slots.add(slot)
                 break
-    if not field:
+    if not field and not heal:
         return winner
 
     def play(alt, alt_team, label):
-        """044a: the sequential test of one field set against the current team (043's rule, seeds and cache)."""
+        """044a: the sequential test of one field set (045: or heal set) against the current team (043's rule, seeds and
+        cache)."""
         nonlocal cur_team
         t0 = time.perf_counter()
         alt_res: list[bool] = []
         looks = []
         while True:
             b = len(looks)
-            prog("setup_check", detail=f"{label} vs current (field set, batch {b + 1})")
+            prog("setup_check", detail=f"{label} vs current ({'heal' if label.endswith(' set') else 'field'} set, batch {b + 1})")
             alt_res += _paired(pool, alt_team, master, n_set, req.player_policy, req.battle_style, start=b * n_set)
             cmp = mcnemar_exact(alt_res, cur_upto(len(alt_res)))
             looks.append({"n": cmp.n, "setup_only": cmp.a_only, "current_only": cmp.b_only, "p": cmp.p_value})
@@ -831,7 +841,12 @@ def _role_check(pool, req, seed, winner, levels, cands, wteam, cur_team, n_set, 
             cur[:] = alt_res
         return fields, adopted, alt_res
 
-    return _field_phase(play, winner, cands, levels, led, consts, wteam, adopted_slots, entries)
+    if field:
+        winner = _field_phase(play, winner, cands, levels, led, consts, wteam, adopted_slots, entries)
+    if heal:
+        weather = next((e["weather"] for e in entries if e.get("kind") == "weather" and e.get("adopted")), None)
+        winner = _heal_phase(play, winner, cands, levels, led, consts, wteam, weather, entries)
+    return winner
 
 
 # ---------------------------------------------------------------------------------------------
@@ -959,6 +974,117 @@ def _field_phase(play, winner, cands, levels, led, consts, wteam, adopted_slots:
     return winner
 
 
+# ---------------------------------------------------------------------------------------------
+# 045: the heal phase of the role check (specs/045-drain-heal-offers, research R3 to R6; contracts/heal-check.md)
+
+BIG_ROOT = "big_root"
+
+
+def _is_heal_attack(m: str) -> bool:
+    """An attack for the heal sets' two-attack rule: 026's attacks, the offered variable-power moves and Dream Eater."""
+    from platsim.decomp.moves import load_moves
+
+    return C.is_attack(load_moves()[m]) or m in C.OFFERED_VARIABLE or C.is_dream_eater(m)
+
+
+def _coverage(const: str, moves, level: int, weather: str | None) -> float:
+    return C.coverage([C.move_value(const, m, level, weather=weather) for m in moves]) if moves else 0.0
+
+
+def heal_set(s, mc, weather: str | None, br_free: bool, level: int) -> dict:
+    """R3, R4: the member's best heal or sleep set built on its current set `s`: its status moves kept, the added move(s)
+    (a heal move; or the best sleep move, unless the set holds one, and Dream Eater), the remaining slots its best attacks
+    (under the adopted weather when there is one); at least two attacks (Dream Eater counts). Value at Big Root's factor when
+    `br_free` and the game raises the move; loss = 1 - coverage(new attacks) / coverage(current attacks); score = value - loss.
+    Returns the best option {kind, moves, added, value, loss, score, raised} or {"result": reason}."""
+    status = tuple(m for m in s.moves if not _is_heal_attack(m))
+    cur_atk = [m for m in s.moves if _is_heal_attack(m) and not C.is_dream_eater(m)]
+    cov0 = _coverage(s.species, cur_atk, level, weather)
+    br = C.big_root_factor()
+    opts = []
+    for m, _ in mc.heal_moves:
+        if m in s.moves:
+            continue
+        raised = C.big_root_raises(m)
+        opts.append(("heal", (m,), False, C.heal_value(m, br if raised and br_free else 1.0), raised))
+    if mc.sleep_offer and not any(C.is_dream_eater(m) for m in s.moves):
+        have = [m for m in status if m in C.sleep_moves([m])]
+        sl = have[0] if have else mc.sleep_offer[0]
+        opts.append(("sleep", (() if have else (sl,)), True, C.sleep_value(sl, br if br_free else 1.0), True))
+    if not opts:
+        return {"result": "skipped: no offer"}
+    best = None
+    for kind, added, de, value, raised in opts:
+        st = status + added
+        n = 4 - len(st) - (1 if de else 0)
+        if n + (1 if de else 0) < 2:
+            continue
+        if weather is not None and mc.field_offers:
+            atk = tuple(mc.weather_attacks[weather].get(n, ())) if n > 0 else ()
+        else:
+            atk = tuple(mc.best_attacks.get(n, ())) if n > 0 else ()
+        loss = 1 - _coverage(s.species, atk, level, weather) / cov0 if cov0 else 0.0
+        moves = atk + (("MOVE_DREAM_EATER",) if de else ()) + st
+        o = {"kind": kind, "moves": moves, "added": list(added) + (["MOVE_DREAM_EATER"] if de else []),
+             "value": round(value, 6), "loss": round(loss, 6), "score": round(value - loss, 6), "raised": raised}
+        if best is None or (-o["score"], o["kind"] != "heal", o["moves"]) < (-best["score"], best["kind"] != "heal", best["moves"]):
+            best = o
+    return best if best is not None else {"result": "skipped: fewer than two attacks"}
+
+
+def heal_item(s, moves, raised: bool, br_free: bool, led, consts, level: int) -> str | None:
+    """R5: Big Root when the game raises the set's move and no other member holds it; else 043's role-set item, never Big Root
+    (its one copy is taken, or it does nothing for the set)."""
+    if raised and br_free:
+        return BIG_ROOT
+    item = role_set_item(s.species, tuple(moves), s.item, led, tuple(consts), level)
+    if item != BIG_ROOT:
+        return item
+    return next((i for i in C.held_item_candidates(s.species, tuple(moves), led, tuple(consts), level) if i != BIG_ROOT), None)
+
+
+def _heal_phase(play, winner, cands, levels, led, consts, wteam, weather: str | None, entries) -> tuple:
+    """R6: after the field phase (or 043's loop when it is off). Each member's best set (heal_set, Big Root assumed free) orders
+    the members (score, ties to the lower slot); each is then rebuilt on the team as it stands (Big Root free or not), given its
+    item (heal_item), built under the copy limits and played once. Returns the winner."""
+    order = []
+    for slot, s in enumerate(winner):
+        mc = cands[slot].get(s.variant)
+        if mc is None or not getattr(mc, "heal_offers", False):
+            continue
+        hs = heal_set(s, mc, weather, True, levels[slot])
+        if "result" in hs:
+            if hs["result"] != "skipped: no offer":
+                entries.append({"slot": slot + 1, "kind": "heal", "moves_before": list(s.moves), "levels": levels,
+                                "result": hs["result"]})
+            continue
+        order.append((-hs["score"], slot))
+    for _, slot in sorted(order):
+        s = winner[slot]
+        mc = cands[slot][s.variant]
+        br_free = not any(o.item == BIG_ROOT for j, o in enumerate(winner) if j != slot)
+        hs = heal_set(s, mc, weather, br_free, levels[slot])
+        base = {"slot": slot + 1, "kind": hs.get("kind", "heal"), "moves_before": list(s.moves), "levels": levels}
+        if "result" in hs:
+            entries.append({**base, "result": hs["result"]})
+            continue
+        item = heal_item(s, hs["moves"], hs["raised"], br_free, led, consts, levels[slot])
+        base.update({"moves": list(hs["moves"]), "added": hs["added"], "item": item, "big_root": item == BIG_ROOT,
+                     "value": hs["value"], "loss": hs["loss"], "score": hs["score"]})
+        alt = list(winner)
+        alt[slot] = R.MemberSpec(s.species, s.variant, tuple(hs["moves"]), item, s.ability, s.ability_reason)
+        alt = tuple(alt)
+        alt_team = wteam(alt, levels)
+        if alt_team is None:
+            entries.append({**base, "result": "not buildable at these levels with the copies left; skipped"})
+            continue
+        fields, adopted, _ = play(alt, alt_team, f"slot {slot + 1}: {base['kind']} set")
+        entries.append({**base, **fields})
+        if adopted:
+            winner = alt
+    return winner
+
+
 def _confirm(req, preset, led, consts, out, state, pool, prog, winner, finalists, levels, cands, abilities, hello, wteam) -> bool:
     from platsim.evaluate import DEFAULT_MAX_RUNS, evaluate_team, run_full_gauntlets
     from platsim.stats import mcnemar_exact
@@ -1071,7 +1197,8 @@ def _optimizer_provenance(req, preset, state: _State, extra: dict | None = None)
                     **({"required_hms": list(req.required_hms)} if req.required_hms else {}),
                     "battle_style": req.battle_style,  # 023
                     **({} if req.status_offers else {"status_offers": False}),  # 043
-                    **({} if req.field_offers else {"field_offers": False})},  # 044a
+                    **({} if req.field_offers else {"field_offers": False}),  # 044a
+                    **({} if req.heal_offers else {"heal_offers": False})},  # 045
         "budget_preset": {"name": preset.name, "screening_rounds": list(preset.screening_rounds),
                           "ability_screen": preset.ability_screen, "confirm_min": preset.confirm_min,
                           "ci_half_width": preset.ci_half_width, "qualifying": preset.qualifying},
@@ -1098,7 +1225,11 @@ def _optimizer_provenance(req, preset, state: _State, extra: dict | None = None)
                       + ("; 044a: the field offers' scoring rule (unitless coverage gains under each weather for the setter and "
                          "its teammates, the League's Fire / Water and sand / hail chip terms; a screen's halved League damage "
                          "share minus the attack it displaces) only orders weathers, setters and screen sets; a field set is "
-                         "adopted only by the role check's paired runs" if req.status_offers and req.field_offers else ""),
+                         "adopted only by the role check's paired runs" if req.status_offers and req.field_offers else "")
+                      + ("; 045: the heal and sleep sets' scoring rule (League-averaged heal over a 4-turn stay, Big Root's "
+                         "factor, Dream Eater's assumed half-bar hit, minus the coverage the set gives up) only orders the members "
+                         "and so who is offered Big Root first; a heal or sleep set is adopted only by the role check's paired runs"
+                         if req.status_offers and req.heal_offers else ""),
     }
     if extra:
         d.update(extra)

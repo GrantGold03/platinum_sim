@@ -352,7 +352,7 @@ def test_lower_slot_wins_a_contested_tm_on_gain(led, monkeypatch):
     built = {}
 
     def fake_mc(const, variant, level, led, team=None, unavailable=frozenset(), status_offers=False,
-                field_offers=False):  # 043, 044a: the new keywords
+                field_offers=False, heal_offers=False):  # 043, 044a, 045: the new keywords
         mc = MC(const, ["MOVE_Y"] if "MOVE_X" in unavailable else ["MOVE_X"], ["MOVE_X", "MOVE_Y"], 0)
         mc.unavailable = frozenset(unavailable)
         built[const] = mc
