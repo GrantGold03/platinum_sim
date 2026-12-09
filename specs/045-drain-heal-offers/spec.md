@@ -102,9 +102,10 @@ member's heal set is played on a quick run and its record checked.
 
 1. **Given** a member with a 043 role set, a field set and a heal set, **When** the role check runs, **Then** the 043 phase and the
    field phase run unchanged first, and the heal set after them.
-2. **Given** Milotic adopted with Recover + Toxic in the 043 phase, **When** the heal phase reaches it, **Then** its Aqua Ring set is
-   built on top of the adopted set (Recover and Toxic kept, Aqua Ring added, its best two attacks by the coverage rule: exempt from the
-   Bulky bound of 2, two attacks left).
+2. **Given** a member adopted in the 043 phase with one status move (for example Recover), **When** the heal phase reaches it,
+   **Then** its heal set is built on top of the adopted set (Recover kept, Aqua Ring added, its best two attacks by the coverage
+   rule), exempt from the role bound; **given** one adopted with two (Milotic's Recover + Toxic on 043's check team), adding a heal
+   move would leave one attack, so it is skipped and recorded (at least two attacks).
 3. **Given** a set that needs Big Root while another member already holds it, **When** the role check reaches it, **Then** it is
    tested with the item 043's rule gives it instead, and the record names that item.
 4. **Given** a sleep set that needs TM85 while another member already uses it, **When** the role check reaches it, **Then** it is
@@ -137,8 +138,9 @@ Wish, and Dream Eater with Sing or Hypnosis) run on both codes, with the extra r
 - Ingrain stops its user from switching out: the player already knows this (041); the role check's battles decide whether the trap
   costs more than the heal.
 - Leech Seed fails on a Grass target and on one already seeded; the one Grass League Pokemon lowers its scoring value.
-- A member adopted in an earlier phase (for example Milotic's Recover + Toxic on the check team) is still tested, with the heal or
-  sleep move added on top of its adopted set (FR-006); one whose adopted set already carries a sleep move needs only Dream Eater added.
+- A member adopted in an earlier phase is still tested, with the heal or sleep move added on top of its adopted set (FR-006), unless
+  that leaves fewer than two attacks (Milotic's Recover + Toxic on 043's check team: skipped); one whose adopted set already carries a
+  sleep move needs only Dream Eater added.
 - Dream Eater after a teammate's sleep move: not offered (owner, clarify): Dream Eater is paired only with the member's own sleep
   move; a member whose only sleep comes from a teammate keeps Dream Eater out of its pool, as today.
 - A member with fewer than the attacks the shape needs: the set holds the attacks it has.
