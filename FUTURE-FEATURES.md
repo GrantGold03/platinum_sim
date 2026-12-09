@@ -66,6 +66,11 @@ retune.
   confirmed levels). The role check runs only on the bisection winner; whether role sets should also be tried on the runner-up, or
   after the descent, is open.
   **Owner (2026-12-08): wait; revisit after the v4 retune.**
+- **After the v4 retune: retune how moves and sets are chosen** (owner, 2026-12-09). Once the player is retuned, the optimizer's
+  move and set choice may need its own retune: the coverage valuation (`move_value`), the marginal-coverage pools and set ranking
+  (026), the role shapes and status values (043), the field-offer scoring (044a, its setter tie) and the heal and sleep-set scoring
+  (045) were all tuned against today's two-turn player. Measure first whether the retuned player adopts sets the current scoring
+  orders late or never tries; its own feature, after the retune.
 - **v1 and v2 after the retune** (owner, 2026-12-08): v4 stays the default after the retune; v1 and v2 are kept for posterity and
   completeness, not as a reference player. So the held-item models of 028 to 037 being on for v1 and v2 (README, Known
   limitations) is accepted and needs no feature.
