@@ -1,0 +1,154 @@
+{
+ "bench": {
+  "path": "tests/fixtures/policy_benchmark_team.json",
+  "how": "018's benchmark team (worker-shaped)"
+ },
+ "ref": {
+  "path": "tests/fixtures/reference_team.json",
+  "how": "018's reference team; Gardevoir knows Wish (041)"
+ },
+ "b2": {
+  "path": "runs/v5-r0/teams/b2.json",
+  "how": "045 b2-branch winner at its levels",
+  "levels": [
+   52,
+   51,
+   50,
+   50,
+   50,
+   53
+  ]
+ },
+ "check": {
+  "path": "runs/v5-r0/teams/check.json",
+  "how": "045 check-branch winner at its levels",
+  "levels": [
+   58,
+   57,
+   58,
+   59,
+   58,
+   55
+  ]
+ },
+ "stall": {
+  "path": "runs/v5-r0/teams/stall.json",
+  "how": "043's stall team (042's check team, Blissey stall set)"
+ },
+ "rain": {
+  "path": "runs/v5-r0/teams/rain.json",
+  "how": "B2 winner as a rain weather team, Rotom setter (044a R6)",
+  "levels": [
+   52,
+   51,
+   50,
+   50,
+   50,
+   53
+  ],
+  "moves": [
+   [
+    "MOVE_EARTHQUAKE",
+    "MOVE_DRAGON_CLAW",
+    "MOVE_SURF",
+    "MOVE_STONE_EDGE"
+   ],
+   [
+    "MOVE_CLOSE_COMBAT",
+    "MOVE_GRASS_KNOT",
+    "MOVE_FIRE_BLAST",
+    "MOVE_SHADOW_CLAW"
+   ],
+   [
+    "MOVE_RETURN",
+    "MOVE_AERIAL_ACE",
+    "MOVE_CLOSE_COMBAT",
+    "MOVE_AIR_CUTTER"
+   ],
+   [
+    "MOVE_THUNDER",
+    "MOVE_SHADOW_BALL",
+    "MOVE_CHARGE_BEAM",
+    "MOVE_RAIN_DANCE"
+   ],
+   [
+    "MOVE_WATERFALL",
+    "MOVE_AQUA_JET",
+    "MOVE_ICE_BEAM",
+    "MOVE_RETURN"
+   ],
+   [
+    "MOVE_ICE_PUNCH",
+    "MOVE_NIGHT_SLASH",
+    "MOVE_AERIAL_ACE",
+    "MOVE_BRICK_BREAK"
+   ]
+  ],
+  "items": [
+   "sitrus_berry",
+   "expert_belt",
+   "sitrus_berry",
+   "damp_rock",
+   "sitrus_berry",
+   "icicle_plate"
+  ]
+ },
+ "heal": {
+  "path": "runs/v5-r0/teams/heal.json",
+  "how": "check winner with 045's sets: Roserade Leech Seed + Big Root, Blissey Sing + Dream Eater, Gardevoir Wish",
+  "levels": [
+   58,
+   57,
+   58,
+   59,
+   58,
+   55
+  ],
+  "moves": [
+   [
+    "MOVE_GRASS_KNOT",
+    "MOVE_GIGA_DRAIN",
+    "MOVE_SLUDGE_BOMB",
+    "MOVE_LEECH_SEED"
+   ],
+   [
+    "MOVE_ICE_BEAM",
+    "MOVE_FIRE_BLAST",
+    "MOVE_DREAM_EATER",
+    "MOVE_SING"
+   ],
+   [
+    "MOVE_EARTHQUAKE",
+    "MOVE_AERIAL_ACE",
+    "MOVE_STONE_EDGE",
+    "MOVE_ICE_FANG"
+   ],
+   [
+    "MOVE_HYDRO_PUMP",
+    "MOVE_ICE_BEAM",
+    "MOVE_RECOVER",
+    "MOVE_TOXIC"
+   ],
+   [
+    "MOVE_PSYCHIC",
+    "MOVE_THUNDERBOLT",
+    "MOVE_MAGICAL_LEAF",
+    "MOVE_WISH"
+   ],
+   [
+    "MOVE_CLOSE_COMBAT",
+    "MOVE_ICE_PUNCH",
+    "MOVE_PSYCHIC",
+    "MOVE_DARK_PULSE"
+   ]
+  ],
+  "items": [
+   "big_root",
+   "sitrus_berry",
+   "sitrus_berry",
+   "sitrus_berry",
+   "sitrus_berry",
+   "fist_plate"
+  ]
+ }
+}

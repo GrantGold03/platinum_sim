@@ -1,8 +1,9 @@
-# The v4 retune: what it entails (research, 2026-12-09)
+# The v4 retune (to expectimax2-v5): what it entails (research and R0 measurement, 2026-12-09)
 
-Read-only research before any `/speckit-specify`. Sources: FUTURE-FEATURES (every "For the v4 retune" note, the priority list's
+Research before any `/speckit-specify`, then the R0 measurement (section 7). Sources: FUTURE-FEATURES (every "For the v4 retune" note, the priority list's
 item 5, section 7's 018 entry), `sim/policy/expectimax2.mjs` (header, `V4_OPTS`, `PARAMS`, `leafValue`, `statusPenalty`,
-`valuePly2`), `sim/gauntlet.mjs` (`CANDIDATE_KEYS`), the 018, 030, 041, 043, 044a and 045 validation logs. Nothing was run.
+`valuePly2`), `sim/gauntlet.mjs` (`CANDIDATE_KEYS`), the 018, 030, 041, 043, 044a and 045 validation logs. Sections 1 to 6 were
+written before any run; section 7 is the R0 measurement.
 
 ## 1. What "the retune" is
 
@@ -86,11 +87,87 @@ decisions in 2026-10 (the v2 header). That fit had none of the features above, a
 
 ## 6. Decisions for the owner
 
-1. **Name**: the retuned player as a new name (for example `expectimax2-v5`) made the default, with v4 kept registered and
-   reproducible as v1 and v2 are; or v4's options changed in place (breaks every recorded v4 result and checkpoint).
+0. **The goal the player serves** (owner, reminded 2026-12-09): the optimizer's goal is the best four moves, held item and ability
+   for each member of the input six; the level is the score that compares sets. So a player change matters through how it ranks sets:
+   a uniformly weaker player shifts every set alike, while a bias against one kind of set (status, weather, heal) mis-ranks them.
+   Proposed acceptance rule for v5 (not yet the owner's): no supported loss on any panel team, and the gap between kinds of set that
+   comes from the player (the stall gap, the weather team's budget loss) closed or narrowed.
+1. **Name**: **decided 2026-12-09: `expectimax2-v5`**, the default after the retune; v4 stays registered and reproducible. (Was: the retuned player as a new name (for example `expectimax2-v5`) made the default, with v4 kept registered and
+   reproducible as v1 and v2 are; or v4's options changed in place.)
 2. **The reference**: what "better" is measured against: a heavier search of the same model (reference-first), v2, or both.
 3. **Leaf method**: hand-derived terms per effect (each traceable to a game rule), a refit of the leaf weights on battle data (the v2
    method), or hand-derived terms with fitted weights.
 4. **Scope**: all of B to D, or B and A first (the evidence is strongest there) with C and D later.
 5. **Acceptance rule**: for example, "no supported loss on any panel team and a supported gain on at least one", or "the threshold
    team's deficit closed".
+
+## 7. R0 results (2026-12-09, 4:22 to 6:59 PM EST; this machine, 16 workers, no paid compute)
+
+Scripts and evidence: `research/v5-retune/` (`build_panel.py`, `r0_baseline.py`, `decomposition.py`, `ply2.py`; `evidence/` holds
+the report, the per-pair tables and the panel's team files; the per-side caches are in `runs/v5-r0/sides/`). Every comparison is
+2,000 paired gauntlets (same seeds `v5-r0|<team>`), Shift, against decomp-ai, McNemar exact. Pairing control: v4 against itself
+under its candidate name, 0 discordant pairs of 200. The move counters were checked to count (8,164 moves in that control).
+
+**The panel** (eight teams, each validated): `b2thr` (the 045 B2 winner one level lower on every member; calibration: -1 level
+0.80 on 500 runs, -2 levels 0.35, so -1 it is: 0.771 with v4 on 2,000), `b2` (045's B2 winner), `check` (045's check-team winner),
+`stall` (043's Blissey stall team), `heal` (the check team with Roserade Leech Seed + Big Root, Blissey Sing + Dream Eater, Gardevoir
+Wish), `rain` (B2 as a rain team, Rotom the setter; built from the role check's winner sets at the final levels), `ref` and `bench`
+(018's; ref's Gardevoir knows Wish).
+
+**Clear rates** (heavy = v4's model with v2's budget, `kRoot=8&kPly2=2&floor=0`; heavy4 = the same with `kPly2=4`):
+
+| team | v4 | v2 | heavy | heavy4 | v4 vs heavy (only v4 / only heavy, p) |
+|---|---|---|---|---|---|
+| b2thr | 0.7710 | 0.7930 | 0.7985 | 0.8135 | 201 / 256, **0.012** |
+| b2 | 0.9415 | 0.9505 | 0.9555 | 0.9540 | 49 / 77, **0.016** |
+| check | 0.9265 | 0.9290 | 0.9250 | 0.9290 | 129 / 126, 0.90 |
+| stall | 0.7170 | 0.5315 | 0.7335 | 0.7605 | 327 / 360, 0.22 (heavy4 vs heavy 0.015) |
+| heal | 0.7985 | 0.6700 | 0.7960 | 0.7810 | 289 / 284, 0.87 |
+| rain | 0.8430 | 0.8705 | 0.8735 | 0.8820 | 143 / 204, **0.0013** |
+| ref | 0.9755 | 0.9725 | 0.9750 | 0.9825 | 42 / 41, 1.0 |
+| bench | 0.9570 | 0.9465 | 0.9530 | 0.9595 | 77 / 69, 0.56 |
+
+**Which budget cut costs** (each of v4's three cuts undone alone, on the three teams where v4 lost to heavy):
+
+| team | `kRoot=8` | `kPly2=2` | `floor=0` | `kRoot=8&floor=0` |
+|---|---|---|---|---|
+| b2thr | 0.7860 (vs v4 p 0.066) | **0.8005 (vs v4 p 0.0033; vs heavy p 0.86)** | 0.7725 (p 0.88) | 0.7825 (p 0.20) |
+| b2 | 0.9415 (p 1.0) | 0.9485 (p 0.25; vs heavy p 0.12) | 0.9405 (p 0.88) | 0.9470 (p 0.27) |
+| rain | 0.8435 (p 1.0) | **0.8710 (vs v4 p 0.0021; vs heavy p 0.77)** | 0.8430 (p 1.0) | 0.8380 (p 0.53) |
+
+**`kPly2=2` on the whole panel** (v4 with two second-ply AI samples instead of one; everything else v4's):
+
+| team | kPly2=2 | v4 | vs v4 (only / only, p) | vs heavy p | speed vs v4 (gauntlets/s) |
+|---|---|---|---|---|---|
+| b2thr | 0.8005 | 0.7710 | 225 / 166, **0.0033** | 0.86 | 12.98 vs 14.77 |
+| b2 | 0.9485 | 0.9415 | 70 / 56, 0.25 | 0.12 | 15.51 vs 18.42 |
+| check | 0.9350 | 0.9265 | 117 / 100, 0.28 | 0.18 | 13.69 vs 16.05 |
+| stall | 0.7335 | 0.7170 | 294 / 261, 0.17 | 1.0 | 13.14 vs 14.41 |
+| heal | 0.8090 | 0.7985 | 250 / 229, 0.36 | 0.24 | 13.26 vs 13.97 |
+| rain | 0.8710 | 0.8430 | 189 / 133, **0.0021** | 0.77 | 14.97 vs 15.56 |
+| ref | 0.9825 | 0.9755 | 40 / 26, 0.11 | 0.058 | 14.56 vs 14.99 |
+| bench | 0.9570 | 0.9570 | 54 / 54, 1.0 | 0.54 | 13.82 vs 14.16 |
+
+`kPly2=4` alone (three teams): b2thr 0.8005 (same as `kPly2=2`), stall 0.7415 (vs v4 p 0.058), rain 0.8775; about 30% slower than v4.
+
+**Decision counts** (2,000 gauntlets each; from the logs): v4 on the stall team: 309 Soft-Boileds that failed (at full HP), 137
+Wishes that failed (a wish already pending), 27 failed Stealth Rocks; heavy 235 / 89; heavy4 172 / 106. v4 on the heal team: 49
+failed Recovers, 23 failed Sings. v2 (no 040 to 042 model) on the stall team: 737 failed Leech Seeds.
+
+### What R0 says
+
+1. **The budget problem is one cut: the single second-ply AI sample.** Restoring two samples (`kPly2=2`) recovers the whole
+   deficit to the heavy reference on every team (never below v4 on any of the eight; supported gains on the threshold team, +2.95
+   points, and the rain team, +2.8), for 5 to 16% of v4's speed. `kRoot=8` and `floor=0` change nothing measurable; `kPly2=4`
+   adds nothing supported over `kPly2=2`. The deficit was uneven: none on the check, stall, heal, ref and bench teams, 3 points on
+   rain and at the threshold, so it biased comparisons between sets (a weather team looked worse than it plays).
+2. **The status-move problem is not budget.** On the stall and heal teams v4, heavy and `kPly2=2` are level (p 0.17 to 1.0);
+   the stall team still clears 0.72 to 0.76 against the attacking check team's 0.93. The failed-move counts (healing at full HP, a
+   second Wish while one is pending, a second Stealth Rock) are the leaf and model problems of section 2 B and C, unchanged by more
+   search. This is where a set ranking is most distorted, and it is R2's work.
+3. **040 to 042's model is worth far more than any budget setting**: v2, without it, collapses on the stall (0.53) and heal (0.67)
+   teams (p 1e-41 and 1e-19 against heavy).
+4. **Proposed next steps**: (a) a small feature: v5 = v4 with `kPly2: 2` (R4 moved first: it is measured, cheap and independent of
+   the leaf), or hold it to ship with R2; (b) R1, the move-hit record fix; (c) R2, the leaf terms past the horizon, measured on the
+   stall and heal teams first, with the failed-move counts as a diagnostic; the heavy reference is now `kPly2=2` (equal to heavy on
+   all eight teams, faster).

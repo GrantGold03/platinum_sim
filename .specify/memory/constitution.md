@@ -1,33 +1,22 @@
 <!--
 Sync Impact Report
-- Version change: 1.4.0 → 1.5.0 (MINOR: new principle added; purpose paragraph corrected)
-- Modified principles: none renamed.
+- Version change: 1.5.0 → 1.5.1 (PATCH: purpose paragraph wording; no principle changed)
+- Modified principles: none.
 - Modified sections:
-  - Purpose paragraph (under the title): names the human user (a competent player preparing
-    their own six Pokemon for the League); separates what is searched per member (starting
-    level, four moves, ability, held item) from what is fixed to simulate the average Pokemon
-    (Hardy nature, IVs 15, EVs 85, maximum friendship); states the measurement (the lowest
-    expected average team level after beating Cynthia among qualifying builds).
-  - Governance: the compliance check covers Principles I–VII.
-- Added sections:
-  - Principle VII. A Competent Human Player Is the User.
+  - Purpose paragraph (under the title): the goal is the best four moves, held item and ability
+    for each of the six; the level is the score that compares sets, not a deliverable (was: "finds
+    the moves, held items and abilities ..., and the levels they need"); the starting level is
+    searched only to compute that score (was listed first among the searched choices).
+- Added sections: none
 - Removed sections: none
-- Reason: user clarification 2026-11-13: "On an input of 6 team members, the end goal is the
-  version of that team of 6 with the best movesets and items and abilities. The level that the
-  team is at to beat Cynthia serves as the measurement for that. We are not optimizing for an
-  algorithmic player, but for a normal player who wants to put in their team of 6 and find out
-  what moves and items they should have on that team heading into the Elite 4 and Champion
-  fight"; asked whether a casual or competent player is meant: "a competent player should be
-  expected"; and on the fixed nature, IVs and EVs: they "simulate the average pokemon".
-- Templates reviewed:
-  - .specify/templates/plan-template.md (Constitution Check gates come from this file) —
-    compatible, no change (the check enumerates principles from this document)
-  - .specify/templates/spec-template.md — compatible, no change
-  - .specify/templates/tasks-template.md — compatible, no change
-- Follow-ups outside this file (docs, not governance): the README's first paragraph and its
-  player description (what "competently" means; the four fixed assumptions), and the report
-  files' statement of the assumptions (Principle VII bullet 2 and the purpose paragraph).
+- Reason: owner, 2026-12-09: "level is meant to be a score to compare sets on an input team. The
+  goal is to find the best set of 4 moves, item, and ability for a team of 6" (restating the
+  2026-11-13 clarification recorded in 1.5.0).
+- Templates reviewed: plan, spec and tasks templates — compatible, no change (the Constitution
+  Check enumerates principles, which are unchanged).
+- Follow-ups outside this file: none required; the README already frames level as the measure.
 - Prior history:
+  - 1.5.0 (2026-11-13): Principle VII, a competent human player is the user; purpose corrected.
   - 1.4.0 (2026-10-14): Principle VI, reference-first speed.
   - 1.3.0 (2026-10-14): Spec Kit required for every behaviour change.
   - 1.2.0 (2026-10-11): Principle III, explicit off-by-default widening rules (feature 003).
@@ -39,11 +28,12 @@ Sync Impact Report
 # Pokemon Platinum Team Simulator Constitution
 
 The Pokemon Platinum Team Simulator serves a human player preparing their own six Pokemon for
-the Elite Four and Champion. Given six species, it finds the moves, held items and abilities
-those six should carry, and the levels they need, to beat Cynthia. The measurement of "best" is
-the lowest expected average team level after beating Cynthia among builds that clear the whole
-gauntlet reliably with a bounded level gap (the objective of feature 001, stated in every
-report). Searched per member: starting level, four moves, ability, held item. Fixed, to
+the Elite Four and Champion. Given six species, its goal is the best four moves, held item and
+ability for each of those six. The level is the score that compares those sets, not a
+deliverable: "best" is measured by the lowest expected average team level after beating Cynthia
+among builds that clear the whole gauntlet reliably with a bounded level gap (the objective of
+feature 001, stated in every report). Searched per member: four moves, ability, held item, and
+the starting level only as far as computing that score needs it. Fixed, to
 simulate the average Pokemon a player has rather than a bred or trained one: a neutral nature
 (Hardy, no stat raised or lowered), IVs of 15 in every stat (the middle of the 0 to 31 range),
 EVs of 85 in every stat (the full 510 total spread evenly, as ordinary play distributes it), and
@@ -254,4 +244,4 @@ standard, and the documentation must let the user judge how closely they match i
 - Compliance: every `/speckit-plan` Constitution Check and every code review MUST verify
   Principles I–VII. Runtime development guidance for agents lives in the user's `CLAUDE.md` files.
 
-**Version**: 1.5.0 | **Ratified**: 2026-10-07 | **Last Amended**: 2026-11-13
+**Version**: 1.5.1 | **Ratified**: 2026-10-07 | **Last Amended**: 2026-12-09

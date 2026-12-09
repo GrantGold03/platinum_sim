@@ -1,0 +1,324 @@
+{
+ "builds": [
+  {
+   "species": "roserade",
+   "source": "wild_slot:SPECIES_BUDEW@MAP_HEADER_ROUTE_204_SOUTH",
+   "start_level": 58,
+   "moves": [
+    {
+     "move": "grass_knot",
+     "source_kind": "tm",
+     "detail": "TM86 - Gift - Eterna City Gym (1 copy)",
+     "availability_ref": "res/field/scripts/scripts_eterna_city_gym.s:92; res/items/data/tm86.json:1"
+    },
+    {
+     "move": "magical_leaf",
+     "source_kind": "pre_evo_level_up",
+     "detail": "Pre-evolution level-up (Roselia Lv 19)",
+     "availability_ref": "res/pokemon/roselia/data.json:35; src/pokemon.c:3528"
+    },
+    {
+     "move": "shadow_ball",
+     "source_kind": "tm",
+     "detail": "TM30 - Item ball - Route 210 North (1 copy)",
+     "availability_ref": "res/field/events/events_route_210_north.json:301; res/items/data/tm30.json:1"
+    },
+    {
+     "move": "poison_jab",
+     "source_kind": "tm",
+     "detail": "TM84 - Item ball - Route 212 South (1 copy)",
+     "availability_ref": "res/field/events/events_route_212_south.json:398; res/items/data/tm84.json:1"
+    }
+   ],
+   "ability": "ABILITY_NATURAL_CURE",
+   "ability_reason": "tie_default",
+   "held_item": "meadow_plate",
+   "nature": "Hardy",
+   "ivs": {
+    "hp": 15,
+    "atk": 15,
+    "def": 15,
+    "spa": 15,
+    "spd": 15,
+    "spe": 15
+   },
+   "evs": {
+    "hp": 85,
+    "atk": 85,
+    "def": 85,
+    "spa": 85,
+    "spd": 85,
+    "spe": 85
+   }
+  },
+  {
+   "species": "blissey",
+   "source": "wild_slot:SPECIES_CHANSEY@MAP_HEADER_ROUTE_209",
+   "start_level": 57,
+   "moves": [
+    {
+     "move": "ice_beam",
+     "source_kind": "tm",
+     "detail": "TM13 - Game Corner - Veilstone City Prize Exchange (unlimited)",
+     "availability_ref": "res/field/scripts/scripts_veilstone_city_prize_exchange.s:28; res/items/data/tm13.json:1"
+    },
+    {
+     "move": "fire_blast",
+     "source_kind": "tm",
+     "detail": "TM38 - Shop - Veilstone Store 3F (unlimited)",
+     "availability_ref": "res/field/scripts/scripts_veilstone_store_3f.s:95; res/items/data/tm38.json:1"
+    },
+    {
+     "move": "psychic",
+     "source_kind": "tm",
+     "detail": "TM29 - Game Corner - Veilstone City Prize Exchange (unlimited)",
+     "availability_ref": "res/field/scripts/scripts_veilstone_city_prize_exchange.s:28; res/items/data/tm29.json:1"
+    },
+    {
+     "move": "thunder",
+     "source_kind": "tm",
+     "detail": "TM25 - Shop - Veilstone Store 3F (unlimited)",
+     "availability_ref": "res/field/scripts/scripts_veilstone_store_3f.s:95; res/items/data/tm25.json:1"
+    }
+   ],
+   "ability": "ABILITY_NATURAL_CURE",
+   "ability_reason": "tie_default",
+   "held_item": "sitrus_berry",
+   "nature": "Hardy",
+   "ivs": {
+    "hp": 15,
+    "atk": 15,
+    "def": 15,
+    "spa": 15,
+    "spd": 15,
+    "spe": 15
+   },
+   "evs": {
+    "hp": 85,
+    "atk": 85,
+    "def": 85,
+    "spa": 85,
+    "spd": 85,
+    "spe": 85
+   }
+  },
+  {
+   "species": "gliscor",
+   "source": "wild_slot:SPECIES_GLIGAR@MAP_HEADER_ROUTE_206",
+   "start_level": 58,
+   "moves": [
+    {
+     "move": "earthquake",
+     "source_kind": "tm",
+     "detail": "TM26 - Item ball - Wayward Cave 1F (1 copy)",
+     "availability_ref": "res/field/events/events_wayward_cave_1f.json:53; res/items/data/tm26.json:1"
+    },
+    {
+     "move": "aerial_ace",
+     "source_kind": "tm",
+     "detail": "TM40 - Item ball - Route 213 (1 copy)",
+     "availability_ref": "res/field/events/events_route_213.json:458; res/items/data/tm40.json:1"
+    },
+    {
+     "move": "stone_edge",
+     "source_kind": "tm",
+     "detail": "TM71 - Item ball - Victory Road 2F (1 copy)",
+     "availability_ref": "res/field/events/events_victory_road_2f.json:66; res/items/data/tm71.json:1"
+    },
+    {
+     "move": "ice_fang",
+     "source_kind": "relearner",
+     "detail": "Move relearner - Pastoria City (1 Heart Scale; Gliscor Lv 1 move)",
+     "availability_ref": "res/pokemon/gliscor/data.json:35; res/field/scripts/scripts_pastoria_city_east_house.s:15; res/field/scripts/scripts_pastoria_city_east_house.s:53; res/field/scripts/scripts_pastoria_city_east_house.s:59; src/move_reminder_data.c:50; include/data/map_headers.h:2886"
+    }
+   ],
+   "ability": "ABILITY_HYPER_CUTTER",
+   "ability_reason": "tie_default",
+   "held_item": "sitrus_berry",
+   "nature": "Hardy",
+   "ivs": {
+    "hp": 15,
+    "atk": 15,
+    "def": 15,
+    "spa": 15,
+    "spd": 15,
+    "spe": 15
+   },
+   "evs": {
+    "hp": 85,
+    "atk": 85,
+    "def": 85,
+    "spa": 85,
+    "spd": 85,
+    "spe": 85
+   }
+  },
+  {
+   "species": "milotic",
+   "source": "wild_slot:SPECIES_FEEBAS@MAP_HEADER_MT_CORONET_B1F",
+   "start_level": 59,
+   "moves": [
+    {
+     "move": "hydro_pump",
+     "source_kind": "level_up",
+     "detail": "Level-up Lv 37",
+     "availability_ref": "res/pokemon/milotic/data.json:35; src/pokemon.c:270"
+    },
+    {
+     "move": "surf",
+     "source_kind": "hm",
+     "detail": "HM03 - Gift - Celestic Town Cave (unlimited)",
+     "availability_ref": "res/field/scripts/scripts_celestic_town_cave.s:131; res/items/data/hm03.json:1"
+    },
+    {
+     "move": "ice_beam",
+     "source_kind": "tm",
+     "detail": "TM13 - Game Corner - Veilstone City Prize Exchange (unlimited)",
+     "availability_ref": "res/field/scripts/scripts_veilstone_city_prize_exchange.s:28; res/items/data/tm13.json:1"
+    },
+    {
+     "move": "dragon_pulse",
+     "source_kind": "tm",
+     "detail": "TM59 - Item ball - Victory Road B1F (1 copy)",
+     "availability_ref": "res/field/events/events_victory_road_b1f.json:21; res/items/data/tm59.json:1"
+    }
+   ],
+   "ability": "ABILITY_MARVEL_SCALE",
+   "ability_reason": "single_ability",
+   "held_item": "expert_belt",
+   "nature": "Hardy",
+   "ivs": {
+    "hp": 15,
+    "atk": 15,
+    "def": 15,
+    "spa": 15,
+    "spd": 15,
+    "spe": 15
+   },
+   "evs": {
+    "hp": 85,
+    "atk": 85,
+    "def": 85,
+    "spa": 85,
+    "spd": 85,
+    "spe": 85
+   }
+  },
+  {
+   "species": "gardevoir",
+   "source": "wild_slot:SPECIES_RALTS@MAP_HEADER_ROUTE_208",
+   "start_level": 58,
+   "moves": [
+    {
+     "move": "psychic",
+     "source_kind": "level_up",
+     "detail": "Level-up Lv 33",
+     "availability_ref": "res/pokemon/gardevoir/data.json:35; src/pokemon.c:270"
+    },
+    {
+     "move": "thunderbolt",
+     "source_kind": "tm",
+     "detail": "TM24 - Game Corner - Veilstone City Prize Exchange (unlimited)",
+     "availability_ref": "res/field/scripts/scripts_veilstone_city_prize_exchange.s:28; res/items/data/tm24.json:1"
+    },
+    {
+     "move": "icy_wind",
+     "source_kind": "tutor",
+     "detail": "Route 212 tutor (0R/6B/0Y/2G)",
+     "availability_ref": "res/pokemon/move_tutors.json:27; res/field/scripts/scripts_route_212_house.s:56; include/data/map_headers.h:8232"
+    },
+    {
+     "move": "magical_leaf",
+     "source_kind": "pre_evo_level_up",
+     "detail": "Pre-evolution level-up (Kirlia Lv 22)",
+     "availability_ref": "res/pokemon/kirlia/data.json:35; src/pokemon.c:3528"
+    }
+   ],
+   "ability": "ABILITY_SYNCHRONIZE",
+   "ability_reason": "tie_default",
+   "held_item": "sitrus_berry",
+   "nature": "Hardy",
+   "ivs": {
+    "hp": 15,
+    "atk": 15,
+    "def": 15,
+    "spa": 15,
+    "spd": 15,
+    "spe": 15
+   },
+   "evs": {
+    "hp": 85,
+    "atk": 85,
+    "def": 85,
+    "spa": 85,
+    "spd": 85,
+    "spe": 85
+   }
+  },
+  {
+   "species": "lucario",
+   "source": "egg:SPECIES_RIOLU@MAP_HEADER_IRON_ISLAND_B2F_LEFT_ROOM",
+   "start_level": 55,
+   "moves": [
+    {
+     "move": "close_combat",
+     "source_kind": "level_up",
+     "detail": "Level-up Lv 42",
+     "availability_ref": "res/pokemon/lucario/data.json:35; src/pokemon.c:270"
+    },
+    {
+     "move": "psychic",
+     "source_kind": "tm",
+     "detail": "TM29 - Game Corner - Veilstone City Prize Exchange (unlimited)",
+     "availability_ref": "res/field/scripts/scripts_veilstone_city_prize_exchange.s:28; res/items/data/tm29.json:1"
+    },
+    {
+     "move": "rock_slide",
+     "source_kind": "tm",
+     "detail": "TM80 - Item ball - Mt Coronet 2F (1 copy)",
+     "availability_ref": "res/field/events/events_mt_coronet_2f.json:51; res/items/data/tm80.json:1"
+    },
+    {
+     "move": "shadow_claw",
+     "source_kind": "tm",
+     "detail": "TM65 - Gift - Hearthome City Dp Gym Leader Room (1 copy)",
+     "availability_ref": "res/field/scripts/scripts_hearthome_city_dp_gym_leader_room.s:77; res/items/data/tm65.json:1"
+    }
+   ],
+   "ability": "ABILITY_STEADFAST",
+   "ability_reason": "tie_default",
+   "held_item": "sitrus_berry",
+   "nature": "Hardy",
+   "ivs": {
+    "hp": 15,
+    "atk": 15,
+    "def": 15,
+    "spa": 15,
+    "spd": 15,
+    "spe": 15
+   },
+   "evs": {
+    "hp": 85,
+    "atk": 85,
+    "def": 85,
+    "spa": 85,
+    "spd": 85,
+    "spe": 85
+   }
+  }
+ ],
+ "resource_use": {
+  "ITEM_EXPERT_BELT": 1,
+  "ITEM_RAZOR_FANG": 1,
+  "ITEM_SHINY_STONE": 1,
+  "TM26": 1,
+  "TM30": 1,
+  "TM40": 1,
+  "TM59": 1,
+  "TM65": 1,
+  "TM71": 1,
+  "TM80": 1,
+  "TM84": 1,
+  "TM86": 1
+ }
+}

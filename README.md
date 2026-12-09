@@ -5,8 +5,9 @@ beating Cynthia** that still clears the Elite Four plus Champion gauntlet reliab
 keeps the final level gap at 10 or less. It can also battle-test a team you already have, check its
 legality, and trace any rule back to the game source.
 
-The output is advice to a person: the moves, held items and abilities your six should carry, and
-the levels they need, **assuming you play the battles competently** (constitution v1.5.0, Principle
+The output is advice to a person: the moves, held item and ability each of your six should carry.
+The level is the score that ranks those sets (constitution v1.5.1); the reported levels assume **you
+play the battles competently** (Principle
 VII): you know the League's teams, you switch when a matchup is bad, you take the free switch Shift
 offers after a KO, and you do not misclick. The simulated player that finds those levels is a stand-in
 for that player; it never reads the opponent's dice, and the report names which player policy

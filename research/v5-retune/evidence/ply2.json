@@ -1,0 +1,244 @@
+[
+ {
+  "team": "b2thr",
+  "candidate": "expectimax2-v4?kPly2=2",
+  "rate": 0.8005,
+  "v4_rate": 0.771,
+  "vs_v4": [
+   225,
+   166,
+   0.003303618025257486
+  ],
+  "vs_heavy": [
+   152,
+   148,
+   0.8625270926954667
+  ],
+  "gps": 12.976,
+  "v4_gps": 14.771,
+  "failed": {}
+ },
+ {
+  "team": "b2",
+  "candidate": "expectimax2-v4?kPly2=2",
+  "rate": 0.9485,
+  "v4_rate": 0.9415,
+  "vs_v4": [
+   70,
+   56,
+   0.24670624718941767
+  ],
+  "vs_heavy": [
+   28,
+   42,
+   0.11960933562988493
+  ],
+  "gps": 15.513,
+  "v4_gps": 18.418,
+  "failed": {}
+ },
+ {
+  "team": "check",
+  "candidate": "expectimax2-v4?kPly2=2",
+  "rate": 0.935,
+  "v4_rate": 0.9265,
+  "vs_v4": [
+   117,
+   100,
+   0.277380158804846
+  ],
+  "vs_heavy": [
+   110,
+   90,
+   0.17896403953325127
+  ],
+  "gps": 13.692,
+  "v4_gps": 16.055,
+  "failed": {}
+ },
+ {
+  "team": "stall",
+  "candidate": "expectimax2-v4?kPly2=2",
+  "rate": 0.7335,
+  "v4_rate": 0.717,
+  "vs_v4": [
+   294,
+   261,
+   0.1743062030523175
+  ],
+  "vs_heavy": [
+   277,
+   277,
+   1.0
+  ],
+  "gps": 13.142,
+  "v4_gps": 14.415,
+  "failed": {
+   "Soft-Boiled": 223,
+   "Wish": 121,
+   "Toxic": 28,
+   "Stealth Rock": 27,
+   "Aqua Ring": 27,
+   "Toxic Spikes": 15,
+   "Leech Seed": 12,
+   "Hypnosis": 5
+  }
+ },
+ {
+  "team": "heal",
+  "candidate": "expectimax2-v4?kPly2=2",
+  "rate": 0.809,
+  "v4_rate": 0.7985,
+  "vs_v4": [
+   250,
+   229,
+   0.36082370737790137
+  ],
+  "vs_heavy": [
+   242,
+   216,
+   0.24270582247232064
+  ],
+  "gps": 13.256,
+  "v4_gps": 13.973,
+  "failed": {
+   "Recover": 54,
+   "Toxic": 36,
+   "Sing": 25,
+   "Leech Seed": 11,
+   "Wish": 9
+  }
+ },
+ {
+  "team": "rain",
+  "candidate": "expectimax2-v4?kPly2=2",
+  "rate": 0.871,
+  "v4_rate": 0.843,
+  "vs_v4": [
+   189,
+   133,
+   0.00212801573051289
+  ],
+  "vs_heavy": [
+   90,
+   95,
+   0.7687855622330488
+  ],
+  "gps": 14.973,
+  "v4_gps": 15.557,
+  "failed": {
+   "Rain Dance": 1
+  }
+ },
+ {
+  "team": "ref",
+  "candidate": "expectimax2-v4?kPly2=2",
+  "rate": 0.9825,
+  "v4_rate": 0.9755,
+  "vs_v4": [
+   40,
+   26,
+   0.1088569644097161
+  ],
+  "vs_heavy": [
+   35,
+   20,
+   0.058064146792409066
+  ],
+  "gps": 14.562,
+  "v4_gps": 14.993,
+  "failed": {
+   "Wish": 7
+  }
+ },
+ {
+  "team": "bench",
+  "candidate": "expectimax2-v4?kPly2=2",
+  "rate": 0.957,
+  "v4_rate": 0.957,
+  "vs_v4": [
+   54,
+   54,
+   1.0
+  ],
+  "vs_heavy": [
+   70,
+   62,
+   0.542507417919399
+  ],
+  "gps": 13.824,
+  "v4_gps": 14.164,
+  "failed": {
+   "Recover": 12,
+   "Reflect": 3
+  }
+ },
+ {
+  "team": "b2thr",
+  "candidate": "expectimax2-v4?kPly2=4",
+  "rate": 0.8005,
+  "v4_rate": 0.771,
+  "vs_v4": [
+   236,
+   177,
+   0.004261364560626382
+  ],
+  "vs_heavy": [
+   207,
+   203,
+   0.8822402672255644
+  ],
+  "gps": 10.304,
+  "v4_gps": 14.771,
+  "failed": {}
+ },
+ {
+  "team": "stall",
+  "candidate": "expectimax2-v4?kPly2=4",
+  "rate": 0.7415,
+  "v4_rate": 0.717,
+  "vs_v4": [
+   345,
+   296,
+   0.0578904757648181
+  ],
+  "vs_heavy": [
+   346,
+   330,
+   0.5640235791919807
+  ],
+  "gps": 10.401,
+  "v4_gps": 14.415,
+  "failed": {
+   "Soft-Boiled": 159,
+   "Wish": 115,
+   "Stealth Rock": 33,
+   "Toxic": 24,
+   "Aqua Ring": 18,
+   "Leech Seed": 12,
+   "Hypnosis": 9,
+   "Toxic Spikes": 1
+  }
+ },
+ {
+  "team": "rain",
+  "candidate": "expectimax2-v4?kPly2=4",
+  "rate": 0.8775,
+  "v4_rate": 0.843,
+  "vs_v4": [
+   201,
+   132,
+   0.00018506422807778062
+  ],
+  "vs_heavy": [
+   152,
+   144,
+   0.6841764893820237
+  ],
+  "gps": 11.201,
+  "v4_gps": 15.557,
+  "failed": {
+   "Rain Dance": 1
+  }
+ }
+]

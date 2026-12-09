@@ -1,4 +1,19 @@
-# START HERE (updated 2026-12-09 3:10 PM EST; 045 (was 044b) merged; next the v4 retune)
+# START HERE (updated 2026-12-09 7:15 PM EST; v5 retune R0 measured; owner decisions next)
+- **v5 retune R0 (measurement, no code change) done 2026-12-09, 4:22 to 6:59 PM EST.** Results and proposed next steps:
+  `docs/v4-retune-research.md` section 7; scripts and evidence `research/v5-retune/` (per-side caches `runs/v5-r0/sides/`, keyed
+  by sim_code_hash sha256:7466511727d3...). Headline: v4's whole budget deficit is `kPly2` (one second-ply AI sample); `kPly2=2`
+  recovers it on all 8 panel teams (threshold +2.95, rain +2.8 points, p 0.003 / 0.002; never worse) at 5 to 16% speed; kRoot 8
+  and floor 0 do nothing. The stall/heal teams are not budget: the leaf (R2) is the work; failed moves are the diagnostic (v4
+  stall: 309 Soft-Boileds at full HP, 137 second Wishes per 2,000).
+- **Decided 2026-12-09**: the retuned player is `expectimax2-v5` (default), v4 kept registered. Constitution 1.5.1: the level is a
+  score comparing sets; the goal is each member's four moves, item and ability (README intro aligned).
+- **Waiting on the owner**: (a) ship `kPly2: 2` as v5 now (small feature) or with R2; (b) the reference (proposed: `kPly2=2`, equal to
+  heavy on all eight teams); (c) the acceptance rule (proposed in section 6 item 0); (d) the leaf method (R2). Then R1 (move-hit
+  record fix), R2, R3 via Spec Kit; after the retune, the move/set-choice retune.
+- **R0 traps**: the threshold team is the B2 winner at -1 level (0.77); -2 levels falls to 0.35, so it is steep. The rain team is
+  built from the role check's code (`weather_team`), not an optimizer result. `r0_baseline.py run` checks `assert_idle` first.
+
+## Earlier (2026-12-09 3:10 PM EST; 045 merged)
 - **045 done and merged 2026-12-09** (code cca7502). Spec, clarify (4 owner answers: every member one set, including those adopted
   earlier; the added move exempt from the role bound but at least two attacks; members by score, Big Root to the first adopted user,
   else 043's item; Dream Eater only beside the member's own sleep move), plan, tasks (17), analyze (8 fixed). Acceptance: SC-003
