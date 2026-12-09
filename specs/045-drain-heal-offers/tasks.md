@@ -70,11 +70,14 @@ contracts/heal-check.md, quickstart)
 - [ ] T009 [P] [US2] Tests for the phase with a fake `play` and `wteam` (contract): members tested in score order, ties to the lower slot;
       each at most once; Big Root to the first adopted user and the next Big Root set falls back (its entry names the item and
       `big_root: false`); a refused team recorded `not buildable`; a member adopted in phase 1 still tested; phases 1 and 2's entries
-      unchanged and before the heal entries; no entry has a `seconds` key.
+      unchanged and before the heal entries; with `field` off the heal phase still runs after phase 1 (FR-007); no entry has a
+      `seconds` key; an adopted set replaces the member in the returned winner (so result.json, the CSV and the spreadsheet report it
+      by the existing path, FR-009).
 - [ ] T010 [US2] Implement `_heal_phase(play, winner, cands, levels, led, consts, wteam, weather, entries)` in
       `src/platsim/optimizer/run.py` and call it from `_role_check` after the field phase (or after phase 1 when `field` is off) when
       `req.heal_offers`; `_field_phase` returns the adopted weather (or the call site reads it from the entries) so the heal phase can use
-      it; the docstring's stage 5.
+      it; the docstring's stage 5; the provenance heuristics sentence (`run.py`, after 044a's) names the heal scoring rule as search
+      tuning (FR-005).
 - [ ] T011 [US2] Extend `tests/integration/test_optimize_small.py`'s kind assertion to `heal` and `sleep`, still no `seconds` key.
 - [ ] T012 [P] [US2] Tests (SC-002): every heal and sleep set built for the B2, benchmark, reference and check teams' species at Lv 55
       and 100 passes `validate()` (a list of violations, empty).
@@ -85,7 +88,8 @@ contracts/heal-check.md, quickstart)
 
 - [ ] T014 [US3] Run alone: `acceptance.py --side branch`, `--side branch-off`, `--side check`, `--side check-off` (about 12 to 15
       minutes each), then `--compare`. Log SC-003 (both teams), FR-012 (B2), every heal entry and the extra time (FR-013) in
-      `validation-log.md`; copy the results to `specs/045-drain-heal-offers/evidence/`. If FR-012 fails, stop for the owner.
+      `validation-log.md`; copy the results to `specs/045-drain-heal-offers/evidence/`. If a set was adopted, check its CSV member row names its moves and
+      item and the validator passes (US2 scenario 5). If FR-012 fails, stop for the owner.
 - [ ] T015 [US3] README: a 045 section (the offers, the set rule, the scoring rule named as search tuning, Big Root's single copy and
       fallback, Dream Eater only beside the member's own sleep move, what is not offered), `--no-heal-offers`, a Known-limitations
       bullet if nothing is adopted.

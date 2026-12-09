@@ -45,7 +45,7 @@ fixture); `test_field_offers.py`, `test_role_offers.py` and `test_marginal_cover
 **Constraints**: the player and replay byte-identical (FR-011); greedy unchanged (FR-008); off = `main` (FR-007); phases 1 and 2
 byte-identical with the offers on (their entries precede the heal entries unchanged); no wall time in result.json.
 
-**Scale/Scope**: three stories, one layer (the optimizer), about 22 tasks. Machine time: six quick runs (about 1 h 10 min) and the
+**Scale/Scope**: three stories, one layer (the optimizer), 17 tasks. Machine time: six quick runs (about 1 h 10 min) and the
 gates (about 2 h).
 
 ## Constitution Check

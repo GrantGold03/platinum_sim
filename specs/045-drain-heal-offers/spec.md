@@ -65,7 +65,8 @@ moves, so only the offers and the role check change. The battle player is not ch
 The user asks for a team. Each member that can legally learn Leech Seed, Ingrain, Aqua Ring or Wish at its level is offered a
 **heal set**: the move beside the member's best attacks, held with Big Root when the game raises the move's heal. Each member that
 can learn Dream Eater and a sleep move is offered a **sleep set**: its best sleep move and Dream Eater beside its best attacks, held
-with Big Root. A set respects the member's role bound from 043.
+with Big Root. A set respects the member's role bound from 043, except as FR-002 allows for a member that already holds status
+moves; the item is settled when the set is played (Big Root while it is free, FR-003).
 
 **Why this priority**: it is the feature's content. Without the offers nothing can be tested or reported.
 
@@ -143,7 +144,7 @@ Wish, and Dream Eater with Sing or Hypnosis) run on both codes, with the extra r
   sleep move needs only Dream Eater added.
 - Dream Eater after a teammate's sleep move: not offered (owner, clarify): Dream Eater is paired only with the member's own sleep
   move; a member whose only sleep comes from a teammate keeps Dream Eater out of its pool, as today.
-- A member with fewer than the attacks the shape needs: the set holds the attacks it has.
+- A member whose set would keep fewer than two attacks (counting Dream Eater): skipped and recorded (FR-006).
 - With `--no-status-offers` (043's switch) every role offer is off, these included: the optimizer before 043. With `--no-field-offers`
   (044a's switch) only the field phase is off; the heal and sleep sets still run.
 
@@ -155,7 +156,8 @@ Wish, and Dream Eater with Sing or Hypnosis) run on both codes, with the extra r
   the member's own sleep move (Sing, Hypnosis, Grass Whistle, Sleep Powder or Yawn), each legal for the member at its level through
   the legality code. It MUST NOT add Dream Eater to any attack pool outside a sleep set.
 - **FR-002**: A heal set MUST hold exactly one of the four moves beside the member's best-coverage attacks (the role-set rule of
-  043). A sleep set MUST hold the member's best sleep move (043's ordering), Dream Eater and the member's best-coverage attacks.
+  043). A sleep set MUST hold the member's best sleep move (043's ordering; none added when its current set already holds a sleep move),
+  Dream Eater and the member's best-coverage attacks.
   Every set keeps the member's current status moves and fills the remaining slots with its best attacks by the coverage rule
   (under the team's weather, if one was adopted). For a member with no status moves both follow the member's role bound from 043 (Attacker 1 status move, Bulky attacker 2, Support 4);
   Dream Eater is an attack and does not count toward the bound. For a member that already holds status moves (FR-006), the added
@@ -167,8 +169,8 @@ Wish, and Dream Eater with Sing or Hypnosis) run on both codes, with the extra r
   copies left cannot build otherwise (TM85 taken) MUST be skipped and recorded, not counted.
 - **FR-005**: The heal and sleep sets MUST be ordered by a stated scoring rule over the League's parties (search tuning, named as such
   in the README and every report), with Cynthia weighted 2 as everywhere: for a heal move, the healing it gives over the League's
-  battles (Leech Seed only on targets it can seed); for a sleep set, the sleep move's chance to land times Dream Eater's damage and
-  heal. A set that scores nothing is not offered.
+  battles (Leech Seed only on targets it can seed); for a sleep set, the sleep move's chance to land times the value of the sleep and of Dream
+  Eater's damage and heal. A set that scores nothing is not offered.
 - **FR-006**: The role check MUST run a third phase, the **heal phase**, after 043's phase and 044a's field phase, on the team they
   leave, by the same sequential test (batches of the preset's ability-screen count, at most 4; adopt at McNemar exact p < 0.05 with the
   set ahead; stop at p >= 0.5 or when not ahead). Every member is tested with at most one set, its best-scoring heal or sleep set;
