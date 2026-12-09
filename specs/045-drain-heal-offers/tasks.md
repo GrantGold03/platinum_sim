@@ -86,19 +86,19 @@ contracts/heal-check.md, quickstart)
 
 ## Phase 5: User Story 3 — accepted on both codes (P2)
 
-- [ ] T014 [US3] Run alone: `acceptance.py --side branch`, `--side branch-off`, `--side check`, `--side check-off` (about 12 to 15
+- [X] T014 [US3] Run alone: `acceptance.py --side branch`, `--side branch-off`, `--side check`, `--side check-off` (about 12 to 15
       minutes each), then `--compare`. Log SC-003 (both teams), FR-012 (B2), every heal entry and the extra time (FR-013) in
       `validation-log.md`; copy the results to `specs/045-drain-heal-offers/evidence/`. If a set was adopted, check its CSV member row names its moves and
       item and the validator passes (US2 scenario 5). If FR-012 fails, stop for the owner.
-- [ ] T015 [US3] README: a 045 section (the offers, the set rule, the scoring rule named as search tuning, Big Root's single copy and
+- [X] T015 [US3] README: a 045 section (the offers, the set rule, the scoring rule named as search tuning, Big Root's single copy and
       fallback, Dream Eater only beside the member's own sleep move, what is not offered), `--no-heal-offers`, a Known-limitations
       bullet if nothing is adopted.
 
 ## Phase 6: Polish
 
-- [ ] T016 [P] `docs/ARCHITECTURE.md`: the heal phase and its switch; FUTURE-FEATURES: 045 done and any finding for the retunes;
+- [X] T016 [P] `docs/ARCHITECTURE.md`: the heal phase and its switch; FUTURE-FEATURES: 045 done and any finding for the retunes;
       RUN-STATE START HERE.
-- [ ] T017 Gates alone: `(cd sim && npm test)` (inside `sim/`) and `uv run pytest -q --durations=25` (about 2 h); `git diff main --
+- [X] T017 Gates alone: `(cd sim && npm test)` (inside `sim/`) and `uv run pytest -q --durations=25` (about 2 h); `git diff main --
       sim/` empty; record in `specs/045-drain-heal-offers/evidence/gates.txt`; mark tasks; commit `docs(045): acceptance, README,
       gates`; push; merge to `main` without asking when FR-012 and both gates pass; push `main`.
 
