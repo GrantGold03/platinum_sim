@@ -101,7 +101,7 @@ decisions in 2026-10 (the v2 header). That fit had none of the features above, a
 5. **Acceptance rule**: for example, "no supported loss on any panel team and a supported gain on at least one", or "the threshold
    team's deficit closed".
 
-## 7. R0 results (2026-12-09, 4:22 to 6:59 PM EST; this machine, 16 workers, no paid compute)
+## 7. R0 results (2026-12-09, 4:22 to 6:54 PM EST; this machine, 16 workers, no paid compute)
 
 Scripts and evidence: `research/v5-retune/` (`build_panel.py`, `r0_baseline.py`, `decomposition.py`, `ply2.py`; `evidence/` holds
 the report, the per-pair tables and the panel's team files; the per-side caches are in `runs/v5-r0/sides/`). Every comparison is

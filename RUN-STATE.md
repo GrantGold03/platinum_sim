@@ -1,5 +1,5 @@
-# START HERE (updated 2026-12-09 7:15 PM EST; v5 retune R0 measured; owner decisions next)
-- **v5 retune R0 (measurement, no code change) done 2026-12-09, 4:22 to 6:59 PM EST.** Results and proposed next steps:
+# START HERE (updated 2026-12-09 6:55 PM EST; v5 retune R0 measured; owner decisions next)
+- **v5 retune R0 (measurement, no code change) done 2026-12-09, 4:22 to 6:54 PM EST.** Results and proposed next steps:
   `docs/v4-retune-research.md` section 7; scripts and evidence `research/v5-retune/` (per-side caches `runs/v5-r0/sides/`, keyed
   by sim_code_hash sha256:7466511727d3...). Headline: v4's whole budget deficit is `kPly2` (one second-ply AI sample); `kPly2=2`
   recovers it on all 8 panel teams (threshold +2.95, rain +2.8 points, p 0.003 / 0.002; never worse) at 5 to 16% speed; kRoot 8
