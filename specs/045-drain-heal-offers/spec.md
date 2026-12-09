@@ -103,8 +103,8 @@ member's heal set is played on a quick run and its record checked.
 1. **Given** a member with a 043 role set, a field set and a heal set, **When** the role check runs, **Then** the 043 phase and the
    field phase run unchanged first, and the heal set after them.
 2. **Given** Milotic adopted with Recover + Toxic in the 043 phase, **When** the heal phase reaches it, **Then** its Aqua Ring set is
-   built on top of the adopted set (Recover and Toxic kept, Aqua Ring in place of its weaker attack: exempt from the Bulky bound of 2,
-   two attacks left).
+   built on top of the adopted set (Recover and Toxic kept, Aqua Ring added, its best two attacks by the coverage rule: exempt from the
+   Bulky bound of 2, two attacks left).
 3. **Given** a set that needs Big Root while another member already holds it, **When** the role check reaches it, **Then** it is
    tested with the item 043's rule gives it instead, and the record names that item.
 4. **Given** a sleep set that needs TM85 while another member already uses it, **When** the role check reaches it, **Then** it is
@@ -154,9 +154,10 @@ Wish, and Dream Eater with Sing or Hypnosis) run on both codes, with the extra r
   the legality code. It MUST NOT add Dream Eater to any attack pool outside a sleep set.
 - **FR-002**: A heal set MUST hold exactly one of the four moves beside the member's best-coverage attacks (the role-set rule of
   043). A sleep set MUST hold the member's best sleep move (043's ordering), Dream Eater and the member's best-coverage attacks.
-  Built on today's attacks, both follow the member's role bound from 043 (Attacker 1 status move, Bulky attacker 2, Support 4);
-  Dream Eater is an attack and does not count toward the bound. Built on top of an adopted set (FR-006), the added move is exempt
-  from the bound and the set keeps at least two attacks.
+  Every set keeps the member's current status moves and fills the remaining slots with its best attacks by the coverage rule
+  (under the team's weather, if one was adopted). For a member with no status moves both follow the member's role bound from 043 (Attacker 1 status move, Bulky attacker 2, Support 4);
+  Dream Eater is an attack and does not count toward the bound. For a member that already holds status moves (FR-006), the added
+  move is exempt from the bound and the set keeps at least two attacks.
 - **FR-003**: A set holding Leech Seed, Ingrain, Aqua Ring or Dream Eater MUST be tested with Big Root while Big Root is free; once
   another member holds it, the set MUST fall back to the item 043's role-set item rule gives it (owner), and is still tested. A Wish
   set MUST be tested with the item 043's role-set item rule gives it.
@@ -171,7 +172,7 @@ Wish, and Dream Eater with Sing or Hypnosis) run on both codes, with the extra r
   set ahead; stop at p >= 0.5 or when not ahead). Every member is tested with at most one set, its best-scoring heal or sleep set;
   members are taken in order of that set's scoring value (FR-005), ties to the lower slot, so Big Root goes to the best-scoring user
   first (owner). A member adopted in the 043 phase or the field phase is tested too: its set is built on top of the adopted set (the
-  heal or sleep move added to it in place of its weakest attack, the adopted status moves kept). The added move is exempt from the
+  heal or sleep move added to it, the adopted status moves kept, the remaining slots re-chosen by the coverage rule). The added move is exempt from the
   role bound (owner), but the set MUST keep at least two attacks (Dream Eater counts as one); a member whose set cannot is skipped and
   recorded.
 - **FR-007**: An option MUST turn the heal and sleep offers off; with it, a request MUST give a result identical to `main` (044a) once
