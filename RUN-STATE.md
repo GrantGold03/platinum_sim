@@ -1,20 +1,46 @@
-# START HERE (updated 2026-12-08 4:45 PM EST; 044a merged; next 044b)
-- **044a done and merged 2026-12-08** (288061e code). SC-003 identical on B2 and the check team; FR-013 pass (nothing adopted;
-  51.69 = main). Gates: `git diff main -- sim/` empty; Node 535 pass (inside `sim/`); full pytest 794 passed, 4 xfailed in
-  1 h 55 min, exit 0. **Next: 044b** (Leech Seed, Ingrain, Aqua Ring, Wish, Dream Eater with Big Root), from `main` with
-  `/speckit-specify`; clarify and analyze always run. Log: `specs/044-field-effect-offers/validation-log.md`; evidence
-  `runs/044-evidence/` (copies in the spec's `evidence/`). Trap: role-check entries are copied into result.json, so they must carry
-  no wall time (the first T016 run failed determinism on a `seconds` key; times live in state.json `setup_check_entries_s`).
-  Stale `run.py` docstring items fixed here; the other files' stale items (list below) remain.
-- **2026-12-08 (new builder session, Claude took over from the retired session).** Code studied, nothing changed in `src/`
-  or `sim/`. Fast mode on `main`: 738 passed, 32 deselected, 4 xfailed in 733 s, exit 0 (9:40 to 9:52 AM EST). Doc-only commit:
-  stale README items fixed, `docs/ARCHITECTURE.md` added, the owner's 044 decisions recorded in FUTURE-FEATURES (split into two
-  features; weather sets re-rank attacks). Open with the owner: the grouping of the two halves, the runner-up question, and
-  whether v1/v2 should keep the 028 to 037 item models (README, Known limitations). Stale docstrings left for the next feature
-  that touches each file (they change the code hashes): `optimizer/run.py` and `levels.py` (name v2, "4 x confirm_min"),
-  `optimizer/api.py` (`out_dir`), `legality/validator.py` ("both OFF"), `sim/policy/expectimax2.mjs` (Quick Claw "not
-  triggered"; default policy named as v2), `sim/gauntlet.mjs`, `sim/policy/greedy.mjs`, `sim/test/replay.test.mjs`,
-  `sim/test/determinism.test.mjs`.
+# START HERE (updated 2026-12-08 11:20 PM EST; end of session before a reboot; 044a merged; next 044b)
+- **RESUME (end of session 2026-12-08).** Read this block first; the older blocks below are history.
+  - **Checkout**: `main` in the main checkout, in sync with origin (044a merged, plus this save on top). Clean apart from the
+    owner's untracked files (`.specify/assessments/`, `.specify/extensions*`, `.claude/skills/speckit-assess-*`, `held_items.md`, the
+    deleted `.claude/scheduled_tasks.lock`): never stage them. Nothing is running; no stash. Branch `044-field-effect-offers` merged
+    and pushed. The machine is being rebooted: the session scratchpad is gone; its files are in
+    `runs/044-evidence/scratchpad-session-48fe4b2c/` (22 files, `MANIFEST.sha256` verified).
+  - **Done this session (2026-12-08, new builder session)**: (1) takeover study, nothing changed in code; (2) doc commits 93e0394,
+    d135027: stale README items, `docs/ARCHITECTURE.md`, the owner's 044 decisions; (3) **044a** through Spec Kit: spec, clarify (5
+    answers: two-phase role check; a weather re-ranks the whole team; two setters per weather, the second on top of the first; one
+    screen setter, 0/1/2 screens, exempt from role bounds; one weather per team), plan, tasks (23), analyze (9 findings fixed),
+    implement. Code 288061e; gates 3158bb0; merged.
+  - **044a result**: B2 quick identical to main (52/51/50/50/50/53, 51.69), seven field sets tested, none adopted (+~45 s); 043's
+    check team identical (58.06), six tested, none adopted (+~70 s); `--no-field-offers` identical to main on both (SC-003). Gates:
+    `git diff main -- sim/` empty; Node 535 pass; full pytest 794 passed, 4 xfailed in 1 h 55 min, exit 0. Details:
+    `specs/044-field-effect-offers/validation-log.md`; evidence `runs/044-evidence/` (copies in the spec's `evidence/`).
+  - **Owner decisions this session**: 044 split in two (044a field effects with items; 044b drains/heals with Big Root and Dream
+    Eater); weather sets re-rank attacks (for the whole team); the runner-up question waits for the v4 retune; v4 is the default
+    after the retune, v1/v2 kept only for posterity.
+  - **Next, the owner's order**: **044b** (Leech Seed, Ingrain, Aqua Ring, Wish with Big Root; Dream Eater beside a sleep move),
+    then the **v4 retune**. Start from `main` with `/speckit-specify` (it creates the branch and spec number; ask the owner whether
+    044b keeps a `044-` name or takes the next number). Clarify and analyze always run; apply analyze fixes without asking; stop for
+    the owner's answers.
+  - **Retune notes** (FUTURE-FEATURES, "For the v4 retune"): 044a's nothing-adopted result and the setter-tie in its scoring; the
+    stall gap (043); heals past the horizon (041); the unweighted hazard value and do-nothing moves (042).
+  - **Stale docstrings still open** (fix in the feature that next touches each file; any edit changes the code hashes):
+    `optimizer/levels.py` (names v2, "4 x confirm_min"), `optimizer/api.py` (`out_dir`), `legality/validator.py` ("both OFF"),
+    `sim/policy/expectimax2.mjs` (Quick Claw "not triggered"; default named as v2), `sim/gauntlet.mjs`, `sim/policy/greedy.mjs`,
+    `sim/test/replay.test.mjs`, `sim/test/determinism.test.mjs`. (`optimizer/run.py`'s were fixed in 044a.)
+  - **Working rules**: measurements and suites alone (`pgrep -a -x node; pgrep -a pytest` empty first); no edits to `sim/`, `src/`
+    or tracked docs during a run (draft in the scratchpad); times from `date`, in Eastern; never pipe a gating command into
+    `tail`/`head`; stage only the files meant; push every code commit; merge to `main` without asking once the feature's merge rule
+    and both gates pass (Node suite inside `sim/`; full pytest, about 1 h 55 min); wait on jobs with `run_in_background` on the job
+    itself, never a `pgrep -f` loop; temp files only in the session scratchpad.
+  - **Hand checks on resume**: `git status -sb` shows `main...origin/main` with no ahead/behind; `git log --oneline -3` shows this
+    save on top of `3158bb0 docs(044a): gates recorded`; `pgrep -a -x node; pgrep -a pytest` empty; after the reboot the first
+    ledger build takes about 35 s.
+  - **Traps learned (044a)**: role-check entries are copied into result.json (provenance stages), so an entry must carry no wall
+    time (a `seconds` key broke both determinism tests; times live in state.json `setup_check_entries_s`, one per played entry);
+    test fakes of `member_candidates` must accept every new keyword (`field_offers`); `resolve_species` takes exactly six species;
+    `validate()` returns a list of violations, not a report object; a weather's Solar Beam check must include sand's Rock Special
+    Defence factor; every B2 Rain Dance learner uses TM18 (one copy), so two-setter rain teams are unbuildable there.
+
 - **RESUME (end of session 2026-12-07).**
   - **Checkout**: `main` (043 merged, plus this save) in the main checkout, in sync with origin. Clean apart from the owner's
     untracked files (`.specify/assessments/`, `.specify/extensions*`, `.claude/skills/speckit-assess-*`, `held_items.md`, the
