@@ -1,0 +1,68 @@
+Roserade @ Meadow Plate
+Ability: Natural Cure
+Level: 58
+EVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe
+Hardy Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Grass Knot
+- Magical Leaf
+- Shadow Ball
+- Poison Jab
+
+Blissey @ Sitrus Berry
+Ability: Natural Cure
+Level: 57
+EVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe
+Hardy Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Ice Beam
+- Fire Blast
+- Psychic
+- Thunder
+
+Gliscor @ Sitrus Berry
+Ability: Hyper Cutter
+Level: 58
+EVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe
+Hardy Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Earthquake
+- Aerial Ace
+- Stone Edge
+- Ice Fang
+
+Milotic @ Expert Belt
+Ability: Marvel Scale
+Level: 59
+EVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe
+Hardy Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Hydro Pump
+- Surf
+- Ice Beam
+- Dragon Pulse
+
+Gardevoir @ Sitrus Berry
+Ability: Synchronize
+Level: 58
+EVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe
+Hardy Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Psychic
+- Thunderbolt
+- Icy Wind
+- Magical Leaf
+
+Lucario @ Sitrus Berry
+Ability: Steadfast
+Level: 55
+EVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe
+Hardy Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Close Combat
+- Psychic
+- Rock Slide
+- Shadow Claw
+
+Notes:
+Milotic: Surf is filler: no live replacement left: the set's other moves already cover every League opponent; nothing else it learns is the best choice against any of them

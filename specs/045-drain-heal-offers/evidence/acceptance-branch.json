@@ -1,0 +1,1276 @@
+{
+ "side": "branch",
+ "start": "2026-12-09 12:06:17 PM EST",
+ "wall_s": 712.8,
+ "winner": {
+  "dir": "b2-branch",
+  "species": [
+   "garchomp",
+   "infernape",
+   "staraptor",
+   "rotom",
+   "floatzel",
+   "weavile"
+  ],
+  "moves": [
+   [
+    "earthquake",
+    "dragon_claw",
+    "rock_slide",
+    "crunch"
+   ],
+   [
+    "fire_blast",
+    "flamethrower",
+    "close_combat",
+    "grass_knot"
+   ],
+   [
+    "return",
+    "aerial_ace",
+    "pluck",
+    "close_combat"
+   ],
+   [
+    "thunderbolt",
+    "shadow_ball",
+    "charge_beam",
+    "thunder_shock"
+   ],
+   [
+    "waterfall",
+    "ice_punch",
+    "crunch",
+    "focus_blast"
+   ],
+   [
+    "ice_punch",
+    "night_slash",
+    "aerial_ace",
+    "brick_break"
+   ]
+  ],
+  "items": [
+   "sitrus_berry",
+   "expert_belt",
+   "sitrus_berry",
+   "wise_glasses",
+   "sitrus_berry",
+   "icicle_plate"
+  ],
+  "levels": [
+   52,
+   51,
+   50,
+   50,
+   50,
+   53
+  ],
+  "roles": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "clear_rate": 0.928,
+  "clear_ci95": [
+   0.9019315959830375,
+   0.9475419685818739
+  ],
+  "n_runs": 500,
+  "qualified": false,
+  "expected_avg_final_level": 51.685344827586206,
+  "setup_check": [
+   {
+    "slot": 1,
+    "kind": "setup",
+    "role": "attacker",
+    "shape": "setup",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_EARTHQUAKE",
+     "MOVE_DRAGON_CLAW",
+     "MOVE_STONE_EDGE",
+     "MOVE_SWORDS_DANCE"
+    ],
+    "item": "sitrus_berry",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.91,
+    "clear_rate_current": 0.94,
+    "p_value": 0.60723876953125,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 1,
+    "kind": "role",
+    "role": "attacker",
+    "shape": "utility",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_EARTHQUAKE",
+     "MOVE_DRAGON_CLAW",
+     "MOVE_STONE_EDGE",
+     "MOVE_TOXIC"
+    ],
+    "item": "sitrus_berry",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.89,
+    "clear_rate_current": 0.94,
+    "p_value": 0.332305908203125,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 2,
+    "kind": "setup",
+    "role": "attacker",
+    "shape": "setup",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_FIRE_BLAST",
+     "MOVE_CLOSE_COMBAT",
+     "MOVE_GRASS_KNOT",
+     "MOVE_SWORDS_DANCE"
+    ],
+    "item": "expert_belt",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.93,
+    "clear_rate_current": 0.94,
+    "p_value": 1.0,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 2,
+    "kind": "role",
+    "role": "attacker",
+    "shape": "utility",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_FIRE_BLAST",
+     "MOVE_CLOSE_COMBAT",
+     "MOVE_GRASS_KNOT",
+     "MOVE_TOXIC"
+    ],
+    "item": "expert_belt",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.93,
+    "clear_rate_current": 0.94,
+    "p_value": 1.0,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 3,
+    "kind": "setup",
+    "role": "attacker",
+    "shape": "setup",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_RETURN",
+     "MOVE_AERIAL_ACE",
+     "MOVE_CLOSE_COMBAT",
+     "MOVE_AGILITY"
+    ],
+    "item": "sitrus_berry",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.94,
+    "clear_rate_current": 0.94,
+    "p_value": 1.0,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 3,
+    "kind": "role",
+    "role": "attacker",
+    "shape": "utility",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_RETURN",
+     "MOVE_AERIAL_ACE",
+     "MOVE_CLOSE_COMBAT",
+     "MOVE_TOXIC"
+    ],
+    "item": "sitrus_berry",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.93,
+    "clear_rate_current": 0.94,
+    "p_value": 1.0,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 4,
+    "kind": "setup",
+    "role": "attacker",
+    "shape": "setup",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_THUNDERBOLT",
+     "MOVE_SHADOW_BALL",
+     "MOVE_CHARGE_BEAM",
+     "MOVE_CHARGE"
+    ],
+    "item": "wise_glasses",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.94,
+    "clear_rate_current": 0.94,
+    "p_value": 1.0,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 4,
+    "kind": "role",
+    "role": "attacker",
+    "shape": "utility",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_THUNDERBOLT",
+     "MOVE_SHADOW_BALL",
+     "MOVE_CHARGE_BEAM",
+     "MOVE_TOXIC"
+    ],
+    "item": "wise_glasses",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.95,
+    "clear_rate_current": 0.94,
+    "p_value": 1.0,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 5,
+    "kind": "setup",
+    "role": "attacker",
+    "shape": "setup",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_WATERFALL",
+     "MOVE_ICE_BEAM",
+     "MOVE_CRUNCH",
+     "MOVE_AGILITY"
+    ],
+    "item": "sitrus_berry",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.95,
+    "clear_rate_current": 0.94,
+    "p_value": 1.0,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 5,
+    "kind": "role",
+    "role": "attacker",
+    "shape": "utility",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_WATERFALL",
+     "MOVE_ICE_BEAM",
+     "MOVE_CRUNCH",
+     "MOVE_TOXIC"
+    ],
+    "item": "sitrus_berry",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.95,
+    "clear_rate_current": 0.94,
+    "p_value": 1.0,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 6,
+    "kind": "setup",
+    "role": "attacker",
+    "shape": "setup",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_ICE_PUNCH",
+     "MOVE_NIGHT_SLASH",
+     "MOVE_BRICK_BREAK",
+     "MOVE_SWORDS_DANCE"
+    ],
+    "item": "icicle_plate",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.96,
+    "clear_rate_current": 0.94,
+    "p_value": 0.5,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 6,
+    "kind": "role",
+    "role": "attacker",
+    "shape": "utility",
+    "weather": null,
+    "setters": null,
+    "value": null,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_ICE_PUNCH",
+     "MOVE_NIGHT_SLASH",
+     "MOVE_BRICK_BREAK",
+     "MOVE_TOXIC"
+    ],
+    "item": "icicle_plate",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.94,
+    "clear_rate_current": 0.94,
+    "p_value": 1.0,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 3,
+    "kind": "weather",
+    "role": null,
+    "shape": null,
+    "weather": "rain",
+    "setters": [
+     3
+    ],
+    "value": 0.355078,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_RETURN",
+     "MOVE_AERIAL_ACE",
+     "MOVE_CLOSE_COMBAT",
+     "MOVE_RAIN_DANCE"
+    ],
+    "item": "damp_rock",
+    "team_changes": [
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_EARTHQUAKE",
+       "MOVE_DRAGON_CLAW",
+       "MOVE_SURF",
+       "MOVE_STONE_EDGE"
+      ],
+      "moves_before": [
+       "MOVE_EARTHQUAKE",
+       "MOVE_DRAGON_CLAW",
+       "MOVE_ROCK_SLIDE",
+       "MOVE_CRUNCH"
+      ],
+      "slot": 1
+     },
+     {
+      "item_after": "expert_belt",
+      "item_before": "expert_belt",
+      "kept": false,
+      "moves_after": [
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_GRASS_KNOT",
+       "MOVE_FIRE_BLAST",
+       "MOVE_SHADOW_CLAW"
+      ],
+      "moves_before": [
+       "MOVE_FIRE_BLAST",
+       "MOVE_FLAMETHROWER",
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_GRASS_KNOT"
+      ],
+      "slot": 2
+     },
+     {
+      "item_after": "damp_rock",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_RETURN",
+       "MOVE_AERIAL_ACE",
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_RAIN_DANCE"
+      ],
+      "moves_before": [
+       "MOVE_RETURN",
+       "MOVE_AERIAL_ACE",
+       "MOVE_PLUCK",
+       "MOVE_CLOSE_COMBAT"
+      ],
+      "setter": true,
+      "slot": 3
+     },
+     {
+      "item_after": "wise_glasses",
+      "item_before": "wise_glasses",
+      "kept": false,
+      "moves_after": [
+       "MOVE_THUNDER",
+       "MOVE_SHADOW_BALL",
+       "MOVE_DARK_PULSE",
+       "MOVE_CHARGE_BEAM"
+      ],
+      "moves_before": [
+       "MOVE_THUNDERBOLT",
+       "MOVE_SHADOW_BALL",
+       "MOVE_CHARGE_BEAM",
+       "MOVE_THUNDER_SHOCK"
+      ],
+      "slot": 4
+     },
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_WATERFALL",
+       "MOVE_AQUA_JET",
+       "MOVE_ICE_BEAM",
+       "MOVE_RETURN"
+      ],
+      "moves_before": [
+       "MOVE_WATERFALL",
+       "MOVE_ICE_PUNCH",
+       "MOVE_CRUNCH",
+       "MOVE_FOCUS_BLAST"
+      ],
+      "slot": 5
+     }
+    ],
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.92,
+    "clear_rate_current": 0.94,
+    "p_value": 0.79052734375,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 4,
+    "kind": "weather",
+    "role": null,
+    "shape": null,
+    "weather": "rain",
+    "setters": [
+     4
+    ],
+    "value": 0.355078,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_THUNDER",
+     "MOVE_SHADOW_BALL",
+     "MOVE_CHARGE_BEAM",
+     "MOVE_RAIN_DANCE"
+    ],
+    "item": "damp_rock",
+    "team_changes": [
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_EARTHQUAKE",
+       "MOVE_DRAGON_CLAW",
+       "MOVE_SURF",
+       "MOVE_STONE_EDGE"
+      ],
+      "moves_before": [
+       "MOVE_EARTHQUAKE",
+       "MOVE_DRAGON_CLAW",
+       "MOVE_ROCK_SLIDE",
+       "MOVE_CRUNCH"
+      ],
+      "slot": 1
+     },
+     {
+      "item_after": "expert_belt",
+      "item_before": "expert_belt",
+      "kept": false,
+      "moves_after": [
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_GRASS_KNOT",
+       "MOVE_FIRE_BLAST",
+       "MOVE_SHADOW_CLAW"
+      ],
+      "moves_before": [
+       "MOVE_FIRE_BLAST",
+       "MOVE_FLAMETHROWER",
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_GRASS_KNOT"
+      ],
+      "slot": 2
+     },
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_RETURN",
+       "MOVE_AERIAL_ACE",
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_AIR_CUTTER"
+      ],
+      "moves_before": [
+       "MOVE_RETURN",
+       "MOVE_AERIAL_ACE",
+       "MOVE_PLUCK",
+       "MOVE_CLOSE_COMBAT"
+      ],
+      "slot": 3
+     },
+     {
+      "item_after": "damp_rock",
+      "item_before": "wise_glasses",
+      "kept": false,
+      "moves_after": [
+       "MOVE_THUNDER",
+       "MOVE_SHADOW_BALL",
+       "MOVE_CHARGE_BEAM",
+       "MOVE_RAIN_DANCE"
+      ],
+      "moves_before": [
+       "MOVE_THUNDERBOLT",
+       "MOVE_SHADOW_BALL",
+       "MOVE_CHARGE_BEAM",
+       "MOVE_THUNDER_SHOCK"
+      ],
+      "setter": true,
+      "slot": 4
+     },
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_WATERFALL",
+       "MOVE_AQUA_JET",
+       "MOVE_ICE_BEAM",
+       "MOVE_RETURN"
+      ],
+      "moves_before": [
+       "MOVE_WATERFALL",
+       "MOVE_ICE_PUNCH",
+       "MOVE_CRUNCH",
+       "MOVE_FOCUS_BLAST"
+      ],
+      "slot": 5
+     }
+    ],
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.91,
+    "clear_rate_current": 0.94,
+    "p_value": 0.60723876953125,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 5,
+    "kind": "weather",
+    "role": null,
+    "shape": null,
+    "weather": "hail",
+    "setters": [
+     5
+    ],
+    "value": 0.155394,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_WATERFALL",
+     "MOVE_BLIZZARD",
+     "MOVE_CRUNCH",
+     "MOVE_HAIL"
+    ],
+    "item": "icy_rock",
+    "team_changes": [
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_EARTHQUAKE",
+       "MOVE_DRAGON_CLAW",
+       "MOVE_STONE_EDGE",
+       "MOVE_FIRE_BLAST"
+      ],
+      "moves_before": [
+       "MOVE_EARTHQUAKE",
+       "MOVE_DRAGON_CLAW",
+       "MOVE_ROCK_SLIDE",
+       "MOVE_CRUNCH"
+      ],
+      "slot": 1
+     },
+     {
+      "item_after": "expert_belt",
+      "item_before": "expert_belt",
+      "kept": false,
+      "moves_after": [
+       "MOVE_FIRE_BLAST",
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_FIRE_PUNCH",
+       "MOVE_GRASS_KNOT"
+      ],
+      "moves_before": [
+       "MOVE_FIRE_BLAST",
+       "MOVE_FLAMETHROWER",
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_GRASS_KNOT"
+      ],
+      "slot": 2
+     },
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_RETURN",
+       "MOVE_AERIAL_ACE",
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_AIR_CUTTER"
+      ],
+      "moves_before": [
+       "MOVE_RETURN",
+       "MOVE_AERIAL_ACE",
+       "MOVE_PLUCK",
+       "MOVE_CLOSE_COMBAT"
+      ],
+      "slot": 3
+     },
+     {
+      "item_after": "wise_glasses",
+      "item_before": "wise_glasses",
+      "kept": false,
+      "moves_after": [
+       "MOVE_THUNDERBOLT",
+       "MOVE_SHADOW_BALL",
+       "MOVE_DARK_PULSE",
+       "MOVE_CHARGE_BEAM"
+      ],
+      "moves_before": [
+       "MOVE_THUNDERBOLT",
+       "MOVE_SHADOW_BALL",
+       "MOVE_CHARGE_BEAM",
+       "MOVE_THUNDER_SHOCK"
+      ],
+      "slot": 4
+     },
+     {
+      "item_after": "icy_rock",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_WATERFALL",
+       "MOVE_BLIZZARD",
+       "MOVE_CRUNCH",
+       "MOVE_HAIL"
+      ],
+      "moves_before": [
+       "MOVE_WATERFALL",
+       "MOVE_ICE_PUNCH",
+       "MOVE_CRUNCH",
+       "MOVE_FOCUS_BLAST"
+      ],
+      "setter": true,
+      "slot": 5
+     }
+    ],
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.9,
+    "clear_rate_current": 0.94,
+    "p_value": 0.454498291015625,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 6,
+    "kind": "weather",
+    "role": null,
+    "shape": null,
+    "weather": "hail",
+    "setters": [
+     6
+    ],
+    "value": 0.133371,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_ICE_PUNCH",
+     "MOVE_NIGHT_SLASH",
+     "MOVE_BRICK_BREAK",
+     "MOVE_HAIL"
+    ],
+    "item": "icy_rock",
+    "team_changes": [
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_EARTHQUAKE",
+       "MOVE_DRAGON_CLAW",
+       "MOVE_STONE_EDGE",
+       "MOVE_FIRE_BLAST"
+      ],
+      "moves_before": [
+       "MOVE_EARTHQUAKE",
+       "MOVE_DRAGON_CLAW",
+       "MOVE_ROCK_SLIDE",
+       "MOVE_CRUNCH"
+      ],
+      "slot": 1
+     },
+     {
+      "item_after": "expert_belt",
+      "item_before": "expert_belt",
+      "kept": false,
+      "moves_after": [
+       "MOVE_FIRE_BLAST",
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_FIRE_PUNCH",
+       "MOVE_GRASS_KNOT"
+      ],
+      "moves_before": [
+       "MOVE_FIRE_BLAST",
+       "MOVE_FLAMETHROWER",
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_GRASS_KNOT"
+      ],
+      "slot": 2
+     },
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_RETURN",
+       "MOVE_AERIAL_ACE",
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_AIR_CUTTER"
+      ],
+      "moves_before": [
+       "MOVE_RETURN",
+       "MOVE_AERIAL_ACE",
+       "MOVE_PLUCK",
+       "MOVE_CLOSE_COMBAT"
+      ],
+      "slot": 3
+     },
+     {
+      "item_after": "wise_glasses",
+      "item_before": "wise_glasses",
+      "kept": false,
+      "moves_after": [
+       "MOVE_THUNDERBOLT",
+       "MOVE_SHADOW_BALL",
+       "MOVE_DARK_PULSE",
+       "MOVE_CHARGE_BEAM"
+      ],
+      "moves_before": [
+       "MOVE_THUNDERBOLT",
+       "MOVE_SHADOW_BALL",
+       "MOVE_CHARGE_BEAM",
+       "MOVE_THUNDER_SHOCK"
+      ],
+      "slot": 4
+     },
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_WATERFALL",
+       "MOVE_BLIZZARD",
+       "MOVE_RETURN",
+       "MOVE_CRUNCH"
+      ],
+      "moves_before": [
+       "MOVE_WATERFALL",
+       "MOVE_ICE_PUNCH",
+       "MOVE_CRUNCH",
+       "MOVE_FOCUS_BLAST"
+      ],
+      "slot": 5
+     },
+     {
+      "item_after": "icy_rock",
+      "item_before": "icicle_plate",
+      "kept": false,
+      "moves_after": [
+       "MOVE_ICE_PUNCH",
+       "MOVE_NIGHT_SLASH",
+       "MOVE_BRICK_BREAK",
+       "MOVE_HAIL"
+      ],
+      "moves_before": [
+       "MOVE_ICE_PUNCH",
+       "MOVE_NIGHT_SLASH",
+       "MOVE_AERIAL_ACE",
+       "MOVE_BRICK_BREAK"
+      ],
+      "setter": true,
+      "slot": 6
+     }
+    ],
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.75,
+    "clear_rate_current": 0.94,
+    "p_value": 0.000310748815536499,
+    "verdict": "current better",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 2,
+    "kind": "weather",
+    "role": null,
+    "shape": null,
+    "weather": "sun",
+    "setters": [
+     2
+    ],
+    "value": 0.05178,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_FIRE_BLAST",
+     "MOVE_CLOSE_COMBAT",
+     "MOVE_GRASS_KNOT",
+     "MOVE_SUNNY_DAY"
+    ],
+    "item": "heat_rock",
+    "team_changes": [
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_EARTHQUAKE",
+       "MOVE_DRAGON_CLAW",
+       "MOVE_FIRE_BLAST",
+       "MOVE_STONE_EDGE"
+      ],
+      "moves_before": [
+       "MOVE_EARTHQUAKE",
+       "MOVE_DRAGON_CLAW",
+       "MOVE_ROCK_SLIDE",
+       "MOVE_CRUNCH"
+      ],
+      "slot": 1
+     },
+     {
+      "item_after": "heat_rock",
+      "item_before": "expert_belt",
+      "kept": false,
+      "moves_after": [
+       "MOVE_FIRE_BLAST",
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_GRASS_KNOT",
+       "MOVE_SUNNY_DAY"
+      ],
+      "moves_before": [
+       "MOVE_FIRE_BLAST",
+       "MOVE_FLAMETHROWER",
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_GRASS_KNOT"
+      ],
+      "setter": true,
+      "slot": 2
+     },
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_RETURN",
+       "MOVE_AERIAL_ACE",
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_AIR_CUTTER"
+      ],
+      "moves_before": [
+       "MOVE_RETURN",
+       "MOVE_AERIAL_ACE",
+       "MOVE_PLUCK",
+       "MOVE_CLOSE_COMBAT"
+      ],
+      "slot": 3
+     },
+     {
+      "item_after": "wise_glasses",
+      "item_before": "wise_glasses",
+      "kept": false,
+      "moves_after": [
+       "MOVE_THUNDERBOLT",
+       "MOVE_SHADOW_BALL",
+       "MOVE_DARK_PULSE",
+       "MOVE_CHARGE_BEAM"
+      ],
+      "moves_before": [
+       "MOVE_THUNDERBOLT",
+       "MOVE_SHADOW_BALL",
+       "MOVE_CHARGE_BEAM",
+       "MOVE_THUNDER_SHOCK"
+      ],
+      "slot": 4
+     },
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_ICE_BEAM",
+       "MOVE_WATERFALL",
+       "MOVE_CRUNCH",
+       "MOVE_FOCUS_BLAST"
+      ],
+      "moves_before": [
+       "MOVE_WATERFALL",
+       "MOVE_ICE_PUNCH",
+       "MOVE_CRUNCH",
+       "MOVE_FOCUS_BLAST"
+      ],
+      "slot": 5
+     }
+    ],
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.82,
+    "clear_rate_current": 0.94,
+    "p_value": 0.01690053939819336,
+    "verdict": "current better",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 3,
+    "kind": "weather",
+    "role": null,
+    "shape": null,
+    "weather": "sun",
+    "setters": [
+     3
+    ],
+    "value": 0.05178,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_RETURN",
+     "MOVE_AERIAL_ACE",
+     "MOVE_CLOSE_COMBAT",
+     "MOVE_SUNNY_DAY"
+    ],
+    "item": "heat_rock",
+    "team_changes": [
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_EARTHQUAKE",
+       "MOVE_DRAGON_CLAW",
+       "MOVE_FIRE_BLAST",
+       "MOVE_STONE_EDGE"
+      ],
+      "moves_before": [
+       "MOVE_EARTHQUAKE",
+       "MOVE_DRAGON_CLAW",
+       "MOVE_ROCK_SLIDE",
+       "MOVE_CRUNCH"
+      ],
+      "slot": 1
+     },
+     {
+      "item_after": "expert_belt",
+      "item_before": "expert_belt",
+      "kept": false,
+      "moves_after": [
+       "MOVE_FIRE_BLAST",
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_EMBER",
+       "MOVE_GRASS_KNOT"
+      ],
+      "moves_before": [
+       "MOVE_FIRE_BLAST",
+       "MOVE_FLAMETHROWER",
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_GRASS_KNOT"
+      ],
+      "slot": 2
+     },
+     {
+      "item_after": "heat_rock",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_RETURN",
+       "MOVE_AERIAL_ACE",
+       "MOVE_CLOSE_COMBAT",
+       "MOVE_SUNNY_DAY"
+      ],
+      "moves_before": [
+       "MOVE_RETURN",
+       "MOVE_AERIAL_ACE",
+       "MOVE_PLUCK",
+       "MOVE_CLOSE_COMBAT"
+      ],
+      "setter": true,
+      "slot": 3
+     },
+     {
+      "item_after": "wise_glasses",
+      "item_before": "wise_glasses",
+      "kept": false,
+      "moves_after": [
+       "MOVE_THUNDERBOLT",
+       "MOVE_SHADOW_BALL",
+       "MOVE_DARK_PULSE",
+       "MOVE_CHARGE_BEAM"
+      ],
+      "moves_before": [
+       "MOVE_THUNDERBOLT",
+       "MOVE_SHADOW_BALL",
+       "MOVE_CHARGE_BEAM",
+       "MOVE_THUNDER_SHOCK"
+      ],
+      "slot": 4
+     },
+     {
+      "item_after": "sitrus_berry",
+      "item_before": "sitrus_berry",
+      "kept": false,
+      "moves_after": [
+       "MOVE_ICE_BEAM",
+       "MOVE_WATERFALL",
+       "MOVE_CRUNCH",
+       "MOVE_FOCUS_BLAST"
+      ],
+      "moves_before": [
+       "MOVE_WATERFALL",
+       "MOVE_ICE_PUNCH",
+       "MOVE_CRUNCH",
+       "MOVE_FOCUS_BLAST"
+      ],
+      "slot": 5
+     }
+    ],
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.82,
+    "clear_rate_current": 0.94,
+    "p_value": 0.022655844688415527,
+    "verdict": "current better",
+    "adopted": false,
+    "result": null
+   },
+   {
+    "slot": 4,
+    "kind": "screen",
+    "role": null,
+    "shape": null,
+    "weather": null,
+    "setters": null,
+    "value": 0.5,
+    "loss": null,
+    "score": null,
+    "big_root": null,
+    "moves_before": null,
+    "moves": [
+     "MOVE_THUNDERBOLT",
+     "MOVE_SHADOW_BALL",
+     "MOVE_LIGHT_SCREEN",
+     "MOVE_REFLECT"
+    ],
+    "item": "light_clay",
+    "team_changes": null,
+    "batches": 1,
+    "n_paired": 100,
+    "clear_rate_setup": 0.95,
+    "clear_rate_current": 0.94,
+    "p_value": 1.0,
+    "verdict": "indistinguishable",
+    "adopted": false,
+    "result": null
+   }
+  ],
+  "heal_entry_seconds": [],
+  "adopted": [],
+  "timing": {
+   "ability_screen": 0.0,
+   "calibrate": 14.7,
+   "confirm": 87.4,
+   "level_search": 208.8,
+   "screen": 353.0,
+   "setup_check_entries_s": [
+    11.4,
+    5.7,
+    5.6,
+    5.5,
+    5.4,
+    5.4,
+    5.3,
+    5.3,
+    5.4,
+    5.4,
+    5.3,
+    5.3,
+    6.4,
+    6.2,
+    5.9,
+    5.8,
+    5.8,
+    5.8,
+    5.7
+   ],
+   "total_s_this_session": 711.7
+  },
+  "entry_seconds": [
+   11.4,
+   5.7,
+   5.6,
+   5.5,
+   5.4,
+   5.4,
+   5.3,
+   5.3,
+   5.4,
+   5.4,
+   5.3,
+   5.3,
+   6.4,
+   6.2,
+   5.9,
+   5.8,
+   5.8,
+   5.8,
+   5.7
+  ],
+  "sim_code_hash": "sha256:7466511727d37822b11726f3857e5d0bffb52d3d80f2af7b62356ea1b2a372a9",
+  "platsim_code_hash": "sha256:c4267abc942e7e5b617b5d962c381c6d8e22c4b04e3181549ef79ad76b3825ed"
+ },
+ "end": "2026-12-09 12:18:10 PM EST"
+}

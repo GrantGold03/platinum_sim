@@ -50,7 +50,10 @@ retune.
   beside a sleep move).
   **044a done 2026-12-08** (`specs/044-field-effect-offers/`): weather teams (every member re-ranked under the weather), up to two
   setters per weather, one weather and one screen setter per team, a field phase after 043's role sets. Nothing adopted on B2 or
-  043's check team (seven and six field tests). **Next: 044b.**
+  043's check team (seven and six field tests).
+  **044b done 2026-12-09 as 045** (`specs/045-drain-heal-offers/`): heal sets (Leech Seed, Ingrain, Aqua Ring, Wish) and sleep sets
+  (own sleep move + Dream Eater) in a third role-check phase, Big Root to the first adopted raised set. Nothing adopted on the check
+  team (three tests, 21.8 s); B2 has no learner. **Next: the v4 retune.**
 - **For the v4 retune** (from 044a, 2026-12-08): no weather or screen set was adopted on either acceptance team; like the stall gap,
   the two-turn player may undervalue an 8-turn field effect. The field-offer scoring (coverage gains) ties a setter that loses
   nothing with the members a weather helps (Staraptor was B2's first rain setter); a retune that values field turns should revisit
@@ -66,6 +69,9 @@ retune.
   confirmed levels). The role check runs only on the bisection winner; whether role sets should also be tried on the runner-up, or
   after the descent, is open.
   **Owner (2026-12-08): wait; revisit after the v4 retune.**
+- **For the v4 retune** (from 045, 2026-12-09): no heal or sleep set was adopted on 043's check team (Roserade's Leech Seed with Big
+  Root p 0.83, Blissey's Sing + Dream Eater p 1.0, Gardevoir's Wish p 0.24, 100 pairs each); the two-turn player sees a heal only
+  within its look-ahead (041). Measure with `specs/045-drain-heal-offers/scripts/acceptance.py`.
 - **After the v4 retune: retune how moves and sets are chosen** (owner, 2026-12-09). Once the player is retuned, the optimizer's
   move and set choice may need its own retune: the coverage valuation (`move_value`), the marginal-coverage pools and set ranking
   (026), the role shapes and status values (043), the field-offer scoring (044a, its setter tie) and the heal and sleep-set scoring

@@ -30,3 +30,22 @@
 - Tests (alone): `test_heal_offers.py` 17 passed; with `test_field_offers.py`, `test_role_offers.py`,
   `test_marginal_coverage.py` 122 passed (after the 044a test change); `test_field_offers.py::test_switch_off...` and
   `tests/integration/test_optimize_small.py` 2 passed in 29 min 19 s, exit 0 (12:05 PM).
+
+## T014: acceptance (2026-12-09, 12:06 PM to 1:01 PM EST, alone, 16 workers)
+
+| Side | Team and levels | Avg final | Wall |
+|---|---|---|---|
+| b2-branch | Garchomp, Infernape, Staraptor, Rotom, Floatzel, Weavile 52/51/50/50/50/53 | 51.69 | 712.8 s |
+| b2-branch-off | same | 51.69 | 715.5 s |
+| check-branch | Roserade, Blissey, Gliscor, Milotic, Gardevoir, Lucario 58/57/58/59/58/55 | 58.06 | 979.4 s |
+| check-branch-off | same | 58.06 | 926.7 s |
+
+- **SC-003**: b2-branch-off and check-branch-off identical to `main` once the volatile fields are removed.
+- **FR-012 (SC-004)**: B2 winner, levels and sets identical; no heal or sleep set adopted (no B2 member learns one); pass.
+- **Check team heal phase** (after phase 1's Milotic Recover + Toxic adoption and 044a's field phase, nothing adopted there):
+  - slot 4 Milotic: skipped, fewer than two attacks (Recover + Toxic + Aqua Ring).
+  - slot 1 Roserade Leech Seed, Big Root, score 0.952: 100 pairs, 12 vs 10 discordant, p 0.83, not adopted.
+  - slot 2 Blissey Sing + Dream Eater, Big Root (free, Roserade's not adopted), score 0.471: 100 pairs, 10 vs 10, p 1.0.
+  - slot 5 Gardevoir Wish, Sitrus Berry, score 0.459: 100 pairs, 6 vs 12, p 0.24.
+  - Order followed the scores. Extra time (FR-013, SC-005): the three heal entries 6.9 + 7.6 + 7.3 = 21.8 s (state.json); B2 none.
+- No set adopted, so US2 scenario 5's CSV check does not apply on these teams (the adoption path is covered by the fake-pool test).
