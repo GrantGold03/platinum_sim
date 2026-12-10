@@ -1,17 +1,62 @@
-# START HERE (updated 2026-12-09 6:55 PM EST; v5 retune R0 measured; owner decisions next)
-- **v5 retune R0 (measurement, no code change) done 2026-12-09, 4:22 to 6:54 PM EST.** Results and proposed next steps:
-  `docs/v4-retune-research.md` section 7; scripts and evidence `research/v5-retune/` (per-side caches `runs/v5-r0/sides/`, keyed
-  by sim_code_hash sha256:7466511727d3...). Headline: v4's whole budget deficit is `kPly2` (one second-ply AI sample); `kPly2=2`
-  recovers it on all 8 panel teams (threshold +2.95, rain +2.8 points, p 0.003 / 0.002; never worse) at 5 to 16% speed; kRoot 8
-  and floor 0 do nothing. The stall/heal teams are not budget: the leaf (R2) is the work; failed moves are the diagnostic (v4
-  stall: 309 Soft-Boileds at full HP, 137 second Wishes per 2,000).
-- **Decided 2026-12-09**: the retuned player is `expectimax2-v5` (default), v4 kept registered. Constitution 1.5.1: the level is a
-  score comparing sets; the goal is each member's four moves, item and ability (README intro aligned).
-- **Waiting on the owner**: (a) **decided: `kPly2: 2` waits and ships with the position scoring (R2)**; (b) **decided: the reference is `expectimax2-v4?kPly2=2`**; (c) **decided: the acceptance rule of section 6 item 0**; (d) **decided: leaf method A** (hand-derived terms, one tuned horizon), C open as a fallback. (e) **decided: scope** = R1, then R2 with `kPly2: 2` as v5; rest of C after; D's optional gaps deferred. **Not started: the
-  owner said do not start R1 yet (2026-12-09); wait for their go.** Then R1 (move-hit
-  record fix), R2, R3 via Spec Kit; after the retune, the move/set-choice retune.
-- **R0 traps**: the threshold team is the B2 winner at -1 level (0.77); -2 levels falls to 0.35, so it is steep. The rain team is
-  built from the role check's code (`weather_team`), not an optimizer result. `r0_baseline.py run` checks `assert_idle` first.
+# START HERE (updated 2026-12-09 11:26 PM EST; nightly save; nothing running; waiting on the owner's go for R1)
+
+**State.** `main` is clean apart from the owner's own untracked files. Pushed to origin. No branch is open and no job is running.
+- **Last code merge:** 045 (cca7502). Gates at 045: Node 535 pass; full pytest 811 passed, 4 xfailed, 1 h 59 min.
+- **Since then, docs and research only:** the retune research doc; the R0 measurement; constitution 1.5.1; five owner decisions;
+  the metamon assessment (killed).
+
+**What is next (in order, each through the full Spec Kit flow; clarify and analyze never skipped):**
+1. **R1, the move-hit record fix.** The record is not cleared on sleep, full-paralysis or freeze turns
+   (docs/v4-retune-research.md §2 D). **Do not start until the owner says go** (owner, 2026-12-09).
+2. **R2, the position scoring past the two-turn horizon**, method A: each effect's value hand-derived from the game rules in the
+   leaf's HP unit (Toxic escalation, residual damage, Leech Seed, Ingrain, Aqua Ring, a pending Wish, weather and screen turns,
+   heal tempo), with only the number of future turns counted tuned by paired battles on the stall and heal teams. It ships
+   together with `kPly2: 2` as **`expectimax2-v5`** (the new default; v4 stays registered and reproducible). Method C (a few tuned
+   group scales, or a value net on platsim's own gauntlet data) only if A leaves the stall gap open.
+3. **The rest of the search shape**, after R2 and measured against the new leaf: do-nothing moves, own flinch odds, second-ply
+   switches. The optional model gaps (side-effect statuses, secondary chances) are deferred.
+4. **After the retune:** retune how moves and sets are chosen (FUTURE-FEATURES).
+
+**Decisions in force (owner, 2026-12-09; detail in docs/v4-retune-research.md §6):**
+- **Name:** `expectimax2-v5`.
+- **Reference:** `expectimax2-v4?kPly2=2`.
+- **Acceptance rule:** no supported loss on any R0 panel team, and the player-made gap between kinds of set (the stall gap, the
+  weather team's loss) closed or narrowed.
+- **Leaf method:** A, with C open.
+- **Scope:** as in the list above.
+- **Constitution 1.5.1:** the goal is each member's four moves, held item and ability; the level is the score that compares sets.
+  Judge player changes by how they rank sets.
+
+**R0 in one paragraph** (§7). Eight-team panel, 2,000 paired gauntlets per side, 4:22 to 6:54 PM EST.
+- **Budget:** v4's whole budget deficit is the single second-ply AI sample. `kPly2=2` recovers it on all eight teams (threshold
+  team +2.95, rain +2.8 points, p 0.003 and 0.002; never below v4) for 5 to 16% of speed. `kRoot 8` and `floor 0` change nothing.
+- **Stall and heal:** not budget. v4, heavy and `kPly2=2` are level there. The failed-move counts are R2's diagnostic: v4 on the
+  stall team used Soft-Boiled at full HP 309 times and Wish while one was pending 137 times, per 2,000.
+- **v2 vs v4:** v2 (without 040 to 042) collapses on the stall (0.53) and heal (0.67) teams.
+
+**Where things live:**
+- Scripts and committed evidence: `research/v5-retune/` (`build_panel.py`, `r0_baseline.py` with modes calibrate, self, run and
+  report; `decomposition.py`; `ply2.py`; `evidence/` with the panel's team files).
+- Per-side caches: `runs/v5-r0/sides/`, gitignored and keyed by sim_code_hash sha256:7466511727d3.... They are reused only while
+  `sim/` is unchanged.
+- Session scratchpad copy: `runs/v5-r0/scratchpad-2026-12-09/`, verified with `SHA256SUMS`.
+
+**Working rules (unchanged):**
+- **Running:** measurements and suites run alone (`pgrep -a -x node; pgrep -a pytest` empty first). Never pipe a gating command
+  into head or tail. Wait on background jobs through run_in_background, never by polling.
+- **Editing and commits:** no edits to `sim/`, `src/` or tracked docs during a run (draft in the scratchpad). Stage only the files
+  meant; never the owner's untracked `.specify/assessments/`, `.specify/extensions*`, `.claude/skills/speckit-assess-*`,
+  `held_items.md`, or the deleted `.claude/scheduled_tasks.lock`.
+- **Branches and gates:** each feature gets its own branch in the main checkout. Push every code commit. Merge to `main` without
+  asking once the merge rule passes and both gates pass (Node inside `sim/`, then the full pytest of about 2 h).
+- **Times:** read them from `date`, in Eastern.
+
+**Traps:**
+- The threshold team is steep: B2 at -1 level clears 0.77, at -2 levels 0.35.
+- The R0 rain team was built by the role check's `weather_team`, not by an optimizer run.
+- Each 043 to 045 offer switch turns off only its own phase.
+- `is_attack` is False for Dream Eater.
+- A change to the leaf changes v4's play, so replay fixtures and digests must stay on v4 and v5 must be a new name.
 
 ## Earlier (2026-12-09 3:10 PM EST; 045 merged)
 - **045 done and merged 2026-12-09** (code cca7502). Spec, clarify (4 owner answers: every member one set, including those adopted

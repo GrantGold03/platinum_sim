@@ -53,7 +53,13 @@ retune.
   043's check team (seven and six field tests).
   **044b done 2026-12-09 as 045** (`specs/045-drain-heal-offers/`): heal sets (Leech Seed, Ingrain, Aqua Ring, Wish) and sleep sets
   (own sleep move + Dream Eater) in a third role-check phase, Big Root to the first adopted raised set. Nothing adopted on the check
-  team (three tests, 21.8 s); B2 has no learner. **Next: the v4 retune.**
+  team (three tests, 21.8 s); B2 has no learner. **Next: the v4 retune**, planned and measured 2026-12-09
+  (`docs/v4-retune-research.md`; R0 results in its section 7). The retuned player will be `expectimax2-v5`. Decided order: R1 (the
+  move-hit record fix), then R2 (position-scoring terms past the horizon, hand-derived, method A; C open) shipped with `kPly2: 2`;
+  the rest of the search-shape work after. Not started: waiting for the owner's go.
+- **Killed 2026-12-09: metamon as a replacement player** (assessment `.specify/assessments/metamon/`): too slow for the
+  optimizer, trained on level-100 human OU rather than the League, blind to the League's parties, outside the decomp. A value network
+  trained on platsim's own gauntlet data stays a possible method-C fallback for R2, only if method A leaves the stall gap open.
 - **For the v4 retune** (from 044a, 2026-12-08): no weather or screen set was adopted on either acceptance team; like the stall gap,
   the two-turn player may undervalue an 8-turn field effect. The field-offer scoring (coverage gains) ties a setter that loses
   nothing with the members a weather helps (Staraptor was B2's first rain setter); a retune that values field turns should revisit
