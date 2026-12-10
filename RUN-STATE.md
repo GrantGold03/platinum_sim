@@ -13,10 +13,11 @@ limitation. Gates: Node 550 pass; full pytest 811 passed, 4 xfailed in 1 h 56 mi
 **047 (R2, the leaf horizon), 2026-12-10, branch `047-leaf-horizon`:**
 - **Done:** spec, clarify (v5 registration is a separate feature; rain screens the grid), plan, tasks, analyze (4 fixed), the code
   (knob `horizon`, 0 in v4), Node 565 pass, and identity.
-- **Grid:** H = 1 chosen. H = 4 gives stall 0.88 but heal -6.7, with failed moves exploding.
+- **Grid:** H = 1 chosen. H = 4 gives stall 0.88 but heal -6.7, because the horizon is one-sided (a trace: Toxic and Leech Seed picks rise; failing picks under 1%).
 - **Panel against the reference:** stall +3.8, ref +0.75, rain -1.5 (not supported), b2thr -2.3 (p 0.03). **v5 fails the rule;**
   v5 is not registered.
-- **Next:** the gates, then the merge. After that, R3, starting with the do-nothing moves. Details: `specs/046-move-hit-clear/validation-log.md`.
+- **Gates passed** (Node 565, pytest 811 / 4 xfailed in 1 h 56 min); merged 2026-12-10.
+- **Next: R2b (048)**, the two-sided horizon (owner, 2026-12-10). R3 paused. Details: `specs/046-move-hit-clear/validation-log.md`.
 
 **What is next (in order, each through the full Spec Kit flow; clarify and analyze never skipped):**
 1. **R1, the move-hit record fix**: 046, above (the owner said go 2026-12-10).

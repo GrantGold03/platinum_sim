@@ -46,11 +46,11 @@ background jobs by running them in the background. Stage only the files meant; p
 
 ## Phase 6: Polish
 
-- [ ] T011 [P] README: the player paragraph (the horizon, the chosen H, its effect and cost); the "does not model" list; the v5
+- [X] T011 [P] README: the player paragraph (the horizon, the chosen H, its effect and cost); the "does not model" list; the v5
       retune lines; Known limitations if needed. `docs/ARCHITECTURE.md`: the player row.
-- [ ] T012 [P] FUTURE-FEATURES (R2 done; next: v5 registration if the verdict passes, else R3); `docs/v4-retune-research.md` §7 (R2
+- [X] T012 [P] FUTURE-FEATURES (R2 done; next: v5 registration if the verdict passes, else R3); `docs/v4-retune-research.md` §7 (R2
       result); RUN-STATE START HERE.
-- [ ] T013 Gates alone: Node inside `sim/`, then the full pytest in the background. Log both with exit codes; update the README gate
+- [X] T013 Gates alone: Node inside `sim/`, then the full pytest in the background. Log both with exit codes; update the README gate
       counts. Check that `git diff main --stat` shows only the planned files. Commit and push; merge to `main` (merge rule: SC-001 to
       SC-007 met; the knob is off in v4, so the merge does not depend on the v5 verdict); push `main`.
 

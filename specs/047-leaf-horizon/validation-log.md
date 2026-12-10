@@ -50,8 +50,9 @@ The base is `expectimax2-v4?kPly2=2&hitClear=1`. 2,000 paired gauntlets per team
   - stall: 454 → 635 → 1,268 → 5,853 → 18,753;
   - heal: 107 → 345 → 275 → 823 → 2,758;
   - Wishes while one is pending (stall): 122 → 152 → 640 → 1,184 → 2,582.
-  With a longer horizon a pending Wish or a residual looks valuable for longer, and the player chooses moves that fail: a second
-  Wish, a full-HP Soft-Boiled. This is R3's "do-nothing moves" problem made worse. It is the likely reason heal collapses at
+  **Corrected 2026-12-10 (see "Correction" below):** these counts are mostly forced or harmless (the stall Blissey has no attack,
+  so once Toxic and Stealth Rock are up every move fails), not the cause. The original line read: with a longer horizon the player
+  chooses moves that fail, the likely reason heal collapses at
   H ≥ 2 (heal is the team with Wish).
 - **Rain** is not hurt at any H (p 0.16 to 0.53). At H = 1 it gains 0.9 points against the base, not supported.
 
@@ -90,6 +91,33 @@ and 0.8470).
 
 **For R3:**
 - the threshold team (b2thr) is the one v5 must not lose;
-- the do-nothing moves are the clearest lever (the grid): with them fixed, a longer horizon (H = 4 lifted stall to 0.88) may become
-  usable;
+- the do-nothing moves were thought the clearest lever; the correction below shows the one-sided horizon is (R2b first);
 - v5 is not registered until a panel run meets the rule (clarify Q1).
+
+## Correction: why longer horizons lose on heal (2026-12-10, after the panel)
+
+The grid's explanation (the player picks moves that fail) was wrong. A trace (`evidence/trace/diag_wish.mjs`, 20 heal gauntlets
+on R0 seeds, the base with H = 0 and H = 4) counted picks of a Wish while one is pending, and of Recover or Soft-Boiled at full
+HP: 2 of 1,181 move decisions at H = 0, 9 of 1,480 at H = 4. That is too few to cost 6.7 points. What changes is the move mix:
+
+| move | H = 0 | H = 4 |
+|---|---|---|
+| Toxic | 23 | 81 |
+| Leech Seed | 2 | 52 |
+| Giga Drain | 8 | 51 |
+| Recover | 89 | 132 |
+| Hydro Pump | 60 | 29 |
+
+Clears: 17 of 20 at H = 0, 14 of 20 at H = 4.
+
+**Cause:** the roll-forward is one-sided. It plays H turns of residual effects with no attacks, so residual damage on the foe and
+healing count, but the foe's attacks in those turns do not. Status and stall lines are over-valued, more so as H grows. That also
+fits stall gaining (its plan is residuals).
+
+**Next:** R2b (048), a two-sided horizon (each active also takes the other's expected attack damage per horizon turn), before the
+search-shape work (R3, paused by the owner).
+
+## Gates (T013, 2026-12-10)
+
+- Node inside `sim/`, 3:13 to 3:16 PM EST: **565 pass, 0 fail, exit 0**.
+- Full pytest, 3:16 to 5:12 PM EST: **811 passed, 4 xfailed, 1 warning in 6,948.83 s, exit 0**.

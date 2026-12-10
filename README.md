@@ -81,8 +81,9 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
     weather damage, and screens and weather running out. Each step is the model's own decomp-checked rule; nothing new is fitted.
   - **Choosing H.** On stall, heal and rain (against the reference + 046):
     - H = 1 is the only value with no supported loss, so the pre-set rule chose it;
-    - H = 4 lifts the stall team from 0.74 to 0.88, but loses 6.7 points on heal, because the player then picks moves that fail (a
-      second Wish, a full-HP Soft-Boiled).
+    - H = 4 lifts the stall team from 0.74 to 0.88, but loses 6.7 points on heal. The horizon is one-sided: it counts H turns of residuals
+      but no attacks, so poisoning, seeding and stalling look better than they are (a trace: Toxic picks 23 → 81 and Leech Seed
+      2 → 52 on 20 heal gauntlets at H = 4; failing picks stay under 1%). R2b (048) makes it two-sided.
   - **H = 1 on the eight teams:** stall +3.8 points against the reference (p 0.005), and the stall gap narrows from 0.20 to 0.17. The
     reference team gains +0.75 (p 0.03). The threshold team loses 2.3 points (p 0.03), so v5 is not yet registered. Speed -6%.
     Details: `specs/047-leaf-horizon/validation-log.md`.
@@ -1267,7 +1268,7 @@ uv run pytest -q -m "not battle_sim"                       # fast mode: every te
 uv run pytest -q -m battle_sim                             # only the tests that start the battle worker
 uv run pytest -q -m browser tests/browser/                 # web page in the system Chrome (about 1 min)
 uv run pytest -q --ignore=tests/integration/test_policy_strength.py -k "not v7"   # skips the policy benchmark and V7; the two quick optimizes still run
-(cd sim && npm test)                                       # Node suites (550 tests at 046's gate, about 3 min)
+(cd sim && npm test)                                       # Node suites (565 tests at 047's gate, about 3 min)
 uv run pytest -q --durations=25                            # full suite with the 25 slowest tests listed (merge gate when the battle worker is affected)
 ```
 
@@ -1275,7 +1276,7 @@ The full pytest run includes long tests: the policy-strength benchmark (2,000 pa
 3 policies, plus 400 × 2 on the reversal team), the V7 evaluate determinism check (2 × 2,000
 gauntlets) and two `quick` optimizes.
 - **Full pytest:** the last full run was on 2026-12-07 (feature 043 merge gate): `uv run pytest -q --durations=25` gave
-  **811 passed, 4 xfailed in 6,999 s (1 h 57 min)** (feature 046's gate, 2026-12-10; 045's gate the same count in 1 h 59 min, 2026-12-09; 044a's gate 794 passed in 1 h 55 min, 2026-12-08; one third-party deprecation warning from fastapi's test client; 043's gate 770 passed in 1 h 44 min; 042's gate 709 passed in 1 h 37 min; 041's gate 708 passed in 1 h 38 min; 040's gate 708 passed in 1 h 40 min; 039's gate 708 passed in 1 h 45 min; 038's gate 708 passed in 1 h 45 min; 037's gate 708 passed in 1 h 47 min, 036's gate 696 passed in 1 h 47 min, 035's gate 693 passed in 1 h 45 min, 034's gate 691 passed in 1 h 43 min, 033's gate 687 passed in 1 h 46 min, 031's gate 682 passed in 1 h 34 min, 030's gate 675 passed, 029's 669, both about 1 h 34 min). On 2026-11-04
+  **811 passed, 4 xfailed in 6,949 s (1 h 56 min)** (feature 047's gate, 2026-12-10; 046's gate the same count in 1 h 57 min; 045's gate the same count in 1 h 59 min, 2026-12-09; 044a's gate 794 passed in 1 h 55 min, 2026-12-08; one third-party deprecation warning from fastapi's test client; 043's gate 770 passed in 1 h 44 min; 042's gate 709 passed in 1 h 37 min; 041's gate 708 passed in 1 h 38 min; 040's gate 708 passed in 1 h 40 min; 039's gate 708 passed in 1 h 45 min; 038's gate 708 passed in 1 h 45 min; 037's gate 708 passed in 1 h 47 min, 036's gate 696 passed in 1 h 47 min, 035's gate 693 passed in 1 h 45 min, 034's gate 691 passed in 1 h 43 min, 033's gate 687 passed in 1 h 46 min, 031's gate 682 passed in 1 h 34 min, 030's gate 675 passed, 029's 669, both about 1 h 34 min). On 2026-11-04
   (feature 023 merge gate) it gave 614 passed, 4 xfailed in 4,936 s (1 h 22 min) plus 2 unit tests whose fake pool
   did not echo the battle style, fixed (test file only) and rerun green; 616 tests in all. Earlier: 2026-11-03 (018 gate)
   561 passed in 55 min plus 2 tests that pinned the old default player name, fixed and rerun green. The same suite took 2 h 09 min on 2026-10-30
@@ -1303,7 +1304,7 @@ gauntlets) and two `quick` optimizes.
   (counted 2026-11-30; 26 before features 015 and 016 added the bench tests).
 - **Browser tests** need Google Chrome installed (`google-chrome` on `PATH`) and skip with a reason
   otherwise. Playwright drives it with `channel="chrome"`, so no Playwright browser download is needed.
-- **Node suite:** on 2026-12-10 `npm test` gave **550 pass, 0 fail, exit 0** (feature 046's gate, run inside `sim/`; 535 at 045's, 2026-12-09; the same at 044a's, 2026-12-08; the same at 043's, 2026-12-07, and 042's, 2026-12-05; 523 at 041's; 502 at 040's; 482 at 039's; 478 at 038's; 472 at 037's; 467 at 036's; 459 at 035's; 449 at 034's; 431 at 033's; 418 five runs in a row at 032's);
+- **Node suite:** on 2026-12-10 `npm test` gave **565 pass, 0 fail, exit 0** (feature 047's gate, run inside `sim/`; 550 at 046's, 2026-12-10; 535 at 045's, 2026-12-09; the same at 044a's, 2026-12-08; the same at 043's, 2026-12-07, and 042's, 2026-12-05; 523 at 041's; 502 at 040's; 482 at 039's; 478 at 038's; 472 at 037's; 467 at 036's; 459 at 035's; 449 at 034's; 431 at 033's; 418 five runs in a row at 032's);
   on 2026-11-24 it gave 418 as well, but that count came from a bare `node --test`, which also counts the helper module
   `test/ai_fixtures.mjs` as a test file: the same code had 417 real tests (032 validation log, T001). (351 on 2026-11-02, 347 before feature 018, 334
   before 017, 314 before 015 and 016; the replay test now covers three policies, 120 gauntlets, 20-45 s on 16 worker
