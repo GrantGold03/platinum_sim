@@ -57,8 +57,8 @@ faster active's attack (its best expected damage, floor, capped at HP), the slow
    followed by the end-of-turn step.
 2. **Given** a foe whose HP is below the player's expected damage and a faster player, **When** scored, **Then** the foe is knocked
    out (alive weight lost) and deals no damage that turn.
-3. **Given** a Pokemon with no damaging move with PP left (or locked by a Choice item into a status move), **When** scored,
-   **Then** it deals no damage.
+3. **Given** a Pokemon whose usable moves (PP left; only the locked one under a Choice lock) are all status moves, **When** scored,
+   **Then** it deals no damage. With no PP left at all it uses Struggle, as in the game.
 4. **Given** the knob off, **When** any position is scored, **Then** the score is byte-identical to 047's at the same H.
 
 ---
