@@ -23,3 +23,38 @@
 - T005: the roll-forward at the top of `leafValue`, plus the `horizon` candidate key. `leaf_horizon.test.mjs`: 15 pass, 0 fail.
 - T006: Node suite inside `sim/`, 1:27 to 1:30 PM EST: **565 tests, 565 pass, 0 fail, exit 0** (550 + 15 new). The replay and
   determinism digests are unchanged.
+
+## v4 identity (T007, SC-002, 2026-12-10 1:30 PM EST)
+
+v4 on this branch (sha256:2ebf2b9b4c8d225a...) against `main`'s R0 sides, the first 200 gauntlets on the same seeds:
+- b2: first_seeds equal; 0 discordant (183 and 183);
+- stall: first_seeds equal; 0 discordant (144 and 144).
+
+## The grid (T008, SC-003, 2026-12-10, 1:31 to 2:22 PM EST)
+
+The base is `expectimax2-v4?kPly2=2&hitClear=1`. 2,000 paired gauntlets per team and value. Evidence: `evidence/grid-report.md`.
+
+| H | stall | heal | rain | failed moves on stall (base 454) | speed on stall (base 10.95/s) |
+|---|---|---|---|---|---|
+| 1 | **0.7715 vs 0.7385, p 0.015** | 0.8195 vs 0.8040, p 0.18 | 0.8560 vs 0.8470, p 0.16 | 635 | 10.77 |
+| 2 | 0.6700, p 2e-6 (loss) | 0.7135, p 9e-12 (loss) | 0.8420, p 0.50 | 1,268 | 10.11 |
+| 4 | **0.8815, p 1e-30** | 0.7370, p 4e-7 (loss) | 0.8520, p 0.53 | 5,853 | 8.64 |
+| 8 | 0.8285, p 4e-12 | 0.5065, p 3e-84 (loss) | 0.8555, p 0.27 | 18,753 | 7.02 |
+
+**Chosen H = 1** by FR-006: the only value with no supported loss on stall, heal or rain.
+
+**Findings:**
+- **H = 4 lifts the stall team to 0.88** (+14 points), which would close most of the stall gap (the check team is about 0.935). It loses 6.7 points on heal, so the rule excludes it. The leaf is clearly the lever the research said it was.
+- **The effect does not change steadily with H** (H = 2 loses on both stall and heal, H = 4 wins big on stall). Parity is one candidate cause (Wish lands at the second step; Toxic's damage grows). Unverified.
+- **Failed moves grow with H:**
+  - stall: 454 → 635 → 1,268 → 5,853 → 18,753;
+  - heal: 107 → 345 → 275 → 823 → 2,758;
+  - Wishes while one is pending (stall): 122 → 152 → 640 → 1,184 → 2,582.
+  With a longer horizon a pending Wish or a residual looks valuable for longer, and the player chooses moves that fail: a second
+  Wish, a full-HP Soft-Boiled. This is R3's "do-nothing moves" problem made worse. It is the likely reason heal collapses at
+  H ≥ 2 (heal is the team with Wish).
+- **Rain** is not hurt at any H (p 0.16 to 0.53). At H = 1 it gains 0.9 points against the base, not supported.
+
+**What this means for R3** (recorded for the retune):
+- a move the model knows will fail should not be chosen over an attack when its value is only the leaf's residual;
+- with that fixed, H = 4 may become acceptable on heal.

@@ -33,8 +33,8 @@ background jobs by running them in the background. Stage only the files meant; p
 
 - [X] T006 [US1] Run the Node suite inside `sim/` alone. Expect 550 plus the new tests to pass, with the digests unchanged. Log it.
       Commit `feat(047): horizon knob (0 in v4) and tests`; push.
-- [ ] T007 [US1] `acceptance.py identity` alone (SC-002); log it.
-- [ ] T008 [US2] `acceptance.py grid` alone in the background (15 sides). Then `choose`; log the grid table, the failed-move
+- [X] T007 [US1] `acceptance.py identity` alone (SC-002); log it.
+- [X] T008 [US2] `acceptance.py grid` alone in the background (15 sides). Then `choose`; log the grid table, the failed-move
       counts, speed and the chosen H with its reason (SC-003).
 
 ## Phase 5: User Story 3 - The chosen horizon on the whole panel (P1)
