@@ -12,26 +12,26 @@ background jobs by running them in the background. Stage only the files meant; p
 
 ## Phase 1: Setup
 
-- [ ] T001 Start `specs/047-leaf-horizon/validation-log.md`: the branch base (`main` cd4ed26), `main`'s sim_code_hash
+- [X] T001 Start `specs/047-leaf-horizon/validation-log.md`: the branch base (`main` cd4ed26), `main`'s sim_code_hash
       (sha256:9bddfca579445e0e..., 046's), and research R1's reading of `endOfTurn` (no randomness, the steps covered).
-- [ ] T002 Write `specs/047-leaf-horizon/scripts/acceptance.py` (research R5), with the modes `identity`, `grid`, `choose`,
+- [X] T002 Write `specs/047-leaf-horizon/scripts/acceptance.py` (research R5), with the modes `identity`, `grid`, `choose`,
       `panel --h N` and `report`. Caches go in `runs/047-evidence/sides/`. The rule in `choose` is FR-006 exactly: no supported loss
       on stall, heal or rain; the highest stall + heal sum; ties within 0.5 points go to the smaller H; if every value loses, H = 0.
 
 ## Phase 2: Foundational
 
-- [ ] T003 Add the candidate key `horizon` (`^\d$`, 0 to 8) to `CANDIDATE_KEYS` in `sim/gauntlet.mjs` (contract).
+- [X] T003 Add the candidate key `horizon` (`^\d$`, 0 to 8) to `CANDIDATE_KEYS` in `sim/gauntlet.mjs` (contract).
 
 ## Phase 3: User Story 1 - The position score counts the residual effects (P1)
 
-- [ ] T004 [US1] Write `sim/test/leaf_horizon.test.mjs` (research R4, nine groups of cases) before the change. Run it: red.
-- [ ] T005 [US1] In `sim/policy/expectimax2.mjs` `leafValue`: when `(X.opts.horizon ?? 0) > 0` and not `terminal(S)`, clone `S`, apply
+- [X] T004 [US1] Write `sim/test/leaf_horizon.test.mjs` (research R4, nine groups of cases) before the change. Run it: red.
+- [X] T005 [US1] In `sim/policy/expectimax2.mjs` `leafValue`: when `(X.opts.horizon ?? 0) > 0` and not `terminal(S)`, clone `S`, apply
       `endOfTurn` up to H times (stopping at a terminal state), and score the copy with the unchanged code. Comment citing research R1
       and the decomp lines of `endOfTurn`'s steps. Add `horizon` to the header's knob list. Run the new test (green).
 
 ## Phase 4: H = 0 reproducible (US1, SC-002), then the grid (User Story 2)
 
-- [ ] T006 [US1] Run the Node suite inside `sim/` alone. Expect 550 plus the new tests to pass, with the digests unchanged. Log it.
+- [X] T006 [US1] Run the Node suite inside `sim/` alone. Expect 550 plus the new tests to pass, with the digests unchanged. Log it.
       Commit `feat(047): horizon knob (0 in v4) and tests`; push.
 - [ ] T007 [US1] `acceptance.py identity` alone (SC-002); log it.
 - [ ] T008 [US2] `acceptance.py grid` alone in the background (15 sides). Then `choose`; log the grid table, the failed-move

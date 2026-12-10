@@ -166,6 +166,9 @@
 //   makes Wish fail), Dream Eater (fails unless the target sleeps; heals half the damage dealt, minimum 1); Big Root x130/100
 //   on all but Wish; the end-of-turn order Wish, weather, Ingrain, Aqua Ring, Leftovers / Black Sludge, Leech Seed, status;
 //   Light Ball (Pikachu's power x2, in the shared damage code since the port; checked against the game in 037).
+//   The leaf horizon (047, knob `horizon` 0..8; 0 in v1/v2/v4, v5 retune R2): with H > 0, each leaf scores the position after H
+//   more end-of-turn steps with no moves (Toxic's growth, poison, burn, seeds, roots, rings, Leftovers, a pending Wish, weather
+//   damage and countdown, screens running out), by the model's own endOfTurn.
 //   The move-hit record (046, knob `hitClear`; off in v1/v2/v4, part of v5): with the knob on, a battler's record is cleared at
 //   the end of every action it takes, as the game's ClearFlags does at MoveEnd (battle_controller_player.c:3986, :4389); off,
 //   only after a landed hit, a switch-in, a flinch and the AI's Full Restore, as before.
@@ -1596,6 +1599,15 @@ function pendingHazards(X, S, side) {
 
 export function leafValue(X, S) {
   STATS.leaves++;
+  // 047 (knob horizon; 0 in v1/v2/v4, v5 retune R2, method A): score the position after H more end-of-turn steps with no moves,
+  // by the model's own decomp-checked endOfTurn (Wish, weather and its damage, Ingrain, Aqua Ring, Leftovers / Black Sludge, Leech
+  // Seed, poison, burn, Toxic, Yawn, screen countdowns; battle_controller_player.c:1085-1211 and the 040-042 citations there). It
+  // draws no random numbers and works on a copy, so the search state is unchanged; it stops early at a terminal position.
+  const H = X.opts.horizon ?? 0;
+  if (H > 0 && !terminal(S)) {
+    S = cloneState(S);
+    for (let i = 0; i < H && !terminal(S); i++) endOfTurn(X, S);
+  }
   const P = PARAMS;
   const myAlive = aliveCount(S, 0), oppAlive = aliveCount(S, 1);
   let v = 0;
