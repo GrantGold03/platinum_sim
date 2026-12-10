@@ -167,7 +167,7 @@ failed Recovers, 23 failed Sings. v2 (no 040 to 042 model) on the stall team: 73
    search. This is where a set ranking is most distorted, and it is R2's work.
 3. **040 to 042's model is worth far more than any budget setting**: v2, without it, collapses on the stall (0.53) and heal (0.67)
    teams (p 1e-41 and 1e-19 against heavy).
-4. **Proposed next steps**: (a) a small feature: v5 = v4 with `kPly2: 2` (R4 moved first: it is measured, cheap and independent of
-   the leaf), or hold it to ship with R2; (b) R1, the move-hit record fix; (c) R2, the leaf terms past the horizon, measured on the
+4. **Proposed next steps**: (a) `kPly2: 2` **ships with R2, not alone (owner, 2026-12-09)**: v5 first appears with the
+   position-scoring work; (b) R1, the move-hit record fix; (c) R2, the leaf terms past the horizon, measured on the
    stall and heal teams first, with the failed-move counts as a diagnostic; the heavy reference is now `kPly2=2` (equal to heavy on
    all eight teams, faster).
