@@ -50,7 +50,7 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
   each turn's end, that a rooted Pokemon cannot switch out (except at the Shift prompt, as in the game) and loses Levitate's Ground
   immunity, and that Dream Eater fails on an awake target and heals half the damage it deals, with Big Root on each heal but Wish
   (feature 041); it knows what Stealth Rock and Toxic Spikes do to each League Pokemon that enters, and counts each League Pokemon
-  still to come once when it weighs setting them (feature 042). What it does not model: payoffs past two turns (the later turns of a heal over time, Taunt, Substitute setups, a
+  still to come once when it weighs setting them (feature 042). What it does not model: payoffs past two turns (047's `horizon` knob counts the residual ones, but it is off in the default v4; the later turns of a heal over time, Taunt, Substitute setups, a
   weather it sets for later turns), its own moves' chance to flinch the foe (features 030 and 031: it chooses moves by damage,
   so it does not steer toward flinch moves or King's Rock, though the battles apply every flinch),
   Hidden Power, Magnitude and the other moves listed under feature 024, and the opponent's random draws (it never reads them; a human cannot either). A change to its
