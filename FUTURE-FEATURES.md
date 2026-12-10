@@ -57,7 +57,12 @@ retune.
   (`docs/v4-retune-research.md`; R0 results in its section 7). The retuned player will be `expectimax2-v5`. Decided order: R1 (the
   move-hit record fix), then R2 (position-scoring terms past the horizon, hand-derived, method A; C open) shipped with `kPly2: 2`;
   the rest of the search-shape work after. **R1 done 2026-12-10 as 046** (`hitClear`, knob off in v4, adopted for v5): one
-  supported loss, the rain team -2.4 points, recorded as a known limitation that R2 or R3 must win back. **Next: R2.**
+  supported loss, the rain team -2.4 points, recorded as a known limitation that R2 or R3 must win back. **R2 done 2026-12-10 as
+  047** (`horizon`, 0 in v4; H = 1 chosen by the pre-set rule): stall +3.8 points against the reference, rain's loss no longer
+  supported, but the threshold team -2.3 (p 0.03), so v5 is not registered. H = 4 lifts stall to 0.88 but makes the player pick
+  moves that fail. A trace showed the cause is the one-sided horizon (residuals but no attacks), not failing moves. **Next: R2b (048)**, a
+  two-sided horizon (owner, 2026-12-10; R3 paused), then
+  re-tune H, then v5 if the panel passes.
 - **Killed 2026-12-09: metamon as a replacement player** (assessment `.specify/assessments/metamon/`): too slow for the
   optimizer, trained on level-100 human OU rather than the League, blind to the League's parties, outside the decomp. A value network
   trained on platsim's own gauntlet data stays a possible method-C fallback for R2, only if method A leaves the stall gap open.

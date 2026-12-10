@@ -175,6 +175,11 @@ failed Recovers, 23 failed Sings. v2 (no 040 to 042 model) on the stall team: 73
    panel against `kPly2=2`. Seven teams show no difference. The rain team loses 2.4 points (p 0.009); the B2 six switch 4 to 11%
    more. It is adopted for v5 on correctness (owner); R2 and R3 must win the loss back, and R2's runs watch voluntary switches on
    the B2 teams. Details: `specs/046-move-hit-clear/validation-log.md`.
+6. **R2 result (047, 2026-12-10)**: the leaf rolls H end-of-turn steps forward (method A). The grid on stall, heal and rain chose
+   H = 1, the only value with no supported loss. H = 4 gives stall 0.88 but heal -6.7, because the horizon is one-sided (residuals, no attacks), so status and stall lines are over-valued (a trace; the failed-move
+   counts were not the cause). On the
+   panel against the reference, H = 1 gives stall +3.8 (p 0.005), ref +0.75 (p 0.03), rain -1.5 (not supported) and b2thr -2.3
+   (p 0.03), so v5 fails the rule. Next: R2b (048), a two-sided horizon; R3 paused (owner, 2026-12-10). Details: `specs/047-leaf-horizon/validation-log.md`.
 4. **Proposed next steps**: (a) `kPly2: 2` **ships with R2, not alone (owner, 2026-12-09)**: v5 first appears with the
    position-scoring work; (b) R1, the move-hit record fix; (c) R2, the leaf terms past the horizon, measured on the
    stall and heal teams first, with the failed-move counts as a diagnostic; **decided (owner, 2026-12-09): the reference for measuring
