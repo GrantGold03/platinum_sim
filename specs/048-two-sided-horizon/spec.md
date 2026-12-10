@@ -29,6 +29,13 @@ accuracy and speed code:
 H is still the only tuned number (method A). The new behaviour is behind a knob, off by default, so 047's one-sided horizon and v4
 are unchanged.
 
+## Clarifications
+
+### Session 2026-12-10
+
+- Q: Which move is the foe assumed to use in each horizon turn? → A: its best expected-damage move, as for the player (FR-002).
+- Q: Should b2thr also screen the grid for losses? → A: yes; stall and heal pick H, rain and b2thr are loss screens (FR-007, FR-008).
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Each horizon turn includes both actives' attacks (Priority: P1)
@@ -155,7 +162,7 @@ The owner sees the chosen two-sided H on all eight R0 teams under the decided v5
 
 - **Best expected damage, for both sides.** Each active attacks with its best expected-damage move. For the foe that is a threat
   estimate, not the trainer AI's choice: the AI's move scoring is too costly to run per leaf. The player's real choice is at least as
-  good as the estimate. Whether to use the AI's prediction for the foe is a clarify question.
+  good as the estimate. Clarify Q1 confirmed this for the foe.
 - **The approximations** (no secondary effects, recoil, drain, priority, Protect or switches inside the horizon) are acceptable for a
   leaf estimate. H is what the tuning controls, and the grid's loss screens catch a bad estimate.
 - **Cost.** All local. The grid is 4 teams × 5 arms (about 20 sides; the base sides of stall, heal and rain are reused from 047's
