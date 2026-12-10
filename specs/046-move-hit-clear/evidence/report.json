@@ -1,0 +1,249 @@
+{
+ "pairs": [
+  {
+   "team": "b2thr",
+   "a": "cand",
+   "b": "ref",
+   "n": 2000,
+   "a_rate": 0.795,
+   "b_rate": 0.8005,
+   "a_ci95": [
+    0.7767,
+    0.8121
+   ],
+   "b_ci95": [
+    0.7824,
+    0.8174
+   ],
+   "a_only": 160,
+   "b_only": 171,
+   "p": 0.5826263292692684,
+   "verdict": "indistinguishable",
+   "ref_gps": 12.974,
+   "cand_gps": 13.325,
+   "ref_failed": {},
+   "cand_failed": {}
+  },
+  {
+   "team": "b2",
+   "a": "cand",
+   "b": "ref",
+   "n": 2000,
+   "a_rate": 0.95,
+   "b_rate": 0.9485,
+   "a_ci95": [
+    0.9396,
+    0.9587
+   ],
+   "b_ci95": [
+    0.9379,
+    0.9574
+   ],
+   "a_only": 46,
+   "b_only": 43,
+   "p": 0.8322577540225787,
+   "verdict": "indistinguishable",
+   "ref_gps": 15.064,
+   "cand_gps": 14.672,
+   "ref_failed": {},
+   "cand_failed": {}
+  },
+  {
+   "team": "check",
+   "a": "cand",
+   "b": "ref",
+   "n": 2000,
+   "a_rate": 0.935,
+   "b_rate": 0.935,
+   "a_ci95": [
+    0.9233,
+    0.945
+   ],
+   "b_ci95": [
+    0.9233,
+    0.945
+   ],
+   "a_only": 36,
+   "b_only": 36,
+   "p": 1.0,
+   "verdict": "indistinguishable",
+   "ref_gps": 13.371,
+   "cand_gps": 13.386,
+   "ref_failed": {},
+   "cand_failed": {}
+  },
+  {
+   "team": "stall",
+   "a": "cand",
+   "b": "ref",
+   "n": 2000,
+   "a_rate": 0.7385,
+   "b_rate": 0.7335,
+   "a_ci95": [
+    0.7188,
+    0.7573
+   ],
+   "b_ci95": [
+    0.7137,
+    0.7524
+   ],
+   "a_only": 105,
+   "b_only": 95,
+   "p": 0.5246223557223149,
+   "verdict": "indistinguishable",
+   "ref_gps": 12.459,
+   "cand_gps": 13.018,
+   "ref_failed": {
+    "Soft-Boiled": 223,
+    "Wish": 121,
+    "Toxic": 28,
+    "Stealth Rock": 27,
+    "Aqua Ring": 27,
+    "Toxic Spikes": 15,
+    "Leech Seed": 12,
+    "Hypnosis": 5
+   },
+   "cand_failed": {
+    "Soft-Boiled": 217,
+    "Wish": 122,
+    "Stealth Rock": 48,
+    "Toxic": 40,
+    "Leech Seed": 9,
+    "Aqua Ring": 9,
+    "Hypnosis": 8,
+    "Toxic Spikes": 1
+   }
+  },
+  {
+   "team": "heal",
+   "a": "cand",
+   "b": "ref",
+   "n": 2000,
+   "a_rate": 0.804,
+   "b_rate": 0.809,
+   "a_ci95": [
+    0.786,
+    0.8208
+   ],
+   "b_ci95": [
+    0.7912,
+    0.8256
+   ],
+   "a_only": 110,
+   "b_only": 120,
+   "p": 0.552979216745102,
+   "verdict": "indistinguishable",
+   "ref_gps": 12.45,
+   "cand_gps": 12.276,
+   "ref_failed": {
+    "Recover": 54,
+    "Toxic": 36,
+    "Sing": 25,
+    "Leech Seed": 11,
+    "Wish": 9
+   },
+   "cand_failed": {
+    "Recover": 49,
+    "Toxic": 29,
+    "Sing": 16,
+    "Leech Seed": 9,
+    "Wish": 4
+   }
+  },
+  {
+   "team": "rain",
+   "a": "cand",
+   "b": "ref",
+   "n": 2000,
+   "a_rate": 0.847,
+   "b_rate": 0.871,
+   "a_ci95": [
+    0.8306,
+    0.8621
+   ],
+   "b_ci95": [
+    0.8556,
+    0.885
+   ],
+   "a_only": 138,
+   "b_only": 186,
+   "p": 0.008921521386944216,
+   "verdict": "B",
+   "ref_gps": 13.562,
+   "cand_gps": 13.368,
+   "ref_failed": {
+    "Rain Dance": 1
+   },
+   "cand_failed": {
+    "Rain Dance": 3
+   }
+  },
+  {
+   "team": "ref",
+   "a": "cand",
+   "b": "ref",
+   "n": 2000,
+   "a_rate": 0.978,
+   "b_rate": 0.9825,
+   "a_ci95": [
+    0.9706,
+    0.9836
+   ],
+   "b_ci95": [
+    0.9758,
+    0.9874
+   ],
+   "a_only": 5,
+   "b_only": 14,
+   "p": 0.063568115234375,
+   "verdict": "indistinguishable",
+   "ref_gps": 13.285,
+   "cand_gps": 13.45,
+   "ref_failed": {
+    "Wish": 7
+   },
+   "cand_failed": {
+    "Wish": 9
+   }
+  },
+  {
+   "team": "bench",
+   "a": "cand",
+   "b": "ref",
+   "n": 2000,
+   "a_rate": 0.9565,
+   "b_rate": 0.957,
+   "a_ci95": [
+    0.9467,
+    0.9646
+   ],
+   "b_ci95": [
+    0.9472,
+    0.965
+   ],
+   "a_only": 14,
+   "b_only": 15,
+   "p": 1.0,
+   "verdict": "indistinguishable",
+   "ref_gps": 12.938,
+   "cand_gps": 12.975,
+   "ref_failed": {
+    "Recover": 12,
+    "Reflect": 3
+   },
+   "cand_failed": {
+    "Recover": 15,
+    "Reflect": 3
+   }
+  }
+ ],
+ "stall_gap": {
+  "ref": 0.2015,
+  "cand": 0.1965
+ },
+ "speed": {
+  "ref": 13.219862843922995,
+  "cand": 13.281314850170169
+ },
+ "end": "2026-12-10 10:42:40 AM EST"
+}

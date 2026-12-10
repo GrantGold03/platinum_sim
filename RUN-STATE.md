@@ -5,9 +5,15 @@
 - **Since then, docs and research only:** the retune research doc; the R0 measurement; constitution 1.5.1; five owner decisions;
   the metamon assessment (killed).
 
+**046 (R1, the move-hit record) done, 2026-12-10, branch `046-move-hit-clear`.** Spec, clarify (3 owner answers: clear
+after every action; no gain required; a supported loss is recorded, not blocking), plan, tasks and analyze (5 fixed) are done, and
+the code is in. The knob `hitClear` is off in v4. Tests: Node 550 pass. v4 identity holds (0 discordant of 200 on b2 and stall).
+Panel against `kPly2=2`: seven teams show no difference; rain -2.4 points (p 0.009), diagnosed and recorded as a known
+limitation. Gates: Node 550 pass; full pytest 811 passed, 4 xfailed in 1 h 56 min, exit 0. **Merged to `main` 2026-12-10.**
+**Next: R2** (position scoring, method A), through the full Spec Kit flow; watch voluntary switches on the B2 teams (046's rain loss). Details: `specs/046-move-hit-clear/validation-log.md`.
+
 **What is next (in order, each through the full Spec Kit flow; clarify and analyze never skipped):**
-1. **R1, the move-hit record fix.** The record is not cleared on sleep, full-paralysis or freeze turns
-   (docs/v4-retune-research.md §2 D). **Do not start until the owner says go** (owner, 2026-12-09).
+1. **R1, the move-hit record fix**: 046, above (the owner said go 2026-12-10).
 2. **R2, the position scoring past the two-turn horizon**, method A: each effect's value hand-derived from the game rules in the
    leaf's HP unit (Toxic escalation, residual damage, Leech Seed, Ingrain, Aqua Ring, a pending Wish, weather and screen turns,
    heal tempo), with only the number of future turns counted tuned by paired battles on the stall and heal teams. It ships

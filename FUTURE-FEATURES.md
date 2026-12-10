@@ -56,7 +56,8 @@ retune.
   team (three tests, 21.8 s); B2 has no learner. **Next: the v4 retune**, planned and measured 2026-12-09
   (`docs/v4-retune-research.md`; R0 results in its section 7). The retuned player will be `expectimax2-v5`. Decided order: R1 (the
   move-hit record fix), then R2 (position-scoring terms past the horizon, hand-derived, method A; C open) shipped with `kPly2: 2`;
-  the rest of the search-shape work after. Not started: waiting for the owner's go.
+  the rest of the search-shape work after. **R1 done 2026-12-10 as 046** (`hitClear`, knob off in v4, adopted for v5): one
+  supported loss, the rain team -2.4 points, recorded as a known limitation that R2 or R3 must win back. **Next: R2.**
 - **Killed 2026-12-09: metamon as a replacement player** (assessment `.specify/assessments/metamon/`): too slow for the
   optimizer, trained on level-100 human OU rather than the League, blind to the League's parties, outside the decomp. A value network
   trained on platsim's own gauntlet data stays a possible method-C fallback for R2, only if method A leaves the stall gap open.

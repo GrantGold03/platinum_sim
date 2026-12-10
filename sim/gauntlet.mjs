@@ -72,6 +72,7 @@ const CANDIDATE_KEYS = {
   weather: (v) => (v === '0' ? false : v === '1' ? true : undefined), // 040: the reference arm of the player check
   drainHeal: (v) => (v === '0' ? false : v === '1' ? true : undefined), // 041
   hazards: (v) => (v === '0' ? false : v === '1' ? true : undefined), // 042
+  hitClear: (v) => (v === '0' ? false : v === '1' ? true : undefined), // 046: the move-hit record cleared after every action (v5 R1)
   flinchAtk: (v) => (/^(0(\.\d+)?|1(\.0+)?)$/.test(v) ? +v : undefined), // 030 diagnosis: weight on the player's own flinch odds
   crn: (v) => (v === '0' ? false : v === '1' ? true : undefined), // 030 diagnosis: common random numbers below the root
   flinch: (v) => (v === '0' ? false : v === '1' ? true : v === 'attack' || v === 'defend' ? v : undefined), // 030: reference arm; attack/defend: diagnosis
