@@ -79,3 +79,11 @@ second-ply switches. That is R2 and R3's ground.
 
 **Recorded as a known limitation** (README). Under the decided v5 acceptance rule, R2 or R3 must win the rain loss back before v5
 ships; R2's measurement watches voluntary switches on the B2 teams.
+
+## Gates (T012, 2026-12-10)
+
+- Node suite inside `sim/`, 10:44 to 10:46 AM EST: **550 tests, 550 pass, 0 fail, exit 0**.
+- Full pytest, 10:46 AM to 12:43 PM EST: **811 passed, 4 xfailed, 1 warning in 6,998.54 s (1 h 56 min), exit 0**.
+- `git diff main --stat`: only the planned files (two `sim/` files, the new test, the spec folder and the docs). The
+  `.claude/scheduled_tasks.lock` deletion is the owner's unstaged working-tree change, not committed.
+- **Merge rule:** SC-001 to SC-006 met. SC-003 has one supported loss (rain), handled by FR-009 as clarify Q3 decided. Merged.

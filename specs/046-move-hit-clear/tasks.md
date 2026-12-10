@@ -70,7 +70,7 @@ contracts/hit-clear-knob.md, quickstart)
       result; add the candidate key to the key list; add a Known-limitations line if T009 found a loss. `docs/ARCHITECTURE.md`: a 046
       row.
 - [X] T011 [P] FUTURE-FEATURES (R1 done, next R2) and `docs/v4-retune-research.md` §7 (R1 result); RUN-STATE START HERE.
-- [ ] T012 Gates, alone: the Node suite inside `sim/`, then the full pytest (about 2 h, in the background). Log both with exit codes;
+- [X] T012 Gates, alone: the Node suite inside `sim/`, then the full pytest (about 2 h, in the background). Log both with exit codes;
       update the README's gate counts. Check that `git diff main --stat` shows only the planned files. Commit and push; merge to `main`
       (merge rule: SC-001 to SC-006 met, with FR-009 applied if a loss was found); push `main`.
 
