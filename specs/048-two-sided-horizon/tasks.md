@@ -9,21 +9,21 @@ contracts/horizon-attack-knob.md, quickstart)
 
 ## Phase 1: Setup
 
-- [ ] T001 Start `specs/048-two-sided-horizon/validation-log.md`: the base (`main` 192069f), research R1 and R2.
-- [ ] T002 Write `specs/048-two-sided-horizon/scripts/acceptance.py` from 047's (research R5): modes `identity`, `grid`, `choose`,
+- [X] T001 Start `specs/048-two-sided-horizon/validation-log.md`: the base (`main` 192069f), research R1 and R2.
+- [X] T002 Write `specs/048-two-sided-horizon/scripts/acceptance.py` from 047's (research R5): modes `identity`, `grid`, `choose`,
       `panel --h N`, `report [--h N]`; caches in `runs/048-evidence/sides/`; FR-008 rule with loss screens on rain and b2thr; the move
       mix columns.
 
 ## Phase 2: Foundational
 
-- [ ] T003 Add `horizonAttack` (`0`/`1`) to `CANDIDATE_KEYS` in `sim/gauntlet.mjs`.
+- [X] T003 Add `horizonAttack` (`0`/`1`) to `CANDIDATE_KEYS` in `sim/gauntlet.mjs`.
 
 ## Phase 3: User Story 1 - Each horizon turn includes both actives' attacks (P1)
 
-- [ ] T004 [US1] Write `sim/test/two_sided_horizon.test.mjs` (research R4, eight groups) before the change; run it: red.
-- [ ] T005 [US1] Add `horizonAttack` to `sim/policy/expectimax2.mjs` (research R1 and R2), called in `leafValue`'s 047 roll-forward
+- [X] T004 [US1] Write `sim/test/two_sided_horizon.test.mjs` (research R4, eight groups) before the change; run it: red.
+- [X] T005 [US1] Add `horizonAttack` to `sim/policy/expectimax2.mjs` (research R1 and R2), called in `leafValue`'s 047 roll-forward
       before each `endOfTurn` when the knob is on. Add a header note and export it in `_internal`. Run the new test: green.
-- [ ] T006 [US1] Node suite inside `sim/` alone; log it. Commit `feat(048)`; push.
+- [X] T006 [US1] Node suite inside `sim/` alone; log it. Commit `feat(048)`; push.
 - [ ] T007 [US1] `acceptance.py identity` alone (SC-002); log it.
 
 ## Phase 4: User Story 2 - Re-tune H (P1)
