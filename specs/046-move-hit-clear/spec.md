@@ -185,7 +185,8 @@ exact. The report gives the clear rates, the discordant pairs and p per team.
   FR-009 rather than blocking the fix.
 - **SC-004**: The stall gap (the stall team's clear rate against the check team's) is reported for the reference and for the
   reference with the fix.
-- **SC-005**: Speed with the fix stays within 5% of the reference (gauntlets per second on the panel).
+- **SC-005**: Speed with the fix stays within 5% of the reference: total gauntlets over total wall time on the eight panel teams,
+  from the same SC-003 runs.
 - **SC-006**: Both gates pass: the Node suite inside `sim/`, and the full pytest.
 
 ## Assumptions
