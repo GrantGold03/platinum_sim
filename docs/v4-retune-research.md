@@ -90,16 +90,16 @@ decisions in 2026-10 (the v2 header). That fit had none of the features above, a
 0. **The goal the player serves** (owner, reminded 2026-12-09): the optimizer's goal is the best four moves, held item and ability
    for each member of the input six; the level is the score that compares sets. So a player change matters through how it ranks sets:
    a uniformly weaker player shifts every set alike, while a bias against one kind of set (status, weather, heal) mis-ranks them.
-   Proposed acceptance rule for v5 (not yet the owner's): no supported loss on any panel team, and the gap between kinds of set that
+   **Acceptance rule for v5, decided (owner, 2026-12-09)**: no supported loss on any panel team, and the gap between kinds of set that
    comes from the player (the stall gap, the weather team's budget loss) closed or narrowed.
 1. **Name**: **decided 2026-12-09: `expectimax2-v5`**, the default after the retune; v4 stays registered and reproducible. (Was: the retuned player as a new name (for example `expectimax2-v5`) made the default, with v4 kept registered and
    reproducible as v1 and v2 are; or v4's options changed in place.)
-2. **The reference**: what "better" is measured against: a heavier search of the same model (reference-first), v2, or both.
+2. **The reference**: **decided 2026-12-09: `expectimax2-v4?kPly2=2`.** (Was: what "better" is measured against: a heavier search of the same model (reference-first), v2, or both.)
 3. **Leaf method**: hand-derived terms per effect (each traceable to a game rule), a refit of the leaf weights on battle data (the v2
    method), or hand-derived terms with fitted weights.
 4. **Scope**: all of B to D, or B and A first (the evidence is strongest there) with C and D later.
-5. **Acceptance rule**: for example, "no supported loss on any panel team and a supported gain on at least one", or "the threshold
-   team's deficit closed".
+5. **Acceptance rule**: decided, see item 0. (Was: for example, "no supported loss on any panel team and a supported gain on at least one", or "the threshold
+   team's deficit closed".)
 
 ## 7. R0 results (2026-12-09, 4:22 to 6:54 PM EST; this machine, 16 workers, no paid compute)
 
