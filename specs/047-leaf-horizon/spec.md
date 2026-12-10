@@ -12,6 +12,15 @@ with only the number of future turns counted tuned by paired battles on the stal
 owner's decided order: R1 (046, merged), then R2 shipped with `kPly2: 2` as `expectimax2-v5`. Under the decided acceptance rule,
 R2 or R3 must win back 046's rain-team loss before v5 ships.
 
+## Clarifications
+
+### Session 2026-12-10
+
+- Q: Register `expectimax2-v5` as the default in this feature, or separately? → A: a separate small feature after the panel
+  verdict allows it (FR-011, Assumptions).
+- Q: Which teams screen the horizon grid for losses? → A: stall and heal pick H; the rain team is also run for each grid value and
+  excludes any value with a supported loss there against the base (FR-005, FR-006).
+
 ## Overview
 
 The battle player (`expectimax2`) looks two turns ahead and then scores each position it reaches (the **leaf**). The leaf counts,
@@ -137,11 +146,11 @@ comparison), 2,000 paired gauntlets per team.
   determinism test MUST be unchanged.
 - **FR-003**: H MUST be settable as a candidate key on `expectimax2-v4?...`.
 - **FR-004**: The roll-forward MUST NOT change the state the search continues from. It scores a copy.
-- **FR-005**: The horizon MUST be tuned on the stall and heal teams. The base is `expectimax2-v4?kPly2=2&hitClear=1` (the reference
-  with 046). The grid is H in {1, 2, 4, 8}, at 2,000 paired gauntlets per team and value, McNemar exact, with failed Soft-Boileds,
-  Wishes and the other failed moves counted from the logs.
+- **FR-005**: The horizon MUST be tuned on the stall and heal teams, with the rain team run as a loss screen (clarify Q2). The base
+  is `expectimax2-v4?kPly2=2&hitClear=1` (the reference with 046). The grid is H in {1, 2, 4, 8}, at 2,000 paired gauntlets per team
+  and value, McNemar exact, with failed Soft-Boileds, Wishes and the other failed moves counted from the logs.
 - **FR-006**: The chosen H is the grid value with the highest summed clear rate over the stall and heal teams among those with no
-  supported loss on either. On a tie (within 0.5 points), the smaller H wins (faster, nearer today). If every value loses, H = 0 is
+  supported loss (p < 0.05 against it) on stall, heal or rain. On a tie (within 0.5 points), the smaller H wins (faster, nearer today). If every value loses, H = 0 is
   kept and method C is raised (owner's fallback).
 - **FR-007**: The chosen H MUST be measured on all eight R0 panel teams against the base and against the reference
   `expectimax2-v4?kPly2=2`, at 2,000 paired gauntlets per team. The report gives the stall gap, the rain result, voluntary switches on
@@ -179,13 +188,13 @@ comparison), 2,000 paired gauntlets per team.
 
 ## Assumptions
 
-- **v5 registration is separate.** Registering `expectimax2-v5` (the reference's `kPly2: 2`, 046's `hitClear`, this feature's H) as
+- **v5 registration is separate (clarify Q1).** Registering `expectimax2-v5` (the reference's `kPly2: 2`, 046's `hitClear`, this feature's H) as
   the default is a later, small feature. It changes every reported level, replay fixtures and the README's player section, and it
   waits until the panel verdict (FR-008) says v5 meets the acceptance rule. That may need R3 first, for the rain loss.
 - **The base includes 046.** The owner adopted `hitClear` for v5, so the horizon is tuned on top of it.
 - **No residual randomness.** The roll-forward uses no random numbers: the modelled end-of-turn effects are deterministic (sleep
   and freeze counters change at move time, not at turn end).
-- **Cost.** All runs are local, on this machine, with no paid compute. The grid is about 16 sides; the panel about 16 more. At
+- **Cost.** All runs are local, on this machine, with no paid compute. The grid is about 12 sides (four values on three teams) plus the base on each; the panel about 16 more. At
   roughly 3 minutes a side (plus the horizon's cost), that is about 2 hours of runs, plus the gates (about 2 h).
 - **The fixed status penalties stay** (method A adds no new weights). If double-counting shows up as over-valued poison, that is
   evidence for method C.
