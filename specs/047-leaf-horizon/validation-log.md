@@ -58,3 +58,38 @@ The base is `expectimax2-v4?kPly2=2&hitClear=1`. 2,000 paired gauntlets per team
 **What this means for R3** (recorded for the retune):
 - a move the model knows will fail should not be chosen over an attack when its value is only the leaf's residual;
 - with that fixed, H = 4 may become acceptable on heal.
+
+## The panel with H = 1 (T009, T010; SC-004 to SC-006; 2026-12-10, 2:23 to 3:13 PM EST)
+
+The reference `expectimax2-v4?kPly2=2`, the base (`&hitClear=1`) and the candidate (`&hitClear=1&horizon=1`) on R0's eight teams,
+2,000 paired gauntlets each. Evidence: `evidence/panel-report.md`.
+
+**Positive control.** The reference and the base reproduce 046's panel numbers exactly on all eight teams (for example, rain 0.8710
+and 0.8470).
+
+| team | reference | base | + H = 1 | vs base | vs reference |
+|---|---|---|---|---|---|
+| b2thr | 0.8005 | 0.7950 | 0.7775 | 78 / 113, **p 0.014 (loss)** | 186 / 232, **p 0.028 (loss)** |
+| b2 | 0.9485 | 0.9500 | 0.9500 | p 1.0 | p 0.85 |
+| check | 0.9350 | 0.9350 | 0.9420 | p 0.11 | p 0.22 |
+| stall | 0.7335 | 0.7385 | 0.7715 | **p 0.015 (gain)** | 392 / 316, **p 0.0048 (gain)** |
+| heal | 0.8090 | 0.8040 | 0.8195 | p 0.18 | p 0.37 |
+| rain | 0.8710 | 0.8470 | 0.8560 | p 0.16 | 157 / 187, p 0.12 |
+| ref | 0.9825 | 0.9780 | 0.9900 | **p 0.0009 (gain)** | **p 0.028 (gain)** |
+| bench | 0.9570 | 0.9565 | 0.9545 | p 0.56 | p 0.58 |
+
+- **SC-004:** the stall team gains 3.3 points against the base (p 0.015) and 3.8 against the reference (p 0.005).
+- **The stall gap** (check minus stall): reference 0.2015, base 0.1965, with H = 1 0.1705.
+- **SC-005, the v5 verdict.** v5 so far (the reference + 046 + H = 1) **fails** the decided rule: a supported loss against the
+  reference on b2thr (-2.3 points, p 0.028). H = 1 itself costs b2thr 1.75 points against the base (p 0.014).
+  - The rain loss from 046 is no longer supported (-1.5, p 0.12).
+  - Caveat: eight teams are each tested at 0.05, so one p near 0.03 can come from chance. The rule as decided counts it, and it is
+    reported as a loss.
+- **SC-006, speed:** base 12.29, with H = 1 11.54 gauntlets/s over the panel (-6.1%).
+- **Voluntary switches:** with H = 1, fewer on the B2 teams (b2 -7%, rain -7%, b2thr -2%), more on stall (+15%) and heal (+11%).
+
+**For R3:**
+- the threshold team (b2thr) is the one v5 must not lose;
+- the do-nothing moves are the clearest lever (the grid): with them fixed, a longer horizon (H = 4 lifted stall to 0.88) may become
+  usable;
+- v5 is not registered until a panel run meets the rule (clarify Q1).

@@ -10,7 +10,13 @@ after every action; no gain required; a supported loss is recorded, not blocking
 the code is in. The knob `hitClear` is off in v4. Tests: Node 550 pass. v4 identity holds (0 discordant of 200 on b2 and stall).
 Panel against `kPly2=2`: seven teams show no difference; rain -2.4 points (p 0.009), diagnosed and recorded as a known
 limitation. Gates: Node 550 pass; full pytest 811 passed, 4 xfailed in 1 h 56 min, exit 0. **Merged to `main` 2026-12-10.**
-**Next: R2** (position scoring, method A), through the full Spec Kit flow; watch voluntary switches on the B2 teams (046's rain loss). Details: `specs/046-move-hit-clear/validation-log.md`.
+**047 (R2, the leaf horizon), 2026-12-10, branch `047-leaf-horizon`:**
+- **Done:** spec, clarify (v5 registration is a separate feature; rain screens the grid), plan, tasks, analyze (4 fixed), the code
+  (knob `horizon`, 0 in v4), Node 565 pass, and identity.
+- **Grid:** H = 1 chosen. H = 4 gives stall 0.88 but heal -6.7, with failed moves exploding.
+- **Panel against the reference:** stall +3.8, ref +0.75, rain -1.5 (not supported), b2thr -2.3 (p 0.03). **v5 fails the rule;**
+  v5 is not registered.
+- **Next:** the gates, then the merge. After that, R3, starting with the do-nothing moves. Details: `specs/046-move-hit-clear/validation-log.md`.
 
 **What is next (in order, each through the full Spec Kit flow; clarify and analyze never skipped):**
 1. **R1, the move-hit record fix**: 046, above (the owner said go 2026-12-10).

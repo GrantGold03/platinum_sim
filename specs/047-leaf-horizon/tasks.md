@@ -39,9 +39,9 @@ background jobs by running them in the background. Stage only the files meant; p
 
 ## Phase 5: User Story 3 - The chosen horizon on the whole panel (P1)
 
-- [ ] T009 [US3] `acceptance.py panel --h <chosen>` alone in the background (24 sides), then `report`. Copy the evidence to
+- [X] T009 [US3] `acceptance.py panel --h <chosen>` alone in the background (24 sides), then `report`. Copy the evidence to
       `specs/047-leaf-horizon/evidence/`.
-- [ ] T010 [US3] Log SC-004 (stall), SC-005 (the panel, rain, B2 switches, the v5 verdict under the decided rule) and SC-006
+- [X] T010 [US3] Log SC-004 (stall), SC-005 (the panel, rain, B2 switches, the v5 verdict under the decided rule) and SC-006
       (speed). If the verdict fails, name the teams and what R3 must address.
 
 ## Phase 6: Polish

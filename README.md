@@ -76,6 +76,16 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
   - **Measured on the eight R0 teams:** no difference on seven, and one supported loss: the rain team, 0.871 → 0.847, p 0.009
     (Known limitations). Speed is unchanged.
   - **Adopted for v5 on correctness** (owner, 2026-12-10). Details: `specs/046-move-hit-clear/validation-log.md`.
+  - **The leaf horizon (feature 047, knob `horizon`, 0 in v4).** With `horizon=H`, the player scores each position after H more
+    end-of-turn steps with no moves: Toxic's growth, poison and burn, Leech Seed, Ingrain, Aqua Ring, Leftovers, a pending Wish,
+    weather damage, and screens and weather running out. Each step is the model's own decomp-checked rule; nothing new is fitted.
+  - **Choosing H.** On stall, heal and rain (against the reference + 046):
+    - H = 1 is the only value with no supported loss, so the pre-set rule chose it;
+    - H = 4 lifts the stall team from 0.74 to 0.88, but loses 6.7 points on heal, because the player then picks moves that fail (a
+      second Wish, a full-HP Soft-Boiled).
+  - **H = 1 on the eight teams:** stall +3.8 points against the reference (p 0.005), and the stall gap narrows from 0.20 to 0.17. The
+    reference team gains +0.75 (p 0.03). The threshold team loses 2.3 points (p 0.03), so v5 is not yet registered. Speed -6%.
+    Details: `specs/047-leaf-horizon/validation-log.md`.
   On the T056 benchmark team (2,000 paired runs, rerun 2026-10-08) v2 cleared 1,706, v1 1,020 and
   greedy 298.
 - **Legality** (checked by an independent validator on every output):
@@ -1177,7 +1187,9 @@ Measured run times:
   player foresees fewer trainer-AI switches. On the B2 six it then switches more itself (voluntary switches +4 to +11%), and on the
   rain team that loses ground at Lucian and Cynthia. Diagnosis (from the counts, not traced decision by decision): the stale record
   had hidden a weakness in how the two-turn leaf values switching tempo. The fix is kept for v5 (owner); the position-scoring work
-  (R2) or the search-shape work (R3) must win the loss back before v5 ships. v4 is unaffected (knob off).
+  (R2) or the search-shape work (R3) must win the loss back before v5 ships. v4 is unaffected (knob off). After 047's horizon
+  (H = 1) the rain loss is no longer supported (-1.5 points against the reference, p 0.12). Instead, the threshold team (b2thr)
+  shows a supported 2.3-point loss (p 0.03), which R3 must address before v5 ships.
 - **Battle style is Shift by default since 2026-11-04 (feature 023).** Platinum's default is Shift (after the
   trainer's Pokemon faints and yours does not, the trainer's next Pokemon is named and you may switch for free before
   it enters). `--battle-style set` keeps Showdown's behaviour as the reference; every result made before 2026-11-04
