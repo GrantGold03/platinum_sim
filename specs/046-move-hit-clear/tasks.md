@@ -16,9 +16,9 @@ contracts/hit-clear-knob.md, quickstart)
 
 ## Phase 1: Setup
 
-- [ ] T001 Start `specs/046-move-hit-clear/validation-log.md`: the branch base (`main` a7c6df1), the `main` sim_code_hash
+- [X] T001 Start `specs/046-move-hit-clear/validation-log.md`: the branch base (`main` a7c6df1), the `main` sim_code_hash
       (sha256:7466511727d3..., R0's), and the decomp reading of research R1 with line numbers.
-- [ ] T002 Write `specs/046-move-hit-clear/scripts/acceptance.py` (research R5). It imports `research/v5-retune/r0_baseline.py`,
+- [X] T002 Write `specs/046-move-hit-clear/scripts/acceptance.py` (research R5). It imports `research/v5-retune/r0_baseline.py`,
       sets its `SIDES` to `runs/046-evidence/sides/` before any run, and has three modes:
       - `identity`: v4 on b2 and stall, 200 gauntlets each. Compare per gauntlet with the first 200 entries of
         `runs/v5-r0/sides/<team>__expectimax2-v4__2000.json` (same seeds): `first_seeds` must be equal (the pairing control) and
@@ -31,16 +31,16 @@ contracts/hit-clear-knob.md, quickstart)
 
 ## Phase 2: Foundational
 
-- [ ] T003 Add the candidate key `hitClear` (values `0`/`1`, like the boolean keys) to `CANDIDATE_KEYS` in `sim/gauntlet.mjs`
+- [X] T003 Add the candidate key `hitClear` (values `0`/`1`, like the boolean keys) to `CANDIDATE_KEYS` in `sim/gauntlet.mjs`
       (contract).
 
 ## Phase 3: User Story 1 - The player foresees the trainer AI with the record the game holds (P1)
 
 **Independent test**: `sim/test/hit_clear.test.mjs` passes with the knob on and off.
 
-- [ ] T004 [US1] Write `sim/test/hit_clear.test.mjs` (research R4) before the change, with the thirteen cases. Each case seeds
+- [X] T004 [US1] Write `sim/test/hit_clear.test.mjs` (research R4) before the change, with the thirteen cases. Each case seeds
       `S.moveHit[1]` (the positive control) and asserts the knob-off arm keeps it. Run it: the knob-on assertions fail (red).
-- [ ] T005 [US1] In `sim/policy/expectimax2.mjs` `resolveTurn`'s mover loop: when `X.opts.hitClear === true`, for each branch entering
+- [X] T005 [US1] In `sim/policy/expectimax2.mjs` `resolveTurn`'s mover loop: when `X.opts.hitClear === true`, for each branch entering
       `doMove` with the mover's active alive, set `moveHit[side] = 0` on every returned branch (research R2). Add a comment citing
       `battle_controller_player.c:3962-3986` (MoveEnd → ClearFlags) and `:4389`. Add `hitClear` to the header's knob list ("off in
       v1/v2/v4; part of v5"). Run `hit_clear.test.mjs` (green) and `flinch.test.mjs`.
@@ -49,7 +49,7 @@ contracts/hit-clear-knob.md, quickstart)
 
 **Independent test**: the Node suite with unchanged digests; the identity check.
 
-- [ ] T006 [US2] Run the Node suite inside `sim/` alone (`(cd sim && npm test)`). Expect 535 + the new tests pass, with the replay and
+- [X] T006 [US2] Run the Node suite inside `sim/` alone (`(cd sim && npm test)`). Expect 535 + the new tests pass, with the replay and
       determinism digests unchanged. Log the counts.
 - [ ] T007 [US2] Commit `feat(046): hitClear knob (off in v4) and tests`; push. Then run `acceptance.py identity` alone (SC-002) and
       log it.

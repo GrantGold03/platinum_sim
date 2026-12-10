@@ -166,6 +166,9 @@
 //   makes Wish fail), Dream Eater (fails unless the target sleeps; heals half the damage dealt, minimum 1); Big Root x130/100
 //   on all but Wish; the end-of-turn order Wish, weather, Ingrain, Aqua Ring, Leftovers / Black Sludge, Leech Seed, status;
 //   Light Ball (Pikachu's power x2, in the shared damage code since the port; checked against the game in 037).
+//   The move-hit record (046, knob `hitClear`; off in v1/v2/v4, part of v5): with the knob on, a battler's record is cleared at
+//   the end of every action it takes, as the game's ClearFlags does at MoveEnd (battle_controller_player.c:3986, :4389); off,
+//   only after a landed hit, a switch-in, a flinch and the AI's Full Restore, as before.
 //   residual: burn and poison 1/8 (subscript_burn_damage.s, subscript_poison_damage.s), toxic n/16,
 //   sandstorm / hail 1/16.
 //   Intimidate on a modelled switch-in.
@@ -1360,7 +1363,16 @@ function resolveTurn(X, S, pa, oa, speedOf = () => speedInfo(X, S)) {
       const act = side === 0 ? pa : oa;
       const foeAct = side === 0 ? oa : pa;
       const foeMovesLater = k === 0 && ord.length === 2;
-      branches = branches.flatMap((b) => doMove(X, b, side, act, foeAct, foeMovesLater));
+      branches = branches.flatMap((b) => {
+        // 046 (knob hitClear; off in v1/v2/v4, part of v5): every action ends in MoveEnd, whose ClearFlags clears the actor's
+        // move-hit record (battle_controller_player.c:3962-3986, :4389), whatever path the action took (a landed hit, a miss, a
+        // status move, a failure, a turn lost to sleep, freeze, paralysis or flinch, a recharge or charge turn). A battler that is
+        // not alive takes no action (doMove's first line), as in the game.
+        const acts = X.opts.hitClear === true && activeOf(b.S, side)?.hp > 0;
+        const res = doMove(X, b, side, act, foeAct, foeMovesLater);
+        if (acts) for (const r of res) r.S.moveHit[side] = 0;
+        return res;
+      });
     });
     for (const b of branches) { endOfTurn(X, b.S); out.push(b); }
   });
