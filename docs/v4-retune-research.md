@@ -99,7 +99,9 @@ decisions in 2026-10 (the v2 header). That fit had none of the features above, a
    unit, with only the number of future turns counted tuned by paired battles on the stall and heal teams); **C stays open** (a few
    group scales tuned) if the best A setting leaves the stall gap open. (Was: hand-derived terms per effect (each traceable to a game rule), a refit of the leaf weights on battle data (the v2
    method), or hand-derived terms with fitted weights.)
-4. **Scope**: all of B to D, or B and A first (the evidence is strongest there) with C and D later.
+4. **Scope**: **decided 2026-12-09: R1 (the move-hit record fix), then R2 (the leaf, method A) shipping with `kPly2: 2` as
+   v5; the rest of C (do-nothing moves, own flinch odds, second-ply switches) after, measured against the new leaf; D's optional
+   model gaps (side-effect statuses, secondary chances) deferred.** (Was: all of B to D, or B and A first (the evidence is strongest there) with C and D later.)
 5. **Acceptance rule**: decided, see item 0. (Was: for example, "no supported loss on any panel team and a supported gain on at least one", or "the threshold
    team's deficit closed".)
 

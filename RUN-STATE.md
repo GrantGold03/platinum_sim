@@ -7,7 +7,8 @@
   stall: 309 Soft-Boileds at full HP, 137 second Wishes per 2,000).
 - **Decided 2026-12-09**: the retuned player is `expectimax2-v5` (default), v4 kept registered. Constitution 1.5.1: the level is a
   score comparing sets; the goal is each member's four moves, item and ability (README intro aligned).
-- **Waiting on the owner**: (a) **decided: `kPly2: 2` waits and ships with the position scoring (R2)**; (b) **decided: the reference is `expectimax2-v4?kPly2=2`**; (c) **decided: the acceptance rule of section 6 item 0**; (d) **decided: leaf method A** (hand-derived terms, one tuned horizon), C open as a fallback. Still open: scope (§6 item 4). Then R1 (move-hit
+- **Waiting on the owner**: (a) **decided: `kPly2: 2` waits and ships with the position scoring (R2)**; (b) **decided: the reference is `expectimax2-v4?kPly2=2`**; (c) **decided: the acceptance rule of section 6 item 0**; (d) **decided: leaf method A** (hand-derived terms, one tuned horizon), C open as a fallback. (e) **decided: scope** = R1, then R2 with `kPly2: 2` as v5; rest of C after; D's optional gaps deferred. **Not started: the
+  owner said do not start R1 yet (2026-12-09); wait for their go.** Then R1 (move-hit
   record fix), R2, R3 via Spec Kit; after the retune, the move/set-choice retune.
 - **R0 traps**: the threshold team is the B2 winner at -1 level (0.77); -2 levels falls to 0.35, so it is steep. The rain team is
   built from the role check's code (`weather_team`), not an optimizer result. `r0_baseline.py run` checks `assert_idle` first.
