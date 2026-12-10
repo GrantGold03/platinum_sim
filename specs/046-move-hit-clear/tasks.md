@@ -51,25 +51,25 @@ contracts/hit-clear-knob.md, quickstart)
 
 - [X] T006 [US2] Run the Node suite inside `sim/` alone (`(cd sim && npm test)`). Expect 535 + the new tests pass, with the replay and
       determinism digests unchanged. Log the counts.
-- [ ] T007 [US2] Commit `feat(046): hitClear knob (off in v4) and tests`; push. Then run `acceptance.py identity` alone (SC-002) and
+- [X] T007 [US2] Commit `feat(046): hitClear knob (off in v4) and tests`; push. Then run `acceptance.py identity` alone (SC-002) and
       log it.
 
 ## Phase 5: User Story 3 - The fix is measured on the R0 panel (P2)
 
 **Independent test**: the report exists with eight rows per arm.
 
-- [ ] T008 [US3] Run `acceptance.py panel` alone in the background (16 sides, about 50 minutes), then `acceptance.py report`. Copy the
+- [X] T008 [US3] Run `acceptance.py panel` alone in the background (16 sides, about 50 minutes), then `acceptance.py report`. Copy the
       report to `specs/046-move-hit-clear/evidence/`.
-- [ ] T009 [US3] Record SC-003 to SC-005 in the validation log: per-team results, the stall gap per arm, speed. If any team shows a
+- [X] T009 [US3] Record SC-003 to SC-005 in the validation log: per-team results, the stall gap per arm, speed. If any team shows a
       supported loss (p < 0.05 against the candidate), diagnose it from the decision counts and record it as FR-009 requires
       (validation log, then README Known limitations in T010).
 
 ## Phase 6: Polish
 
-- [ ] T010 [P] README: in the player section, name `hitClear` (what it fixes; measured; off in v4; to be part of v5) with the panel
+- [X] T010 [P] README: in the player section, name `hitClear` (what it fixes; measured; off in v4; to be part of v5) with the panel
       result; add the candidate key to the key list; add a Known-limitations line if T009 found a loss. `docs/ARCHITECTURE.md`: a 046
       row.
-- [ ] T011 [P] FUTURE-FEATURES (R1 done, next R2) and `docs/v4-retune-research.md` §7 (R1 result); RUN-STATE START HERE.
+- [X] T011 [P] FUTURE-FEATURES (R1 done, next R2) and `docs/v4-retune-research.md` §7 (R1 result); RUN-STATE START HERE.
 - [ ] T012 Gates, alone: the Node suite inside `sim/`, then the full pytest (about 2 h, in the background). Log both with exit codes;
       update the README's gate counts. Check that `git diff main --stat` shows only the planned files. Commit and push; merge to `main`
       (merge rule: SC-001 to SC-006 met, with FR-009 applied if a loss was found); push `main`.

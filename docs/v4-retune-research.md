@@ -171,6 +171,10 @@ failed Recovers, 23 failed Sings. v2 (no 040 to 042 model) on the stall team: 73
    search. This is where a set ranking is most distorted, and it is R2's work.
 3. **040 to 042's model is worth far more than any budget setting**: v2, without it, collapses on the stall (0.53) and heal (0.67)
    teams (p 1e-41 and 1e-19 against heavy).
+5. **R1 result (046, 2026-12-10)**: the move-hit record is now cleared after every action (knob `hitClear`), measured on the
+   panel against `kPly2=2`. Seven teams show no difference. The rain team loses 2.4 points (p 0.009); the B2 six switch 4 to 11%
+   more. It is adopted for v5 on correctness (owner); R2 and R3 must win the loss back, and R2's runs watch voluntary switches on
+   the B2 teams. Details: `specs/046-move-hit-clear/validation-log.md`.
 4. **Proposed next steps**: (a) `kPly2: 2` **ships with R2, not alone (owner, 2026-12-09)**: v5 first appears with the
    position-scoring work; (b) R1, the move-hit record fix; (c) R2, the leaf terms past the horizon, measured on the
    stall and heal teams first, with the failed-move counts as a diagnostic; **decided (owner, 2026-12-09): the reference for measuring

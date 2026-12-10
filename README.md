@@ -68,6 +68,14 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
   its search rewarded delaying KOs and its leaf weights were mis-scaled (research R7 – v2 correction).
   In 600 fresh paired runs v2 beat greedy on the reference team (568 vs 442, p = 1.8e-23) and was at
   parity on the team where v1 had lost. `expectimax2-v1` stays registered for comparison.
+  **The v5 retune** (`docs/v4-retune-research.md`) will make `expectimax2-v5` the default. v4 stays registered. Its parts are
+  measured one at a time as knobs on `expectimax2-v4?...`, against the reference `expectimax2-v4?kPly2=2`:
+  - **The move-hit record (feature 046, knob `hitClear`, off in v4).** The game clears a Pokemon's memory of the last move that hit
+    it at the end of every action it takes. v4 cleared it only after a landed hit, a switch or a flinch, so its forecast of the
+    trainer AI's switches used memories the game had dropped. With the knob on, the model matches the game.
+  - **Measured on the eight R0 teams:** no difference on seven, and one supported loss: the rain team, 0.871 → 0.847, p 0.009
+    (Known limitations). Speed is unchanged.
+  - **Adopted for v5 on correctness** (owner, 2026-12-10). Details: `specs/046-move-hit-clear/validation-log.md`.
   On the T056 benchmark team (2,000 paired runs, rerun 2026-10-08) v2 cleared 1,706, v1 1,020 and
   greedy 298.
 - **Legality** (checked by an independent validator on every output):
@@ -1165,6 +1173,11 @@ Measured run times:
 - **045's heal and sleep-set scoring is search tuning (UNVERIFIED as a ranking).** The heal values (a four-turn stay, Dream Eater's
   assumed half-bar hit) only order the members and so decide who is offered Big Root first; the battles decide adoption. See
   feature 045 above.
+- **046's correct move-hit record costs the rain team 2.4 points (supported, p 0.009).** With the record matching the game, the
+  player foresees fewer trainer-AI switches. On the B2 six it then switches more itself (voluntary switches +4 to +11%), and on the
+  rain team that loses ground at Lucian and Cynthia. Diagnosis (from the counts, not traced decision by decision): the stale record
+  had hidden a weakness in how the two-turn leaf values switching tempo. The fix is kept for v5 (owner); the position-scoring work
+  (R2) or the search-shape work (R3) must win the loss back before v5 ships. v4 is unaffected (knob off).
 - **Battle style is Shift by default since 2026-11-04 (feature 023).** Platinum's default is Shift (after the
   trainer's Pokemon faints and yours does not, the trainer's next Pokemon is named and you may switch for free before
   it enters). `--battle-style set` keeps Showdown's behaviour as the reference; every result made before 2026-11-04
