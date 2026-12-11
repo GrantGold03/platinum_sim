@@ -166,6 +166,8 @@
 //   makes Wish fail), Dream Eater (fails unless the target sleeps; heals half the damage dealt, minimum 1); Big Root x130/100
 //   on all but Wish; the end-of-turn order Wish, weather, Ingrain, Aqua Ring, Leftovers / Black Sludge, Leech Seed, status;
 //   Light Ball (Pikachu's power x2, in the shared damage code since the port; checked against the game in 037).
+//   The two-sided horizon (048, knob `horizonAttack`; off in v1/v2/v4, v5 retune R2b): with H > 0, each horizon step first has
+//   both actives deal their best expected damage (the model's damage, accuracy and speed rules), faster first, then endOfTurn.
 //   The leaf horizon (047, knob `horizon` 0..8; 0 in v1/v2/v4, v5 retune R2): with H > 0, each leaf scores the position after H
 //   more end-of-turn steps with no moves (Toxic's growth, poison, burn, seeds, roots, rings, Leftovers, a pending Wish, weather
 //   damage and countdown, screens running out), by the model's own endOfTurn.
@@ -1597,6 +1599,41 @@ function pendingHazards(X, S, side) {
   };
 }
 
+// 048 (knob horizonAttack; off in v1/v2/v4, v5 retune R2b): one Pokemon's attack in a horizon step. Its best expected damage
+// against t: the model's hit chance (hitChance) times the mean of the model's damage outcomes (damageOutcomes, each capped at t's
+// HP), floored. Usable moves: PP left, only the locked slot under a Choice lock, Struggle when nothing has PP. Two-turn moves (a
+// charge turn, doMove's CHARGE_EFFECTS without the sun skip in sun; RECHARGE_AFTER's recharge turn) count half per turn; the
+// user-KO effect (HALVE_DEFENSE, Explosion / Self-Destruct) counts nothing. Status moves have no damage table and count 0.
+function horizonDamage(X, S, u, t, sunNow) {
+  const slots = u.choiceSlot >= 0 ? [u.choiceSlot] : u.pp.map((_, i) => i);
+  const recs = slots.filter((i) => u.pp[i] > 0).map((i) => moveAct(X, u, i).rec).filter(Boolean);
+  if (!u.pp.some((pp) => pp > 0)) recs.push(moveInfo(X.gd, 'struggle'));
+  let best = 0;
+  for (const rec of recs) {
+    const e = eff(rec);
+    if (e === 'HALVE_DEFENSE') continue;
+    const outs = damageOutcomes(X, S, u, t, rec);
+    if (!outs) continue;
+    let mean = 0;
+    for (const o of outs) mean += o.p * o.dmg;
+    let v = mean * hitChance(X, S, u, t, rec);
+    if ((CHARGE_EFFECTS.has(e) && !(e === 'SKIP_CHARGE_TURN_IN_SUN' && sunNow)) || e === 'RECHARGE_AFTER') v /= 2;
+    if (v > best) best = v;
+  }
+  return Math.floor(best);
+}
+
+// 048: the attack half of a horizon step: the faster active (the player when pFirst >= 0.5, the speed order taken once per leaf)
+// hits first; the slower one hits back only if it is still alive.
+function horizonAttacks(X, S, playerFirst) {
+  const a = activeOf(S, 0), o = activeOf(S, 1);
+  if (!a || !o || a.hp <= 0 || o.hp <= 0) return;
+  const sunNow = wxOn(X) ? wxNow(X, S) === 'sun' : S.weather === 'sun';
+  const [f, g] = playerFirst ? [a, o] : [o, a];
+  g.hp = Math.max(0, g.hp - horizonDamage(X, S, f, g, sunNow));
+  if (g.hp > 0) f.hp = Math.max(0, f.hp - horizonDamage(X, S, g, f, sunNow));
+}
+
 export function leafValue(X, S) {
   STATS.leaves++;
   // 047 (knob horizon; 0 in v1/v2/v4, v5 retune R2, method A): score the position after H more end-of-turn steps with no moves,
@@ -1605,8 +1642,13 @@ export function leafValue(X, S) {
   // draws no random numbers and works on a copy, so the search state is unchanged; it stops early at a terminal position.
   const H = X.opts.horizon ?? 0;
   if (H > 0 && !terminal(S)) {
+    const two = X.opts.horizonAttack === true; // 048: each step also has both actives' attacks
+    const playerFirst = two ? speedInfo(X, S).pFirst >= 0.5 : false;
     S = cloneState(S);
-    for (let i = 0; i < H && !terminal(S); i++) endOfTurn(X, S);
+    for (let i = 0; i < H && !terminal(S); i++) {
+      if (two) horizonAttacks(X, S, playerFirst);
+      if (!terminal(S)) endOfTurn(X, S);
+    }
   }
   const P = PARAMS;
   const myAlive = aliveCount(S, 0), oppAlive = aliveCount(S, 1);
@@ -1874,7 +1916,7 @@ export function scoreShift(ctx, opts, name, foeIdx) {
 }
 
 // Internals exported for sim/test/expectimax2.test.mjs (read-only use).
-export const _internal = { hitChance, endOfTurn, playerMoveActs, ply2Acts, leafValue, speedInfo, damageTable, cloneState, viewOf, aiDecide, predictOpponent, resolveTurn, signature, shadowBattle, doSwitch, valuePly2, rootState, applyHit, damageOutcomes, flinchChance, moveAct };
+export const _internal = { horizonDamage, hitChance, endOfTurn, playerMoveActs, ply2Acts, leafValue, speedInfo, damageTable, cloneState, viewOf, aiDecide, predictOpponent, resolveTurn, signature, shadowBattle, doSwitch, valuePly2, rootState, applyHit, damageOutcomes, flinchChance, moveAct };
 
 /** A player policy object for one version: `name` also seeds its private AI sample streams. */
 export function makeExpectimax2(name, opts) {

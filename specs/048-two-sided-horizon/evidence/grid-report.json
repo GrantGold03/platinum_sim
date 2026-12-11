@@ -1,0 +1,503 @@
+{
+ "grid": [
+  {
+   "h": 1,
+   "team": "stall",
+   "base": 0.7385,
+   "cand": 0.82,
+   "only_cand": 429,
+   "only_base": 266,
+   "p": 6.715796218913252e-10,
+   "loss": false,
+   "gain": true,
+   "gps": 3.559,
+   "base_gps": 12.764,
+   "softboiled": 156,
+   "wish": 2000,
+   "failed": 3213,
+   "base_softboiled": 217,
+   "base_wish": 122,
+   "base_failed": 454,
+   "mix": {
+    "status_share": 0.2288126251584575,
+    "toxic": 657,
+    "leech_seed": 377,
+    "recover": 1180
+   },
+   "base_mix": {
+    "status_share": 0.16454887869079574,
+    "toxic": 908,
+    "leech_seed": 859,
+    "recover": 1824
+   }
+  },
+  {
+   "h": 1,
+   "team": "heal",
+   "base": 0.804,
+   "cand": 0.7065,
+   "only_cand": 257,
+   "only_base": 452,
+   "p": 2.2729236677039724e-13,
+   "loss": true,
+   "gain": false,
+   "gps": 3.501,
+   "base_gps": 13.324,
+   "softboiled": 0,
+   "wish": 938,
+   "failed": 1539,
+   "base_softboiled": 0,
+   "base_wish": 4,
+   "base_failed": 107,
+   "mix": {
+    "status_share": 0.18863676810820432,
+    "toxic": 2032,
+    "leech_seed": 581,
+    "recover": 9839
+   },
+   "base_mix": {
+    "status_share": 0.1591717441918066,
+    "toxic": 2541,
+    "leech_seed": 97,
+    "recover": 8712
+   }
+  },
+  {
+   "h": 1,
+   "team": "rain",
+   "base": 0.847,
+   "cand": 0.719,
+   "only_cand": 190,
+   "only_base": 446,
+   "p": 1.1354463996217174e-24,
+   "loss": true,
+   "gain": false,
+   "gps": 3.848,
+   "base_gps": 14.549,
+   "softboiled": 0,
+   "wish": 0,
+   "failed": 5,
+   "base_softboiled": 0,
+   "base_wish": 0,
+   "base_failed": 3,
+   "mix": {
+    "status_share": 0.01286253030439077,
+    "toxic": 0,
+    "leech_seed": 0,
+    "recover": 0
+   },
+   "base_mix": {
+    "status_share": 0.0005886508123381211,
+    "toxic": 0,
+    "leech_seed": 0,
+    "recover": 0
+   }
+  },
+  {
+   "h": 1,
+   "team": "b2thr",
+   "base": 0.795,
+   "cand": 0.6245,
+   "only_cand": 229,
+   "only_base": 570,
+   "p": 2.3852822975879277e-34,
+   "loss": true,
+   "gain": false,
+   "gps": 4.128,
+   "base_gps": 13.395,
+   "softboiled": 0,
+   "wish": 0,
+   "failed": 0,
+   "base_softboiled": 0,
+   "base_wish": 0,
+   "base_failed": 0,
+   "mix": {
+    "status_share": 0.0,
+    "toxic": 0,
+    "leech_seed": 0,
+    "recover": 0
+   },
+   "base_mix": {
+    "status_share": 0.0,
+    "toxic": 0,
+    "leech_seed": 0,
+    "recover": 0
+   }
+  },
+  {
+   "h": 2,
+   "team": "stall",
+   "base": 0.7385,
+   "cand": 0.7585,
+   "only_cand": 404,
+   "only_base": 364,
+   "p": 0.15929668940026834,
+   "loss": false,
+   "gain": false,
+   "gps": 2.983,
+   "base_gps": 12.764,
+   "softboiled": 164,
+   "wish": 2314,
+   "failed": 3410,
+   "base_softboiled": 217,
+   "base_wish": 122,
+   "base_failed": 454,
+   "mix": {
+    "status_share": 0.27527017366805434,
+    "toxic": 1480,
+    "leech_seed": 1074,
+    "recover": 1784
+   },
+   "base_mix": {
+    "status_share": 0.16454887869079574,
+    "toxic": 908,
+    "leech_seed": 859,
+    "recover": 1824
+   }
+  },
+  {
+   "h": 2,
+   "team": "heal",
+   "base": 0.804,
+   "cand": 0.6665,
+   "only_cand": 256,
+   "only_base": 531,
+   "p": 5.660856503181678e-23,
+   "loss": true,
+   "gain": false,
+   "gps": 3.093,
+   "base_gps": 13.324,
+   "softboiled": 0,
+   "wish": 1054,
+   "failed": 2221,
+   "base_softboiled": 0,
+   "base_wish": 4,
+   "base_failed": 107,
+   "mix": {
+    "status_share": 0.2218733433919178,
+    "toxic": 3392,
+    "leech_seed": 566,
+    "recover": 14670
+   },
+   "base_mix": {
+    "status_share": 0.1591717441918066,
+    "toxic": 2541,
+    "leech_seed": 97,
+    "recover": 8712
+   }
+  },
+  {
+   "h": 2,
+   "team": "rain",
+   "base": 0.847,
+   "cand": 0.6905,
+   "only_cand": 166,
+   "only_base": 479,
+   "p": 4.193928800012744e-36,
+   "loss": true,
+   "gain": false,
+   "gps": 3.749,
+   "base_gps": 14.549,
+   "softboiled": 0,
+   "wish": 0,
+   "failed": 10,
+   "base_softboiled": 0,
+   "base_wish": 0,
+   "base_failed": 3,
+   "mix": {
+    "status_share": 0.011706702575908952,
+    "toxic": 0,
+    "leech_seed": 0,
+    "recover": 0
+   },
+   "base_mix": {
+    "status_share": 0.0005886508123381211,
+    "toxic": 0,
+    "leech_seed": 0,
+    "recover": 0
+   }
+  },
+  {
+   "h": 2,
+   "team": "b2thr",
+   "base": 0.795,
+   "cand": 0.6275,
+   "only_cand": 207,
+   "only_base": 542,
+   "p": 2.0105892059993247e-35,
+   "loss": true,
+   "gain": false,
+   "gps": 3.926,
+   "base_gps": 13.395,
+   "softboiled": 0,
+   "wish": 0,
+   "failed": 0,
+   "base_softboiled": 0,
+   "base_wish": 0,
+   "base_failed": 0,
+   "mix": {
+    "status_share": 0.0,
+    "toxic": 0,
+    "leech_seed": 0,
+    "recover": 0
+   },
+   "base_mix": {
+    "status_share": 0.0,
+    "toxic": 0,
+    "leech_seed": 0,
+    "recover": 0
+   }
+  },
+  {
+   "h": 4,
+   "team": "stall",
+   "base": 0.7385,
+   "cand": 0.8135,
+   "only_cand": 427,
+   "only_base": 277,
+   "p": 1.7376010493902228e-08,
+   "loss": false,
+   "gain": true,
+   "gps": 2.874,
+   "base_gps": 12.764,
+   "softboiled": 62,
+   "wish": 2568,
+   "failed": 3898,
+   "base_softboiled": 217,
+   "base_wish": 122,
+   "base_failed": 454,
+   "mix": {
+    "status_share": 0.3027751743419485,
+    "toxic": 1895,
+    "leech_seed": 731,
+    "recover": 1616
+   },
+   "base_mix": {
+    "status_share": 0.16454887869079574,
+    "toxic": 908,
+    "leech_seed": 859,
+    "recover": 1824
+   }
+  },
+  {
+   "h": 4,
+   "team": "heal",
+   "base": 0.804,
+   "cand": 0.643,
+   "only_cand": 243,
+   "only_base": 565,
+   "p": 2.3729789347142956e-30,
+   "loss": true,
+   "gain": false,
+   "gps": 2.759,
+   "base_gps": 13.324,
+   "softboiled": 0,
+   "wish": 1227,
+   "failed": 2324,
+   "base_softboiled": 0,
+   "base_wish": 4,
+   "base_failed": 107,
+   "mix": {
+    "status_share": 0.2300996738780947,
+    "toxic": 4106,
+    "leech_seed": 604,
+    "recover": 14973
+   },
+   "base_mix": {
+    "status_share": 0.1591717441918066,
+    "toxic": 2541,
+    "leech_seed": 97,
+    "recover": 8712
+   }
+  },
+  {
+   "h": 4,
+   "team": "rain",
+   "base": 0.847,
+   "cand": 0.6725,
+   "only_cand": 161,
+   "only_base": 510,
+   "p": 3.9939554065605756e-43,
+   "loss": true,
+   "gain": false,
+   "gps": 3.577,
+   "base_gps": 14.549,
+   "softboiled": 0,
+   "wish": 0,
+   "failed": 14,
+   "base_softboiled": 0,
+   "base_wish": 0,
+   "base_failed": 3,
+   "mix": {
+    "status_share": 0.014874374005616598,
+    "toxic": 0,
+    "leech_seed": 0,
+    "recover": 0
+   },
+   "base_mix": {
+    "status_share": 0.0005886508123381211,
+    "toxic": 0,
+    "leech_seed": 0,
+    "recover": 0
+   }
+  },
+  {
+   "h": 4,
+   "team": "b2thr",
+   "base": 0.795,
+   "cand": 0.642,
+   "only_cand": 219,
+   "only_base": 525,
+   "p": 7.633778930435933e-30,
+   "loss": true,
+   "gain": false,
+   "gps": 3.843,
+   "base_gps": 13.395,
+   "softboiled": 0,
+   "wish": 0,
+   "failed": 0,
+   "base_softboiled": 0,
+   "base_wish": 0,
+   "base_failed": 0,
+   "mix": {
+    "status_share": 0.0,
+    "toxic": 0,
+    "leech_seed": 0,
+    "recover": 0
+   },
+   "base_mix": {
+    "status_share": 0.0,
+    "toxic": 0,
+    "leech_seed": 0,
+    "recover": 0
+   }
+  },
+  {
+   "h": 8,
+   "team": "stall",
+   "base": 0.7385,
+   "cand": 0.8145,
+   "only_cand": 421,
+   "only_base": 269,
+   "p": 7.87494000195961e-09,
+   "loss": false,
+   "gain": true,
+   "gps": 2.696,
+   "base_gps": 12.764,
+   "softboiled": 49,
+   "wish": 2484,
+   "failed": 4734,
+   "base_softboiled": 217,
+   "base_wish": 122,
+   "base_failed": 454,
+   "mix": {
+    "status_share": 0.31112871997667657,
+    "toxic": 2353,
+    "leech_seed": 697,
+    "recover": 1532
+   },
+   "base_mix": {
+    "status_share": 0.16454887869079574,
+    "toxic": 908,
+    "leech_seed": 859,
+    "recover": 1824
+   }
+  },
+  {
+   "h": 8,
+   "team": "heal",
+   "base": 0.804,
+   "cand": 0.6575,
+   "only_cand": 252,
+   "only_base": 545,
+   "p": 1.2676278246744012e-25,
+   "loss": true,
+   "gain": false,
+   "gps": 2.667,
+   "base_gps": 13.324,
+   "softboiled": 0,
+   "wish": 1296,
+   "failed": 2351,
+   "base_softboiled": 0,
+   "base_wish": 4,
+   "base_failed": 107,
+   "mix": {
+    "status_share": 0.23632702436678663,
+    "toxic": 4129,
+    "leech_seed": 660,
+    "recover": 15054
+   },
+   "base_mix": {
+    "status_share": 0.1591717441918066,
+    "toxic": 2541,
+    "leech_seed": 97,
+    "recover": 8712
+   }
+  },
+  {
+   "h": 8,
+   "team": "rain",
+   "base": 0.847,
+   "cand": 0.674,
+   "only_cand": 157,
+   "only_base": 503,
+   "p": 3.9660545296774855e-43,
+   "loss": true,
+   "gain": false,
+   "gps": 3.548,
+   "base_gps": 14.549,
+   "softboiled": 0,
+   "wish": 0,
+   "failed": 8,
+   "base_softboiled": 0,
+   "base_wish": 0,
+   "base_failed": 3,
+   "mix": {
+    "status_share": 0.015372133737563517,
+    "toxic": 0,
+    "leech_seed": 0,
+    "recover": 0
+   },
+   "base_mix": {
+    "status_share": 0.0005886508123381211,
+    "toxic": 0,
+    "leech_seed": 0,
+    "recover": 0
+   }
+  },
+  {
+   "h": 8,
+   "team": "b2thr",
+   "base": 0.795,
+   "cand": 0.6355,
+   "only_cand": 216,
+   "only_base": 535,
+   "p": 4.484423773988698e-32,
+   "loss": true,
+   "gain": false,
+   "gps": 3.8,
+   "base_gps": 13.395,
+   "softboiled": 0,
+   "wish": 0,
+   "failed": 0,
+   "base_softboiled": 0,
+   "base_wish": 0,
+   "base_failed": 0,
+   "mix": {
+    "status_share": 0.0,
+    "toxic": 0,
+    "leech_seed": 0,
+    "recover": 0
+   },
+   "base_mix": {
+    "status_share": 0.0,
+    "toxic": 0,
+    "leech_seed": 0,
+    "recover": 0
+   }
+  }
+ ],
+ "chosen": 0,
+ "why": "every grid value has a supported loss on a grid team: H = 0 kept, method C to be raised (FR-006)",
+ "end": "2026-12-10 8:15:26 PM EST"
+}
