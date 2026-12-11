@@ -14,8 +14,8 @@ reasons:
 - 039, the trainer AI (merged 2026-12-03): v4 1.11x, v2 1.23x.
 
 Together, v4 is about 1.26x faster, and decisions are byte-identical. Both started from the v4 profile in
-`specs/038-exact-policy-speedups/evidence/profile-REPORT5.md`. **Next: the status-move work** (scoped below). Then comes the v4
-retune.
+`specs/038-exact-policy-speedups/evidence/profile-REPORT5.md`. The status-move work that followed (040 to 045) and the v4 retune
+(046 to 048, below) are done or in progress.
 
 **The status-move work, scoped by the owner (2026-12-04).** Five features after the 2026-12-04 hazard decision, in this order: 040, 041, 042, 043, 044, then the v4 retune.
 - **040, weather in the player** (**done 2026-12-04**; player check: no supported difference on three teams; B2 quick level
@@ -63,8 +63,7 @@ retune.
   moves that fail. A trace showed the cause is the one-sided horizon (residuals but no attacks), not failing moves. **Next: R2b (048)**, a
   two-sided horizon (owner, 2026-12-10; R3 paused). **R2b done 2026-12-10 as 048: failed** (every H lost on heal, rain and b2thr;
   3 to 4 times slower); FR-008 kept it off and raised method C. Method A's only no-loss setting is 047's one-sided H = 1, which
-  fails v5's rule on b2thr. **Next: an owner decision** (method C, back to R3, or v5 without a horizon). Then
-  re-tune H, then v5 if the panel passes.
+  fails v5's rule on b2thr. **Next: an owner decision** (method C, back to R3, or v5 without a horizon).
 - **Killed 2026-12-09: metamon as a replacement player** (assessment `.specify/assessments/metamon/`): too slow for the
   optimizer, trained on level-100 human OU rather than the League, blind to the League's parties, outside the decomp. A value network
   trained on platsim's own gauntlet data stays a possible method-C fallback for R2, only if method A leaves the stall gap open.
@@ -174,8 +173,8 @@ Built from the decomp and `main`, not from the 007-010 archive.
   p 0.63); offered and not chosen on B2. Not modelled: the player's switch-in and threat judgements ignore the berry.
 - **Player flinch** (feature 030, built 2026-11-23): v4 expects the foe's flinches (defence only, the owner's decision); valuing its
   own flinch odds lost on B2 (fresh seeds 0.9375 vs 0.9585) because the two-turn search trades damage for flinch chances; a
-  `/speckit-assess` run on the attack side follows. Fixed on the way: the flinched Pokemon's move-hit record is cleared. Open: the
-  model does not clear that record on sleep, full paralysis or freeze turns (would change today's play). **Next item group:
+  `/speckit-assess` run on the attack side follows. Fixed on the way: the flinched Pokemon's move-hit record is cleared. The
+  other turns (every action, sleep, full paralysis and freeze included) were fixed by 046's `hitClear` knob, off in v4. **Next item group:
   King's Rock / Razor Fang (031)**: one option with 2 copies (dominance rule; Gliscor's evolution uses the Razor Fang); the game rolls
   it after every hit of a multi-hit move (10% each); Shield Dust blocks it; the battles credit its flinches even though the player
   does not value them.

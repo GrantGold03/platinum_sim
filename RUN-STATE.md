@@ -1,41 +1,46 @@
-# START HERE (updated 2026-12-09 11:26 PM EST; nightly save; nothing running; waiting on the owner's go for R1)
+# START HERE (updated 2026-12-10 11:49 PM EST; nightly save; nothing running; waiting on the owner's decision)
 
-**State.** `main` is clean apart from the owner's own untracked files. Pushed to origin. No branch is open and no job is running.
-- **Last code merge:** 045 (cca7502). Gates at 045: Node 535 pass; full pytest 811 passed, 4 xfailed, 1 h 59 min.
-- **Since then, docs and research only:** the retune research doc; the R0 measurement; constitution 1.5.1; five owner decisions;
-  the metamon assessment (killed).
+**State.** `main` is in sync with origin, clean apart from the owner's own untracked files. Nothing is running and there is no
+stash. The last merge is 048 (a2bb23a). Gates at 048: Node 572 pass; full pytest 811 passed, 4 xfailed in 1 h 48 min.
+**Resume checks:**
+- `git status -sb` shows `main...origin/main`;
+- `git log --oneline -3` has this save on top of a2bb23a;
+- `pgrep -a -x node; pgrep -a pytest` is empty.
 
-**046 (R1, the move-hit record) done, 2026-12-10, branch `046-move-hit-clear`.** Spec, clarify (3 owner answers: clear
-after every action; no gain required; a supported loss is recorded, not blocking), plan, tasks and analyze (5 fixed) are done, and
-the code is in. The knob `hitClear` is off in v4. Tests: Node 550 pass. v4 identity holds (0 discordant of 200 on b2 and stall).
-Panel against `kPly2=2`: seven teams show no difference; rain -2.4 points (p 0.009), diagnosed and recorded as a known
-limitation. Gates: Node 550 pass; full pytest 811 passed, 4 xfailed in 1 h 56 min, exit 0. **Merged to `main` 2026-12-10.**
-**047 (R2, the leaf horizon), 2026-12-10, branch `047-leaf-horizon`:**
-- **Done:** spec, clarify (v5 registration is a separate feature; rain screens the grid), plan, tasks, analyze (4 fixed), the code
-  (knob `horizon`, 0 in v4), Node 565 pass, and identity.
-- **Grid:** H = 1 chosen. H = 4 gives stall 0.88 but heal -6.7, because the horizon is one-sided (a trace: Toxic and Leech Seed picks rise; failing picks under 1%).
-- **Panel against the reference:** stall +3.8, ref +0.75, rain -1.5 (not supported), b2thr -2.3 (p 0.03). **v5 fails the rule;**
-  v5 is not registered.
-- **Gates passed** (Node 565, pytest 811 / 4 xfailed in 1 h 56 min); merged 2026-12-10.
-**048 (R2b, the two-sided horizon), 2026-12-10, branch `048-two-sided-horizon`:**
-- **Done:** spec, clarify (Q1: best damage for both sides; Q2: b2thr as a loss screen), plan, tasks, analyze (2 fixed), the code
-  (`horizonAttack`, off in v4), Node 572 pass, identity, the grid, and the diagnosis.
-- **Result:** the grid failed everywhere except stall. FR-008 keeps it off and raises method C. Mechanism: the leaf's free
-  best-damage exchange flattens the choice between moves.
-- **Gates passed** (Node 572; pytest 811 / 4 xfailed in 1 h 48 min, 10:11 PM EST); merged 2026-12-10.
-- **Next: the owner decides** between method C, R3 (paused) and v5 without a
-  horizon. Do not start any of them without that answer. Details: `specs/046-move-hit-clear/validation-log.md`.
+**Done 2026-12-10 (the v5 retune).** All three knobs are off in v4, so v4 and every fixture are unchanged.
+- **046 (R1, `hitClear`):** the move-hit record is cleared after every action, as the game does. Adopted for v5 on correctness. Rain
+  -2.4 points against the reference (p 0.009), recorded as a limitation.
+- **047 (R2, `horizon`):** the leaf rolls H end-of-turn steps forward. The pre-set rule chose H = 1. On the panel against the
+  reference: stall +3.8, ref +0.75, rain -1.5 (no longer supported), **b2thr -2.3 (p 0.03): v5 fails the rule.** The heal loss at
+  longer H comes from the one-sided horizon (residuals, no attacks), not from failing moves. The first explanation was wrong and is
+  corrected in the docs.
+- **048 (R2b, `horizonAttack`):** both actives' best expected damage in each horizon step. **Failed:** every H lost on heal, rain and
+  b2thr (b2thr -15 to -17 points), and it ran 3 to 4 times slower.
+  - Diagnosis: the free exchange flattens the choice between moves (a low foe counts as knocked out whatever the player does).
+  - The speed call was checked: no side effects (identical battles with the damage zeroed).
+  - FR-008 keeps it off and raises method C.
 
-**What is next (in order, each through the full Spec Kit flow; clarify and analyze never skipped):**
-1. **R1, the move-hit record fix**: 046, above (the owner said go 2026-12-10).
-2. **R2, the position scoring past the two-turn horizon**, method A: each effect's value hand-derived from the game rules in the
-   leaf's HP unit (Toxic escalation, residual damage, Leech Seed, Ingrain, Aqua Ring, a pending Wish, weather and screen turns,
-   heal tempo), with only the number of future turns counted tuned by paired battles on the stall and heal teams. It ships
-   together with `kPly2: 2` as **`expectimax2-v5`** (the new default; v4 stays registered and reproducible). Method C (a few tuned
-   group scales, or a value net on platsim's own gauntlet data) only if A leaves the stall gap open.
-3. **The rest of the search shape**, after R2 and measured against the new leaf: do-nothing moves, own flinch odds, second-ply
-   switches. The optional model gaps (side-effect statuses, secondary chances) are deferred.
-4. **After the retune:** retune how moves and sets are chosen (FUTURE-FEATURES).
+**Next: the owner decides. Do not start any of these without the answer** (asked 2026-12-10, not yet answered):
+- **(a) Method C:** fitted leaf weights; a value net on platsim's own gauntlet data is the open idea (FUTURE-FEATURES, metamon note).
+- **(b) Resume R3**, the search shape: do-nothing moves, own flinch odds, second-ply switches. It could target the b2thr loss.
+- **(c) Register v5 without a horizon:** the reference + 046, with the rain loss recorded (the owner's 046 clarify answer allowed a
+  recorded loss).
+After the retune comes retuning how moves and sets are chosen.
+
+**Where things live:**
+- 046, 047 and 048: `specs/04{6,7,8}-*/validation-log.md`, with evidence (reports, trace scripts) in each spec's `evidence/`.
+- Measurement scripts: `specs/04{6,7,8}-*/scripts/acceptance.py`.
+- Side caches (gitignored, keyed by code hash): `runs/046-evidence/`, `runs/047-evidence/`, `runs/048-evidence/`.
+- Today's scratchpad copy: `runs/048-evidence/scratchpad-2026-12-10/` (19 files, `SHA256SUMS` verified). It holds the trace
+  scripts (`diag_wish.mjs`, `diag2.mjs`, `diag1.mjs`), the request files for heal and b2thr, the gate logs, and `x2_backup.mjs` (the
+  pre-diagnosis model file, identical to 048's commit).
+
+**Traps learned 2026-12-10:**
+- Failed-move counts on stall are mostly forced: the stall Blissey has no attack, so once Toxic and Stealth Rock are up every move
+  fails. Use the move mix, not failure counts, to judge stall play.
+- A leaf term that grants each side a free best-damage hit flattens move choice. Any method C design must keep the moves told apart.
+- A `speedInfo` call per leaf builds a shadow battle per position: about 3.5 times slower.
+- `.specify/feature.json` points at the last feature (048); `/speckit-specify` rewrites it.
 
 **Decisions in force (owner, 2026-12-09; detail in docs/v4-retune-research.md §6):**
 - **Name:** `expectimax2-v5`.
