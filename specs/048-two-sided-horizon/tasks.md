@@ -41,7 +41,7 @@ contracts/horizon-attack-knob.md, quickstart)
 
 - [X] T011 [P] README (the player paragraph, limitations, the v5 retune lines); `docs/ARCHITECTURE.md` (the player row).
 - [X] T012 [P] FUTURE-FEATURES, `docs/v4-retune-research.md` §7, RUN-STATE.
-- [ ] T013 Gates alone: Node, then the full pytest in the background; log both and update the README counts. Check
+- [X] T013 Gates alone: Node, then the full pytest in the background; log both and update the README counts. Check
       `git diff main --stat`. Commit, push, and merge to `main` (the knob is off in v4, so the merge does not depend on the v5 verdict);
       push.
 

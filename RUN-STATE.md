@@ -22,7 +22,8 @@ limitation. Gates: Node 550 pass; full pytest 811 passed, 4 xfailed in 1 h 56 mi
   (`horizonAttack`, off in v4), Node 572 pass, identity, the grid, and the diagnosis.
 - **Result:** the grid failed everywhere except stall. FR-008 keeps it off and raises method C. Mechanism: the leaf's free
   best-damage exchange flattens the choice between moves.
-- **Next:** docs, the gates, then the merge (knob off). Then **the owner decides** between method C, R3 (paused) and v5 without a
+- **Gates passed** (Node 572; pytest 811 / 4 xfailed in 1 h 48 min, 10:11 PM EST); merged 2026-12-10.
+- **Next: the owner decides** between method C, R3 (paused) and v5 without a
   horizon. Do not start any of them without that answer. Details: `specs/046-move-hit-clear/validation-log.md`.
 
 **What is next (in order, each through the full Spec Kit flow; clarify and analyze never skipped):**

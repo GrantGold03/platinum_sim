@@ -63,3 +63,8 @@ value. Evidence: `evidence/grid-report.md`. The base sides reproduce 047's exact
   other terms favour. A deterministic expected-damage exchange is a crude extra ply that disagrees with the search's own plies.
 - **Conclusion:** method A's two-sided horizon fails. Method A as a whole now gives one value with no loss: 047's one-sided H = 1,
   which fails v5's rule on b2thr. Per the owner's decision (2026-12-09), method C is the open fallback.
+
+## Gates (T013, 2026-12-10)
+
+- Node inside `sim/`, 8:20 to 8:22 PM EST: **572 pass, 0 fail, exit 0**.
+- Full pytest, 8:22 to 10:11 PM EST: **811 passed, 4 xfailed, 1 warning in 6,504.29 s, exit 0**.
