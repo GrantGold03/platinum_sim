@@ -83,7 +83,12 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
     - H = 1 is the only value with no supported loss, so the pre-set rule chose it;
     - H = 4 lifts the stall team from 0.74 to 0.88, but loses 6.7 points on heal. The horizon is one-sided: it counts H turns of residuals
       but no attacks, so poisoning, seeding and stalling look better than they are (a trace: Toxic picks 23 → 81 and Leech Seed
-      2 → 52 on 20 heal gauntlets at H = 4; failing picks stay under 1%). R2b (048) makes it two-sided.
+      2 → 52 on 20 heal gauntlets at H = 4; failing picks stay under 1%).
+  - **The two-sided horizon (feature 048, knob `horizonAttack`, off in v4).** Each horizon turn also has both actives deal their
+    best expected damage, faster first. It **failed**: every H lost on heal, rain and b2thr (b2thr -15 to -17 points), and it ran at
+    a quarter to a third of the speed. The extra deterministic exchange flattens the choice between moves (a low foe counts as
+    knocked out whatever the player does). The knob is kept, off, as a record. Details:
+    `specs/048-two-sided-horizon/validation-log.md`.
   - **H = 1 on the eight teams:** stall +3.8 points against the reference (p 0.005), and the stall gap narrows from 0.20 to 0.17. The
     reference team gains +0.75 (p 0.03). The threshold team loses 2.3 points (p 0.03), so v5 is not yet registered. Speed -6%.
     Details: `specs/047-leaf-horizon/validation-log.md`.

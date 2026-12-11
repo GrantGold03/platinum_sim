@@ -17,7 +17,13 @@ limitation. Gates: Node 550 pass; full pytest 811 passed, 4 xfailed in 1 h 56 mi
 - **Panel against the reference:** stall +3.8, ref +0.75, rain -1.5 (not supported), b2thr -2.3 (p 0.03). **v5 fails the rule;**
   v5 is not registered.
 - **Gates passed** (Node 565, pytest 811 / 4 xfailed in 1 h 56 min); merged 2026-12-10.
-- **Next: R2b (048)**, the two-sided horizon (owner, 2026-12-10). R3 paused. Details: `specs/046-move-hit-clear/validation-log.md`.
+**048 (R2b, the two-sided horizon), 2026-12-10, branch `048-two-sided-horizon`:**
+- **Done:** spec, clarify (Q1: best damage for both sides; Q2: b2thr as a loss screen), plan, tasks, analyze (2 fixed), the code
+  (`horizonAttack`, off in v4), Node 572 pass, identity, the grid, and the diagnosis.
+- **Result:** the grid failed everywhere except stall. FR-008 keeps it off and raises method C. Mechanism: the leaf's free
+  best-damage exchange flattens the choice between moves.
+- **Next:** docs, the gates, then the merge (knob off). Then **the owner decides** between method C, R3 (paused) and v5 without a
+  horizon. Do not start any of them without that answer. Details: `specs/046-move-hit-clear/validation-log.md`.
 
 **What is next (in order, each through the full Spec Kit flow; clarify and analyze never skipped):**
 1. **R1, the move-hit record fix**: 046, above (the owner said go 2026-12-10).

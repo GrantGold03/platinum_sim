@@ -179,7 +179,9 @@ failed Recovers, 23 failed Sings. v2 (no 040 to 042 model) on the stall team: 73
    H = 1, the only value with no supported loss. H = 4 gives stall 0.88 but heal -6.7, because the horizon is one-sided (residuals, no attacks), so status and stall lines are over-valued (a trace; the failed-move
    counts were not the cause). On the
    panel against the reference, H = 1 gives stall +3.8 (p 0.005), ref +0.75 (p 0.03), rain -1.5 (not supported) and b2thr -2.3
-   (p 0.03), so v5 fails the rule. Next: R2b (048), a two-sided horizon; R3 paused (owner, 2026-12-10). Details: `specs/047-leaf-horizon/validation-log.md`.
+   (p 0.03), so v5 fails the rule. R2b (048, 2026-12-10), a two-sided horizon (both actives' best expected damage per horizon turn): every H lost on heal, rain
+   and b2thr (b2thr -15 to -17 points). The extra deterministic exchange flattens the choice between moves. Method A's fallback rule
+   raises method C. Details: `specs/048-two-sided-horizon/validation-log.md`. Details: `specs/047-leaf-horizon/validation-log.md`.
 4. **Proposed next steps**: (a) `kPly2: 2` **ships with R2, not alone (owner, 2026-12-09)**: v5 first appears with the
    position-scoring work; (b) R1, the move-hit record fix; (c) R2, the leaf terms past the horizon, measured on the
    stall and heal teams first, with the failed-move counts as a diagnostic; **decided (owner, 2026-12-09): the reference for measuring

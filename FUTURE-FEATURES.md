@@ -61,7 +61,9 @@ retune.
   047** (`horizon`, 0 in v4; H = 1 chosen by the pre-set rule): stall +3.8 points against the reference, rain's loss no longer
   supported, but the threshold team -2.3 (p 0.03), so v5 is not registered. H = 4 lifts stall to 0.88 but makes the player pick
   moves that fail. A trace showed the cause is the one-sided horizon (residuals but no attacks), not failing moves. **Next: R2b (048)**, a
-  two-sided horizon (owner, 2026-12-10; R3 paused), then
+  two-sided horizon (owner, 2026-12-10; R3 paused). **R2b done 2026-12-10 as 048: failed** (every H lost on heal, rain and b2thr;
+  3 to 4 times slower); FR-008 kept it off and raised method C. Method A's only no-loss setting is 047's one-sided H = 1, which
+  fails v5's rule on b2thr. **Next: an owner decision** (method C, back to R3, or v5 without a horizon). Then
   re-tune H, then v5 if the panel passes.
 - **Killed 2026-12-09: metamon as a replacement player** (assessment `.specify/assessments/metamon/`): too slow for the
   optimizer, trained on level-100 human OU rather than the League, blind to the League's parties, outside the decomp. A value network
