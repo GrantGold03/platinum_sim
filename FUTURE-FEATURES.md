@@ -63,7 +63,12 @@ Together, v4 is about 1.26x faster, and decisions are byte-identical. Both start
   moves that fail. A trace showed the cause is the one-sided horizon (residuals but no attacks), not failing moves. **Next: R2b (048)**, a
   two-sided horizon (owner, 2026-12-10; R3 paused). **R2b done 2026-12-10 as 048: failed** (every H lost on heal, rain and b2thr;
   3 to 4 times slower); FR-008 kept it off and raised method C. Method A's only no-loss setting is 047's one-sided H = 1, which
-  fails v5's rule on b2thr. **Next: an owner decision** (method C, back to R3, or v5 without a horizon).
+  fails v5's rule on b2thr. The owner chose R3 (2026-12-14). A diagnosis traced two thirds of H = 1's b2thr loss to one position:
+  the model cannot see who Lucian sends in after a knockout. **R3a done 2026-12-14 as 049: failed** (`matchW`, the predicted
+  replacement and a damage-race term at every leaf: every weight lost 6.6 to 8.5 points on b2thr, about 4 times slower; stall and
+  rain gained at w ≤ 0.5). The term broke a winning switch loop against Alakazam. **Next: an owner decision**: the term only at
+  knockout positions (049 clarify Q1 option A), the remaining R3 parts (do-nothing moves, own flinch odds, second-ply switches),
+  method C, or v5 without a horizon.
 - **Killed 2026-12-09: metamon as a replacement player** (assessment `.specify/assessments/metamon/`): too slow for the
   optimizer, trained on level-100 human OU rather than the League, blind to the League's parties, outside the decomp. A value network
   trained on platsim's own gauntlet data stays a possible method-C fallback for R2, only if method A leaves the stall gap open.

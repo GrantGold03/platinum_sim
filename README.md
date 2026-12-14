@@ -50,7 +50,7 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
   each turn's end, that a rooted Pokemon cannot switch out (except at the Shift prompt, as in the game) and loses Levitate's Ground
   immunity, and that Dream Eater fails on an awake target and heals half the damage it deals, with Big Root on each heal but Wish
   (feature 041); it knows what Stealth Rock and Toxic Spikes do to each League Pokemon that enters, and counts each League Pokemon
-  still to come once when it weighs setting them (feature 042). What it does not model: payoffs past two turns (047's `horizon` knob counts the residual ones, but it is off in the default v4; the later turns of a heal over time, Taunt, Substitute setups, a
+  still to come once when it weighs setting them (feature 042). What it does not model: payoffs past two turns (047's `horizon` knob counts the residual ones, and 049's `matchW` the trainer's next Pokemon after a knockout, but both are off in the default v4; the later turns of a heal over time, Taunt, Substitute setups, a
   weather it sets for later turns), its own moves' chance to flinch the foe (features 030 and 031: it chooses moves by damage,
   so it does not steer toward flinch moves or King's Rock, though the battles apply every flinch),
   Hidden Power, Magnitude and the other moves listed under feature 024, and the opponent's random draws (it never reads them; a human cannot either). A change to its
@@ -89,6 +89,13 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
     a quarter to a third of the speed. The extra deterministic exchange flattens the choice between moves (a low foe counts as
     knocked out whatever the player does). The knob is kept, off, as a record. Details:
     `specs/048-two-sided-horizon/validation-log.md`.
+  - **The replacement-aware leaf (feature 049, knob `matchW`, 0 in v4).** H = 1's threshold-team loss came mostly from one position:
+    the model could not see who Lucian sends in after a knockout (Weavile's KO of Mr. Mime brings Gallade in). With `matchW=w`, each
+    position is scored after the trainer AI's predicted replacement (and the player's best counter), plus w times the damage race of
+    the two actives. It **failed**: every w lost 6.6 to 8.5 points on the threshold team (p 1e-7 to 1e-11) and ran at about a
+    quarter of the speed, though stall (+3 to +4 points) and rain (+2.3 to +2.8) gained at w ≤ 0.5. The cause: a static matchup
+    score breaks a winning switch loop (Weavile and Rotom pivoting on Lucian's Alakazam, each immune to the move aimed at the other).
+    The knob is kept, off, as a record. Details: `specs/049-ko-replacement/validation-log.md`.
   - **H = 1 on the eight teams:** stall +3.8 points against the reference (p 0.005), and the stall gap narrows from 0.20 to 0.17. The
     reference team gains +0.75 (p 0.03). The threshold team loses 2.3 points (p 0.03), so v5 is not yet registered. Speed -6%.
     Details: `specs/047-leaf-horizon/validation-log.md`.

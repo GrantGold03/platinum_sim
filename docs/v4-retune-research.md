@@ -99,7 +99,8 @@ decisions in 2026-10 (the v2 header). That fit had none of the features above, a
    unit, with only the number of future turns counted tuned by paired battles on the stall and heal teams); **C stays open** (a few
    group scales tuned) if the best A setting leaves the stall gap open. (Was: hand-derived terms per effect (each traceable to a game rule), a refit of the leaf weights on battle data (the v2
    method), or hand-derived terms with fitted weights.)
-4. **Scope**: **decided 2026-12-09: R1 (the move-hit record fix), then R2 (the leaf, method A) shipping with `kPly2: 2` as
+4. **Scope**: **R3 scoped 2026-12-14 (owner)**: the knockout replacement first (049), then do-nothing moves, own flinch odds and
+   second-ply switches as later features. **Decided 2026-12-09: R1 (the move-hit record fix), then R2 (the leaf, method A) shipping with `kPly2: 2` as
    v5; the rest of C (do-nothing moves, own flinch odds, second-ply switches) after, measured against the new leaf; D's optional
    model gaps (side-effect statuses, secondary chances) deferred.** (Was: all of B to D, or B and A first (the evidence is strongest there) with C and D later.)
 5. **Acceptance rule**: decided, see item 0. (Was: for example, "no supported loss on any panel team and a supported gain on at least one", or "the threshold
@@ -182,6 +183,12 @@ failed Recovers, 23 failed Sings. v2 (no 040 to 042 model) on the stall team: 73
    (p 0.03), so v5 fails the rule. R2b (048, 2026-12-10), a two-sided horizon (both actives' best expected damage per horizon turn): every H lost on heal, rain
    and b2thr (b2thr -15 to -17 points). The extra deterministic exchange flattens the choice between moves. Method A's fallback rule
    raises method C. Details: `specs/048-two-sided-horizon/validation-log.md`. Details: `specs/047-leaf-horizon/validation-log.md`.
+7. **R3a result (049, 2026-12-14)**: the owner chose R3 and scoped it (the knockout replacement first, then the original three
+   parts). A diagnosis found two thirds of H = 1's b2thr loss in one position: Weavile's knockout of Lucian's Mr. Mime brings Gallade
+   in, which the leaf never saw (koStop). The knob `matchW` scores each leaf after the predicted replacement plus a weighted damage
+   race of the actives. Every weight lost 6.6 to 8.5 points on b2thr (p ≤ 1e-7), with stall +3 to +4 and rain +2.3 to +2.8 at
+   w ≤ 0.5, and about 4 times slower. The static matchup broke a winning switch loop (Weavile and Rotom against Alakazam, each
+   immune to the move aimed at the other). Details: `specs/049-ko-replacement/validation-log.md`.
 4. **Proposed next steps**: (a) `kPly2: 2` **ships with R2, not alone (owner, 2026-12-09)**: v5 first appears with the
    position-scoring work; (b) R1, the move-hit record fix; (c) R2, the leaf terms past the horizon, measured on the
    stall and heal teams first, with the failed-move counts as a diagnostic; **decided (owner, 2026-12-09): the reference for measuring

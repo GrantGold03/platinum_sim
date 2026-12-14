@@ -1,0 +1,413 @@
+{
+ "grid": [
+  {
+   "w": "0.1",
+   "team": "b2thr",
+   "base": 0.795,
+   "cand": 0.724,
+   "only_cand": 183,
+   "only_base": 325,
+   "p": 3.0516479969115567e-10,
+   "loss": true,
+   "gain": false,
+   "gps": 3.586,
+   "base_gps": 11.804,
+   "lost_at": {
+    "lucian": 228,
+    "cynthia": 319,
+    "aaron": 5
+   },
+   "base_lost_at": {
+    "lucian": 59,
+    "cynthia": 344,
+    "aaron": 7
+   },
+   "volsw": 21124,
+   "base_volsw": 53152
+  },
+  {
+   "w": "0.1",
+   "team": "stall",
+   "base": 0.7385,
+   "cand": 0.7755,
+   "only_cand": 306,
+   "only_base": 232,
+   "p": 0.0016236551986508402,
+   "loss": false,
+   "gain": true,
+   "gps": 3.643,
+   "base_gps": 12.889,
+   "lost_at": {
+    "cynthia": 429,
+    "lucian": 20
+   },
+   "base_lost_at": {
+    "cynthia": 509,
+    "lucian": 14
+   },
+   "volsw": 29952,
+   "base_volsw": 30540
+  },
+  {
+   "w": "0.1",
+   "team": "heal",
+   "base": 0.804,
+   "cand": 0.797,
+   "only_cand": 213,
+   "only_base": 227,
+   "p": 0.5354698028784047,
+   "loss": false,
+   "gain": false,
+   "gps": 3.553,
+   "base_gps": 12.215,
+   "lost_at": {
+    "cynthia": 397,
+    "flint": 3,
+    "lucian": 4,
+    "aaron": 2
+   },
+   "base_lost_at": {
+    "cynthia": 380,
+    "flint": 4,
+    "lucian": 7,
+    "aaron": 1
+   },
+   "volsw": 19962,
+   "base_volsw": 18220
+  },
+  {
+   "w": "0.1",
+   "team": "rain",
+   "base": 0.847,
+   "cand": 0.8745,
+   "only_cand": 185,
+   "only_base": 130,
+   "p": 0.0022939677414715253,
+   "loss": false,
+   "gain": true,
+   "gps": 3.291,
+   "base_gps": 13.098,
+   "lost_at": {
+    "cynthia": 189,
+    "lucian": 61,
+    "aaron": 1
+   },
+   "base_lost_at": {
+    "cynthia": 220,
+    "lucian": 81,
+    "aaron": 5
+   },
+   "volsw": 14196,
+   "base_volsw": 17519
+  },
+  {
+   "w": "0.25",
+   "team": "b2thr",
+   "base": 0.795,
+   "cand": 0.7285,
+   "only_cand": 249,
+   "only_base": 382,
+   "p": 1.3376982115247098e-07,
+   "loss": true,
+   "gain": false,
+   "gps": 3.356,
+   "base_gps": 11.804,
+   "lost_at": {
+    "lucian": 199,
+    "cynthia": 340,
+    "aaron": 4
+   },
+   "base_lost_at": {
+    "lucian": 59,
+    "cynthia": 344,
+    "aaron": 7
+   },
+   "volsw": 19343,
+   "base_volsw": 53152
+  },
+  {
+   "w": "0.25",
+   "team": "stall",
+   "base": 0.7385,
+   "cand": 0.7675,
+   "only_cand": 370,
+   "only_base": 312,
+   "p": 0.02898806276857456,
+   "loss": false,
+   "gain": true,
+   "gps": 3.463,
+   "base_gps": 12.889,
+   "lost_at": {
+    "cynthia": 452,
+    "lucian": 13
+   },
+   "base_lost_at": {
+    "cynthia": 509,
+    "lucian": 14
+   },
+   "volsw": 30246,
+   "base_volsw": 30540
+  },
+  {
+   "w": "0.25",
+   "team": "heal",
+   "base": 0.804,
+   "cand": 0.7815,
+   "only_cand": 285,
+   "only_base": 330,
+   "p": 0.07593617085832612,
+   "loss": false,
+   "gain": false,
+   "gps": 3.505,
+   "base_gps": 12.215,
+   "lost_at": {
+    "cynthia": 430,
+    "flint": 3,
+    "lucian": 3,
+    "aaron": 1
+   },
+   "base_lost_at": {
+    "cynthia": 380,
+    "flint": 4,
+    "lucian": 7,
+    "aaron": 1
+   },
+   "volsw": 23737,
+   "base_volsw": 18220
+  },
+  {
+   "w": "0.25",
+   "team": "rain",
+   "base": 0.847,
+   "cand": 0.875,
+   "only_cand": 219,
+   "only_base": 163,
+   "p": 0.00482751685980901,
+   "loss": false,
+   "gain": true,
+   "gps": 3.298,
+   "base_gps": 13.098,
+   "lost_at": {
+    "cynthia": 197,
+    "lucian": 47,
+    "aaron": 6
+   },
+   "base_lost_at": {
+    "cynthia": 220,
+    "lucian": 81,
+    "aaron": 5
+   },
+   "volsw": 14016,
+   "base_volsw": 17519
+  },
+  {
+   "w": "0.5",
+   "team": "b2thr",
+   "base": 0.795,
+   "cand": 0.7105,
+   "only_cand": 244,
+   "only_base": 413,
+   "p": 4.397153603914483e-11,
+   "loss": true,
+   "gain": false,
+   "gps": 3.447,
+   "base_gps": 11.804,
+   "lost_at": {
+    "cynthia": 372,
+    "lucian": 202,
+    "flint": 1,
+    "aaron": 4
+   },
+   "base_lost_at": {
+    "lucian": 59,
+    "cynthia": 344,
+    "aaron": 7
+   },
+   "volsw": 19326,
+   "base_volsw": 53152
+  },
+  {
+   "w": "0.5",
+   "team": "stall",
+   "base": 0.7385,
+   "cand": 0.775,
+   "only_cand": 406,
+   "only_base": 333,
+   "p": 0.00804048140400073,
+   "loss": false,
+   "gain": true,
+   "gps": 3.295,
+   "base_gps": 12.889,
+   "lost_at": {
+    "cynthia": 432,
+    "lucian": 18
+   },
+   "base_lost_at": {
+    "cynthia": 509,
+    "lucian": 14
+   },
+   "volsw": 33795,
+   "base_volsw": 30540
+  },
+  {
+   "w": "0.5",
+   "team": "heal",
+   "base": 0.804,
+   "cand": 0.746,
+   "only_cand": 289,
+   "only_base": 405,
+   "p": 1.214880930348653e-05,
+   "loss": true,
+   "gain": false,
+   "gps": 2.982,
+   "base_gps": 12.215,
+   "lost_at": {
+    "cynthia": 489,
+    "lucian": 18,
+    "flint": 1
+   },
+   "base_lost_at": {
+    "cynthia": 380,
+    "flint": 4,
+    "lucian": 7,
+    "aaron": 1
+   },
+   "volsw": 42947,
+   "base_volsw": 18220
+  },
+  {
+   "w": "0.5",
+   "team": "rain",
+   "base": 0.847,
+   "cand": 0.87,
+   "only_cand": 242,
+   "only_base": 196,
+   "p": 0.03142333396973877,
+   "loss": false,
+   "gain": true,
+   "gps": 3.362,
+   "base_gps": 13.098,
+   "lost_at": {
+    "cynthia": 202,
+    "lucian": 51,
+    "aaron": 7
+   },
+   "base_lost_at": {
+    "cynthia": 220,
+    "lucian": 81,
+    "aaron": 5
+   },
+   "volsw": 14244,
+   "base_volsw": 17519
+  },
+  {
+   "w": "1",
+   "team": "b2thr",
+   "base": 0.795,
+   "cand": 0.558,
+   "only_cand": 187,
+   "only_base": 661,
+   "p": 9.601072042449732e-63,
+   "loss": true,
+   "gain": false,
+   "gps": 3.25,
+   "base_gps": 11.804,
+   "lost_at": {
+    "aaron": 19,
+    "lucian": 379,
+    "cynthia": 477,
+    "bertha": 8,
+    "flint": 1
+   },
+   "base_lost_at": {
+    "lucian": 59,
+    "cynthia": 344,
+    "aaron": 7
+   },
+   "volsw": 55574,
+   "base_volsw": 53152
+  },
+  {
+   "w": "1",
+   "team": "stall",
+   "base": 0.7385,
+   "cand": 0.57,
+   "only_cand": 301,
+   "only_base": 638,
+   "p": 1.4557795917725415e-28,
+   "loss": true,
+   "gain": false,
+   "gps": 2.79,
+   "base_gps": 12.889,
+   "lost_at": {
+    "cynthia": 583,
+    "lucian": 275,
+    "flint": 1,
+    "bertha": 1
+   },
+   "base_lost_at": {
+    "cynthia": 509,
+    "lucian": 14
+   },
+   "volsw": 53115,
+   "base_volsw": 30540
+  },
+  {
+   "w": "1",
+   "team": "heal",
+   "base": 0.804,
+   "cand": 0.2385,
+   "only_cand": 94,
+   "only_base": 1225,
+   "p": 1.1728632172608003e-251,
+   "loss": true,
+   "gain": false,
+   "gps": 2.384,
+   "base_gps": 12.215,
+   "lost_at": {
+    "cynthia": 1239,
+    "lucian": 280,
+    "flint": 2,
+    "aaron": 2
+   },
+   "base_lost_at": {
+    "cynthia": 380,
+    "flint": 4,
+    "lucian": 7,
+    "aaron": 1
+   },
+   "volsw": 100756,
+   "base_volsw": 18220
+  },
+  {
+   "w": "1",
+   "team": "rain",
+   "base": 0.847,
+   "cand": 0.693,
+   "only_cand": 177,
+   "only_base": 485,
+   "p": 4.909168599144823e-34,
+   "loss": true,
+   "gain": false,
+   "gps": 3.158,
+   "base_gps": 13.098,
+   "lost_at": {
+    "cynthia": 501,
+    "aaron": 16,
+    "lucian": 95,
+    "flint": 1,
+    "bertha": 1
+   },
+   "base_lost_at": {
+    "cynthia": 220,
+    "lucian": 81,
+    "aaron": 5
+   },
+   "volsw": 32670,
+   "base_volsw": 17519
+  }
+ ],
+ "chosen": null,
+ "why": "every weight has a supported loss on a grid team: the knob stays off (FR-009)",
+ "end": "2026-12-14 3:48:54 PM EST"
+}

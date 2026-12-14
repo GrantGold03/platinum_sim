@@ -1,18 +1,31 @@
-# START HERE (updated 2026-12-14 11:26 AM EST; owner chose (b) R3; diagnosis done, waiting on R3 scope)
+# START HERE (updated 2026-12-14 3:52 PM EST; 049 grid done and failed; gates next, then merge; then an owner decision)
 
-**2026-12-14 R3 diagnosis (read-only; scripts and outputs in the session scratchpad, to be copied to runs/ at save):**
-- b2thr has no status moves, so do-nothing moves cannot explain its H = 1 loss. H = 1 changes ~0.5% of b2thr decisions.
-- Lucian losses 59 -> 93 under H = 1. Counterfactual replay (base plays, H = 1 asked at the same position; control: base clears
-  match the cache 491/491): Lucian disagreements are almost all T4 full Weavile vs Mr. Mime ~45% under Reflect: base switches to
-  Garchomp, H = 1 attacks. Scores: switch 2.5000, Night Slash 2.4900 base / 2.5000 H = 1 (the 0.01 is the Reflect-turn term; the
-  tie goes to the move).
-- Hybrid (base everywhere, H = 1's choice only vs Lucian's Mr. Mime, 120 flips): 1,590 -> 1,567 clears, 35/12, p 0.001; Lucian
-  losses 59 -> 87. This one position is about two thirds of H = 1's b2thr loss.
-- Mechanism (logs of 3 games): who lands the KO decides Lucian's replacement (PostKOSwitchIn picks a counter). Weavile KO -> Gallade
-  (Fighting) comes in; Garchomp KO -> Espeon, which Weavile then beats. koStop (v2) ends a ply-1 KO line at the leaf, so the model
-  never sees the replacement and scores the two lines equal. Also seen: Weavile/Rotom switch loops vs Alakazam.
-- Proposed to the owner: R3 scope adds "replacement-aware KO" (score the AI's predicted replacement matchup after a ply-1 KO) as
-  the first R3 feature.
+**State.** Branch `049-ko-replacement` (feature R3a). The code is committed and pushed (1d78969, knob `matchW`, 0 in v4). Node 586
+pass; identity 0 discordant. The grid ran 12:52 to 3:48 PM EST. Next: commit the docs, run the gates (Node, then the full pytest,
+about 2 h), then merge to `main` with the knob off (a record, as 048).
+
+**049 in short** (details: `specs/049-ko-replacement/validation-log.md`):
+- **Diagnosis:** two thirds of H = 1's b2thr loss is one position. Lucian, T4, Weavile against Mr. Mime: Weavile's KO brings Gallade
+  in, and the leaf never saw it (koStop). Hybrid: -23 clears, p 0.001.
+- **The knob:** every leaf is scored after the predicted replacement (and the player's best counter), plus w × the clamped damage
+  race of the actives (the owner's clarify: at every leaf; the player's counter; b2thr picks w).
+- **The grid:** every w loses on b2thr, by 6.6 to 8.5 points (p ≤ 1e-7). Lucian losses rose from 59 to about 200. Stall gained +3 to +4
+  and rain +2.3 to +2.8 at w ≤ 0.5. About 4 times slower. FR-009 keeps it off.
+- **Why:** the static matchup breaks a winning switch loop. Rotom and Weavile pivot on Lucian's Alakazam, each immune to the move aimed
+  at the other (Rotom against Alakazam: 214 of the 484 Lucian disagreements in 150 gauntlets).
+
+**Next: an owner decision, after the merge** (do not start before the answer):
+- the term only at knockout positions (clarify Q1 option A; it leaves non-KO positions like the Alakazam loop alone);
+- the remaining R3 parts (do-nothing moves, own flinch odds, second-ply switches);
+- method C;
+- v5 without a horizon.
+
+**Traps learned 2026-12-14:**
+- A leaf matchup term must not override the search's own read of immunities on a switch turn.
+- The race of ordinary moves is already in [-1, 1]: damage outcomes are capped at the target's HP.
+- `matchW` costs about 3.5 to 4 times the time per gauntlet.
+- `trace_cf.mjs` in the evidence reads seeds from the session scratchpad (`b2thr_seeds.json`; regenerate with
+  `derive_seed('v5-r0|b2thr', i, 0)`).
 
 ## Previous START HERE (2026-12-10 11:49 PM EST)
 

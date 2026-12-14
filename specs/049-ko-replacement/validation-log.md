@@ -60,3 +60,44 @@ Three of the diagnosis positions (Weavile 153/153 against Mr. Mime at 55, 59 and
 - **Every w > 0** picks the switch to Garchomp, at H = 0 and at H = 1. The attack's score drops and the switch's rises; for
   example, the first position at H = 1, w = 0.25: Night Slash 2.3837, switch 2.5758.
 - Scenario 2 is met: attacking with Weavile scores lower than today, and both scores are logged.
+
+## The grid (T009; 2026-12-14, 12:52 to 3:48 PM EST; `evidence/grid-report.md`)
+
+Base `expectimax2-v4?kPly2=2&hitClear=1` against `&matchW=w`, 2,000 paired gauntlets per team and weight, McNemar exact.
+
+**Positive control:** the base reproduces 047's base on every one of the 2,000 gauntlets per grid team (checked seed by seed) (b2thr 1,590, stall 1,477, heal 1,608, rain 1,694
+clears).
+
+| w | b2thr (picks) | stall | heal | rain | b2thr losses at Lucian | b2thr vol. switches | gauntlets/s |
+|---|---|---|---|---|---|---|---|
+| base | 0.7950 | 0.7385 | 0.8040 | 0.8470 | 59 | 53,152 | 11.8 to 13.1 |
+| 0.1 | 0.7240, **p 3e-10 (loss)** | 0.7755, p 0.002 (gain) | 0.7970, p 0.54 | 0.8745, p 0.002 (gain) | 228 | 21,124 | 3.3 to 3.6 |
+| 0.25 | 0.7285, **p 1e-7 (loss)** | 0.7675, p 0.029 (gain) | 0.7815, p 0.076 | 0.8750, p 0.005 (gain) | 199 | 19,343 | 3.4 to 3.5 |
+| 0.5 | 0.7105, **p 4e-11 (loss)** | 0.7750, p 0.008 (gain) | 0.7460, **p 1e-5 (loss)** | 0.8700, p 0.031 (gain) | 202 | 19,326 | 3.0 to 3.5 |
+| 1 | 0.5580, **p 1e-62 (loss)** | 0.5700, **p 1e-28 (loss)** | 0.2385, **p 1e-251 (loss)** | 0.6930, **p 5e-34 (loss)** | 379 | 55,574 | 2.4 to 3.3 |
+
+**FR-009: every weight has a supported loss on b2thr, so the knob stays off (w = 0).** SC-003 is met: the rule was run and its
+reason logged. SC-004: the losses at Lucian rose from 59 to 199 to 228 (w ≤ 0.5) instead of falling.
+
+- **Speed:** the term costs about 3.5 to 4 times the time (a matchup score per leaf, and a trainer-AI view per new KO signature).
+- **Gains:** stall (+2.9 to +3.7 points) and rain (+2.3 to +2.8, which recovers 046's rain loss) at w ≤ 0.5. They are recorded for
+  a follow-up but do not change the rule's verdict.
+
+## Why b2thr loses (2026-12-14, 3:49 to 3:50 PM EST; `evidence/trace/cfw_*.txt`)
+
+The same counterfactual replay as the diagnosis, with w = 0.1 as the second policy. The base plays 150 b2thr gauntlets (control:
+clears match the cache on 150 of 150).
+- **w = 0.1 disagrees on 7.3 to 7.6% of decisions** (H = 1 disagreed on 0.5%). Against Lucian it disagrees on 16 to 17%: 484
+  decisions, of which 455 are "base switches, w = 0.1 attacks".
+- **The dominant case:** Rotom against Alakazam, both at full HP (214 decisions). The base switches to Weavile; w = 0.1 stays in and
+  uses Shadow Ball.
+- **Why the base's line wins:** it is the switch loop seen in the diagnosis logs, and it is good play.
+  - Weavile is immune to Psychic, and Rotom, a Ghost, is immune to Focus Blast.
+  - The trainer AI aims its move at the Pokemon on the field. Each switch puts the immune one in front of the incoming move, until
+    Alakazam's PP runs down.
+  - The matchup term scores the static matchup of the leaf's actives. Weavile against Alakazam is bad (Focus Blast does 4×), so
+    the term penalises the pivot and breaks the loop.
+- **The lesson for R3:** a static matchup score in the leaf over-rides the search's own read of the turn's immunities. Any later
+  matchup or replacement term must keep switch pivots of this kind told apart, much as 048 found for free damage. Applying the term
+  only at KO leaves (clarify Q1's option A) would leave non-KO positions like this one unchanged. That is a candidate follow-up, and
+  the owner decides.

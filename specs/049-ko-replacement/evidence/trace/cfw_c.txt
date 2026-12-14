@@ -1,0 +1,88 @@
+ALT=expectimax2-v4?kPly2=2&hitClear=1&matchW=0.1
+control: base clears match cache on 50/50
+decisions 2896, disagree 212 (7.3%)
+  Aaron: 32/459 (7.0%) {"switch->move":22,"move->move":5,"move->switch":2,"switch->switch":3}
+  Bertha: 11/424 (2.6%) {"move->switch":7,"move->move":2,"switch->move":2}
+  Flint: 3/301 (1.0%) {"move->move":3}
+  Lucian: 148/929 (15.9%) {"switch->move":131,"switch->switch":11,"move->move":2,"move->switch":4}
+  Cynthia: 18/783 (2.3%) {"move->move":5,"switch->move":9,"move->switch":4}
+Lucian T8 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T10 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T12 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T14 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T9 Rotom:100 vs Alakazam:100: base switch>Weavile | alt switch>Garchomp
+Lucian T11 Rotom:100 vs Alakazam:100: base switch>Weavile | alt switch>Garchomp
+Lucian T13 Rotom:100 vs Alakazam:100: base switch>Weavile | alt switch>Garchomp
+Lucian T15 Rotom:100 vs Alakazam:100: base switch>Weavile | alt switch>Garchomp
+Lucian T9 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T11 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T13 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T15 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T10 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T12 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T14 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T16 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T18 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T8 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T10 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T12 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T14 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T8 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T10 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T12 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T14 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T8 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T10 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T12 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T14 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T8 Rotom:100 vs Alakazam:100: base switch>Weavile | alt switch>Garchomp
+Lucian T10 Rotom:100 vs Alakazam:100: base switch>Weavile | alt switch>Garchomp
+Lucian T12 Rotom:100 vs Alakazam:100: base switch>Weavile | alt switch>Garchomp
+Lucian T14 Rotom:100 vs Alakazam:100: base switch>Weavile | alt switch>Garchomp
+Lucian T16 Rotom:100 vs Alakazam:100: base switch>Weavile | alt switch>Garchomp
+Lucian T9 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T11 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T13 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T15 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T21 Staraptor:75 vs Alakazam:100: base aerialace | alt return
+Lucian T5 Infernape:100 vs Bronzong:4: base flamethrower | alt switch>Weavile
+Lucian T9 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T11 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T13 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T15 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T8 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T10 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T12 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T14 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T9 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T11 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T13 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T15 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T21 Staraptor:74 vs Alakazam:100: base aerialace | alt return
+Lucian T9 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T11 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T13 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T15 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T17 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T9 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T11 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T13 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T15 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T8 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T10 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T12 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T14 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T8 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T10 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T12 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T14 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T9 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T11 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T13 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T15 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T3 Garchomp:100 vs Mr. Mime:49: base switch>Weavile | alt dragonclaw
+Lucian T8 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T10 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T12 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T14 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
+Lucian T9 Rotom:100 vs Alakazam:100: base switch>Weavile | alt shadowball
