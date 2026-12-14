@@ -1,31 +1,67 @@
-# START HERE (updated 2026-12-14 3:52 PM EST; 049 grid done and failed; gates next, then merge; then an owner decision)
+# START HERE (updated 2026-12-14 5:52 PM EST; nightly save; nothing running; 050 stopped before implement)
 
-**State.** Branch `049-ko-replacement` (feature R3a). The code is committed and pushed (1d78969, knob `matchW`, 0 in v4). Node 586
-pass; identity 0 discordant. The grid ran 12:52 to 3:48 PM EST. Next: commit the docs, run the gates (Node, then the full pytest,
-about 2 h), then merge to `main` with the knob off (a record, as 048).
+**State.** Branch `050-v5-register` is checked out, in sync with origin. `main` is 70e74de (049 merged). Nothing is running.
+- 050's spec, clarify, plan, tasks and analyze are committed. **The owner asked to stop before implement.**
+- **Resume checks:**
+  - `git status -sb` shows `050-v5-register...origin/050-v5-register`;
+  - `git log --oneline -1` shows this save;
+  - `pgrep -a -x node; pgrep -a pytest` is empty.
+- **Resume with `/speckit-implement`** on 050: `specs/050-v5-register/tasks.md` T001 onward.
 
-**049 in short** (details: `specs/049-ko-replacement/validation-log.md`):
-- **Diagnosis:** two thirds of H = 1's b2thr loss is one position. Lucian, T4, Weavile against Mr. Mime: Weavile's KO brings Gallade
-  in, and the leaf never saw it (koStop). Hybrid: -23 clears, p 0.001.
-- **The knob:** every leaf is scored after the predicted replacement (and the player's best counter), plus w × the clamped damage
-  race of the actives (the owner's clarify: at every leaf; the player's counter; b2thr picks w).
-- **The grid:** every w loses on b2thr, by 6.6 to 8.5 points (p ≤ 1e-7). Lucian losses rose from 59 to about 200. Stall gained +3 to +4
-  and rain +2.3 to +2.8 at w ≤ 0.5. About 4 times slower. FR-009 keeps it off.
-- **Why:** the static matchup breaks a winning switch loop. Rotom and Weavile pivot on Lucian's Alakazam, each immune to the move aimed
-  at the other (Rotom against Alakazam: 214 of the 484 Lucian disagreements in 150 gauntlets).
+**Decisions 2026-12-14 (owner):**
+- **R3 chosen** (option b), then scoped: the knockout replacement first (049), then the original three parts.
+- **049 clarify:** the matchup term at every leaf; the player's replacement is its best counter; b2thr picks w.
+- **The v5 acceptance rule is restated in levels:** no R0 panel team loses more than **0.5 of a level** against the reference
+  `expectimax2-v4?kPly2=2`, and the stall gap narrows. The reason: the goal is moves, item and ability, and a level or two is
+  negligible. This replaces the 2026-12-09 "no supported loss" rule; 050 T011 records it in the retune doc §6.
+- **Progression:** 050 (calibrate the levels, judge v5 = reference + 046 + H = 1, register `expectimax2-v5`), then R3's
+  do-nothing-moves fix.
+- **050 clarify Q1:** `expectimax2-v5` is a named player only; v4 stays the default until R5.
 
-**Next: an owner decision, after the merge** (do not start before the answer):
-- the term only at knockout positions (clarify Q1 option A; it leaves non-KO positions like the Alakazam loop alone);
-- the remaining R3 parts (do-nothing moves, own flinch odds, second-ply switches);
-- method C;
-- v5 without a horizon.
+**Done 2026-12-14:**
+- **049 (R3a, `matchW`) merged as a failed record.**
+  - The diagnosis: two thirds of H = 1's b2thr loss is one position. Lucian's Mr. Mime falls to Weavile and Gallade comes in, which
+    the leaf never saw.
+  - The term fixed that position, but every w lost 6.6 to 8.5 points on b2thr, because it broke a winning Rotom/Weavile pivot loop
+    on Alakazam. Stall and rain gained at w ≤ 0.5. About 4 times slower.
+  - Gates: Node 586; pytest 811 passed, 4 xfailed in 1 h 49 min.
+- **The b2thr step:** b2thr itself drops about 45 points for one level more (R0: 0.80 to 0.35, v4, 500 runs). The B2 winner's
+  step is 14 to 17 points. H = 1's b2thr loss (-2.3) is about 0.05 to 0.15 of a level.
+
+**050's design in one paragraph** (`specs/050-v5-register/`):
+- `scripts/levels.py calibrate` lowers each panel team by one level (legality checked; an illegal team goes one level up), and the
+  reference plays it on the team's own R0 seeds. The sides go to `runs/050-evidence/m1-sides/`, a separate folder, because the
+  file names repeat the team names.
+- The base rates come from `runs/047-evidence/sides/` (the reference).
+- `judge` converts 047's panel (the v5 verdict) and 046 to 049's results to levels.
+- If v5 passes, `V5_OPTS = V4_OPTS + kPly2 2 + hitClear + horizon 1 + seedName 'expectimax2-v4'`. The `seedName` makes the name
+  play exactly as the measured candidate.
+- `identity` checks v5 against the candidate and v4 against `main`.
+
+**Where things live:**
+- 049: `specs/049-ko-replacement/validation-log.md` and `evidence/` (the grid report, trace scripts and outputs).
+- Caches: `runs/049-evidence/sides/`.
+- Today's scratchpad copy: `runs/050-evidence/scratchpad-2026-12-14/` (36 files, `SHA256SUMS` verified), including the diagnosis
+  scripts, the hybrid results and the 049 gate logs.
+
+**Working rules (unchanged):**
+- **Spec Kit:** for every change; clarify and analyze are never skipped; apply analyze fixes without asking.
+- **Running:** measurements and suites run alone (`pgrep` empty first). No edits to `sim/` or tracked docs during a run. Never pipe
+  a gating command. Wait on background jobs through run_in_background.
+- **Times:** read them from `date`, in Eastern.
+- **Staging:** stage only the files meant; never the owner's untracked `.specify/assessments/`, `.specify/extensions*`,
+  `.claude/skills/speckit-assess-*`, `held_items.md`, or the deleted `.claude/scheduled_tasks.lock`.
+- **Commits and merges:** push every code commit. Merge to `main` after both gates (Node inside `sim/`, then the full pytest of
+  about 2 h). Feature branches in the main checkout.
 
 **Traps learned 2026-12-14:**
-- A leaf matchup term must not override the search's own read of immunities on a switch turn.
-- The race of ordinary moves is already in [-1, 1]: damage outcomes are capped at the target's HP.
-- `matchW` costs about 3.5 to 4 times the time per gauntlet.
-- `trace_cf.mjs` in the evidence reads seeds from the session scratchpad (`b2thr_seeds.json`; regenerate with
-  `derive_seed('v5-r0|b2thr', i, 0)`).
+- A static matchup term in the leaf breaks switch pivots that exploit immunities: the trainer AI aims at the Pokemon on the field.
+- Damage outcomes are capped at the target's HP, so the damage race of ordinary moves stays in [-1, 1].
+- `matchW` is about 4 times slower.
+- Candidates seed the trainer-AI samples from `expectimax2-v4` (seedName). A new name without that seedName plays different (equal
+  in distribution) games.
+- The 049 evidence script `trace_cf.mjs` reads `b2thr_seeds.json` from the scratchpad. A copy is in the scratchpad save, or
+  regenerate it with `derive_seed('v5-r0|b2thr', i, 0)`.
 
 ## Previous START HERE (2026-12-10 11:49 PM EST)
 

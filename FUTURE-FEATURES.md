@@ -66,9 +66,10 @@ Together, v4 is about 1.26x faster, and decisions are byte-identical. Both start
   fails v5's rule on b2thr. The owner chose R3 (2026-12-14). A diagnosis traced two thirds of H = 1's b2thr loss to one position:
   the model cannot see who Lucian sends in after a knockout. **R3a done 2026-12-14 as 049: failed** (`matchW`, the predicted
   replacement and a damage-race term at every leaf: every weight lost 6.6 to 8.5 points on b2thr, about 4 times slower; stall and
-  rain gained at w ≤ 0.5). The term broke a winning switch loop against Alakazam. **Next: an owner decision**: the term only at
-  knockout positions (049 clarify Q1 option A), the remaining R3 parts (do-nothing moves, own flinch odds, second-ply switches),
-  method C, or v5 without a horizon.
+  rain gained at w ≤ 0.5). The term broke a winning switch loop against Alakazam. **Decided (owner, 2026-12-14):** the v5 rule is restated in levels (no panel team
+  loses more than 0.5 of a level against the reference; the stall gap narrows). **Next: 050** (in progress: calibrate each panel
+  team's clear rate per level, judge v5 = reference + 046 + H = 1 under the new rule, register `expectimax2-v5` as a named player,
+  v4 stays the default until R5), then R3's do-nothing-moves fix.
 - **Killed 2026-12-09: metamon as a replacement player** (assessment `.specify/assessments/metamon/`): too slow for the
   optimizer, trained on level-100 human OU rather than the League, blind to the League's parties, outside the decomp. A value network
   trained on platsim's own gauntlet data stays a possible method-C fallback for R2, only if method A leaves the stall gap open.
