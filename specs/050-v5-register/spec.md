@@ -32,6 +32,13 @@ judges a level or two on the same moveset to be negligible.
 - if v5 passes, registers `expectimax2-v5` as a named player that plays exactly as the measured candidate;
 - re-states the 046 to 049 verdicts in levels.
 
+## Clarifications
+
+### Session 2026-12-14
+
+- Q: Does registering v5 also make it the default player? → A: no; a named player only, and v4 stays the default until the
+  retune's adopt step (R5) (FR-006, Assumptions).
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Each panel team's clear rate per level is measured (Priority: P1)
@@ -163,7 +170,7 @@ The owner sees 046 to 049's results restated in levels, to judge what the restat
 ## Assumptions
 
 - **The default player stays `expectimax2-v4`** until the retune's adopt step (R5: switch the default, re-record replay fixtures,
-  re-run the standing results). This is to be confirmed in clarify.
+  re-run the standing results). The owner confirmed this in clarify Q1.
 - **047's cached panel stands for v5.** The 049 grid's base reproduced 047's seed by seed, and v5's identity check ties the
   registered name to the candidate that played.
 - **One-level-down on every member** is the level unit, matching R0's calibration and the optimizer's level search over the team.

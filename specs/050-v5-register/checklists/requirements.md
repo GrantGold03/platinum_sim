@@ -34,4 +34,4 @@
 - As in 046 to 048, the spec names model concepts (the leaf, koStop, the trainer-AI prediction, candidate keys) because the
   feature is a change to the player's model; the stakeholder is the project owner, who uses these terms. No language, file or
   function is named.
-- Open for clarify: whether v5 becomes the default now or stays a named player until R5.
+- Clarify Q1 (2026-12-14): a named player only; v4 stays the default until R5.
