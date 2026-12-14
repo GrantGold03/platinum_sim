@@ -13,7 +13,7 @@
      cache folder set to `runs/050-evidence/m1-sides/`, so a lowered team's file never sits beside a base-level file of the same
      name.
    - **Base rates:** the reference at the team's own levels comes from `runs/047-evidence/sides/`.
-   - **Output:** points per level and a 95% interval per team (Wilson-style difference interval; research R2).
+   - **Output:** points per level and a 95% interval per team (a normal interval on the paired differences; research R2).
 2. **Verdicts** (R3): `levels.py judge` converts:
    - 047's panel (reference vs `&hitClear=1&horizon=1`, the v5 verdict, FR-004);
    - 046's panel;

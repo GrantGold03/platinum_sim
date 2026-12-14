@@ -133,7 +133,7 @@ The owner sees 046 to 049's results restated in levels, to judge what the restat
 
 - **FR-001**: The calibration MUST play the reference `expectimax2-v4?kPly2=2` on each of the 8 R0 panel teams with every member one
   level lower, at 2,000 gauntlets on the R0 seeds of that team, Shift, against decomp-ai. Points per level = the reference's rate at
-  the team's levels (cached from R0) minus the rate one level lower.
+  the team's levels (cached from 047's panel; analyze fix: R0 did not run this policy) minus the rate one level lower.
 - **FR-002**: A team not legal one level lower MUST be calibrated one level higher instead, and the log MUST say so.
 - **FR-003**: A change of clear rate on a team MUST convert to levels as the change divided by that team's points per level.
 - **FR-004**: v5 = `expectimax2-v4?kPly2=2&hitClear=1&horizon=1` MUST be judged on 047's cached panel against the reference:
