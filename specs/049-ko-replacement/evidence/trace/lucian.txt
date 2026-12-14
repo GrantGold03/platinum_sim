@@ -1,0 +1,33 @@
+--- turn 4: Weavile 153/153 vs Mr. Mime 55/121
+  H=0 w=0: picks switch>Garchomp; icepunch=2.2501  nightslash=2.4900  aerialace=2.1947  brickbreak=2.1910  switch>Rotom=1.6028  switch>Garchomp=2.5000
+  H=0 w=0.1: picks switch>Garchomp; icepunch=2.1979  nightslash=2.4197  aerialace=2.1467  brickbreak=2.1433  switch>Rotom=1.5737  switch>Garchomp=2.5303
+  H=0 w=0.25: picks switch>Garchomp; icepunch=2.1196  nightslash=2.3143  aerialace=2.0747  brickbreak=2.0717  switch>Rotom=1.5301  switch>Garchomp=2.5758
+  H=0 w=0.5: picks switch>Garchomp; icepunch=1.9891  nightslash=2.1386  aerialace=1.9546  brickbreak=1.9523  switch>Rotom=1.4573  switch>Garchomp=2.6516
+  H=0 w=1: picks switch>Garchomp; icepunch=1.7282  nightslash=1.7873  aerialace=1.7184  brickbreak=1.7137  switch>Rotom=1.3118  switch>Garchomp=2.8033
+  H=1 w=0: picks nightslash; icepunch=2.2524  nightslash=2.5000  aerialace=2.1953  brickbreak=2.1915  switch>Rotom=1.6028  switch>Garchomp=2.5000
+  H=1 w=0.1: picks switch>Garchomp; icepunch=2.2059  nightslash=2.4535  aerialace=2.1488  brickbreak=2.1450  switch>Rotom=1.5737  switch>Garchomp=2.5303
+  H=1 w=0.25: picks switch>Garchomp; icepunch=2.1361  nightslash=2.3837  aerialace=2.0790  brickbreak=2.0752  switch>Rotom=1.5301  switch>Garchomp=2.5758
+  H=1 w=0.5: picks switch>Garchomp; icepunch=2.0198  nightslash=2.2674  aerialace=1.9627  brickbreak=1.9589  switch>Rotom=1.4573  switch>Garchomp=2.6516
+  H=1 w=1: picks switch>Garchomp; icepunch=1.7872  nightslash=2.0348  aerialace=1.7338  brickbreak=1.7263  switch>Rotom=1.3118  switch>Garchomp=2.8033
+--- turn 4: Weavile 153/153 vs Mr. Mime 59/121
+  H=0 w=0: picks switch>Garchomp; icepunch=2.4900  nightslash=2.4900  aerialace=2.1947  brickbreak=2.1947  switch>Rotom=1.6020  switch>Garchomp=2.5000
+  H=0 w=0.1: picks switch>Garchomp; icepunch=2.4197  nightslash=2.4197  aerialace=2.1467  brickbreak=2.1467  switch>Rotom=1.5729  switch>Garchomp=2.5303
+  H=0 w=0.25: picks switch>Garchomp; icepunch=2.3143  nightslash=2.3143  aerialace=2.0747  brickbreak=2.0747  switch>Rotom=1.5292  switch>Garchomp=2.5758
+  H=0 w=0.5: picks switch>Garchomp; icepunch=2.1386  nightslash=2.1386  aerialace=1.9546  brickbreak=1.9546  switch>Rotom=1.4565  switch>Garchomp=2.6516
+  H=0 w=1: picks switch>Garchomp; icepunch=1.7873  nightslash=1.7873  aerialace=1.7146  brickbreak=1.7146  switch>Rotom=1.3269  switch>Garchomp=2.8033
+  H=1 w=0: picks icepunch; icepunch=2.5000  nightslash=2.5000  aerialace=2.1953  brickbreak=2.1953  switch>Rotom=1.6020  switch>Garchomp=2.5000
+  H=1 w=0.1: picks switch>Garchomp; icepunch=2.4535  nightslash=2.4535  aerialace=2.1488  brickbreak=2.1488  switch>Rotom=1.5729  switch>Garchomp=2.5303
+  H=1 w=0.25: picks switch>Garchomp; icepunch=2.3837  nightslash=2.3837  aerialace=2.0790  brickbreak=2.0790  switch>Rotom=1.5292  switch>Garchomp=2.5758
+  H=1 w=0.5: picks switch>Garchomp; icepunch=2.2674  nightslash=2.2674  aerialace=1.9627  brickbreak=1.9627  switch>Rotom=1.4565  switch>Garchomp=2.6516
+  H=1 w=1: picks switch>Garchomp; icepunch=2.0348  nightslash=2.0348  aerialace=1.7301  brickbreak=1.7301  switch>Rotom=1.3269  switch>Garchomp=2.8033
+--- turn 4: Weavile 153/153 vs Mr. Mime 49/121
+  H=0 w=0: picks switch>Garchomp; icepunch=2.4531  nightslash=2.4900  aerialace=2.1947  brickbreak=2.1947  switch>Rotom=1.6059  switch>Garchomp=2.5000
+  H=0 w=0.1: picks switch>Garchomp; icepunch=2.3856  nightslash=2.4197  aerialace=2.1467  brickbreak=2.1467  switch>Rotom=1.5768  switch>Garchomp=2.5303
+  H=0 w=0.25: picks switch>Garchomp; icepunch=2.2844  nightslash=2.3143  aerialace=2.0747  brickbreak=2.0747  switch>Rotom=1.5332  switch>Garchomp=2.5758
+  H=0 w=0.5: picks switch>Garchomp; icepunch=2.1156  nightslash=2.1386  aerialace=1.9546  brickbreak=1.9546  switch>Rotom=1.4604  switch>Garchomp=2.6516
+  H=0 w=1: picks switch>Garchomp; icepunch=1.7782  nightslash=1.7873  aerialace=1.7146  brickbreak=1.7146  switch>Rotom=1.3149  switch>Garchomp=2.8033
+  H=1 w=0: picks nightslash; icepunch=2.4619  nightslash=2.5000  aerialace=2.1953  brickbreak=2.1953  switch>Rotom=1.6059  switch>Garchomp=2.5000
+  H=1 w=0.1: picks switch>Garchomp; icepunch=2.4154  nightslash=2.4535  aerialace=2.1488  brickbreak=2.1488  switch>Rotom=1.5768  switch>Garchomp=2.5303
+  H=1 w=0.25: picks switch>Garchomp; icepunch=2.3456  nightslash=2.3837  aerialace=2.0790  brickbreak=2.0790  switch>Rotom=1.5332  switch>Garchomp=2.5758
+  H=1 w=0.5: picks switch>Garchomp; icepunch=2.2293  nightslash=2.2674  aerialace=1.9627  brickbreak=1.9627  switch>Rotom=1.4604  switch>Garchomp=2.6516
+  H=1 w=1: picks switch>Garchomp; icepunch=1.9967  nightslash=2.0348  aerialace=1.7301  brickbreak=1.7301  switch>Rotom=1.3149  switch>Garchomp=2.8033

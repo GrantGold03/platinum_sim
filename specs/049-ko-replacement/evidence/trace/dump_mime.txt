@@ -1,0 +1,51 @@
+--- turn 4 weather=- base=switch 6 alt=move 2
+ side p1 cond={}
+   *Weavile 153/153 st=- item=icicleplate boosts={} vol= moves=icepunch:14,nightslash:15,aerialace:20,brickbreak:15
+    Infernape 156/156 st=- item=expertbelt boosts={} vol= moves=fireblast:3,flamethrower:11,closecombat:5,grassknot:18
+    Staraptor 159/159 st=- item=sitrusberry boosts={} vol= moves=return:20,aerialace:20,pluck:20,closecombat:5
+    Rotom 125/125 st=- item=wiseglasses boosts={} vol= moves=thunderbolt:15,shadowball:15,chargebeam:10,thundershock:30
+    Floatzel 159/159 st=- item=sitrusberry boosts={} vol= moves=waterfall:15,icepunch:15,crunch:15,focusblast:5
+    Garchomp 193/193 st=- item=- boosts={} vol= moves=earthquake:0,dragonclaw:13,rockslide:9,crunch:14
+ side p2 cond={"reflect":2}
+   *Mr. Mime 55/121 st=- item=- boosts={} vol= moves=psychic:8,thunderbolt:15,reflect:19,lightscreen:30
+    Espeon 153/153 st=- item=- boosts={} vol= moves=psychic:10,shadowball:15,quickattack:30,signalbeam:15
+    Bronzong 152/152 st=- item=- boosts={} vol= moves=psychic:10,gyroball:5,earthquake:10,calmmind:20
+    Alakazam 144/144 st=- item=- boosts={} vol= moves=psychic:10,energyball:10,focusblast:5,recover:10
+    Gallade 166/166 st=- item=sitrusberry boosts={} vol= moves=drainpunch:5,psychocut:20,leafblade:15,stoneedge:5
+  base: move 1(icepunch)=2.2501  move 2(nightslash)=2.4900  move 3(aerialace)=2.1947  move 4(brickbreak)=2.1910  switch 2=-Infinity  switch 3=-Infinity  switch 4=1.6028  switch 5=-Infinity  switch 6=2.5000
+  H=1: move 1(icepunch)=2.2524  move 2(nightslash)=2.5000  move 3(aerialace)=2.1953  move 4(brickbreak)=2.1915  switch 2=-Infinity  switch 3=-Infinity  switch 4=1.6028  switch 5=-Infinity  switch 6=2.5000
+  recent: |-damage|p2a: MR. MIME|25/121 / |move|p2a: MR. MIME|Reflect|p2a: MR. MIME / |-sidestart|p2: Opponent|Reflect / |turn|2 / |-heal|p2a: MR. MIME|121/121|[from] item: Full Restore / |-heal|p2a: MR. MIME|121/121|[from] item: Full Restore / |move|p1a: GARCHOMP|Crunch|p2a: MR. MIME / |-damage|p2a: MR. MIME|55/121 / |-damage|p2a: MR. MIME|55/121 / |turn|3 / |switch|p1a: WEAVILE|Weavile, L52, M|153/153 / |switch|p1a: WEAVILE|Weavile, L52, M|153/153 / |move|p2a: MR. MIME|Psychic|p1a: WEAVILE / |turn|4
+--- turn 4 weather=- base=switch 6 alt=move 1
+ side p1 cond={}
+   *Weavile 153/153 st=- item=icicleplate boosts={} vol= moves=icepunch:14,nightslash:15,aerialace:20,brickbreak:15
+    Infernape 156/156 st=- item=expertbelt boosts={} vol= moves=fireblast:3,flamethrower:8,closecombat:5,grassknot:18
+    Staraptor 159/159 st=- item=sitrusberry boosts={} vol= moves=return:18,aerialace:20,pluck:20,closecombat:5
+    Rotom 125/125 st=- item=wiseglasses boosts={} vol= moves=thunderbolt:15,shadowball:15,chargebeam:10,thundershock:30
+    Floatzel 159/159 st=- item=sitrusberry boosts={} vol= moves=waterfall:15,icepunch:15,crunch:15,focusblast:5
+    Garchomp 193/193 st=- item=- boosts={} vol= moves=earthquake:0,dragonclaw:14,rockslide:9,crunch:13
+ side p2 cond={"reflect":2}
+   *Mr. Mime 59/121 st=- item=- boosts={"def":-1} vol= moves=psychic:8,thunderbolt:15,reflect:19,lightscreen:30
+    Espeon 153/153 st=- item=- boosts={} vol= moves=psychic:10,shadowball:15,quickattack:30,signalbeam:15
+    Bronzong 152/152 st=- item=- boosts={} vol= moves=psychic:10,gyroball:5,earthquake:10,calmmind:20
+    Alakazam 144/144 st=- item=- boosts={} vol= moves=psychic:10,energyball:10,focusblast:5,recover:10
+    Gallade 166/166 st=- item=sitrusberry boosts={} vol= moves=drainpunch:5,psychocut:20,leafblade:15,stoneedge:5
+  base: move 1(icepunch)=2.4900  move 2(nightslash)=2.4900  move 3(aerialace)=2.1947  move 4(brickbreak)=2.1947  switch 2=-Infinity  switch 3=-Infinity  switch 4=1.6020  switch 5=-Infinity  switch 6=2.5000
+  H=1: move 1(icepunch)=2.5000  move 2(nightslash)=2.5000  move 3(aerialace)=2.1953  move 4(brickbreak)=2.1953  switch 2=-Infinity  switch 3=-Infinity  switch 4=1.6020  switch 5=-Infinity  switch 6=2.5000
+  recent: |-damage|p2a: MR. MIME|1/121 / |move|p2a: MR. MIME|Reflect|p2a: MR. MIME / |-sidestart|p2: Opponent|Reflect / |turn|2 / |-heal|p2a: MR. MIME|121/121|[from] item: Full Restore / |-heal|p2a: MR. MIME|121/121|[from] item: Full Restore / |move|p1a: GARCHOMP|Crunch|p2a: MR. MIME / |-damage|p2a: MR. MIME|59/121 / |-damage|p2a: MR. MIME|59/121 / |turn|3 / |switch|p1a: WEAVILE|Weavile, L52, M|153/153 / |switch|p1a: WEAVILE|Weavile, L52, M|153/153 / |move|p2a: MR. MIME|Psychic|p1a: WEAVILE / |turn|4
+--- turn 4 weather=- base=switch 6 alt=move 2
+ side p1 cond={}
+   *Weavile 153/153 st=- item=icicleplate boosts={} vol= moves=icepunch:14,nightslash:15,aerialace:20,brickbreak:15
+    Infernape 156/156 st=- item=expertbelt boosts={} vol= moves=fireblast:3,flamethrower:7,closecombat:5,grassknot:19
+    Staraptor 159/159 st=- item=- boosts={} vol= moves=return:18,aerialace:19,pluck:20,closecombat:5
+    Rotom 125/125 st=- item=wiseglasses boosts={} vol= moves=thunderbolt:15,shadowball:15,chargebeam:10,thundershock:30
+    Floatzel 159/159 st=- item=- boosts={} vol= moves=waterfall:13,icepunch:15,crunch:15,focusblast:5
+    Garchomp 193/193 st=- item=- boosts={} vol= moves=earthquake:0,dragonclaw:14,rockslide:8,crunch:13
+ side p2 cond={"reflect":2}
+   *Mr. Mime 49/121 st=- item=- boosts={} vol= moves=psychic:8,thunderbolt:15,reflect:19,lightscreen:30
+    Espeon 153/153 st=- item=- boosts={} vol= moves=psychic:10,shadowball:15,quickattack:30,signalbeam:15
+    Bronzong 152/152 st=- item=- boosts={} vol= moves=psychic:10,gyroball:5,earthquake:10,calmmind:20
+    Alakazam 144/144 st=- item=- boosts={} vol= moves=psychic:10,energyball:10,focusblast:5,recover:10
+    Gallade 166/166 st=- item=sitrusberry boosts={} vol= moves=drainpunch:5,psychocut:20,leafblade:15,stoneedge:5
+  base: move 1(icepunch)=2.4531  move 2(nightslash)=2.4900  move 3(aerialace)=2.1947  move 4(brickbreak)=2.1947  switch 2=-Infinity  switch 3=-Infinity  switch 4=1.6059  switch 5=-Infinity  switch 6=2.5000
+  H=1: move 1(icepunch)=2.4619  move 2(nightslash)=2.5000  move 3(aerialace)=2.1953  move 4(brickbreak)=2.1953  switch 2=-Infinity  switch 3=-Infinity  switch 4=1.6059  switch 5=-Infinity  switch 6=2.5000
+  recent: |-damage|p2a: MR. MIME|1/121 / |move|p2a: MR. MIME|Reflect|p2a: MR. MIME / |-sidestart|p2: Opponent|Reflect / |turn|2 / |-heal|p2a: MR. MIME|121/121|[from] item: Full Restore / |-heal|p2a: MR. MIME|121/121|[from] item: Full Restore / |move|p1a: GARCHOMP|Crunch|p2a: MR. MIME / |-damage|p2a: MR. MIME|49/121 / |-damage|p2a: MR. MIME|49/121 / |turn|3 / |switch|p1a: WEAVILE|Weavile, L52, M|153/153 / |switch|p1a: WEAVILE|Weavile, L52, M|153/153 / |move|p2a: MR. MIME|Psychic|p1a: WEAVILE / |turn|4

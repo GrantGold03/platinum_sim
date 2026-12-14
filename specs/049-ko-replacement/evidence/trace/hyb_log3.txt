@@ -1,0 +1,98 @@
+#834 BASE won=true turns=15
+  |switch|GARCHOMP|Garchomp, L52, M|193/193 |switch|GARCHOMP|Garchomp, L52, M|193/193 |switch|MR. MIME|Mr. Mime, L53, M|121/121 |switch|MR. MIME|Mr. Mime, L53, M|121/121 
+  T1 |move|GARCHOMP|Crunch|MR. MIME |move|MR. MIME|Reflect|MR. MIME |-sidestart|p2: Opponent|Reflect 
+  T2 |-heal|MR. MIME|121/121 |-heal|MR. MIME|121/121 |move|GARCHOMP|Dragon Claw|MR. MIME 
+  T3 |switch|WEAVILE|Weavile, L52, M|153/153 |switch|WEAVILE|Weavile, L52, M|153/153 |move|MR. MIME|Psychic|WEAVILE 
+  T4 |switch|GARCHOMP|Garchomp, L52, M|193/193 |switch|GARCHOMP|Garchomp, L52, M|193/193 |move|MR. MIME|Thunderbolt|GARCHOMP 
+  T5 |move|GARCHOMP|Dragon Claw|MR. MIME |faint|MR. MIME |switch|WEAVILE|Weavile, L52, M|153/153 |switch|WEAVILE|Weavile, L52, M|153/153 |switch|ESPEON|Espeon, L55, M|153/153 |switch|ESPEON|Espeon, L55, M|153/153 
+  T6 |move|WEAVILE|Night Slash|ESPEON |move|ESPEON|Signal Beam|WEAVILE 
+  T7 |move|WEAVILE|Ice Punch|ESPEON |faint|ESPEON |switch|GARCHOMP|Garchomp, L52, M|193/193 |switch|GARCHOMP|Garchomp, L52, M|193/193 |switch|GALLADE|Gallade, L59, M|166/166 |switch|GALLADE|Gallade, L59, M|166/166 
+  T8 |move|GARCHOMP|Dragon Claw|GALLADE |move|GALLADE|Psycho Cut|GARCHOMP 
+  T9 |move|GARCHOMP|Dragon Claw|GALLADE |-heal|GALLADE|55/166 |-heal|GALLADE|55/166 |move|GALLADE|Psycho Cut|GARCHOMP |faint|GARCHOMP |switch|STARAPTOR|Staraptor, L49, F|159/159 |switch|STARAPTOR|Staraptor, L49, F|159/159 
+  T10 |move|STARAPTOR|Return|GALLADE |faint|GALLADE |switch|WEAVILE|Weavile, L52, M|61/153 |switch|WEAVILE|Weavile, L52, M|61/153 |switch|ALAKAZAM|Alakazam, L56, M|144/144 |switch|ALAKAZAM|Alakazam, L56, M|144/144 
+  T11 |move|ALAKAZAM|Focus Blast|WEAVILE |faint|WEAVILE |switch|ROTOM|Rotom, L49|125/125 |switch|ROTOM|Rotom, L49|125/125 
+  T12 |move|ALAKAZAM|Psychic|ROTOM |move|ROTOM|Shadow Ball|ALAKAZAM 
+  T13 |move|ALAKAZAM|Energy Ball|ROTOM |faint|ROTOM |switch|STARAPTOR|Staraptor, L49, F|159/159 |switch|STARAPTOR|Staraptor, L49, F|159/159 
+  T14 |move|ALAKAZAM|Psychic|STARAPTOR
+#834 HYBRID won=false turns=28
+  |switch|GARCHOMP|Garchomp, L52, M|193/193 |switch|GARCHOMP|Garchomp, L52, M|193/193 |switch|MR. MIME|Mr. Mime, L53, M|121/121 |switch|MR. MIME|Mr. Mime, L53, M|121/121 
+  T1 |move|GARCHOMP|Crunch|MR. MIME |move|MR. MIME|Reflect|MR. MIME |-sidestart|p2: Opponent|Reflect 
+  T2 |-heal|MR. MIME|121/121 |-heal|MR. MIME|121/121 |move|GARCHOMP|Dragon Claw|MR. MIME 
+  T3 |switch|WEAVILE|Weavile, L52, M|153/153 |switch|WEAVILE|Weavile, L52, M|153/153 |move|MR. MIME|Psychic|WEAVILE 
+  T4 |move|WEAVILE|Ice Punch|MR. MIME |faint|MR. MIME |switch|GARCHOMP|Garchomp, L52, M|193/193 |switch|GARCHOMP|Garchomp, L52, M|193/193 |switch|GALLADE|Gallade, L59, M|166/166 |switch|GALLADE|Gallade, L59, M|166/166 
+  T5 |move|GARCHOMP|Dragon Claw|GALLADE |move|GALLADE|Psycho Cut|GARCHOMP 
+  T6 |move|GARCHOMP|Dragon Claw|GALLADE |-heal|GALLADE|87/166 |-heal|GALLADE|87/166 |move|GALLADE|Psycho Cut|GARCHOMP 
+  T7 |switch|STARAPTOR|Staraptor, L49, F|159/159 |switch|STARAPTOR|Staraptor, L49, F|159/159 |move|GALLADE|Psycho Cut|STARAPTOR 
+  T8 |move|STARAPTOR|Aerial Ace|GALLADE |faint|GALLADE |switch|GARCHOMP|Garchomp, L53, M|60/196 |switch|GARCHOMP|Garchomp, L53, M|60/196 |switch|ALAKAZAM|Alakazam, L56, M|144/144 |switch|ALAKAZAM|Alakazam, L56, M|144/144 
+  T9 |move|ALAKAZAM|Focus Blast|GARCHOMP |faint|GARCHOMP |switch|FLOATZEL|Floatzel, L49, F|159/159 |switch|FLOATZEL|Floatzel, L49, F|159/159 
+  T10 |switch|WEAVILE|Weavile, L52, M|153/153 |switch|WEAVILE|Weavile, L52, M|153/153 |move|ALAKAZAM|Energy Ball|WEAVILE 
+  T11 |switch|ROTOM|Rotom, L49|125/125 |switch|ROTOM|Rotom, L49|125/125 |move|ALAKAZAM|Focus Blast|ROTOM 
+  T12 |switch|WEAVILE|Weavile, L52, M|94/153 |switch|WEAVILE|Weavile, L52, M|94/153 |move|ALAKAZAM|Psychic|WEAVILE 
+  T13 |switch|ROTOM|Rotom, L49|125/125 |switch|ROTOM|Rotom, L49|125/125 |move|ALAKAZAM|Focus Blast|ROTOM 
+  T14 |switch|WEAVILE|Weavile, L52, M|94/153 |switch|WEAVILE|Weavile, L52, M|94/153 |move|ALAKAZAM|Psychic|WEAVILE 
+  T15 |switch|ROTOM|Rotom, L49|125/125 |switch|ROTOM|Rotom, L49|125/125
+#846 BASE won=true turns=14
+  |switch|GARCHOMP|Garchomp, L52, F|193/193 |switch|GARCHOMP|Garchomp, L52, F|193/193 |switch|MR. MIME|Mr. Mime, L53, M|121/121 |switch|MR. MIME|Mr. Mime, L53, M|121/121 
+  T1 |move|GARCHOMP|Earthquake|MR. MIME |move|MR. MIME|Reflect|MR. MIME |-sidestart|p2: Opponent|Reflect 
+  T2 |-heal|MR. MIME|121/121 |-heal|MR. MIME|121/121 |move|GARCHOMP|Crunch|MR. MIME 
+  T3 |switch|WEAVILE|Weavile, L52, M|153/153 |switch|WEAVILE|Weavile, L52, M|153/153 |move|MR. MIME|Psychic|WEAVILE 
+  T4 |switch|GARCHOMP|Garchomp, L52, F|193/193 |switch|GARCHOMP|Garchomp, L52, F|193/193 |move|MR. MIME|Thunderbolt|GARCHOMP 
+  T5 |move|GARCHOMP|Crunch|MR. MIME |faint|MR. MIME |switch|WEAVILE|Weavile, L52, M|153/153 |switch|WEAVILE|Weavile, L52, M|153/153 |switch|ESPEON|Espeon, L55, M|153/153 |switch|ESPEON|Espeon, L55, M|153/153 
+  T6 |move|WEAVILE|Night Slash|ESPEON |move|ESPEON|Signal Beam|WEAVILE 
+  T7 |move|WEAVILE|Ice Punch|ESPEON |faint|ESPEON |switch|GARCHOMP|Garchomp, L52, F|193/193 |switch|GARCHOMP|Garchomp, L52, F|193/193 |switch|GALLADE|Gallade, L59, M|166/166 |switch|GALLADE|Gallade, L59, M|166/166 
+  T8 |move|GARCHOMP|Dragon Claw|GALLADE |move|GALLADE|Psycho Cut|GARCHOMP 
+  T9 |move|GARCHOMP|Dragon Claw|GALLADE |-heal|GALLADE|55/166 |-heal|GALLADE|55/166 |move|GALLADE|Psycho Cut|GARCHOMP |-heal|GARCHOMP|102/193 |-heal|GARCHOMP|102/193 
+  T10 |move|GARCHOMP|Dragon Claw|GALLADE |faint|GALLADE |switch|ALAKAZAM|Alakazam, L56, M|144/144 |switch|ALAKAZAM|Alakazam, L56, M|144/144 
+  T11 |move|ALAKAZAM|Psychic|GARCHOMP |move|GARCHOMP|Crunch|ALAKAZAM 
+  T12 |-heal|ALAKAZAM|144/144 |-heal|ALAKAZAM|144/144 |move|GARCHOMP|Crunch|ALAKAZAM |faint|ALAKAZAM |switch|BRONZONG|Bronzong, L54|152/152 |switch|BRONZONG|Bronzong, L54|152/152 |switch|INFERNAPE|Infernape, L51, F|156/156 |switch|INFERNAPE|Infernape, L51, F|156/156 
+  T13 |move|INFERNAPE|Flamethrower|BRONZONG |move|BRONZONG|Calm Mind|BRONZONG 
+  T14 |move|INFERNAPE|Flamethrower|BRONZONG |faint|BRONZONG
+#846 HYBRID won=false turns=19
+  |switch|GARCHOMP|Garchomp, L52, F|193/193 |switch|GARCHOMP|Garchomp, L52, F|193/193 |switch|MR. MIME|Mr. Mime, L53, M|121/121 |switch|MR. MIME|Mr. Mime, L53, M|121/121 
+  T1 |move|GARCHOMP|Earthquake|MR. MIME |move|MR. MIME|Reflect|MR. MIME |-sidestart|p2: Opponent|Reflect 
+  T2 |-heal|MR. MIME|121/121 |-heal|MR. MIME|121/121 |move|GARCHOMP|Crunch|MR. MIME 
+  T3 |switch|WEAVILE|Weavile, L52, M|153/153 |switch|WEAVILE|Weavile, L52, M|153/153 |move|MR. MIME|Psychic|WEAVILE 
+  T4 |move|WEAVILE|Night Slash|MR. MIME |faint|MR. MIME |switch|GARCHOMP|Garchomp, L52, F|193/193 |switch|GARCHOMP|Garchomp, L52, F|193/193 |switch|GALLADE|Gallade, L59, M|166/166 |switch|GALLADE|Gallade, L59, M|166/166 
+  T5 |move|GARCHOMP|Dragon Claw|GALLADE |move|GALLADE|Psycho Cut|GARCHOMP 
+  T6 |move|GARCHOMP|Dragon Claw|GALLADE |-heal|GALLADE|86/166 |-heal|GALLADE|86/166 |move|GALLADE|Psycho Cut|GARCHOMP |-heal|GARCHOMP|104/193 |-heal|GARCHOMP|104/193 
+  T7 |move|GARCHOMP|Dragon Claw|GALLADE |move|GALLADE|Psycho Cut|GARCHOMP 
+  T8 |move|GARCHOMP|Dragon Claw|GALLADE |faint|GALLADE |switch|STARAPTOR|Staraptor, L49, M|159/159 |switch|STARAPTOR|Staraptor, L49, M|159/159 |switch|ALAKAZAM|Alakazam, L56, M|144/144 |switch|ALAKAZAM|Alakazam, L56, M|144/144 
+  T9 |move|ALAKAZAM|Psychic|STARAPTOR |-heal|STARAPTOR|48/159 |-heal|STARAPTOR|48/159 |move|STARAPTOR|Return|ALAKAZAM 
+  T10 |move|ALAKAZAM|Focus Blast|STARAPTOR|[miss] |move|STARAPTOR|Return|ALAKAZAM |faint|ALAKAZAM |switch|ESPEON|Espeon, L55, M|153/153 |switch|ESPEON|Espeon, L55, M|153/153 |switch|WEAVILE|Weavile, L52, M|153/153 |switch|WEAVILE|Weavile, L52, M|153/153 
+  T11 |move|WEAVILE|Night Slash|ESPEON |move|ESPEON|Signal Beam|WEAVILE 
+  T12 |-heal|ESPEON|153/153 |-heal|ESPEON|153/153 
+  T13 |move|ESPEON|Quick Attack|WEAVILE |faint|WEAVILE |switch|FLOATZEL|Floatzel, L49, M|159/159 |switch|FLOATZEL|Floatzel, L49, M|159/159 
+  T14 |switch|GARCHOMP|Garchomp, L52, F|35/193 |switch|GARCHOMP|Garchomp, L52, F|35/193
+#983 BASE won=true turns=23
+  |switch|GARCHOMP|Garchomp, L52, M|193/193 |switch|GARCHOMP|Garchomp, L52, M|193/193 |switch|MR. MIME|Mr. Mime, L53, M|121/121 |switch|MR. MIME|Mr. Mime, L53, M|121/121 
+  T1 |move|GARCHOMP|Crunch|MR. MIME |move|MR. MIME|Reflect|MR. MIME |-sidestart|p2: Opponent|Reflect 
+  T2 |-heal|MR. MIME|121/121 |-heal|MR. MIME|121/121 |move|GARCHOMP|Earthquake|MR. MIME 
+  T3 |switch|WEAVILE|Weavile, L52, M|153/153 |switch|WEAVILE|Weavile, L52, M|153/153 |move|MR. MIME|Psychic|WEAVILE 
+  T4 |switch|GARCHOMP|Garchomp, L52, M|193/193 |switch|GARCHOMP|Garchomp, L52, M|193/193 |move|MR. MIME|Thunderbolt|GARCHOMP 
+  T5 |move|GARCHOMP|Dragon Claw|MR. MIME |faint|MR. MIME |switch|WEAVILE|Weavile, L52, M|153/153 |switch|WEAVILE|Weavile, L52, M|153/153 |switch|ESPEON|Espeon, L55, M|153/153 |switch|ESPEON|Espeon, L55, M|153/153 
+  T6 |move|WEAVILE|Night Slash|ESPEON |faint|ESPEON |switch|GARCHOMP|Garchomp, L52, M|193/193 |switch|GARCHOMP|Garchomp, L52, M|193/193 |switch|GALLADE|Gallade, L59, M|166/166 |switch|GALLADE|Gallade, L59, M|166/166 
+  T7 |move|GARCHOMP|Dragon Claw|GALLADE |move|GALLADE|Psycho Cut|GARCHOMP 
+  T8 |switch|STARAPTOR|Staraptor, L49, F|159/159 |switch|STARAPTOR|Staraptor, L49, F|159/159 |move|GALLADE|Leaf Blade|STARAPTOR 
+  T9 |move|STARAPTOR|Aerial Ace|GALLADE |faint|GALLADE |switch|GARCHOMP|Garchomp, L52, M|49/193 |switch|GARCHOMP|Garchomp, L52, M|49/193 |switch|ALAKAZAM|Alakazam, L56, M|144/144 |switch|ALAKAZAM|Alakazam, L56, M|144/144 
+  T10 |move|ALAKAZAM|Focus Blast|GARCHOMP |faint|GARCHOMP |switch|ROTOM|Rotom, L49|125/125 |switch|ROTOM|Rotom, L49|125/125 
+  T11 |switch|WEAVILE|Weavile, L52, M|153/153 |switch|WEAVILE|Weavile, L52, M|153/153 |move|ALAKAZAM|Psychic|WEAVILE 
+  T12 |switch|ROTOM|Rotom, L49|125/125 |switch|ROTOM|Rotom, L49|125/125 |move|ALAKAZAM|Focus Blast|ROTOM 
+  T13 |switch|WEAVILE|Weavile, L52, M|153/153 |switch|WEAVILE|Weavile, L52, M|153/153 |move|ALAKAZAM|Psychic|WEAVILE 
+  T14 |switch|ROTOM|Rotom, L49|125/125 |switch|ROTOM|Rotom, L49|125/125 |move|ALAKAZAM|Focus Blast|ROTOM 
+  T15
+#983 HYBRID won=false turns=16
+  |switch|GARCHOMP|Garchomp, L52, M|193/193 |switch|GARCHOMP|Garchomp, L52, M|193/193 |switch|MR. MIME|Mr. Mime, L53, M|121/121 |switch|MR. MIME|Mr. Mime, L53, M|121/121 
+  T1 |move|GARCHOMP|Crunch|MR. MIME |move|MR. MIME|Reflect|MR. MIME |-sidestart|p2: Opponent|Reflect 
+  T2 |-heal|MR. MIME|121/121 |-heal|MR. MIME|121/121 |move|GARCHOMP|Earthquake|MR. MIME 
+  T3 |switch|WEAVILE|Weavile, L52, M|153/153 |switch|WEAVILE|Weavile, L52, M|153/153 |move|MR. MIME|Psychic|WEAVILE 
+  T4 |move|WEAVILE|Ice Punch|MR. MIME |faint|MR. MIME |switch|GARCHOMP|Garchomp, L52, M|193/193 |switch|GARCHOMP|Garchomp, L52, M|193/193 |switch|GALLADE|Gallade, L59, M|166/166 |switch|GALLADE|Gallade, L59, M|166/166 
+  T5 |move|GARCHOMP|Dragon Claw|GALLADE |move|GALLADE|Leaf Blade|GARCHOMP 
+  T6 |move|GARCHOMP|Dragon Claw|GALLADE |-heal|GALLADE|83/166 |-heal|GALLADE|83/166 |move|GALLADE|Psycho Cut|GARCHOMP 
+  T7 |switch|STARAPTOR|Staraptor, L49, F|159/159 |switch|STARAPTOR|Staraptor, L49, F|159/159 |move|GALLADE|Psycho Cut|STARAPTOR 
+  T8 |move|STARAPTOR|Aerial Ace|GALLADE |faint|GALLADE |switch|ROTOM|Rotom, L49|125/125 |switch|ROTOM|Rotom, L49|125/125 |switch|ALAKAZAM|Alakazam, L56, M|144/144 |switch|ALAKAZAM|Alakazam, L56, M|144/144 
+  T9 |move|ALAKAZAM|Psychic|ROTOM |move|ROTOM|Shadow Ball|ALAKAZAM 
+  T10 |move|ALAKAZAM|Energy Ball|ROTOM |faint|ROTOM |switch|GARCHOMP|Garchomp, L52, M|63/193 |switch|GARCHOMP|Garchomp, L52, M|63/193 
+  T11 |move|ALAKAZAM|Focus Blast|GARCHOMP |faint|GARCHOMP |switch|WEAVILE|Weavile, L52, M|153/153 |switch|WEAVILE|Weavile, L52, M|153/153 
+  T12 |move|ALAKAZAM|Focus Blast|WEAVILE |faint|WEAVILE |switch|FLOATZEL|Floatzel, L49, F|159/159 |switch|FLOATZEL|Floatzel, L49, F|159/159 
+  T13 |move|ALAKAZAM|Psychic|FLOATZEL |-heal|FLOATZEL|41/159 |-heal|FLOATZEL|41/159 |move|FLOATZEL|Waterfall|ALAKAZAM |faint|ALAKAZAM |switch|ESPEON|Espeon, L55, M|153/153 |switch|ESPEON|Espeon, L55, M|153/153 
+  T14 |move|ESPEON|Psychic|FLOATZEL

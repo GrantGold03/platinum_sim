@@ -166,6 +166,9 @@
 //   makes Wish fail), Dream Eater (fails unless the target sleeps; heals half the damage dealt, minimum 1); Big Root x130/100
 //   on all but Wish; the end-of-turn order Wish, weather, Ingrain, Aqua Ring, Leftovers / Black Sludge, Leech Seed, status;
 //   Light Ball (Pikachu's power x2, in the shared damage code since the port; checked against the game in 037).
+//   The replacement-aware leaf (049, knob `matchW`; 0 in v1/v2/v4, v5 retune R3a): with w > 0, every non-terminal leaf is scored
+//   after the post-KO replacements (the trainer AI's PostKOSwitchIn prediction, then our best counter, as the second ply does),
+//   then 047's horizon, plus w x the damage race of the two actives clamped to [-1, 1] (ordinary moves already stay inside it).
 //   The two-sided horizon (048, knob `horizonAttack`; off in v1/v2/v4, v5 retune R2b): with H > 0, each horizon step first has
 //   both actives deal their best expected damage (the model's damage, accuracy and speed rules), faster first, then endOfTurn.
 //   The leaf horizon (047, knob `horizon` 0..8; 0 in v1/v2/v4, v5 retune R2): with H > 0, each leaf scores the position after H
@@ -1636,6 +1639,28 @@ function horizonAttacks(X, S, playerFirst) {
 
 export function leafValue(X, S) {
   STATS.leaves++;
+  // 049 (knob matchW; 0 in v1/v2/v4, v5 retune R3a): score the position after the post-KO replacements (the opponent's by the
+  // trainer AI's PostKOSwitchIn prediction, then our best counter: replaceFainted, as the second ply does) and add
+  // matchW x clamp(race of the two actives, -1, 1). koStop ends a first-ply KO line at the leaf, so without this the model never
+  // sees who the trainer sends in (049 diagnosis: Weavile's KO of Lucian's Mr. Mime brings Gallade in). On a copy; the search
+  // state is unchanged. The term is added at every leaf (clarify Q1), so KO and non-KO lines are scored alike.
+  const mw = X.opts.matchW ?? 0;
+  if (mw > 0 && !terminal(S)) {
+    S = cloneState(S);
+    replaceFainted(X, S);
+    S = rollHorizon(X, S); // 047's horizon runs on the position after the replacements; the term reads the final actives
+    return leafScore(X, S) + matchTerm(X, S, mw);
+  }
+  return leafScore(X, rollHorizon(X, S));
+}
+
+function matchTerm(X, S, mw) {
+  const a = activeOf(S, 0), o = activeOf(S, 1);
+  if (!a || a.hp <= 0 || !o || o.hp <= 0) return 0;
+  return mw * Math.max(-1, Math.min(1, race(X, S, a, o)));
+}
+
+function rollHorizon(X, S) {
   // 047 (knob horizon; 0 in v1/v2/v4, v5 retune R2, method A): score the position after H more end-of-turn steps with no moves,
   // by the model's own decomp-checked endOfTurn (Wish, weather and its damage, Ingrain, Aqua Ring, Leftovers / Black Sludge, Leech
   // Seed, poison, burn, Toxic, Yawn, screen countdowns; battle_controller_player.c:1085-1211 and the 040-042 citations there). It
@@ -1650,6 +1675,10 @@ export function leafValue(X, S) {
       if (!terminal(S)) endOfTurn(X, S);
     }
   }
+  return S;
+}
+
+function leafScore(X, S) {
   const P = PARAMS;
   const myAlive = aliveCount(S, 0), oppAlive = aliveCount(S, 1);
   let v = 0;
@@ -1716,6 +1745,12 @@ function matchupScore(X, S, m) {
   const mm = activeOf(T, 0);
   mm.fresh = true;
   mm.boosts = { atk: 0, def: 0, spa: 0, spd: 0, spe: 0, accuracy: 0, evasion: 0 };
+  return race(X, T, mm, activeOf(T, 1));
+}
+
+// 049 (factored out of matchupScore, unchanged): the damage race of our `mm` against their `foe` on state T, each side's best
+// expected damage fraction per turn over the other's remaining HP fraction (floored at 0.05), dealt minus taken.
+function race(X, T, mm, foe) {
   const best = (u, t) => {
     let bst = 0;
     staticInfo(X, u).moves.forEach((mv, i) => {
@@ -1916,7 +1951,7 @@ export function scoreShift(ctx, opts, name, foeIdx) {
 }
 
 // Internals exported for sim/test/expectimax2.test.mjs (read-only use).
-export const _internal = { horizonDamage, hitChance, endOfTurn, playerMoveActs, ply2Acts, leafValue, speedInfo, damageTable, cloneState, viewOf, aiDecide, predictOpponent, resolveTurn, signature, shadowBattle, doSwitch, valuePly2, rootState, applyHit, damageOutcomes, flinchChance, moveAct };
+export const _internal = { race, replaceFainted, horizonDamage, hitChance, endOfTurn, playerMoveActs, ply2Acts, leafValue, speedInfo, damageTable, cloneState, viewOf, aiDecide, predictOpponent, resolveTurn, signature, shadowBattle, doSwitch, valuePly2, rootState, applyHit, damageOutcomes, flinchChance, moveAct };
 
 /** A player policy object for one version: `name` also seeds its private AI sample streams. */
 export function makeExpectimax2(name, opts) {

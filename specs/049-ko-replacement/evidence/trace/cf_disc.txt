@@ -1,0 +1,54 @@
+ALT=expectimax2-v4?kPly2=2&hitClear=1&horizon=1
+control: base clears match cache on 191/191
+decisions 11432, disagree 101 (0.9%)
+  Aaron: 3/1851 (0.2%) {"move->switch":2,"move->move":1}
+  Bertha: 48/1706 (2.8%) {"move->move":17,"switch->move":22,"move->switch":9}
+  Flint: 4/1239 (0.3%) {"move->move":2,"move->switch":2}
+  Lucian: 46/3559 (1.3%) {"switch->move":46}
+  Cynthia: 0/3077 (0.0%) {}
+Lucian T4 Weavile:100 vs Mr. Mime:45: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:49: base switch>Garchomp | alt icepunch
+Lucian T4 Weavile:100 vs Mr. Mime:40: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:22: base switch>Garchomp | alt icepunch
+Lucian T4 Weavile:100 vs Mr. Mime:47: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:47: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:37: base switch>Garchomp | alt icepunch
+Lucian T4 Weavile:100 vs Mr. Mime:47: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:45: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:44: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:40: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:45: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:44: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:44: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:40: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:44: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:27: base switch>Garchomp | alt icepunch
+Lucian T4 Weavile:100 vs Mr. Mime:44: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:47: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:30: base switch>Garchomp | alt icepunch
+Lucian T4 Weavile:100 vs Mr. Mime:45: base switch>Garchomp | alt icepunch
+Lucian T4 Weavile:100 vs Mr. Mime:49: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:47: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:44: base switch>Garchomp | alt icepunch
+Lucian T4 Weavile:100 vs Mr. Mime:45: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:44: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:40: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:45: base switch>Garchomp | alt icepunch
+Lucian T4 Weavile:100 vs Mr. Mime:42: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:47: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:43: base switch>Garchomp | alt icepunch
+Lucian T4 Weavile:100 vs Mr. Mime:43: base switch>Garchomp | alt icepunch
+Lucian T4 Weavile:100 vs Mr. Mime:45: base switch>Garchomp | alt icepunch
+Lucian T4 Garchomp:100 vs Mr. Mime:26: base switch>Weavile | alt dragonclaw
+Lucian T4 Weavile:100 vs Mr. Mime:42: base switch>Garchomp | alt icepunch
+Lucian T4 Weavile:100 vs Mr. Mime:36: base switch>Garchomp | alt icepunch
+Lucian T4 Weavile:100 vs Mr. Mime:44: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:44: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:44: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:44: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:47: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:45: base switch>Garchomp | alt icepunch
+Lucian T4 Weavile:100 vs Mr. Mime:44: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:42: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:37: base switch>Garchomp | alt icepunch
+Lucian T4 Garchomp:100 vs Mr. Mime:25: base switch>Weavile | alt earthquake
