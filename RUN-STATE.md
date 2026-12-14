@@ -1,4 +1,20 @@
-# START HERE (updated 2026-12-10 11:49 PM EST; nightly save; nothing running; waiting on the owner's decision)
+# START HERE (updated 2026-12-14 11:26 AM EST; owner chose (b) R3; diagnosis done, waiting on R3 scope)
+
+**2026-12-14 R3 diagnosis (read-only; scripts and outputs in the session scratchpad, to be copied to runs/ at save):**
+- b2thr has no status moves, so do-nothing moves cannot explain its H = 1 loss. H = 1 changes ~0.5% of b2thr decisions.
+- Lucian losses 59 -> 93 under H = 1. Counterfactual replay (base plays, H = 1 asked at the same position; control: base clears
+  match the cache 491/491): Lucian disagreements are almost all T4 full Weavile vs Mr. Mime ~45% under Reflect: base switches to
+  Garchomp, H = 1 attacks. Scores: switch 2.5000, Night Slash 2.4900 base / 2.5000 H = 1 (the 0.01 is the Reflect-turn term; the
+  tie goes to the move).
+- Hybrid (base everywhere, H = 1's choice only vs Lucian's Mr. Mime, 120 flips): 1,590 -> 1,567 clears, 35/12, p 0.001; Lucian
+  losses 59 -> 87. This one position is about two thirds of H = 1's b2thr loss.
+- Mechanism (logs of 3 games): who lands the KO decides Lucian's replacement (PostKOSwitchIn picks a counter). Weavile KO -> Gallade
+  (Fighting) comes in; Garchomp KO -> Espeon, which Weavile then beats. koStop (v2) ends a ply-1 KO line at the leaf, so the model
+  never sees the replacement and scores the two lines equal. Also seen: Weavile/Rotom switch loops vs Alakazam.
+- Proposed to the owner: R3 scope adds "replacement-aware KO" (score the AI's predicted replacement matchup after a ply-1 KO) as
+  the first R3 feature.
+
+## Previous START HERE (2026-12-10 11:49 PM EST)
 
 **State.** `main` is in sync with origin, clean apart from the owner's own untracked files. Nothing is running and there is no
 stash. The last merge is 048 (a2bb23a). Gates at 048: Node 572 pass; full pytest 811 passed, 4 xfailed in 1 h 48 min.
