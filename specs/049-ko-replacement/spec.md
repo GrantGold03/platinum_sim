@@ -34,20 +34,33 @@ a Pokemon left, the model:
 - puts it in;
 - adds a bounded matchup term: how the player's active fares against it, from the model's existing damage-race score.
 
-It applies the same way whether the KO happened on the first or the second turn of the search, so the term does not reward
-delaying or hurrying a KO. It is behind a knob that is off in v1, v2 and v4, so v4 is unchanged.
+The matchup term is added at **every** leaf, not only KO leaves: where the opponent's active is alive, it is that Pokemon's
+matchup against the player's active (clarify Q1). So a KO line differs from a non-KO line only in who the opponent's active is,
+and the term does not reward delaying or hurrying a KO, whether the KO came on the first or the second turn of the search. It is behind a knob that is off in v1, v2 and v4, so v4 is unchanged.
+
+## Clarifications
+
+### Session 2026-12-14
+
+- Q: Is the matchup term added only at KO leaves or at every leaf? → A: every leaf; the opponent's active after the predicted
+  replacement where it has fainted, otherwise the active as it is (FR-001, FR-004).
+- Q: When the player's active has fainted at a leaf, which Pokemon does the term use? → A: the player's best matchup among the
+  remaining members, by the existing damage-race score (what a player does; it is the search's existing replacement rule). When
+  both fainted, the opponent's predicted replacement is put in first and the player's counter is picked against it (FR-013).
+- Q: Which team picks w in the grid? → A: b2thr alone (highest rate); stall, heal and rain are loss screens (FR-008, FR-009).
 
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - A knockout's score reflects the trainer's predicted replacement (Priority: P1)
 
-With the knob on, a leaf where the opponent's active has fainted and the opponent has a replacement is scored with the predicted
-replacement in and the matchup term added.
+With the knob on, every leaf adds the matchup term of the player's active against the opponent's active. Where the opponent's
+active has fainted and the opponent has a replacement, the predicted replacement is put in first.
 
 **Why this priority**: this is the blind spot that causes most of the b2thr loss and keeps v5 from shipping.
 
-**Independent Test**: hand-built positions. With the knob on, the leaf equals today's leaf on the position with the predicted
-replacement in, plus the weight times the bounded matchup score of the player's active against it. With the knob off, the leaf is
+**Independent Test**: hand-built positions. With the knob on, the leaf equals today's leaf on the position (with the predicted
+replacement in, at a KO leaf), plus the weight times the bounded matchup score of the player's active against the opponent's
+active. With the knob off, the leaf is
 byte-identical to today's.
 
 **Acceptance Scenarios**:
@@ -60,7 +73,8 @@ byte-identical to today's.
    scores are logged. Whether the switch then wins is measured by US2 and US3, not asserted.
 3. **Given** a leaf where the opponent has no Pokemon left, **When** scored, **Then** the score is today's (a win needs no
    replacement).
-4. **Given** a leaf where the opponent's active is alive, **When** scored, **Then** the score is today's.
+4. **Given** a leaf where the opponent's active is alive, **When** scored, **Then** the score is today's plus w times the bounded
+   matchup score of the two actives, with no replacement predicted.
 5. **Given** the knob off, **When** any position is scored, **Then** the score is byte-identical to today's.
 
 ---
@@ -106,30 +120,31 @@ H = 1 (the v5 candidate that failed only on b2thr).
   mean over them.
 - **The matchup score is unbounded** (it divides by the remaining HP fraction). The term is bounded to a fixed range, so one term
   cannot outweigh a whole member's alive value.
-- **Both actives fainted at the leaf:** the opponent's replacement is predicted against the player's own predicted replacement,
-  which the model picks by its damage-race rule as the search already does. If the player has no Pokemon left, the position is
-  lost and scored as today.
+- **Both actives fainted at the leaf:** the opponent's replacement is predicted first, then the player's counter to it is picked
+  (FR-013), the order the search already uses. If the player has no Pokemon left, the position is lost and scored as today.
 - **Hazards on the opponent's side** (from 042) apply to the replacement as they do now for benched Pokemon.
 - **Full Restore** (the leaf's assumption that a low active is healed) does not apply to the replacement, which comes in at its own
   HP.
 - **The leaf's horizon (047)** runs on the position after the replacement is in, when both knobs are on.
 - **Determinism:** the prediction uses the model's own sample streams, so the leaf stays deterministic, and the search state is not
   changed.
-- **Cost:** a trainer-AI prediction per KO leaf costs time. The speed cost is measured and reported.
+- **Cost:** a trainer-AI prediction per KO leaf, and a matchup score per leaf, cost time. The speed cost is measured and
+  reported.
 
 ## Requirements *(mandatory)*
 
 ### Functional Requirements
 
-- **FR-001**: The model MUST offer a knob, the replacement weight w (0 = off). With w > 0, at a leaf where the opponent's active
-  has fainted and the opponent has a Pokemon left, the leaf MUST put in the trainer's predicted replacement and add w times the
-  bounded matchup score of the player's active against it.
+- **FR-001**: The model MUST offer a knob, the matchup weight w (0 = off). With w > 0, every non-terminal leaf MUST add w times the
+  bounded matchup score of the player's active against the opponent's active. At a leaf where the opponent's active has fainted
+  and the opponent has a Pokemon left, the trainer's predicted replacement MUST be put in first and is the opponent's active for
+  the term.
 - **FR-002**: The replacement MUST be predicted by the same trainer-AI post-KO switch-in prediction the second ply already uses,
   with the same sample budget. A mix of predicted replacements MUST be weighted by probability.
 - **FR-003**: The matchup score MUST be the model's existing damage-race score (the one used to rank switch targets and the
   player's own replacement), bounded to [-1, 1].
-- **FR-004**: The term MUST apply the same way to every KO leaf, whether the line stopped at a first-turn KO (koStop) or reached
-  the leaf after the second turn.
+- **FR-004**: The term MUST apply the same way to every leaf, KO or not, and whether the line stopped at a first-turn KO (koStop)
+  or reached the leaf after the second turn.
 - **FR-005**: With w = 0, the leaf MUST be byte-identical to today's. The knob is 0 in v1, v2 and v4, and every existing decision,
   replay fixture, digest and determinism test MUST be unchanged.
 - **FR-006**: The knob MUST be settable as a candidate key.
@@ -142,11 +157,14 @@ H = 1 (the v5 candidate that failed only on b2thr).
 - **FR-010**: The chosen w MUST be measured on all eight R0 teams, alone and with H = 1, against the base and the reference, at
   2,000 paired gauntlets. The validation log MUST state the v5 verdict for each candidate under the decided rule.
 - **FR-011**: The README MUST describe the term, its chosen weight, its effect and cost, and its approximations.
+- **FR-013**: At a leaf where the player's active has fainted and the player has a Pokemon left, the player's replacement MUST be
+  the remaining member with the best damage-race score against the opponent's active (the search's existing rule), put in after
+  the opponent's predicted replacement when both fainted, and the term MUST use it.
 - **FR-012**: This feature MUST NOT register `expectimax2-v5` or change any default policy.
 
 ### Key Entities
 
-- **Replacement weight w**: 0 (off) or a positive weight; 0 in v1, v2 and v4.
+- **Matchup weight w**: 0 (off) or a positive weight; 0 in v1, v2 and v4.
 - **Predicted replacement**: the trainer-AI post-KO switch-in prediction's distribution over the opponent's remaining Pokemon.
 - **Matchup score**: the existing damage-race score of the player's active against a Pokemon, bounded to [-1, 1].
 - **Base, reference, R0 panel**: as in 047.
@@ -170,8 +188,8 @@ H = 1 (the v5 candidate that failed only on b2thr).
 
 - **Method.** Leaf method A with one tuned number (w), as with H in 047. The matchup score's form is the model's existing rule, not
   a new fit.
-- **Only the opponent's replacement by default.** The player's own replacement after its active faints is chosen by the player, not
-  a counter-picking AI. Whether to score it the same way is a clarify question.
+- **The player's replacement** at a leaf is its best counter by the damage-race score (clarify Q2), as a player would choose. In
+  Shift battles the player may also switch when the trainer sends in a replacement; that offer is not modelled in the leaf.
 - **Grid teams.** b2thr picks w because it is where the blind spot was measured. Stall, heal and rain are loss screens, as in 048.
 - **Cost.** All local, no paid compute. The grid is 4 teams × 5 arms (the base reran if the code hash changes), about 1 h. The panel
   is 8 teams × about 5 policies, about 2.5 h. The gates take about 2 h.
