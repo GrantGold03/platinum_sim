@@ -1,0 +1,18 @@
+ALT=expectimax2-v4?kPly2=2&hitClear=1&horizon=1
+control: base clears match cache on 150/150
+decisions 8846, disagree 31 (0.4%)
+  Aaron: 1/1362 (0.1%) {"move->switch":1}
+  Bertha: 18/1287 (1.4%) {"move->switch":5,"move->move":6,"switch->move":7}
+  Flint: 2/938 (0.2%) {"move->switch":2}
+  Lucian: 10/2925 (0.3%) {"switch->move":10}
+  Cynthia: 0/2334 (0.0%) {}
+Lucian T4 Weavile:100 vs Mr. Mime:45: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:49: base switch>Garchomp | alt icepunch
+Lucian T4 Garchomp:100 vs Mr. Mime:25: base switch>Weavile | alt dragonclaw
+Lucian T4 Weavile:100 vs Mr. Mime:23: base switch>Garchomp | alt icepunch
+Lucian T4 Weavile:100 vs Mr. Mime:49: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:42: base switch>Garchomp | alt icepunch
+Lucian T4 Weavile:100 vs Mr. Mime:47: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:45: base switch>Garchomp | alt nightslash
+Lucian T4 Weavile:100 vs Mr. Mime:49: base switch>Garchomp | alt icepunch
+Lucian T4 Weavile:100 vs Mr. Mime:40: base switch>Garchomp | alt nightslash

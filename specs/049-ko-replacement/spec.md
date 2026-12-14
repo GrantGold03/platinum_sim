@@ -118,7 +118,8 @@ H = 1 (the v5 candidate that failed only on b2thr).
 
 - **Several possible replacements:** the prediction may give a mix of replacements. The matchup term is the probability-weighted
   mean over them.
-- **The matchup score is unbounded** (it divides by the remaining HP fraction). The term is bounded to a fixed range, so one term
+- **The matchup score can leave [-1, 1]** only through fixed-damage moves, which are not capped at the target's HP (research R2,
+  corrected). The term is bounded to a fixed range, so one term
   cannot outweigh a whole member's alive value.
 - **Both actives fainted at the leaf:** the opponent's replacement is predicted first, then the player's counter to it is picked
   (FR-013), the order the search already uses. If the player has no Pokemon left, the position is lost and scored as today.

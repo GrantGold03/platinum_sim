@@ -17,9 +17,12 @@
 - **Rationale**: FR-003 asks for the existing damage-race score. `matchupScore` resets boosts and marks the Pokemon fresh because it
   scores a Pokemon that is coming in. A leaf's active Pokemon is on the field, so its boosts count. The factored `race` lets
   `matchupScore` keep its exact behaviour while the leaf reads the actives as they are.
-- **Bound**: the raw race is unbounded (it divides by HP fractions down to 0.05). A clamp to [-1, 1] keeps a single term below a
-  member's alive weight plus its HP (1 + up to 1 in v4's leaf) at w ≤ 1. The clamp is simple and transparent. A smooth squash (tanh)
-  was considered, and rejected as a second tuning choice inside the first.
+- **Bound** (corrected 2026-12-14 during T005): the first draft said the raw race is unbounded. It is not for ordinary moves.
+  The model caps every damage outcome at the target's HP (a KO outcome is exactly the remaining HP), so damage dealt over the
+  target's HP fraction is at most 1, and the same holds for damage taken. The race is therefore in [-1, 1], **except for
+  fixed-damage moves** (Seismic Toss, Night Shade, Dragon Rage, Sonic Boom: `damageOutcomes` returns the fixed amount uncapped).
+  The clamp to [-1, 1] stays, for those. The test exercises it with Seismic Toss against a Houndoom at 10 HP. The spec's edge case was
+  reworded to match.
 
 ## R3. The order inside the leaf
 
