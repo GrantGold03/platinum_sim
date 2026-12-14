@@ -123,8 +123,9 @@ H = 1 (the v5 candidate that failed only on b2thr).
 - **Both actives fainted at the leaf:** the opponent's replacement is predicted first, then the player's counter to it is picked
   (FR-013), the order the search already uses. If the player has no Pokemon left, the position is lost and scored as today.
 - **Hazards on the opponent's side** (from 042) apply to the replacement as they do now for benched Pokemon.
-- **Full Restore** (the leaf's assumption that a low active is healed) does not apply to the replacement, which comes in at its own
-  HP.
+- **Full Restore** (the leaf's assumption that a low active is healed if the trainer has one) applies to whichever Pokemon is
+  active after the replacement, as for any active, because the leaf is today's leaf on the position with the replacement in
+  (analyze fix: the draft said it did not apply; the AI can use one on the replacement's next turn).
 - **The leaf's horizon (047)** runs on the position after the replacement is in, when both knobs are on.
 - **Determinism:** the prediction uses the model's own sample streams, so the leaf stays deterministic, and the search state is not
   changed.
@@ -139,7 +140,8 @@ H = 1 (the v5 candidate that failed only on b2thr).
   bounded matchup score of the player's active against the opponent's active. At a leaf where the opponent's active has fainted
   and the opponent has a Pokemon left, the trainer's predicted replacement MUST be put in first and is the opponent's active for
   the term.
-- **FR-002**: The replacement MUST be predicted by the same trainer-AI post-KO switch-in prediction the second ply already uses,
+- **FR-002**: The replacement MUST be predicted by the same trainer-AI post-KO switch-in prediction the second ply already uses
+  (one sample, so a single Pokemon; analyze note),
   with the same sample budget. A mix of predicted replacements MUST be weighted by probability.
 - **FR-003**: The matchup score MUST be the model's existing damage-race score (the one used to rank switch targets and the
   player's own replacement), bounded to [-1, 1].
