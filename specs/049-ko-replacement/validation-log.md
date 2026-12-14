@@ -101,3 +101,9 @@ clears match the cache on 150 of 150).
   matchup or replacement term must keep switch pivots of this kind told apart, much as 048 found for free damage. Applying the term
   only at KO leaves (clarify Q1's option A) would leave non-KO positions like this one unchanged. That is a candidate follow-up, and
   the owner decides.
+
+## Gates (T014, 2026-12-14)
+
+- Node inside `sim/`, 3:52 to 3:54 PM EST: **586 pass, 0 fail, exit 0**.
+- Full pytest, 3:54 to 5:44 PM EST: **811 passed, 4 xfailed, 1 warning in 6,567.86 s, exit 0**.
+- Merged with `matchW` absent in v1/v2/v4 (off), as a record.

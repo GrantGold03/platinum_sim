@@ -53,10 +53,10 @@
 
 ## Phase 6: Polish
 
-- [ ] T012 [P] Update the README (the player paragraph, the limitations, the v5 retune lines) and `docs/ARCHITECTURE.md` (the
+- [X] T012 [P] Update the README (the player paragraph, the limitations, the v5 retune lines) and `docs/ARCHITECTURE.md` (the
       player row).
-- [ ] T013 [P] Update FUTURE-FEATURES, `docs/v4-retune-research.md` §6 (the owner's R3 scoping, 2026-12-14) and §7, and RUN-STATE.
-- [ ] T014 Run the gates alone: Node, then the full pytest in the background. Log both and update the README counts. Check
+- [X] T013 [P] Update FUTURE-FEATURES, `docs/v4-retune-research.md` §6 (the owner's R3 scoping, 2026-12-14) and §7, and RUN-STATE.
+- [X] T014 Run the gates alone: Node, then the full pytest in the background. Log both and update the README counts. Check
       `git diff main --stat`. Commit, push, and merge to `main` (the knob is off in v4, so the merge does not depend on the v5
       verdict); push.
 
