@@ -45,8 +45,18 @@ The owner then scoped R3 on 2026-12-14: "KO-replacement first", followed by the 
 
 - **T004, red:** `sim/test/ko_replacement.test.mjs` before the change: 4 pass, 9 fail (the w > 0 cases need `race` and
   `replaceFainted` in `_internal` and the term). The four passing were the w = 0, terminal, state-unchanged and key-parse tests,
-  which hold before the change by construction.
+  which hold before the change (w = 0, terminal and state by construction; the key because T003 landed first).
 - **T005, green:** 14 / 14 after the change; one test added for the horizon order (R3).
 - **A correction found by the tests (research R2):** the race of ordinary moves is already inside [-1, 1], because damage outcomes
   are capped at the target's HP. Only fixed-damage moves leave it. The clamp test uses Seismic Toss against a Houndoom at 10 HP.
 - **T006, Node suite inside `sim/`,** 12:48 to 12:50 PM EST: **586 pass, 0 fail, exit 0** (572 + 14).
+- **T007, identity** (SC-002), 12:50 to 12:52 PM EST: v4 on b2 and stall, 200 each, first seeds equal, **0 discordant** against
+  `main`'s R0 sides (b2 183 / 183, stall 144 / 144). Branch hash sha256:5453bea87de4....
+
+## US1 scenario 2: the Lucian position re-scored (T008, `evidence/trace/lucian.mjs`, `lucian.txt`)
+
+Three of the diagnosis positions (Weavile 153/153 against Mr. Mime at 55, 59 and 49 / 121, Lucian turn 4):
+- **w = 0** reproduces the diagnosis. H = 0 picks the switch (2.5000 against 2.4900); H = 1 ties at 2.5000 and picks the attack.
+- **Every w > 0** picks the switch to Garchomp, at H = 0 and at H = 1. The attack's score drops and the switch's rises; for
+  example, the first position at H = 1, w = 0.25: Night Slash 2.3837, switch 2.5758.
+- Scenario 2 is met: attacking with Weavile scores lower than today, and both scores are logged.
