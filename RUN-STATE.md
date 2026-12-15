@@ -1,6 +1,6 @@
-# START HERE (updated 2026-12-15 1:52 PM EST; 050 implemented, gates next)
+# START HERE (updated 2026-12-15 3:45 PM EST; 050 merged to main; nothing running)
 
-**State.** Branch `050-v5-register`, `main` still 70e74de. 050's T001 to T012 are done; T013 (gates) and T014 (merge) remain.
+**State.** 050 is merged to `main` and pushed; both gates passed (Node 589; pytest 811 passed, 4 xfailed in 1 h 53 min). Nothing is running.
 - **Resume checks:** `git status -sb` in sync with origin; `pgrep -a -x node; pgrep -a pytest` empty unless the pytest gate is running
   (started from this session in the background; its log is in the session scratchpad, rerun it if the session is gone).
 - **050's results** (`specs/050-v5-register/validation-log.md`, `evidence/levels-report.md`):

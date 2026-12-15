@@ -117,3 +117,9 @@ Notes:
 - **Changed verdicts**: under the restated rule, 047's H = 4 and 049's matchW ≤ 0.5 pass on the teams their grids measured (they
   were rejected under the old rule). They were never run on the full panel, and 049's knob runs at about a quarter of the speed.
   Neither is adopted here; the owner decides whether to revisit them.
+
+## T013: gates (SC-006)
+
+- **Node** inside `sim/`, alone, 1:48:08 to 1:50:33 PM EST: **589 pass, 0 fail**, exit 0.
+- **Full pytest**, alone, 1:50 to 3:43:42 PM EST: **811 passed, 4 xfailed, 1 warning in 6,786.01 s (1:53:06)**, exit 0 (the same
+  count as 049's gate; the warning is the known third-party fastapi test-client deprecation).

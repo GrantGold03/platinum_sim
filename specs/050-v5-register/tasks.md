@@ -48,8 +48,8 @@
 - [X] T011 [P] Update `docs/v4-retune-research.md`: in §6, the restated rule replaces 2026-12-09's, which is kept as history (FR-007);
       add §7's result.
 - [X] T012 [P] Update FUTURE-FEATURES (next: the do-nothing-moves fix), the ARCHITECTURE player row, and RUN-STATE.
-- [ ] T013 Run the gates alone: Node, then the full pytest in the background. Log both and update the README counts.
-- [ ] T014 Check `git diff main --stat`. Commit, push, merge to `main`, and push.
+- [X] T013 Run the gates alone: Node, then the full pytest in the background. Log both and update the README counts.
+- [X] T014 Check `git diff main --stat`. Commit, push, merge to `main`, and push.
 
 ## Dependencies
 
