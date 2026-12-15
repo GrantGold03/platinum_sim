@@ -1,4 +1,19 @@
-# START HERE (updated 2026-12-14 5:52 PM EST; nightly save; nothing running; 050 stopped before implement)
+# START HERE (updated 2026-12-15 1:52 PM EST; 050 implemented, gates next)
+
+**State.** Branch `050-v5-register`, `main` still 70e74de. 050's T001 to T012 are done; T013 (gates) and T014 (merge) remain.
+- **Resume checks:** `git status -sb` in sync with origin; `pgrep -a -x node; pgrep -a pytest` empty unless the pytest gate is running
+  (started from this session in the background; its log is in the session scratchpad, rerun it if the session is gone).
+- **050's results** (`specs/050-v5-register/validation-log.md`, `evidence/levels-report.md`):
+  - points per level: b2thr 42.35, rain 30.80, b2 15.35, heal 14.95, check 9.35, bench 4.35, stall 4.00 (measured one level UP:
+    Gardevoir's Hypnosis is illegal at 59), ref 0.85 (interval includes 0: ref's conversion is unstable);
+  - v5 passes the restated rule: worst bench -0.057 of a level, b2thr -0.054; stall gap 0.2015 → 0.1705;
+  - `expectimax2-v5` registered (commit 1554415), equal to the candidate and to 047's cached sides (0 discordant); v4 equal to `main`;
+  - Node 589 / 589 after the change.
+  - Restated history: 047's H = 4 and 049's matchW ≤ 0.5 would pass on their grid teams (not adopted; the owner's call).
+- **Next after the merge:** R3's do-nothing-moves fix (a new feature), judged by the restated rule against `expectimax2-v5`.
+- Caches: `runs/050-evidence/` (m1-sides, ident-sides, teams, steps.json, levels-report.*).
+
+## Previous START HERE (2026-12-14 5:52 PM EST)
 
 **State.** Branch `050-v5-register` is checked out, in sync with origin. `main` is 70e74de (049 merged). Nothing is running.
 - 050's spec, clarify, plan, tasks and analyze are committed. **The owner asked to stop before implement.**

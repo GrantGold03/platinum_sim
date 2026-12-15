@@ -1,0 +1,12 @@
+r0: 050 identity: start 2026-12-15 1:44:40 PM EST; pool 16, sim_code_hash sha256:91dd37aa6e0c222bc5f346298aef53d3dc4ebf7303e5b59a1f05d85d68cf8597
+r0: expectimax2-v5 on b2: 186/200 cleared, 21 s (9.49/s)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=1 on b2: 186/200 cleared, 16 s (12.24/s)
+SC-003 b2: expectimax2-v5 186/200, candidate 186/200, discordant 0; equal {'first_seeds': True, 'cleared': True, 'lost_at': True, 'counts': True}
+r0: v4 on b2: 183/200 cleared, 13 s (15.93/s)
+SC-004 b2: v4 first_seeds equal True; discordant 0 of 200 (branch 183, main 183); branch hash sha256:91dd37aa6e0c222bc5f346298aef53d3dc4ebf7303e5b59a1f05d85d68cf8597
+r0: expectimax2-v5 on stall: 147/200 cleared, 21 s (9.49/s)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=1 on stall: 147/200 cleared, 19 s (10.62/s)
+SC-003 stall: expectimax2-v5 147/200, candidate 147/200, discordant 0; equal {'first_seeds': True, 'cleared': True, 'lost_at': True, 'counts': True}
+r0: v4 on stall: 144/200 cleared, 14 s (14.19/s)
+SC-004 stall: v4 first_seeds equal True; discordant 0 of 200 (branch 144, main 144); branch hash sha256:91dd37aa6e0c222bc5f346298aef53d3dc4ebf7303e5b59a1f05d85d68cf8597
+r0: 050 identity: end 2026-12-15 1:47:03 PM EST

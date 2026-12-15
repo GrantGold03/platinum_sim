@@ -35,19 +35,19 @@
 - [X] T006 [US3] Add `EXPECTIMAX2_V5`, `V5_OPTS` and `expectimax2v5` to `sim/policy/expectimax2.mjs` (with a header note), and
       register it in `sim/gauntlet.mjs`. Run the new test: green.
 - [X] T007 [US3] Run the Node suite inside `sim/` alone (FR-006: digests unchanged) and log it. Commit `feat(050)`; push.
-- [ ] T008 [US3] Run `levels.py identity` alone (SC-003, SC-004) and log it.
+- [X] T008 [US3] Run `levels.py identity` alone (SC-003, SC-004) and log it.
       If T004 fails, mark T005 to T008 as not run, with the reason.
 
 ## Phase 5: User Story 4 - The history in levels (P2)
 
-- [ ] T009 [US4] From T004's report, log 046 to 049's results in levels, and which settings would pass the restated rule (SC-005).
+- [X] T009 [US4] From T004's report, log 046 to 049's results in levels, and which settings would pass the restated rule (SC-005).
 
 ## Phase 6: Polish
 
-- [ ] T010 [P] Update the README: the player list with `expectimax2-v5` (default unchanged), the restated rule and the calibration.
-- [ ] T011 [P] Update `docs/v4-retune-research.md`: in §6, the restated rule replaces 2026-12-09's, which is kept as history (FR-007);
+- [X] T010 [P] Update the README: the player list with `expectimax2-v5` (default unchanged), the restated rule and the calibration.
+- [X] T011 [P] Update `docs/v4-retune-research.md`: in §6, the restated rule replaces 2026-12-09's, which is kept as history (FR-007);
       add §7's result.
-- [ ] T012 [P] Update FUTURE-FEATURES (next: the do-nothing-moves fix), the ARCHITECTURE player row, and RUN-STATE.
+- [X] T012 [P] Update FUTURE-FEATURES (next: the do-nothing-moves fix), the ARCHITECTURE player row, and RUN-STATE.
 - [ ] T013 Run the gates alone: Node, then the full pytest in the background. Log both and update the README counts.
 - [ ] T014 Check `git diff main --stat`. Commit, push, merge to `main`, and push.
 

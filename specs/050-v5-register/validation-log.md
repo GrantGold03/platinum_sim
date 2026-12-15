@@ -81,3 +81,39 @@ Modes `calibrate`, `judge`, `identity`. Dry checks before the run:
     gauntlets are real (seed `v5-reg-0`: Aaron won in 11 turns, Bertha lost in 22; logs of 179 and 360 lines).
 - **T007, Node suite** inside `sim/`, alone, 1:41:53 to 1:44:21 PM EST: **589 / 589 pass**, 0 fail (586 at 049's gate, plus the 3
   new tests). Every replay fixture, digest and determinism test passes unchanged (FR-006).
+
+## T008: identity (SC-003, SC-004)
+
+`levels.py identity`, 1:44:40 to 1:47:03 PM EST, alone, branch hash sha256:91dd37aa6e0c... `evidence/identity.log`.
+- **SC-003, v5 = the candidate**: b2 186 / 200 both, stall 147 / 200 both, **0 discordant**; first seeds, clears, losses by
+  trainer and every decision count (moves, switches, turns) equal.
+- **Against 047's cached panel** (the sides the verdict used): the registered v5's 200 gauntlets equal the first 200 of 047's
+  candidate side on b2 (186) and stall (147), 0 discordant, first seeds equal. So the name plays what was judged.
+- **SC-004, v4 = `main`**: b2 183 / 183, stall 144 / 144 against `main`'s R0 sides, first seeds equal, **0 discordant**.
+
+## T009: 046 to 049 in levels (US4, SC-005, FR-008)
+
+From `evidence/levels-report.md` (each against its own base, converted with the reference's steps; grids measured only some
+teams, so a grid setting's verdict covers only those teams, and the stall gap needs both check and stall):
+
+| feature: setting | against | worst team (levels) | stall gap | restated rule | old rule (decided at the time) |
+|---|---|---|---|---|---|
+| 046: hitClear | reference | ref −0.529 (−0.45 pts; ref step 0.85 pts) | 0.2015 → 0.1965 | fails (on ref only) | adopted on correctness |
+| 047: hitClear + H = 1 (v5) | reference | bench −0.057 | 0.2015 → 0.1705 | **passes** | not registered (b2thr p 0.03) |
+| 047: H = 1 | hitClear | bench −0.046 | 0.1965 → 0.1705 | passes | chosen |
+| 047: H = 2 | hitClear | stall −1.713, heal −0.605 | — | fails | loss |
+| 047: H = 4 | hitClear | heal −0.448 (stall +3.6) | — | passes on stall, heal, rain | loss (heal) |
+| 047: H = 8 | hitClear | heal −1.990 | — | fails | loss |
+| 048: H = 1, 2, 4, 8 two-sided | hitClear | heal −0.65 to −1.08 | — | all fail | all failed |
+| 049: matchW 0.1 | hitClear | b2thr −0.168 | — | passes on b2thr, stall, heal, rain | failed (b2thr p 1e-7) |
+| 049: matchW 0.25 | hitClear | b2thr −0.157 | — | passes on the 4 teams | failed |
+| 049: matchW 0.5 | hitClear | heal −0.388 | — | passes on the 4 teams | failed |
+| 049: matchW 1 | hitClear | stall −4.2, heal −3.8, b2thr −0.56 | — | fails | failed |
+
+Notes:
+- **046 on the ref team**: the −0.45-point loss is a "fail" only because the ref team's step is tiny (0.85 points per level, its
+  interval [−0.05, 1.75] includes 0). On that team the level conversion is unstable; 046 was adopted on correctness and is part of
+  v5, which gains on ref (+0.75 pts).
+- **Changed verdicts**: under the restated rule, 047's H = 4 and 049's matchW ≤ 0.5 pass on the teams their grids measured (they
+  were rejected under the old rule). They were never run on the full panel, and 049's knob runs at about a quarter of the speed.
+  Neither is adopted here; the owner decides whether to revisit them.

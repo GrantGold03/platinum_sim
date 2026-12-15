@@ -50,7 +50,7 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
   each turn's end, that a rooted Pokemon cannot switch out (except at the Shift prompt, as in the game) and loses Levitate's Ground
   immunity, and that Dream Eater fails on an awake target and heals half the damage it deals, with Big Root on each heal but Wish
   (feature 041); it knows what Stealth Rock and Toxic Spikes do to each League Pokemon that enters, and counts each League Pokemon
-  still to come once when it weighs setting them (feature 042). What it does not model: payoffs past two turns (047's `horizon` knob counts the residual ones, and 049's `matchW` the trainer's next Pokemon after a knockout, but both are off in the default v4; the later turns of a heal over time, Taunt, Substitute setups, a
+  still to come once when it weighs setting them (feature 042). What it does not model: payoffs past two turns (047's `horizon` knob counts the residual ones, and 049's `matchW` the trainer's next Pokemon after a knockout, but both are off in the default v4, and v5 uses horizon 1; the later turns of a heal over time, Taunt, Substitute setups, a
   weather it sets for later turns), its own moves' chance to flinch the foe (features 030 and 031: it chooses moves by damage,
   so it does not steer toward flinch moves or King's Rock, though the battles apply every flinch),
   Hidden Power, Magnitude and the other moves listed under feature 024, and the opponent's random draws (it never reads them; a human cannot either). A change to its
@@ -97,8 +97,17 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
     score breaks a winning switch loop (Weavile and Rotom pivoting on Lucian's Alakazam, each immune to the move aimed at the other).
     The knob is kept, off, as a record. Details: `specs/049-ko-replacement/validation-log.md`.
   - **H = 1 on the eight teams:** stall +3.8 points against the reference (p 0.005), and the stall gap narrows from 0.20 to 0.17. The
-    reference team gains +0.75 (p 0.03). The threshold team loses 2.3 points (p 0.03), so v5 is not yet registered. Speed -6%.
+    reference team gains +0.75 (p 0.03). The threshold team loses 2.3 points (p 0.03). Speed -6%.
     Details: `specs/047-leaf-horizon/validation-log.md`.
+  - **The rule in levels, and `expectimax2-v5` registered (feature 050).** The owner restated the acceptance rule (2026-12-14),
+    because a level or two on the same moveset is negligible: **no panel team may lose more than 0.5 of a level** against the
+    reference, **and the stall gap must narrow**. A clear-rate change converts to levels by each team's calibration: the
+    reference with every member one level lower, 2,000 paired gauntlets (points per level: b2thr 42.4, rain 30.8, b2 15.4,
+    heal 15.0, check 9.4, bench 4.4, stall 4.0 measured one level up because it is not legal one lower, ref 0.85).
+    v5 = the reference + 046 + H = 1 **passes**: the worst team is bench at -0.057 of a level (b2thr -0.054), and the stall gap
+    narrows 0.2015 → 0.1705. **`expectimax2-v5` is now a named player** (`--player-policy expectimax2-v5`), seeded so it plays
+    exactly as the measured candidate (0 discordant). **The default stays `expectimax2-v4`** until the retune's adopt step (new
+    default, re-recorded fixtures, standing results). Details: `specs/050-v5-register/validation-log.md`.
   On the T056 benchmark team (2,000 paired runs, rerun 2026-10-08) v2 cleared 1,706, v1 1,020 and
   greedy 298.
 - **Legality** (checked by an independent validator on every output):
@@ -1263,7 +1272,7 @@ src/platsim/          Python: everything that is not battle-time
   budget.py stats.py evaluate.py explain.py extract.py cli.py
 sim/                  Node: Showdown worker, gauntlet, exp/level-up, damage port
   ai/                 decomp trainer-AI parser + interpreter
-  policy/             greedy-v1, expectimax2-v1, expectimax2-v2 (the reference), expectimax2-v4 (default since 018)
+  policy/             greedy-v1, expectimax2-v1, expectimax2-v2 (the reference), expectimax2-v4 (default since 018), expectimax2-v5 (050, named)
   spikes/  test/
 data/divergences.json divergence ledger;  data/generated/ (git-ignored, from `extract`)
 tests/                pytest unit/, integration/, browser/ (Playwright), fixtures/
