@@ -90,8 +90,12 @@ decisions in 2026-10 (the v2 header). That fit had none of the features above, a
 0. **The goal the player serves** (owner, reminded 2026-12-09): the optimizer's goal is the best four moves, held item and ability
    for each member of the input six; the level is the score that compares sets. So a player change matters through how it ranks sets:
    a uniformly weaker player shifts every set alike, while a bias against one kind of set (status, weather, heal) mis-ranks them.
-   **Acceptance rule for v5, decided (owner, 2026-12-09)**: no supported loss on any panel team, and the gap between kinds of set that
-   comes from the player (the stall gap, the weather team's budget loss) closed or narrowed.
+   **Acceptance rule for v5, restated (owner, 2026-12-14)**: no R0 panel team loses more than **0.5 of a level** against the reference
+   `expectimax2-v4?kPly2=2`, and the stall gap (check rate minus stall rate) narrows. A clear-rate change converts to levels by the
+   team's points per level (the reference one level lower on every member, 2,000 paired gauntlets; feature 050). Why: a level or
+   two on the same moveset is negligible, and 2,000 paired gauntlets detect changes far smaller than a level.
+   *History*: the 2026-12-09 rule was "no supported loss on any panel team, and the gap between kinds of set that comes from the
+   player (the stall gap, the weather team's budget loss) closed or narrowed"; it held v5 back on b2thr's -2.3 points (p 0.03).
 1. **Name**: **decided 2026-12-09: `expectimax2-v5`**, the default after the retune; v4 stays registered and reproducible. (Was: the retuned player as a new name (for example `expectimax2-v5`) made the default, with v4 kept registered and
    reproducible as v1 and v2 are; or v4's options changed in place.)
 2. **The reference**: **decided 2026-12-09: `expectimax2-v4?kPly2=2`.** (Was: what "better" is measured against: a heavier search of the same model (reference-first), v2, or both.)
@@ -189,6 +193,14 @@ failed Recovers, 23 failed Sings. v2 (no 040 to 042 model) on the stall team: 73
    race of the actives. Every weight lost 6.6 to 8.5 points on b2thr (p ≤ 1e-7), with stall +3 to +4 and rain +2.3 to +2.8 at
    w ≤ 0.5, and about 4 times slower. The static matchup broke a winning switch loop (Weavile and Rotom against Alakazam, each
    immune to the move aimed at the other). Details: `specs/049-ko-replacement/validation-log.md`.
+8. **The rule in levels and v5 registered (050, 2026-12-15)**: points per level per team (the reference one level lower, 2,000
+   paired gauntlets): b2thr 42.35 (R0's v4 calibration: 44.8), rain 30.80, b2 15.35, heal 14.95, check 9.35, bench 4.35, stall 4.00
+   (one level up: Gardevoir's Hypnosis is not legal at 59), ref 0.85 (its interval includes 0, so ref's conversion is unstable).
+   v5 = the reference + hitClear + H = 1 on 047's panel: worst team bench -0.057 of a level, b2thr -0.054, rain -0.049; stall
+   +0.95 (approximate); stall gap 0.2015 to 0.1705: **passes**. Registered as `expectimax2-v5` (a named player; v4 stays the
+   default until R5), seeded from `expectimax2-v4` so it equals the candidate (0 discordant, and equal to 047's cached sides).
+   Restated history: 047's H = 4 (heal -0.45 of a level) and 049's matchW ≤ 0.5 (b2thr -0.16 to -0.20) would pass on the teams
+   their grids measured; neither ran on the full panel. Details: `specs/050-v5-register/validation-log.md`.
 4. **Proposed next steps**: (a) `kPly2: 2` **ships with R2, not alone (owner, 2026-12-09)**: v5 first appears with the
    position-scoring work; (b) R1, the move-hit record fix; (c) R2, the leaf terms past the horizon, measured on the
    stall and heal teams first, with the failed-move counts as a diagnostic; **decided (owner, 2026-12-09): the reference for measuring

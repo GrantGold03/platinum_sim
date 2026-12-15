@@ -50,7 +50,7 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
   each turn's end, that a rooted Pokemon cannot switch out (except at the Shift prompt, as in the game) and loses Levitate's Ground
   immunity, and that Dream Eater fails on an awake target and heals half the damage it deals, with Big Root on each heal but Wish
   (feature 041); it knows what Stealth Rock and Toxic Spikes do to each League Pokemon that enters, and counts each League Pokemon
-  still to come once when it weighs setting them (feature 042). What it does not model: payoffs past two turns (047's `horizon` knob counts the residual ones, and 049's `matchW` the trainer's next Pokemon after a knockout, but both are off in the default v4; the later turns of a heal over time, Taunt, Substitute setups, a
+  still to come once when it weighs setting them (feature 042). What it does not model: payoffs past two turns (047's `horizon` knob counts the residual ones, and 049's `matchW` the trainer's next Pokemon after a knockout, but both are off in the default v4, and v5 uses horizon 1; the later turns of a heal over time, Taunt, Substitute setups, a
   weather it sets for later turns), its own moves' chance to flinch the foe (features 030 and 031: it chooses moves by damage,
   so it does not steer toward flinch moves or King's Rock, though the battles apply every flinch),
   Hidden Power, Magnitude and the other moves listed under feature 024, and the opponent's random draws (it never reads them; a human cannot either). A change to its
@@ -97,8 +97,17 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
     score breaks a winning switch loop (Weavile and Rotom pivoting on Lucian's Alakazam, each immune to the move aimed at the other).
     The knob is kept, off, as a record. Details: `specs/049-ko-replacement/validation-log.md`.
   - **H = 1 on the eight teams:** stall +3.8 points against the reference (p 0.005), and the stall gap narrows from 0.20 to 0.17. The
-    reference team gains +0.75 (p 0.03). The threshold team loses 2.3 points (p 0.03), so v5 is not yet registered. Speed -6%.
+    reference team gains +0.75 (p 0.03). The threshold team loses 2.3 points (p 0.03). Speed -6%.
     Details: `specs/047-leaf-horizon/validation-log.md`.
+  - **The rule in levels, and `expectimax2-v5` registered (feature 050).** The owner restated the acceptance rule (2026-12-14),
+    because a level or two on the same moveset is negligible: **no panel team may lose more than 0.5 of a level** against the
+    reference, **and the stall gap must narrow**. A clear-rate change converts to levels by each team's calibration: the
+    reference with every member one level lower, 2,000 paired gauntlets (points per level: b2thr 42.4, rain 30.8, b2 15.4,
+    heal 15.0, check 9.4, bench 4.4, stall 4.0 measured one level up because it is not legal one lower, ref 0.85).
+    v5 = the reference + 046 + H = 1 **passes**: the worst team is bench at -0.057 of a level (b2thr -0.054), and the stall gap
+    narrows 0.2015 → 0.1705. **`expectimax2-v5` is now a named player** (`--player-policy expectimax2-v5`), seeded so it plays
+    exactly as the measured candidate (0 discordant). **The default stays `expectimax2-v4`** until the retune's adopt step (new
+    default, re-recorded fixtures, standing results). Details: `specs/050-v5-register/validation-log.md`.
   On the T056 benchmark team (2,000 paired runs, rerun 2026-10-08) v2 cleared 1,706, v1 1,020 and
   greedy 298.
 - **Legality** (checked by an independent validator on every output):
@@ -1263,7 +1272,7 @@ src/platsim/          Python: everything that is not battle-time
   budget.py stats.py evaluate.py explain.py extract.py cli.py
 sim/                  Node: Showdown worker, gauntlet, exp/level-up, damage port
   ai/                 decomp trainer-AI parser + interpreter
-  policy/             greedy-v1, expectimax2-v1, expectimax2-v2 (the reference), expectimax2-v4 (default since 018)
+  policy/             greedy-v1, expectimax2-v1, expectimax2-v2 (the reference), expectimax2-v4 (default since 018), expectimax2-v5 (050, named)
   spikes/  test/
 data/divergences.json divergence ledger;  data/generated/ (git-ignored, from `extract`)
 tests/                pytest unit/, integration/, browser/ (Playwright), fixtures/
@@ -1280,7 +1289,7 @@ uv run pytest -q -m "not battle_sim"                       # fast mode: every te
 uv run pytest -q -m battle_sim                             # only the tests that start the battle worker
 uv run pytest -q -m browser tests/browser/                 # web page in the system Chrome (about 1 min)
 uv run pytest -q --ignore=tests/integration/test_policy_strength.py -k "not v7"   # skips the policy benchmark and V7; the two quick optimizes still run
-(cd sim && npm test)                                       # Node suites (586 tests at 049's gate, about 3 min)
+(cd sim && npm test)                                       # Node suites (589 tests at 050's gate, about 3 min)
 uv run pytest -q --durations=25                            # full suite with the 25 slowest tests listed (merge gate when the battle worker is affected)
 ```
 
@@ -1288,7 +1297,7 @@ The full pytest run includes long tests: the policy-strength benchmark (2,000 pa
 3 policies, plus 400 × 2 on the reversal team), the V7 evaluate determinism check (2 × 2,000
 gauntlets) and two `quick` optimizes.
 - **Full pytest:** the last full run was on 2026-12-07 (feature 043 merge gate): `uv run pytest -q --durations=25` gave
-  **811 passed, 4 xfailed in 6,568 s (1 h 49 min)** (feature 049's gate, 2026-12-14; 048's gate the same count in 1 h 48 min, 2026-12-10; 047's gate the same count in 1 h 56 min; 046's gate the same count in 1 h 57 min; 045's gate the same count in 1 h 59 min, 2026-12-09; 044a's gate 794 passed in 1 h 55 min, 2026-12-08; one third-party deprecation warning from fastapi's test client; 043's gate 770 passed in 1 h 44 min; 042's gate 709 passed in 1 h 37 min; 041's gate 708 passed in 1 h 38 min; 040's gate 708 passed in 1 h 40 min; 039's gate 708 passed in 1 h 45 min; 038's gate 708 passed in 1 h 45 min; 037's gate 708 passed in 1 h 47 min, 036's gate 696 passed in 1 h 47 min, 035's gate 693 passed in 1 h 45 min, 034's gate 691 passed in 1 h 43 min, 033's gate 687 passed in 1 h 46 min, 031's gate 682 passed in 1 h 34 min, 030's gate 675 passed, 029's 669, both about 1 h 34 min). On 2026-11-04
+  **811 passed, 4 xfailed in 6,786 s (1 h 53 min)** (feature 050's gate, 2026-12-15; 049's gate the same count in 1 h 49 min, 2026-12-14; 048's gate the same count in 1 h 48 min, 2026-12-10; 047's gate the same count in 1 h 56 min; 046's gate the same count in 1 h 57 min; 045's gate the same count in 1 h 59 min, 2026-12-09; 044a's gate 794 passed in 1 h 55 min, 2026-12-08; one third-party deprecation warning from fastapi's test client; 043's gate 770 passed in 1 h 44 min; 042's gate 709 passed in 1 h 37 min; 041's gate 708 passed in 1 h 38 min; 040's gate 708 passed in 1 h 40 min; 039's gate 708 passed in 1 h 45 min; 038's gate 708 passed in 1 h 45 min; 037's gate 708 passed in 1 h 47 min, 036's gate 696 passed in 1 h 47 min, 035's gate 693 passed in 1 h 45 min, 034's gate 691 passed in 1 h 43 min, 033's gate 687 passed in 1 h 46 min, 031's gate 682 passed in 1 h 34 min, 030's gate 675 passed, 029's 669, both about 1 h 34 min). On 2026-11-04
   (feature 023 merge gate) it gave 614 passed, 4 xfailed in 4,936 s (1 h 22 min) plus 2 unit tests whose fake pool
   did not echo the battle style, fixed (test file only) and rerun green; 616 tests in all. Earlier: 2026-11-03 (018 gate)
   561 passed in 55 min plus 2 tests that pinned the old default player name, fixed and rerun green. The same suite took 2 h 09 min on 2026-10-30
@@ -1316,7 +1325,7 @@ gauntlets) and two `quick` optimizes.
   (counted 2026-11-30; 26 before features 015 and 016 added the bench tests).
 - **Browser tests** need Google Chrome installed (`google-chrome` on `PATH`) and skip with a reason
   otherwise. Playwright drives it with `channel="chrome"`, so no Playwright browser download is needed.
-- **Node suite:** on 2026-12-14 `npm test` gave **586 pass, 0 fail, exit 0** (feature 049's gate, run inside `sim/`; 572 at 048's, 2026-12-10; 565 at 047's, 2026-12-10; 550 at 046's, 2026-12-10; 535 at 045's, 2026-12-09; the same at 044a's, 2026-12-08; the same at 043's, 2026-12-07, and 042's, 2026-12-05; 523 at 041's; 502 at 040's; 482 at 039's; 478 at 038's; 472 at 037's; 467 at 036's; 459 at 035's; 449 at 034's; 431 at 033's; 418 five runs in a row at 032's);
+- **Node suite:** on 2026-12-15 `npm test` gave **589 pass, 0 fail, exit 0** (feature 050's gate, run inside `sim/`; 586 at 049's, 2026-12-14; 572 at 048's, 2026-12-10; 565 at 047's, 2026-12-10; 550 at 046's, 2026-12-10; 535 at 045's, 2026-12-09; the same at 044a's, 2026-12-08; the same at 043's, 2026-12-07, and 042's, 2026-12-05; 523 at 041's; 502 at 040's; 482 at 039's; 478 at 038's; 472 at 037's; 467 at 036's; 459 at 035's; 449 at 034's; 431 at 033's; 418 five runs in a row at 032's);
   on 2026-11-24 it gave 418 as well, but that count came from a bare `node --test`, which also counts the helper module
   `test/ai_fixtures.mjs` as a test file: the same code had 417 real tests (032 validation log, T001). (351 on 2026-11-02, 347 before feature 018, 334
   before 017, 314 before 015 and 016; the replay test now covers three policies, 120 gauntlets, 20-45 s on 16 worker

@@ -23,6 +23,12 @@
 //                   its own levels) v4 is 2 to 3 points weaker with p 0.006 (pooled p 0.007 over 4,000 pairs),
 //                   and a quick B2 optimization settled one level higher; v2 stays the reference by name.
 //                   v1 and v2 are unchanged.
+//   expectimax2-v5  (050, the v5 retune) V5_OPTS below: the reference (v4 with kPly2 2) + 046's move-hit record
+//                   (hitClear) + 047's one-turn horizon (horizon 1), seeded from 'expectimax2-v4' so it plays exactly as
+//                   the measured candidate `expectimax2-v4?kPly2=2&hitClear=1&horizon=1`. Accepted under the owner's
+//                   restated rule (2026-12-14: no R0 panel team loses more than 0.5 of a level against the reference,
+//                   and the stall gap narrows): worst team -0.057 of a level, stall gap 0.2015 to 0.1705
+//                   (specs/050-v5-register/validation-log.md). A named player only; v4 stays the default until R5.
 //   expectimax2-v2  koStop (see HORIZON), W_ALIVE 0.25, W_FR 0.10. Why: on a quick-run screening
 //                   finalist (L58 Infernape/Staraptor/Luxray/Garchomp/Gyarados/Gardevoir with plates
 //                   and Sitrus Berries) v1 cleared 109/400 vs greedy-v1 348/400 (McNemar p = 4e-60),
@@ -250,6 +256,9 @@ export const V2_OPTS = Object.freeze({ koStop: true, wAlive: 0.25, wFR: 0.1 });
 // (deficits 0.3 to 1.05 points, p 0.33 to 0.71, none supported) at about 1.55x v2 in the pool.
 export const EXPECTIMAX2_V4 = 'expectimax2-v4';
 export const V4_OPTS = Object.freeze({ ...V2_OPTS, kRoot: 4, kPly2: 1, beam: 2, floor: 0.05, flinch: 'defend', weather: true, drainHeal: true, hazards: true }); // 030: the foe's flinches, v4 only (owner's decision); 040: weather (the check, 2026-12-04); 041: drains and over-time heals (the check, 2026-12-04); 042: Stealth Rock and Toxic Spikes (the check, 2026-12-05)
+// 050: v5 = the reference's second-ply budget + 046 + 047's H = 1; seedName keeps the candidate's trainer-AI streams.
+export const EXPECTIMAX2_V5 = 'expectimax2-v5';
+export const V5_OPTS = Object.freeze({ ...V4_OPTS, kPly2: 2, hitClear: true, horizon: 1, seedName: EXPECTIMAX2_V4 });
 
 // Process-wide counters (diagnostics and benchmarks only; never read by the search).
 export const STATS = { decisions: 0, aiCalls: 0, turns: 0, leaves: 0, ms: 0, aiMs: 0, viewMs: 0, aiDraws: 0, speedInfo: 0, floored: 0 }; // speedInfo: 017 calls; floored: 018 leaf-valued branches
@@ -1992,3 +2001,4 @@ export function makeExpectimax2(name, opts) {
 export const expectimax2 = makeExpectimax2(EXPECTIMAX2, V1_OPTS); // kept for recorded results
 export const expectimax2v2 = makeExpectimax2(EXPECTIMAX2_V2, V2_OPTS); // the default strong player (the reference for v4)
 export const expectimax2v4 = makeExpectimax2(EXPECTIMAX2_V4, V4_OPTS); // 018: the cheaper player, validated reference-first
+export const expectimax2v5 = makeExpectimax2(EXPECTIMAX2_V5, V5_OPTS); // 050: the v5 retune, a named player (v4 stays the default)

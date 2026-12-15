@@ -1,0 +1,1820 @@
+{
+ "steps": {
+  "b2thr": {
+   "team": "b2thr",
+   "direction": "down",
+   "note": "legal one level lower",
+   "n": 2000,
+   "base_rate": 0.8005,
+   "other_rate": 0.377,
+   "step": 0.4235,
+   "step_ci95": [
+    0.3962,
+    0.4508
+   ],
+   "base_hash": "sha256:2ebf2b9b4c8d225ac5161ff17790dfade87cea6da74eac01764152ba203503ac",
+   "other_hash": "sha256:5453bea87de41b19d6d93877762754c5a1be0af855679c9d7bf8871010ddd721",
+   "other_wall_s": 186.9
+  },
+  "b2": {
+   "team": "b2",
+   "direction": "down",
+   "note": "legal one level lower",
+   "n": 2000,
+   "base_rate": 0.9485,
+   "other_rate": 0.795,
+   "step": 0.1535,
+   "step_ci95": [
+    0.1341,
+    0.1729
+   ],
+   "base_hash": "sha256:2ebf2b9b4c8d225ac5161ff17790dfade87cea6da74eac01764152ba203503ac",
+   "other_hash": "sha256:5453bea87de41b19d6d93877762754c5a1be0af855679c9d7bf8871010ddd721",
+   "other_wall_s": 163.1
+  },
+  "check": {
+   "team": "check",
+   "direction": "down",
+   "note": "legal one level lower",
+   "n": 2000,
+   "base_rate": 0.935,
+   "other_rate": 0.8415,
+   "step": 0.0935,
+   "step_ci95": [
+    0.0742,
+    0.1128
+   ],
+   "base_hash": "sha256:2ebf2b9b4c8d225ac5161ff17790dfade87cea6da74eac01764152ba203503ac",
+   "other_hash": "sha256:5453bea87de41b19d6d93877762754c5a1be0af855679c9d7bf8871010ddd721",
+   "other_wall_s": 166.9
+  },
+  "stall": {
+   "team": "stall",
+   "direction": "up",
+   "note": "illegal one level lower (m1: /home/grant/Desktop/platinum_sim/runs/050-evidence/teams/stall_m1.json: ILLEGAL - 1 violation(s)); calibrated one level higher (FR-002)",
+   "n": 2000,
+   "base_rate": 0.7335,
+   "other_rate": 0.7735,
+   "step": 0.04,
+   "step_ci95": [
+    0.0135,
+    0.0665
+   ],
+   "base_hash": "sha256:2ebf2b9b4c8d225ac5161ff17790dfade87cea6da74eac01764152ba203503ac",
+   "other_hash": "sha256:5453bea87de41b19d6d93877762754c5a1be0af855679c9d7bf8871010ddd721",
+   "other_wall_s": 159.2
+  },
+  "heal": {
+   "team": "heal",
+   "direction": "down",
+   "note": "legal one level lower",
+   "n": 2000,
+   "base_rate": 0.809,
+   "other_rate": 0.6595,
+   "step": 0.1495,
+   "step_ci95": [
+    0.123,
+    0.176
+   ],
+   "base_hash": "sha256:2ebf2b9b4c8d225ac5161ff17790dfade87cea6da74eac01764152ba203503ac",
+   "other_hash": "sha256:5453bea87de41b19d6d93877762754c5a1be0af855679c9d7bf8871010ddd721",
+   "other_wall_s": 193.5
+  },
+  "rain": {
+   "team": "rain",
+   "direction": "down",
+   "note": "legal one level lower",
+   "n": 2000,
+   "base_rate": 0.871,
+   "other_rate": 0.563,
+   "step": 0.308,
+   "step_ci95": [
+    0.2821,
+    0.3339
+   ],
+   "base_hash": "sha256:2ebf2b9b4c8d225ac5161ff17790dfade87cea6da74eac01764152ba203503ac",
+   "other_hash": "sha256:5453bea87de41b19d6d93877762754c5a1be0af855679c9d7bf8871010ddd721",
+   "other_wall_s": 148.5
+  },
+  "ref": {
+   "team": "ref",
+   "direction": "down",
+   "note": "legal one level lower",
+   "n": 2000,
+   "base_rate": 0.9825,
+   "other_rate": 0.974,
+   "step": 0.0085,
+   "step_ci95": [
+    -0.0005,
+    0.0175
+   ],
+   "base_hash": "sha256:2ebf2b9b4c8d225ac5161ff17790dfade87cea6da74eac01764152ba203503ac",
+   "other_hash": "sha256:5453bea87de41b19d6d93877762754c5a1be0af855679c9d7bf8871010ddd721",
+   "other_wall_s": 158.5
+  },
+  "bench": {
+   "team": "bench",
+   "direction": "down",
+   "note": "worker fixture, lowered directly (not validated, as in R0)",
+   "n": 2000,
+   "base_rate": 0.957,
+   "other_rate": 0.9135,
+   "step": 0.0435,
+   "step_ci95": [
+    0.0286,
+    0.0584
+   ],
+   "base_hash": "sha256:2ebf2b9b4c8d225ac5161ff17790dfade87cea6da74eac01764152ba203503ac",
+   "other_hash": "sha256:5453bea87de41b19d6d93877762754c5a1be0af855679c9d7bf8871010ddd721",
+   "other_wall_s": 167.3
+  }
+ },
+ "v5": {
+  "cand": "expectimax2-v4?kPly2=2&hitClear=1&horizon=1",
+  "base": "expectimax2-v4?kPly2=2",
+  "rows": [
+   {
+    "team": "b2thr",
+    "base": 0.8005,
+    "cand": 0.7775,
+    "change": -0.023,
+    "change_ci95": [
+     -0.043,
+     -0.003
+    ],
+    "step": 0.4235,
+    "levels": -0.054,
+    "levels_ci95": [
+     -0.102,
+     -0.007
+    ],
+    "fails": false,
+    "approx": false
+   },
+   {
+    "team": "b2",
+    "base": 0.9485,
+    "cand": 0.95,
+    "change": 0.0015,
+    "change_ci95": [
+     -0.0088,
+     0.0118
+    ],
+    "step": 0.1535,
+    "levels": 0.01,
+    "levels_ci95": [
+     -0.058,
+     0.077
+    ],
+    "fails": false,
+    "approx": true
+   },
+   {
+    "team": "check",
+    "base": 0.935,
+    "cand": 0.942,
+    "change": 0.007,
+    "change_ci95": [
+     -0.0035,
+     0.0175
+    ],
+    "step": 0.0935,
+    "levels": 0.075,
+    "levels_ci95": [
+     -0.037,
+     0.187
+    ],
+    "fails": false,
+    "approx": true
+   },
+   {
+    "team": "stall",
+    "base": 0.7335,
+    "cand": 0.7715,
+    "change": 0.038,
+    "change_ci95": [
+     0.012,
+     0.064
+    ],
+    "step": 0.04,
+    "levels": 0.95,
+    "levels_ci95": [
+     0.299,
+     1.601
+    ],
+    "fails": false,
+    "approx": true
+   },
+   {
+    "team": "heal",
+    "base": 0.809,
+    "cand": 0.8195,
+    "change": 0.0105,
+    "change_ci95": [
+     -0.0115,
+     0.0325
+    ],
+    "step": 0.1495,
+    "levels": 0.07,
+    "levels_ci95": [
+     -0.077,
+     0.217
+    ],
+    "fails": false,
+    "approx": true
+   },
+   {
+    "team": "rain",
+    "base": 0.871,
+    "cand": 0.856,
+    "change": -0.015,
+    "change_ci95": [
+     -0.0332,
+     0.0032
+    ],
+    "step": 0.308,
+    "levels": -0.049,
+    "levels_ci95": [
+     -0.108,
+     0.01
+    ],
+    "fails": false,
+    "approx": false
+   },
+   {
+    "team": "ref",
+    "base": 0.9825,
+    "cand": 0.99,
+    "change": 0.0075,
+    "change_ci95": [
+     0.0012,
+     0.0138
+    ],
+    "step": 0.0085,
+    "levels": 0.882,
+    "levels_ci95": [
+     0.145,
+     1.62
+    ],
+    "fails": false,
+    "approx": true
+   },
+   {
+    "team": "bench",
+    "base": 0.957,
+    "cand": 0.9545,
+    "change": -0.0025,
+    "change_ci95": [
+     -0.0095,
+     0.0045
+    ],
+    "step": 0.0435,
+    "levels": -0.057,
+    "levels_ci95": [
+     -0.218,
+     0.103
+    ],
+    "fails": false,
+    "approx": false
+   }
+  ],
+  "verdict": {
+   "teams": [
+    "b2thr",
+    "b2",
+    "check",
+    "stall",
+    "heal",
+    "rain",
+    "ref",
+    "bench"
+   ],
+   "worst_team": "bench",
+   "worst_levels": -0.057,
+   "no_team_fails": true,
+   "gap_base": 0.2015,
+   "gap_cand": 0.1705,
+   "gap_narrows": true,
+   "passes": true,
+   "complete": true
+  }
+ },
+ "history": [
+  {
+   "label": "046 panel",
+   "folder": "046-evidence",
+   "base": "expectimax2-v4?kPly2=2",
+   "cand": "expectimax2-v4?kPly2=2&hitClear=1",
+   "rows": [
+    {
+     "team": "b2thr",
+     "base": 0.8005,
+     "cand": 0.795,
+     "change": -0.0055,
+     "change_ci95": [
+      -0.0233,
+      0.0123
+     ],
+     "step": 0.4235,
+     "levels": -0.013,
+     "levels_ci95": [
+      -0.055,
+      0.029
+     ],
+     "fails": false,
+     "approx": false
+    },
+    {
+     "team": "b2",
+     "base": 0.9485,
+     "cand": 0.95,
+     "change": 0.0015,
+     "change_ci95": [
+      -0.0077,
+      0.0107
+     ],
+     "step": 0.1535,
+     "levels": 0.01,
+     "levels_ci95": [
+      -0.05,
+      0.07
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "check",
+     "base": 0.935,
+     "cand": 0.935,
+     "change": 0.0,
+     "change_ci95": [
+      -0.0083,
+      0.0083
+     ],
+     "step": 0.0935,
+     "levels": 0.0,
+     "levels_ci95": [
+      -0.089,
+      0.089
+     ],
+     "fails": false,
+     "approx": false
+    },
+    {
+     "team": "stall",
+     "base": 0.7335,
+     "cand": 0.7385,
+     "change": 0.005,
+     "change_ci95": [
+      -0.0089,
+      0.0189
+     ],
+     "step": 0.04,
+     "levels": 0.125,
+     "levels_ci95": [
+      -0.222,
+      0.472
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "heal",
+     "base": 0.809,
+     "cand": 0.804,
+     "change": -0.005,
+     "change_ci95": [
+      -0.0199,
+      0.0099
+     ],
+     "step": 0.1495,
+     "levels": -0.033,
+     "levels_ci95": [
+      -0.133,
+      0.066
+     ],
+     "fails": false,
+     "approx": false
+    },
+    {
+     "team": "rain",
+     "base": 0.871,
+     "cand": 0.847,
+     "change": -0.024,
+     "change_ci95": [
+      -0.0416,
+      -0.0064
+     ],
+     "step": 0.308,
+     "levels": -0.078,
+     "levels_ci95": [
+      -0.135,
+      -0.021
+     ],
+     "fails": false,
+     "approx": false
+    },
+    {
+     "team": "ref",
+     "base": 0.9825,
+     "cand": 0.978,
+     "change": -0.0045,
+     "change_ci95": [
+      -0.0088,
+      -0.0002
+     ],
+     "step": 0.0085,
+     "levels": -0.529,
+     "levels_ci95": [
+      -1.032,
+      -0.027
+     ],
+     "fails": true,
+     "approx": false
+    },
+    {
+     "team": "bench",
+     "base": 0.957,
+     "cand": 0.9565,
+     "change": -0.0005,
+     "change_ci95": [
+      -0.0058,
+      0.0048
+     ],
+     "step": 0.0435,
+     "levels": -0.011,
+     "levels_ci95": [
+      -0.133,
+      0.11
+     ],
+     "fails": false,
+     "approx": false
+    }
+   ],
+   "verdict": {
+    "teams": [
+     "b2thr",
+     "b2",
+     "check",
+     "stall",
+     "heal",
+     "rain",
+     "ref",
+     "bench"
+    ],
+    "worst_team": "ref",
+    "worst_levels": -0.529,
+    "no_team_fails": false,
+    "gap_base": 0.2015,
+    "gap_cand": 0.1965,
+    "gap_narrows": true,
+    "passes": false,
+    "complete": true
+   }
+  },
+  {
+   "label": "047 panel",
+   "folder": "047-evidence",
+   "base": "expectimax2-v4?kPly2=2",
+   "cand": "expectimax2-v4?kPly2=2&hitClear=1&horizon=1",
+   "rows": [
+    {
+     "team": "b2thr",
+     "base": 0.8005,
+     "cand": 0.7775,
+     "change": -0.023,
+     "change_ci95": [
+      -0.043,
+      -0.003
+     ],
+     "step": 0.4235,
+     "levels": -0.054,
+     "levels_ci95": [
+      -0.102,
+      -0.007
+     ],
+     "fails": false,
+     "approx": false
+    },
+    {
+     "team": "b2",
+     "base": 0.9485,
+     "cand": 0.95,
+     "change": 0.0015,
+     "change_ci95": [
+      -0.0088,
+      0.0118
+     ],
+     "step": 0.1535,
+     "levels": 0.01,
+     "levels_ci95": [
+      -0.058,
+      0.077
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "check",
+     "base": 0.935,
+     "cand": 0.942,
+     "change": 0.007,
+     "change_ci95": [
+      -0.0035,
+      0.0175
+     ],
+     "step": 0.0935,
+     "levels": 0.075,
+     "levels_ci95": [
+      -0.037,
+      0.187
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "stall",
+     "base": 0.7335,
+     "cand": 0.7715,
+     "change": 0.038,
+     "change_ci95": [
+      0.012,
+      0.064
+     ],
+     "step": 0.04,
+     "levels": 0.95,
+     "levels_ci95": [
+      0.299,
+      1.601
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "heal",
+     "base": 0.809,
+     "cand": 0.8195,
+     "change": 0.0105,
+     "change_ci95": [
+      -0.0115,
+      0.0325
+     ],
+     "step": 0.1495,
+     "levels": 0.07,
+     "levels_ci95": [
+      -0.077,
+      0.217
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "rain",
+     "base": 0.871,
+     "cand": 0.856,
+     "change": -0.015,
+     "change_ci95": [
+      -0.0332,
+      0.0032
+     ],
+     "step": 0.308,
+     "levels": -0.049,
+     "levels_ci95": [
+      -0.108,
+      0.01
+     ],
+     "fails": false,
+     "approx": false
+    },
+    {
+     "team": "ref",
+     "base": 0.9825,
+     "cand": 0.99,
+     "change": 0.0075,
+     "change_ci95": [
+      0.0012,
+      0.0138
+     ],
+     "step": 0.0085,
+     "levels": 0.882,
+     "levels_ci95": [
+      0.145,
+      1.62
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "bench",
+     "base": 0.957,
+     "cand": 0.9545,
+     "change": -0.0025,
+     "change_ci95": [
+      -0.0095,
+      0.0045
+     ],
+     "step": 0.0435,
+     "levels": -0.057,
+     "levels_ci95": [
+      -0.218,
+      0.103
+     ],
+     "fails": false,
+     "approx": false
+    }
+   ],
+   "verdict": {
+    "teams": [
+     "b2thr",
+     "b2",
+     "check",
+     "stall",
+     "heal",
+     "rain",
+     "ref",
+     "bench"
+    ],
+    "worst_team": "bench",
+    "worst_levels": -0.057,
+    "no_team_fails": true,
+    "gap_base": 0.2015,
+    "gap_cand": 0.1705,
+    "gap_narrows": true,
+    "passes": true,
+    "complete": true
+   }
+  },
+  {
+   "label": "047 grid",
+   "folder": "047-evidence",
+   "base": "expectimax2-v4?kPly2=2&hitClear=1",
+   "cand": "expectimax2-v4?kPly2=2&hitClear=1&horizon=1",
+   "rows": [
+    {
+     "team": "b2thr",
+     "base": 0.795,
+     "cand": 0.7775,
+     "change": -0.0175,
+     "change_ci95": [
+      -0.031,
+      -0.004
+     ],
+     "step": 0.4235,
+     "levels": -0.041,
+     "levels_ci95": [
+      -0.073,
+      -0.009
+     ],
+     "fails": false,
+     "approx": false
+    },
+    {
+     "team": "b2",
+     "base": 0.95,
+     "cand": 0.95,
+     "change": 0.0,
+     "change_ci95": [
+      -0.0072,
+      0.0072
+     ],
+     "step": 0.1535,
+     "levels": 0.0,
+     "levels_ci95": [
+      -0.047,
+      0.047
+     ],
+     "fails": false,
+     "approx": false
+    },
+    {
+     "team": "check",
+     "base": 0.935,
+     "cand": 0.942,
+     "change": 0.007,
+     "change_ci95": [
+      -0.001,
+      0.015
+     ],
+     "step": 0.0935,
+     "levels": 0.075,
+     "levels_ci95": [
+      -0.01,
+      0.16
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "stall",
+     "base": 0.7385,
+     "cand": 0.7715,
+     "change": 0.033,
+     "change_ci95": [
+      0.0068,
+      0.0592
+     ],
+     "step": 0.04,
+     "levels": 0.825,
+     "levels_ci95": [
+      0.169,
+      1.481
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "heal",
+     "base": 0.804,
+     "cand": 0.8195,
+     "change": 0.0155,
+     "change_ci95": [
+      -0.0063,
+      0.0373
+     ],
+     "step": 0.1495,
+     "levels": 0.104,
+     "levels_ci95": [
+      -0.042,
+      0.249
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "rain",
+     "base": 0.847,
+     "cand": 0.856,
+     "change": 0.009,
+     "change_ci95": [
+      -0.0028,
+      0.0208
+     ],
+     "step": 0.308,
+     "levels": 0.029,
+     "levels_ci95": [
+      -0.009,
+      0.068
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "ref",
+     "base": 0.978,
+     "cand": 0.99,
+     "change": 0.012,
+     "change_ci95": [
+      0.0051,
+      0.0189
+     ],
+     "step": 0.0085,
+     "levels": 1.412,
+     "levels_ci95": [
+      0.599,
+      2.225
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "bench",
+     "base": 0.9565,
+     "cand": 0.9545,
+     "change": -0.002,
+     "change_ci95": [
+      -0.007,
+      0.003
+     ],
+     "step": 0.0435,
+     "levels": -0.046,
+     "levels_ci95": [
+      -0.161,
+      0.069
+     ],
+     "fails": false,
+     "approx": false
+    }
+   ],
+   "verdict": {
+    "teams": [
+     "b2thr",
+     "b2",
+     "check",
+     "stall",
+     "heal",
+     "rain",
+     "ref",
+     "bench"
+    ],
+    "worst_team": "bench",
+    "worst_levels": -0.046,
+    "no_team_fails": true,
+    "gap_base": 0.1965,
+    "gap_cand": 0.1705,
+    "gap_narrows": true,
+    "passes": true,
+    "complete": true
+   }
+  },
+  {
+   "label": "047 grid",
+   "folder": "047-evidence",
+   "base": "expectimax2-v4?kPly2=2&hitClear=1",
+   "cand": "expectimax2-v4?kPly2=2&hitClear=1&horizon=2",
+   "rows": [
+    {
+     "team": "stall",
+     "base": 0.7385,
+     "cand": 0.67,
+     "change": -0.0685,
+     "change_ci95": [
+      -0.0965,
+      -0.0405
+     ],
+     "step": 0.04,
+     "levels": -1.713,
+     "levels_ci95": [
+      -2.413,
+      -1.012
+     ],
+     "fails": true,
+     "approx": true
+    },
+    {
+     "team": "heal",
+     "base": 0.804,
+     "cand": 0.7135,
+     "change": -0.0905,
+     "change_ci95": [
+      -0.1162,
+      -0.0648
+     ],
+     "step": 0.1495,
+     "levels": -0.605,
+     "levels_ci95": [
+      -0.777,
+      -0.434
+     ],
+     "fails": true,
+     "approx": false
+    },
+    {
+     "team": "rain",
+     "base": 0.847,
+     "cand": 0.842,
+     "change": -0.005,
+     "change_ci95": [
+      -0.018,
+      0.008
+     ],
+     "step": 0.308,
+     "levels": -0.016,
+     "levels_ci95": [
+      -0.058,
+      0.026
+     ],
+     "fails": false,
+     "approx": false
+    }
+   ],
+   "verdict": {
+    "teams": [
+     "stall",
+     "heal",
+     "rain"
+    ],
+    "worst_team": "stall",
+    "worst_levels": -1.713,
+    "no_team_fails": false,
+    "gap_base": null,
+    "gap_cand": null,
+    "gap_narrows": null,
+    "passes": false,
+    "complete": false
+   }
+  },
+  {
+   "label": "047 grid",
+   "folder": "047-evidence",
+   "base": "expectimax2-v4?kPly2=2&hitClear=1",
+   "cand": "expectimax2-v4?kPly2=2&hitClear=1&horizon=4",
+   "rows": [
+    {
+     "team": "stall",
+     "base": 0.7385,
+     "cand": 0.8815,
+     "change": 0.143,
+     "change_ci95": [
+      0.1191,
+      0.1669
+     ],
+     "step": 0.04,
+     "levels": 3.575,
+     "levels_ci95": [
+      2.977,
+      4.173
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "heal",
+     "base": 0.804,
+     "cand": 0.737,
+     "change": -0.067,
+     "change_ci95": [
+      -0.0927,
+      -0.0413
+     ],
+     "step": 0.1495,
+     "levels": -0.448,
+     "levels_ci95": [
+      -0.62,
+      -0.277
+     ],
+     "fails": false,
+     "approx": false
+    },
+    {
+     "team": "rain",
+     "base": 0.847,
+     "cand": 0.852,
+     "change": 0.005,
+     "change_ci95": [
+      -0.009,
+      0.019
+     ],
+     "step": 0.308,
+     "levels": 0.016,
+     "levels_ci95": [
+      -0.029,
+      0.062
+     ],
+     "fails": false,
+     "approx": true
+    }
+   ],
+   "verdict": {
+    "teams": [
+     "stall",
+     "heal",
+     "rain"
+    ],
+    "worst_team": "heal",
+    "worst_levels": -0.448,
+    "no_team_fails": true,
+    "gap_base": null,
+    "gap_cand": null,
+    "gap_narrows": null,
+    "passes": true,
+    "complete": false
+   }
+  },
+  {
+   "label": "047 grid",
+   "folder": "047-evidence",
+   "base": "expectimax2-v4?kPly2=2&hitClear=1",
+   "cand": "expectimax2-v4?kPly2=2&hitClear=1&horizon=8",
+   "rows": [
+    {
+     "team": "stall",
+     "base": 0.7385,
+     "cand": 0.8285,
+     "change": 0.09,
+     "change_ci95": [
+      0.0648,
+      0.1152
+     ],
+     "step": 0.04,
+     "levels": 2.25,
+     "levels_ci95": [
+      1.621,
+      2.879
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "heal",
+     "base": 0.804,
+     "cand": 0.5065,
+     "change": -0.2975,
+     "change_ci95": [
+      -0.3256,
+      -0.2694
+     ],
+     "step": 0.1495,
+     "levels": -1.99,
+     "levels_ci95": [
+      -2.178,
+      -1.802
+     ],
+     "fails": true,
+     "approx": false
+    },
+    {
+     "team": "rain",
+     "base": 0.847,
+     "cand": 0.8555,
+     "change": 0.0085,
+     "change_ci95": [
+      -0.0057,
+      0.0227
+     ],
+     "step": 0.308,
+     "levels": 0.028,
+     "levels_ci95": [
+      -0.018,
+      0.074
+     ],
+     "fails": false,
+     "approx": true
+    }
+   ],
+   "verdict": {
+    "teams": [
+     "stall",
+     "heal",
+     "rain"
+    ],
+    "worst_team": "heal",
+    "worst_levels": -1.99,
+    "no_team_fails": false,
+    "gap_base": null,
+    "gap_cand": null,
+    "gap_narrows": null,
+    "passes": false,
+    "complete": false
+   }
+  },
+  {
+   "label": "048 grid",
+   "folder": "048-evidence",
+   "base": "expectimax2-v4?kPly2=2&hitClear=1",
+   "cand": "expectimax2-v4?kPly2=2&hitClear=1&horizon=1&horizonAttack=1",
+   "rows": [
+    {
+     "team": "b2thr",
+     "base": 0.795,
+     "cand": 0.6245,
+     "change": -0.1705,
+     "change_ci95": [
+      -0.1972,
+      -0.1438
+     ],
+     "step": 0.4235,
+     "levels": -0.403,
+     "levels_ci95": [
+      -0.466,
+      -0.34
+     ],
+     "fails": false,
+     "approx": false
+    },
+    {
+     "team": "stall",
+     "base": 0.7385,
+     "cand": 0.82,
+     "change": 0.0815,
+     "change_ci95": [
+      0.0559,
+      0.1071
+     ],
+     "step": 0.04,
+     "levels": 2.038,
+     "levels_ci95": [
+      1.398,
+      2.677
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "heal",
+     "base": 0.804,
+     "cand": 0.7065,
+     "change": -0.0975,
+     "change_ci95": [
+      -0.1232,
+      -0.0718
+     ],
+     "step": 0.1495,
+     "levels": -0.652,
+     "levels_ci95": [
+      -0.824,
+      -0.48
+     ],
+     "fails": true,
+     "approx": false
+    },
+    {
+     "team": "rain",
+     "base": 0.847,
+     "cand": 0.719,
+     "change": -0.128,
+     "change_ci95": [
+      -0.1521,
+      -0.1039
+     ],
+     "step": 0.308,
+     "levels": -0.416,
+     "levels_ci95": [
+      -0.494,
+      -0.337
+     ],
+     "fails": false,
+     "approx": false
+    }
+   ],
+   "verdict": {
+    "teams": [
+     "b2thr",
+     "stall",
+     "heal",
+     "rain"
+    ],
+    "worst_team": "heal",
+    "worst_levels": -0.652,
+    "no_team_fails": false,
+    "gap_base": null,
+    "gap_cand": null,
+    "gap_narrows": null,
+    "passes": false,
+    "complete": false
+   }
+  },
+  {
+   "label": "048 grid",
+   "folder": "048-evidence",
+   "base": "expectimax2-v4?kPly2=2&hitClear=1",
+   "cand": "expectimax2-v4?kPly2=2&hitClear=1&horizon=2&horizonAttack=1",
+   "rows": [
+    {
+     "team": "b2thr",
+     "base": 0.795,
+     "cand": 0.6275,
+     "change": -0.1675,
+     "change_ci95": [
+      -0.1933,
+      -0.1417
+     ],
+     "step": 0.4235,
+     "levels": -0.396,
+     "levels_ci95": [
+      -0.456,
+      -0.335
+     ],
+     "fails": false,
+     "approx": false
+    },
+    {
+     "team": "stall",
+     "base": 0.7385,
+     "cand": 0.7585,
+     "change": 0.02,
+     "change_ci95": [
+      -0.0072,
+      0.0472
+     ],
+     "step": 0.04,
+     "levels": 0.5,
+     "levels_ci95": [
+      -0.179,
+      1.179
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "heal",
+     "base": 0.804,
+     "cand": 0.6665,
+     "change": -0.1375,
+     "change_ci95": [
+      -0.1643,
+      -0.1107
+     ],
+     "step": 0.1495,
+     "levels": -0.92,
+     "levels_ci95": [
+      -1.099,
+      -0.74
+     ],
+     "fails": true,
+     "approx": false
+    },
+    {
+     "team": "rain",
+     "base": 0.847,
+     "cand": 0.6905,
+     "change": -0.1565,
+     "change_ci95": [
+      -0.1804,
+      -0.1326
+     ],
+     "step": 0.308,
+     "levels": -0.508,
+     "levels_ci95": [
+      -0.586,
+      -0.43
+     ],
+     "fails": true,
+     "approx": false
+    }
+   ],
+   "verdict": {
+    "teams": [
+     "b2thr",
+     "stall",
+     "heal",
+     "rain"
+    ],
+    "worst_team": "heal",
+    "worst_levels": -0.92,
+    "no_team_fails": false,
+    "gap_base": null,
+    "gap_cand": null,
+    "gap_narrows": null,
+    "passes": false,
+    "complete": false
+   }
+  },
+  {
+   "label": "048 grid",
+   "folder": "048-evidence",
+   "base": "expectimax2-v4?kPly2=2&hitClear=1",
+   "cand": "expectimax2-v4?kPly2=2&hitClear=1&horizon=4&horizonAttack=1",
+   "rows": [
+    {
+     "team": "b2thr",
+     "base": 0.795,
+     "cand": 0.642,
+     "change": -0.153,
+     "change_ci95": [
+      -0.1789,
+      -0.1271
+     ],
+     "step": 0.4235,
+     "levels": -0.361,
+     "levels_ci95": [
+      -0.422,
+      -0.3
+     ],
+     "fails": false,
+     "approx": false
+    },
+    {
+     "team": "stall",
+     "base": 0.7385,
+     "cand": 0.8135,
+     "change": 0.075,
+     "change_ci95": [
+      0.0492,
+      0.1008
+     ],
+     "step": 0.04,
+     "levels": 1.875,
+     "levels_ci95": [
+      1.23,
+      2.52
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "heal",
+     "base": 0.804,
+     "cand": 0.643,
+     "change": -0.161,
+     "change_ci95": [
+      -0.188,
+      -0.134
+     ],
+     "step": 0.1495,
+     "levels": -1.077,
+     "levels_ci95": [
+      -1.257,
+      -0.897
+     ],
+     "fails": true,
+     "approx": false
+    },
+    {
+     "team": "rain",
+     "base": 0.847,
+     "cand": 0.6725,
+     "change": -0.1745,
+     "change_ci95": [
+      -0.1987,
+      -0.1503
+     ],
+     "step": 0.308,
+     "levels": -0.567,
+     "levels_ci95": [
+      -0.645,
+      -0.488
+     ],
+     "fails": true,
+     "approx": false
+    }
+   ],
+   "verdict": {
+    "teams": [
+     "b2thr",
+     "stall",
+     "heal",
+     "rain"
+    ],
+    "worst_team": "heal",
+    "worst_levels": -1.077,
+    "no_team_fails": false,
+    "gap_base": null,
+    "gap_cand": null,
+    "gap_narrows": null,
+    "passes": false,
+    "complete": false
+   }
+  },
+  {
+   "label": "048 grid",
+   "folder": "048-evidence",
+   "base": "expectimax2-v4?kPly2=2&hitClear=1",
+   "cand": "expectimax2-v4?kPly2=2&hitClear=1&horizon=8&horizonAttack=1",
+   "rows": [
+    {
+     "team": "b2thr",
+     "base": 0.795,
+     "cand": 0.6355,
+     "change": -0.1595,
+     "change_ci95": [
+      -0.1854,
+      -0.1336
+     ],
+     "step": 0.4235,
+     "levels": -0.377,
+     "levels_ci95": [
+      -0.438,
+      -0.315
+     ],
+     "fails": false,
+     "approx": false
+    },
+    {
+     "team": "stall",
+     "base": 0.7385,
+     "cand": 0.8145,
+     "change": 0.076,
+     "change_ci95": [
+      0.0505,
+      0.1015
+     ],
+     "step": 0.04,
+     "levels": 1.9,
+     "levels_ci95": [
+      1.262,
+      2.538
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "heal",
+     "base": 0.804,
+     "cand": 0.6575,
+     "change": -0.1465,
+     "change_ci95": [
+      -0.1734,
+      -0.1196
+     ],
+     "step": 0.1495,
+     "levels": -0.98,
+     "levels_ci95": [
+      -1.16,
+      -0.8
+     ],
+     "fails": true,
+     "approx": false
+    },
+    {
+     "team": "rain",
+     "base": 0.847,
+     "cand": 0.674,
+     "change": -0.173,
+     "change_ci95": [
+      -0.197,
+      -0.149
+     ],
+     "step": 0.308,
+     "levels": -0.562,
+     "levels_ci95": [
+      -0.64,
+      -0.484
+     ],
+     "fails": true,
+     "approx": false
+    }
+   ],
+   "verdict": {
+    "teams": [
+     "b2thr",
+     "stall",
+     "heal",
+     "rain"
+    ],
+    "worst_team": "heal",
+    "worst_levels": -0.98,
+    "no_team_fails": false,
+    "gap_base": null,
+    "gap_cand": null,
+    "gap_narrows": null,
+    "passes": false,
+    "complete": false
+   }
+  },
+  {
+   "label": "049 grid",
+   "folder": "049-evidence",
+   "base": "expectimax2-v4?kPly2=2&hitClear=1",
+   "cand": "expectimax2-v4?kPly2=2&hitClear=1&matchW=0.1",
+   "rows": [
+    {
+     "team": "b2thr",
+     "base": 0.795,
+     "cand": 0.724,
+     "change": -0.071,
+     "change_ci95": [
+      -0.0929,
+      -0.0491
+     ],
+     "step": 0.4235,
+     "levels": -0.168,
+     "levels_ci95": [
+      -0.219,
+      -0.116
+     ],
+     "fails": false,
+     "approx": false
+    },
+    {
+     "team": "stall",
+     "base": 0.7385,
+     "cand": 0.7755,
+     "change": 0.037,
+     "change_ci95": [
+      0.0143,
+      0.0597
+     ],
+     "step": 0.04,
+     "levels": 0.925,
+     "levels_ci95": [
+      0.358,
+      1.492
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "heal",
+     "base": 0.804,
+     "cand": 0.797,
+     "change": -0.007,
+     "change_ci95": [
+      -0.0276,
+      0.0136
+     ],
+     "step": 0.1495,
+     "levels": -0.047,
+     "levels_ci95": [
+      -0.184,
+      0.091
+     ],
+     "fails": false,
+     "approx": false
+    },
+    {
+     "team": "rain",
+     "base": 0.847,
+     "cand": 0.8745,
+     "change": 0.0275,
+     "change_ci95": [
+      0.0101,
+      0.0449
+     ],
+     "step": 0.308,
+     "levels": 0.089,
+     "levels_ci95": [
+      0.033,
+      0.146
+     ],
+     "fails": false,
+     "approx": true
+    }
+   ],
+   "verdict": {
+    "teams": [
+     "b2thr",
+     "stall",
+     "heal",
+     "rain"
+    ],
+    "worst_team": "b2thr",
+    "worst_levels": -0.168,
+    "no_team_fails": true,
+    "gap_base": null,
+    "gap_cand": null,
+    "gap_narrows": null,
+    "passes": true,
+    "complete": false
+   }
+  },
+  {
+   "label": "049 grid",
+   "folder": "049-evidence",
+   "base": "expectimax2-v4?kPly2=2&hitClear=1",
+   "cand": "expectimax2-v4?kPly2=2&hitClear=1&matchW=0.25",
+   "rows": [
+    {
+     "team": "b2thr",
+     "base": 0.795,
+     "cand": 0.7285,
+     "change": -0.0665,
+     "change_ci95": [
+      -0.091,
+      -0.042
+     ],
+     "step": 0.4235,
+     "levels": -0.157,
+     "levels_ci95": [
+      -0.215,
+      -0.099
+     ],
+     "fails": false,
+     "approx": false
+    },
+    {
+     "team": "stall",
+     "base": 0.7385,
+     "cand": 0.7675,
+     "change": 0.029,
+     "change_ci95": [
+      0.0034,
+      0.0546
+     ],
+     "step": 0.04,
+     "levels": 0.725,
+     "levels_ci95": [
+      0.086,
+      1.364
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "heal",
+     "base": 0.804,
+     "cand": 0.7815,
+     "change": -0.0225,
+     "change_ci95": [
+      -0.0468,
+      0.0018
+     ],
+     "step": 0.1495,
+     "levels": -0.151,
+     "levels_ci95": [
+      -0.313,
+      0.012
+     ],
+     "fails": false,
+     "approx": false
+    },
+    {
+     "team": "rain",
+     "base": 0.847,
+     "cand": 0.875,
+     "change": 0.028,
+     "change_ci95": [
+      0.0089,
+      0.0471
+     ],
+     "step": 0.308,
+     "levels": 0.091,
+     "levels_ci95": [
+      0.029,
+      0.153
+     ],
+     "fails": false,
+     "approx": true
+    }
+   ],
+   "verdict": {
+    "teams": [
+     "b2thr",
+     "stall",
+     "heal",
+     "rain"
+    ],
+    "worst_team": "b2thr",
+    "worst_levels": -0.157,
+    "no_team_fails": true,
+    "gap_base": null,
+    "gap_cand": null,
+    "gap_narrows": null,
+    "passes": true,
+    "complete": false
+   }
+  },
+  {
+   "label": "049 grid",
+   "folder": "049-evidence",
+   "base": "expectimax2-v4?kPly2=2&hitClear=1",
+   "cand": "expectimax2-v4?kPly2=2&hitClear=1&matchW=0.5",
+   "rows": [
+    {
+     "team": "b2thr",
+     "base": 0.795,
+     "cand": 0.7105,
+     "change": -0.0845,
+     "change_ci95": [
+      -0.1094,
+      -0.0596
+     ],
+     "step": 0.4235,
+     "levels": -0.2,
+     "levels_ci95": [
+      -0.258,
+      -0.141
+     ],
+     "fails": false,
+     "approx": false
+    },
+    {
+     "team": "stall",
+     "base": 0.7385,
+     "cand": 0.775,
+     "change": 0.0365,
+     "change_ci95": [
+      0.0099,
+      0.0631
+     ],
+     "step": 0.04,
+     "levels": 0.912,
+     "levels_ci95": [
+      0.248,
+      1.577
+     ],
+     "fails": false,
+     "approx": true
+    },
+    {
+     "team": "heal",
+     "base": 0.804,
+     "cand": 0.746,
+     "change": -0.058,
+     "change_ci95": [
+      -0.0837,
+      -0.0323
+     ],
+     "step": 0.1495,
+     "levels": -0.388,
+     "levels_ci95": [
+      -0.56,
+      -0.216
+     ],
+     "fails": false,
+     "approx": false
+    },
+    {
+     "team": "rain",
+     "base": 0.847,
+     "cand": 0.87,
+     "change": 0.023,
+     "change_ci95": [
+      0.0025,
+      0.0435
+     ],
+     "step": 0.308,
+     "levels": 0.075,
+     "levels_ci95": [
+      0.008,
+      0.141
+     ],
+     "fails": false,
+     "approx": true
+    }
+   ],
+   "verdict": {
+    "teams": [
+     "b2thr",
+     "stall",
+     "heal",
+     "rain"
+    ],
+    "worst_team": "heal",
+    "worst_levels": -0.388,
+    "no_team_fails": true,
+    "gap_base": null,
+    "gap_cand": null,
+    "gap_narrows": null,
+    "passes": true,
+    "complete": false
+   }
+  },
+  {
+   "label": "049 grid",
+   "folder": "049-evidence",
+   "base": "expectimax2-v4?kPly2=2&hitClear=1",
+   "cand": "expectimax2-v4?kPly2=2&hitClear=1&matchW=1",
+   "rows": [
+    {
+     "team": "b2thr",
+     "base": 0.795,
+     "cand": 0.558,
+     "change": -0.237,
+     "change_ci95": [
+      -0.2636,
+      -0.2104
+     ],
+     "step": 0.4235,
+     "levels": -0.56,
+     "levels_ci95": [
+      -0.622,
+      -0.497
+     ],
+     "fails": true,
+     "approx": false
+    },
+    {
+     "team": "stall",
+     "base": 0.7385,
+     "cand": 0.57,
+     "change": -0.1685,
+     "change_ci95": [
+      -0.1976,
+      -0.1394
+     ],
+     "step": 0.04,
+     "levels": -4.213,
+     "levels_ci95": [
+      -4.94,
+      -3.485
+     ],
+     "fails": true,
+     "approx": true
+    },
+    {
+     "team": "heal",
+     "base": 0.804,
+     "cand": 0.2385,
+     "change": -0.5655,
+     "change_ci95": [
+      -0.5911,
+      -0.5399
+     ],
+     "step": 0.1495,
+     "levels": -3.783,
+     "levels_ci95": [
+      -3.954,
+      -3.612
+     ],
+     "fails": true,
+     "approx": false
+    },
+    {
+     "team": "rain",
+     "base": 0.847,
+     "cand": 0.693,
+     "change": -0.154,
+     "change_ci95": [
+      -0.1783,
+      -0.1297
+     ],
+     "step": 0.308,
+     "levels": -0.5,
+     "levels_ci95": [
+      -0.579,
+      -0.421
+     ],
+     "fails": false,
+     "approx": false
+    }
+   ],
+   "verdict": {
+    "teams": [
+     "b2thr",
+     "stall",
+     "heal",
+     "rain"
+    ],
+    "worst_team": "stall",
+    "worst_levels": -4.213,
+    "no_team_fails": false,
+    "gap_base": null,
+    "gap_cand": null,
+    "gap_narrows": null,
+    "passes": false,
+    "complete": false
+   }
+  }
+ ],
+ "end": "2026-12-15 1:41:11 PM EST"
+}
