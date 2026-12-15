@@ -1,19 +1,49 @@
-# START HERE (updated 2026-12-15 3:45 PM EST; 050 merged to main; nothing running)
+# START HERE (updated 2026-12-15 4:50 PM EST; nightly save; nothing running; 050 merged)
 
-**State.** 050 is merged to `main` and pushed; both gates passed (Node 589; pytest 811 passed, 4 xfailed in 1 h 53 min). Nothing is running.
-- **Resume checks:** `git status -sb` in sync with origin; `pgrep -a -x node; pgrep -a pytest` empty unless the pytest gate is running
-  (started from this session in the background; its log is in the session scratchpad, rerun it if the session is gone).
-- **050's results** (`specs/050-v5-register/validation-log.md`, `evidence/levels-report.md`):
-  - points per level: b2thr 42.35, rain 30.80, b2 15.35, heal 14.95, check 9.35, bench 4.35, stall 4.00 (measured one level UP:
-    Gardevoir's Hypnosis is illegal at 59), ref 0.85 (interval includes 0: ref's conversion is unstable);
-  - v5 passes the restated rule: worst bench -0.057 of a level, b2thr -0.054; stall gap 0.2015 → 0.1705;
-  - `expectimax2-v5` registered (commit 1554415), equal to the candidate and to 047's cached sides (0 discordant); v4 equal to `main`;
-  - Node 589 / 589 after the change.
-  - Restated history: 047's H = 4 and 049's matchW ≤ 0.5 would pass on their grid teams (not adopted; the owner's call).
-- **Next after the merge:** R3's do-nothing-moves fix (a new feature), judged by the restated rule against `expectimax2-v5`.
+**State.** `main` is checked out, in sync with origin; 050 merged as 814beba (then this save's doc commit). Nothing is running.
+- **Resume checks:** `git status -sb` shows `main...origin/main`; `git log --oneline -1` shows this save;
+  `pgrep -a -x node; pgrep -a pytest` is empty.
+- **Next: R3's do-nothing-moves fix**, a new Spec Kit feature (051), judged by the restated rule against `expectimax2-v5`
+  (no panel team loses more than 0.5 of a level; the stall gap narrows). Start with `/speckit-specify`; first a short read-only
+  diagnosis of which do-nothing moves the player picks (R0's failed-move counts, `runs/v5-r0/report.md`).
+- **Open owner questions (raised 2026-12-15, no decision yet):** under the restated rule 047's H = 4 and 049's matchW ≤ 0.5 pass on
+  the teams their grids measured (never run on the full panel; matchW is about 4 times slower). Revisit or not is the owner's call.
+
+**Done 2026-12-15 (050):**
+- **Points per level** (the reference one level lower, 2,000 paired gauntlets, R0 seeds): b2thr 42.35 (R0: 44.8), rain 30.80,
+  b2 15.35, heal 14.95, check 9.35, bench 4.35, stall 4.00 (measured one level UP: stall's Gardevoir's Hypnosis is illegal at 59),
+  ref 0.85 (interval includes 0: ref's conversion is unstable, so a 0.43-point loss there counts as half a level).
+- **v5 passes**: worst team bench -0.057 of a level, b2thr -0.054; stall gap 0.2015 → 0.1705.
+- **`expectimax2-v5` registered** (`V5_OPTS = V4_OPTS + kPly2 2 + hitClear + horizon 1 + seedName 'expectimax2-v4'`): equal to the
+  candidate and to 047's cached sides (0 discordant on b2 and stall). The default stays `expectimax2-v4` until R5.
+- **Gates**: Node 589; pytest 811 passed, 4 xfailed in 1 h 53 min.
+
+**Where things live:**
+- `specs/050-v5-register/validation-log.md`, `evidence/levels-report.md` (v5 verdict and 046 to 049 in levels), `scripts/levels.py`
+  (`calibrate`, `judge`, `identity`; `judge` reruns in seconds from the caches).
 - Caches: `runs/050-evidence/` (m1-sides, ident-sides, teams, steps.json, levels-report.*).
+- Scratchpad copies: `runs/050-evidence/scratchpad-2026-12-15/` (gate logs, job outputs; `SHA256SUMS` verified) and
+  `scratchpad-2026-12-14/`.
+- Judging a new knob under the rule: run it on the 8-team panel against the reference (as 047's panel), then convert with
+  `runs/050-evidence/steps.json` (levels.py's `change()` / `setting_verdict()`).
 
-## Previous START HERE (2026-12-14 5:52 PM EST)
+**Working rules (unchanged):**
+- **Spec Kit:** for every change; clarify and analyze are never skipped; apply analyze fixes without asking.
+- **Running:** measurements and suites run alone (`pgrep` empty first). No edits to `sim/` or tracked docs during a run. Never pipe
+  a gating command. Wait on background jobs through run_in_background.
+- **Times:** read them from `date`, in Eastern.
+- **Staging:** stage only the files meant; never the owner's untracked `.specify/assessments/`, `.specify/extensions*`,
+  `.claude/skills/speckit-assess-*`, `held_items.md`, or the deleted `.claude/scheduled_tasks.lock`.
+- **Commits and merges:** push every code commit. Merge to `main` after both gates (Node inside `sim/`, then the full pytest of
+  about 2 h). Feature branches in the main checkout.
+
+**Traps learned:**
+- A team may be illegal one level lower (a move learned at exactly its level): the calibration falls back to one level up.
+- Teams near 100% clear (ref) have tiny steps; their level conversions are unstable.
+- Candidate names seed from `expectimax2-v4`; a registered retuned name needs `seedName` to play the same games.
+- A static matchup term in the leaf breaks switch pivots that exploit immunities (049).
+
+## Previous START HERE (2026-12-15 1:48 PM EST, then 2026-12-14 5:52 PM EST)
 
 **State.** Branch `050-v5-register` is checked out, in sync with origin. `main` is 70e74de (049 merged). Nothing is running.
 - 050's spec, clarify, plan, tasks and analyze are committed. **The owner asked to stop before implement.**
