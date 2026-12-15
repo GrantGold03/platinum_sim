@@ -10,9 +10,9 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Start `specs/050-v5-register/validation-log.md`: the base (`main` 70e74de), the owner's restated rule, clarify Q1, and
+- [X] T001 Start `specs/050-v5-register/validation-log.md`: the base (`main` 70e74de), the owner's restated rule, clarify Q1, and
       research R1 to R4.
-- [ ] T002 Write `specs/050-v5-register/scripts/levels.py` (research R1 to R3):
+- [X] T002 Write `specs/050-v5-register/scripts/levels.py` (research R1 to R3):
       - mode `calibrate`: lowered team copies in `runs/050-evidence/teams/`, legality with fallback (FR-002), and sides in
         `runs/050-evidence/m1-sides/`;
       - mode `judge`: steps, the v5 verdict (FR-004) and the history in levels (FR-008), written to
@@ -21,20 +21,20 @@
 
 ## Phase 2: User Story 1 - Points per level (P1)
 
-- [ ] T003 [US1] Run `levels.py calibrate` in the background (alone). Log each team's step with its interval, any fallback, and
+- [X] T003 [US1] Run `levels.py calibrate` in the background (alone). Log each team's step with its interval, any fallback, and
       the b2thr check against R0's calibration (SC-001).
 
 ## Phase 3: User Story 2 - The v5 verdict (P1)
 
-- [ ] T004 [US2] Run `levels.py judge`. Copy the report to `specs/050-v5-register/evidence/`. Log every team's change in levels,
+- [X] T004 [US2] Run `levels.py judge`. Copy the report to `specs/050-v5-register/evidence/`. Log every team's change in levels,
       the stall gap and the verdict (SC-002).
 
 ## Phase 4: User Story 3 - Register expectimax2-v5 (P1; only if T004 passes)
 
-- [ ] T005 [US3] Write `sim/test/v5_registration.test.mjs` (research R5) before the change; run it: red.
-- [ ] T006 [US3] Add `EXPECTIMAX2_V5`, `V5_OPTS` and `expectimax2v5` to `sim/policy/expectimax2.mjs` (with a header note), and
+- [X] T005 [US3] Write `sim/test/v5_registration.test.mjs` (research R5) before the change; run it: red.
+- [X] T006 [US3] Add `EXPECTIMAX2_V5`, `V5_OPTS` and `expectimax2v5` to `sim/policy/expectimax2.mjs` (with a header note), and
       register it in `sim/gauntlet.mjs`. Run the new test: green.
-- [ ] T007 [US3] Run the Node suite inside `sim/` alone (FR-006: digests unchanged) and log it. Commit `feat(050)`; push.
+- [X] T007 [US3] Run the Node suite inside `sim/` alone (FR-006: digests unchanged) and log it. Commit `feat(050)`; push.
 - [ ] T008 [US3] Run `levels.py identity` alone (SC-003, SC-004) and log it.
       If T004 fails, mark T005 to T008 as not run, with the reason.
 

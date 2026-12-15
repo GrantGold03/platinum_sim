@@ -36,7 +36,7 @@ import { deriveSeed } from './seeds.mjs';
 import { ExpTracker } from './exp.mjs';
 import { InvalidTeam, P1_NAME, newBattle, opponentMembers, playerMember } from './team.mjs';
 import { greedy } from './policy/greedy.mjs';
-import { expectimax2, expectimax2v2, expectimax2v4, makeExpectimax2, EXPECTIMAX2_V4, V4_OPTS } from './policy/expectimax2.mjs';
+import { expectimax2, expectimax2v2, expectimax2v4, expectimax2v5, makeExpectimax2, EXPECTIMAX2_V4, V4_OPTS } from './policy/expectimax2.mjs';
 import { decompAI } from './ai/opponent.mjs';
 
 export const PLACEHOLDER = 'placeholder-default';
@@ -49,6 +49,7 @@ registerPlayerPolicy(greedy); // `greedy-v1` (T049, sim/policy/greedy.mjs)
 registerPlayerPolicy(expectimax2); // `expectimax2-v1` (T050, sim/policy/expectimax2.mjs, research R7)
 registerPlayerPolicy(expectimax2v2); // `expectimax2-v2` (sim/policy/expectimax2.mjs VERSIONS / HORIZON)
 registerPlayerPolicy(expectimax2v4); // `expectimax2-v4` (018: smaller search budget, validated reference-first)
+registerPlayerPolicy(expectimax2v5); // `expectimax2-v5` (050: the v5 retune; a named player, v4 stays the default)
 
 // 018 candidate policies (specs/018-expectimax2-v4/contracts/policy-api.md): a name of the form
 // `expectimax2-v4?kRoot=4&kPly2=1&beam=1&floor=0.02` is a v4 variant with those knobs, built once, cached under the

@@ -1,0 +1,135 @@
+{
+ "rows": [
+  {
+   "team": "b2thr",
+   "direction": "down",
+   "note": "legal one level lower",
+   "n": 2000,
+   "base_rate": 0.8005,
+   "other_rate": 0.377,
+   "step": 0.4235,
+   "step_ci95": [
+    0.3962,
+    0.4508
+   ],
+   "base_hash": "sha256:2ebf2b9b4c8d225ac5161ff17790dfade87cea6da74eac01764152ba203503ac",
+   "other_hash": "sha256:5453bea87de41b19d6d93877762754c5a1be0af855679c9d7bf8871010ddd721",
+   "other_wall_s": 186.9
+  },
+  {
+   "team": "b2",
+   "direction": "down",
+   "note": "legal one level lower",
+   "n": 2000,
+   "base_rate": 0.9485,
+   "other_rate": 0.795,
+   "step": 0.1535,
+   "step_ci95": [
+    0.1341,
+    0.1729
+   ],
+   "base_hash": "sha256:2ebf2b9b4c8d225ac5161ff17790dfade87cea6da74eac01764152ba203503ac",
+   "other_hash": "sha256:5453bea87de41b19d6d93877762754c5a1be0af855679c9d7bf8871010ddd721",
+   "other_wall_s": 163.1
+  },
+  {
+   "team": "check",
+   "direction": "down",
+   "note": "legal one level lower",
+   "n": 2000,
+   "base_rate": 0.935,
+   "other_rate": 0.8415,
+   "step": 0.0935,
+   "step_ci95": [
+    0.0742,
+    0.1128
+   ],
+   "base_hash": "sha256:2ebf2b9b4c8d225ac5161ff17790dfade87cea6da74eac01764152ba203503ac",
+   "other_hash": "sha256:5453bea87de41b19d6d93877762754c5a1be0af855679c9d7bf8871010ddd721",
+   "other_wall_s": 166.9
+  },
+  {
+   "team": "stall",
+   "direction": "up",
+   "note": "illegal one level lower (m1: /home/grant/Desktop/platinum_sim/runs/050-evidence/teams/stall_m1.json: ILLEGAL - 1 violation(s)); calibrated one level higher (FR-002)",
+   "n": 2000,
+   "base_rate": 0.7335,
+   "other_rate": 0.7735,
+   "step": 0.04,
+   "step_ci95": [
+    0.0135,
+    0.0665
+   ],
+   "base_hash": "sha256:2ebf2b9b4c8d225ac5161ff17790dfade87cea6da74eac01764152ba203503ac",
+   "other_hash": "sha256:5453bea87de41b19d6d93877762754c5a1be0af855679c9d7bf8871010ddd721",
+   "other_wall_s": 159.2
+  },
+  {
+   "team": "heal",
+   "direction": "down",
+   "note": "legal one level lower",
+   "n": 2000,
+   "base_rate": 0.809,
+   "other_rate": 0.6595,
+   "step": 0.1495,
+   "step_ci95": [
+    0.123,
+    0.176
+   ],
+   "base_hash": "sha256:2ebf2b9b4c8d225ac5161ff17790dfade87cea6da74eac01764152ba203503ac",
+   "other_hash": "sha256:5453bea87de41b19d6d93877762754c5a1be0af855679c9d7bf8871010ddd721",
+   "other_wall_s": 193.5
+  },
+  {
+   "team": "rain",
+   "direction": "down",
+   "note": "legal one level lower",
+   "n": 2000,
+   "base_rate": 0.871,
+   "other_rate": 0.563,
+   "step": 0.308,
+   "step_ci95": [
+    0.2821,
+    0.3339
+   ],
+   "base_hash": "sha256:2ebf2b9b4c8d225ac5161ff17790dfade87cea6da74eac01764152ba203503ac",
+   "other_hash": "sha256:5453bea87de41b19d6d93877762754c5a1be0af855679c9d7bf8871010ddd721",
+   "other_wall_s": 148.5
+  },
+  {
+   "team": "ref",
+   "direction": "down",
+   "note": "legal one level lower",
+   "n": 2000,
+   "base_rate": 0.9825,
+   "other_rate": 0.974,
+   "step": 0.0085,
+   "step_ci95": [
+    -0.0005,
+    0.0175
+   ],
+   "base_hash": "sha256:2ebf2b9b4c8d225ac5161ff17790dfade87cea6da74eac01764152ba203503ac",
+   "other_hash": "sha256:5453bea87de41b19d6d93877762754c5a1be0af855679c9d7bf8871010ddd721",
+   "other_wall_s": 158.5
+  },
+  {
+   "team": "bench",
+   "direction": "down",
+   "note": "worker fixture, lowered directly (not validated, as in R0)",
+   "n": 2000,
+   "base_rate": 0.957,
+   "other_rate": 0.9135,
+   "step": 0.0435,
+   "step_ci95": [
+    0.0286,
+    0.0584
+   ],
+   "base_hash": "sha256:2ebf2b9b4c8d225ac5161ff17790dfade87cea6da74eac01764152ba203503ac",
+   "other_hash": "sha256:5453bea87de41b19d6d93877762754c5a1be0af855679c9d7bf8871010ddd721",
+   "other_wall_s": 167.3
+  }
+ ],
+ "policy": "expectimax2-v4?kPly2=2",
+ "n": 2000,
+ "end": "2026-12-15 1:40:55 PM EST"
+}
