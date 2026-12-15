@@ -1,4 +1,4 @@
-# START HERE (updated 2026-12-15 4:50 PM EST; nightly save; nothing running; 050 merged)
+# START HERE (updated 2026-12-15 4:47 PM EST; nightly save; nothing running; 050 merged)
 
 **State.** `main` is checked out, in sync with origin; 050 merged as 814beba (then this save's doc commit). Nothing is running.
 - **Resume checks:** `git status -sb` shows `main...origin/main`; `git log --oneline -1` shows this save;
