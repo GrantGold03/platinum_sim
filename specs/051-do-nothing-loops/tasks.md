@@ -59,12 +59,12 @@ during a run; gating commands never piped; times from `date`, Eastern; every ste
 **Goal**: the chosen weight and the verdict under the owner's rule, both ways (FR-008 to FR-010).
 **Independent test**: the reports in `runs/051-evidence/`.
 
-- [ ] T009 [US3] `fr051.py` part 2, mode `grid`: on stall, heal and b2thr, run v5 (`expectimax2-v4?kPly2=2&hitClear=1&horizon=1`)
+- [X] T009 [US3] `fr051.py` part 2, mode `grid`: on stall, heal and b2thr, run v5 (`expectimax2-v4?kPly2=2&hitClear=1&horizon=1`)
   and the reference (`expectimax2-v4?kPly2=2`) at 2,000, assert each equals 047's cached side gauntlet for gauntlet (print
   "identity ok"; stop if not); then the four weights; convert each against both bases with 050's `change()` and
   `runs/050-evidence/steps.json`; choose by FR-009; write `runs/051-evidence/grid.md/json` with rates, levels and intervals,
   `noprog` and `failed` counts, speed and the choice with its reason
-- [ ] T010 [US3] Run the grid alone (about 1 h; nothing else running); log start and end times, the identity result, every
+- [X] T010 [US3] Run the grid alone (about 1 h; nothing else running); log start and end times, the identity result, every
   weight's rows and the choice in `validation-log.md`
 - [ ] T011 [US3] `fr051.py` part 3, mode `panel --w <w>`: the remaining five teams (b2, check, rain, ref, bench) for v5, the
   reference and the chosen weight (identity-checked as in T009), plus the grid's three; both verdicts with 050's

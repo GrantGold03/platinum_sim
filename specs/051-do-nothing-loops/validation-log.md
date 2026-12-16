@@ -42,3 +42,28 @@ Scripts and outputs: `evidence/diagnosis/`; details in `research.md` R0 to R2.
   Blissey Stealth Rock to 0.5, Toxic at 0.75 and 1; Roserade Toxic Spikes at every weight; the leaf linear in `wFR` with a
   whole-number slope. Identity: the v5 candidate with `wFR=0.1` equals `expectimax2-v5` on two full heal gauntlets; `wFR=1` differs.
 - T008 Node suite alone (12:01 to 12:03 PM EST): 595 tests, 595 pass, 0 fail (589 before, plus 6).
+
+## US3: the grid (2026-12-16, 12:04 to 1:02 PM EST; `runs/051-evidence/grid.md`)
+
+- **Identity:** v5 (`expectimax2-v4?kPly2=2&hitClear=1&horizon=1`) and the reference rerun under the new code equal 047's cached
+  sides gauntlet for gauntlet on stall (1,543 and 1,467), heal (1,639 and 1,618) and b2thr (1,555 and 1,601).
+- **Levels against v5 / against the reference (95% interval):**
+
+| wFR | stall | heal | b2thr |
+|---|---|---|---|
+| 0.25 | +0.650 [+0.097, +1.203] / +1.600 | -0.191 [-0.350, -0.031] / -0.120 | -0.117 [-0.169, -0.065] / -0.171 |
+| 0.5 | -1.675 / -0.725 | -1.666 / -1.595 | -0.554 / -0.608 |
+| 0.75 | -5.250 / -4.300 | -3.873 / -3.803 | -0.986 / -1.040 |
+| 1.0 | -13.912 / -12.962 | -4.137 / -4.067 | -1.354 / -1.409 |
+
+  Clear rates at 0.25: stall 0.7975 (v5 0.7715), heal 0.7910 (0.8195), b2thr 0.7280 (0.7775). From 0.5 up every team collapses
+  (at 1.0: 0.215, 0.201, 0.204).
+- **Choice (FR-009):** wFR 0.25 (the only weight whose every interval end is above -0.5 both ways; stall +0.650).
+- **No-progress counts (stretches / turns per gauntlet; failed moves), v5 then 0.25:** stall 0.881 / 4.50 (670) then 0.854 / 4.62
+  (945); heal 1.045 / 4.64 (454) then 1.581 / 7.22 (1,082); b2thr 0.958 / 8.63 (6) then 0.513 / 2.97 (9). The weight does **not**
+  reduce no-progress turns on stall or heal (SC-004 not met there); it does on b2thr. Higher weights multiply them (stall at 1.0:
+  57.6 turns per gauntlet, 22,847 failed moves).
+- **Why higher weights collapse (a reading, not yet checked by a breakdown):** the leaf counts *usable* Full Restores by the
+  trainer AI's slot rule (`frUsable`: item slot i is usable only while alive ≤ count − i + 1), so a KO can raise the usable count
+  and, at a high weight, look bad; and every Full Restore the trainer keeps costs w each, which a stall that baits more heals
+  could seem to reduce. Checked next if the panel result needs it.
