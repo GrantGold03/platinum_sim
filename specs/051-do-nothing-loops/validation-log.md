@@ -67,3 +67,19 @@ Scripts and outputs: `evidence/diagnosis/`; details in `research.md` R0 to R2.
   trainer AI's slot rule (`frUsable`: item slot i is usable only while alive ≤ count − i + 1), so a KO can raise the usable count
   and, at a high weight, look bad; and every Full Restore the trainer keeps costs w each, which a stall that baits more heals
   could seem to reduce. Checked next if the panel result needs it.
+
+## US3: the panel (2026-12-16, 1:02 to 1:39 PM EST; `evidence/panel.md`)
+
+- **Identity:** v5 and the reference rerun under the new code equal 047's cached sides gauntlet for gauntlet on all eight teams
+  (SC-003).
+- **wFR 0.25, levels against v5 / against the reference:** b2thr -0.117 / -0.171; b2 -0.104 / -0.094; check +0.005 / +0.080;
+  stall +0.650 / +1.600; heal -0.191 / -0.120; rain -0.075 / -0.123; ref -0.824 [-1.515, -0.133] / +0.059; bench -0.069 / -0.126.
+- **Verdict (clarify Q2): FAIL.** Against the reference it passes (worst b2thr -0.171; stall gap 0.2015 to 0.145). Against v5 the
+  reference team loses 0.824 of a level: 0.9830 against 0.9900, 14 more losses in 2,000, on ref's 0.85-point step (050 flagged its
+  conversion as unstable; the rule counts it). The stall gap narrows against v5 too (0.1705 to 0.145).
+- **What else it says:** besides stall, five of the seven other teams lose a little against v5 (heal's loss is supported:
+  -0.191 [-0.350, -0.031]; b2thr, b2 and rain too). No-progress turns per gauntlet: stall 4.50 to 4.62, heal 4.64 to 7.22,
+  b2thr 8.63 to 2.97, others about equal. So the weight did not remove the loops it was aimed at; stall's gain comes from
+  elsewhere (not traced).
+- **Speed:** within ±8% of v5 per team (the key changes a constant).
+- **Outcome:** recorded as failed; the `wFR` key stays, no version's value changes (FR-012), as with 048 and 049.

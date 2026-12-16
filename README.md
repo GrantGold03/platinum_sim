@@ -108,6 +108,14 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
     narrows 0.2015 → 0.1705. **`expectimax2-v5` is now a named player** (`--player-policy expectimax2-v5`), seeded so it plays
     exactly as the measured candidate (0 discordant). **The default stays `expectimax2-v4`** until the retune's adopt step (new
     default, re-recorded fixtures, standing results). Details: `specs/050-v5-register/validation-log.md`.
+  - **Do-nothing moves: the Full Restore weight (feature 051, key `wFR`, v5's 0.1 unchanged): failed.** v5 sometimes picks a
+    move it knows will fail (4% of stall's status moves). Score breakdowns traced the loops to the trainer's Full Restores: hitting
+    a foe into Full Restore range, or statusing it, makes the trainer heal it to full, and the leaf counted the spent Full Restore
+    at only 0.1. Raising it (`expectimax2-v4?kPly2=2&hitClear=1&horizon=1&wFR=0.25`) gains stall +2.6 points (+0.65 of a level)
+    but costs heal, b2thr, b2 and rain a little and the reference team 0.82 of a level against v5 (its unstable 0.85-point step),
+    so it fails the rule against v5 (it passes against the reference). It did not reduce no-progress turns on stall or heal, and
+    weights of 0.5 and up collapse every team. A no-progress count (stretches of 3+ turns with nothing lost on the trainer's
+    side) is now standard diagnostic output. Details: `specs/051-do-nothing-loops/validation-log.md`.
   On the T056 benchmark team (2,000 paired runs, rerun 2026-10-08) v2 cleared 1,706, v1 1,020 and
   greedy 298.
 - **Legality** (checked by an independent validator on every output):

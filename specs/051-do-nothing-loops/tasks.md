@@ -66,16 +66,16 @@ during a run; gating commands never piped; times from `date`, Eastern; every ste
   `noprog` and `failed` counts, speed and the choice with its reason
 - [X] T010 [US3] Run the grid alone (about 1 h; nothing else running); log start and end times, the identity result, every
   weight's rows and the choice in `validation-log.md`
-- [ ] T011 [US3] `fr051.py` part 3, mode `panel --w <w>`: the remaining five teams (b2, check, rain, ref, bench) for v5, the
+- [X] T011 [US3] `fr051.py` part 3, mode `panel --w <w>`: the remaining five teams (b2, check, rain, ref, bench) for v5, the
   reference and the chosen weight (identity-checked as in T009), plus the grid's three; both verdicts with 050's
   `setting_verdict()`; the stall gap; `noprog` before and after; speed; `runs/051-evidence/panel.md/json`. If no weight qualified
   in T010, the panel is skipped and the finding logged (FR-009)
-- [ ] T012 [US3] Run the panel alone (about 40 min); log the verdict and both comparisons in `validation-log.md`; copy the grid
+- [X] T012 [US3] Run the panel alone (about 40 min); log the verdict and both comparisons in `validation-log.md`; copy the grid
   and panel reports and the side summaries (no logs) to `specs/051-do-nothing-loops/evidence/`
 
 ## Phase 6: Polish
 
-- [ ] T013 [P] README: the `wFR` key in the candidate-key list, 051's result and cost, test counts after the gates (FR-011)
+- [X] T013 [P] README: the `wFR` key in the candidate-key list, 051's result and cost, test counts after the gates (FR-011)
 - [ ] T014 [P] `docs/v4-retune-research.md` §2 C and §7: the cause (Full Restores), the result, and that the no-progress count is
   standard output (FR-011); FUTURE-FEATURES and RUN-STATE: 051's result and next (the 047 / 049 revisit)
 - [ ] T015 Gates, alone: Node inside `sim/` (`npm test`), then the full `uv run pytest` (about 2 h); log both outputs' summary

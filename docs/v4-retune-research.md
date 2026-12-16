@@ -41,7 +41,9 @@ decisions in 2026-10 (the v2 header). That fit had none of the features above, a
 ### C. Search shape
 
 - **Do-nothing moves preferred to attacking** (042): a second Stealth Rock is 15% of the model's rock uses on the check team; the
-  player keeps a weakened foe in rather than bringing in the next.
+  player keeps a weakened foe in rather than bringing in the next. **051 (2026-12-16) found the cause in v5's loops: the
+  trainer's Full Restores** (damage into Full Restore range, or a status, gets healed, and the spent Full Restore counts 0.1);
+  raising that weight failed (§7 item 9).
 - **Own flinch odds** (030): valuing them lost on B2 (0.9375 vs 0.9585, p 0.0002) because the two-turn search trades sure damage
   for flinch chances. Left open: the leaf's damage-dealt vs damage-avoided weighing, or more depth on flinch turns.
 - **Second-ply switches** exist only for a locked Choice holder (034); a wider second-ply switch was left to the retune.
@@ -59,7 +61,8 @@ decisions in 2026-10 (the v2 header). That fit had none of the features above, a
   candidate on this machine (018's ladder: 4 teams x 2,000 pairs in about 12 minutes; 9 to 17 gauntlets/s with stop-on-loss).
   Local, no paid compute.
 - **Candidates without code changes**: `expectimax2-v4?key=value&...` (`CANDIDATE_KEYS`: kRoot, kPly2, beam, floor, flinch,
-  flinchAtk, crn, and every model knob). Leaf changes need new keys (a code change in `sim/`).
+  flinchAtk, crn, and every model knob; since 051 also `wFR`, the leaf's Full Restore weight). Leaf changes need new keys (a code
+  change in `sim/`). Since 051 every side also carries a no-progress count (`noprog`) and counts `-immune` with failed moves.
 - **Gates**: replay fixtures pin v1/v2/v4 byte for byte; a changed player must be a **new policy name** or re-record with a reason
   (constitution; section 7: "be a new policy name if not exact").
 
@@ -201,6 +204,15 @@ failed Recovers, 23 failed Sings. v2 (no 040 to 042 model) on the stall team: 73
    default until R5), seeded from `expectimax2-v4` so it equals the candidate (0 discordant, and equal to 047's cached sides).
    Restated history: 047's H = 4 (heal -0.45 of a level) and 049's matchW ≤ 0.5 (b2thr -0.16 to -0.20) would pass on the teams
    their grids measured; neither ran on the full panel. Details: `specs/050-v5-register/validation-log.md`.
+9. **R3, do-nothing moves (051, 2026-12-16): failed.** Diagnosis (v5, 1,000 R0 gauntlets each of stall and heal): 4% and 2.4% of
+   status moves fail, always as the search's top choice. Score breakdowns: Gardevoir's Wish loop against Lucian's Alakazam,
+   Blissey's second Stealth Rock against Cynthia's Togekiss and Roserade's third Toxic Spikes against Bertha's Hippowdon all turn
+   on the trainer's Full Restore (the last is good play: it waits to KO from outside Full Restore range). The owner chose to tune
+   the leaf's Full Restore weight `wFR` (0.1). Grid against v5 (levels): 0.25 stall +0.65, heal -0.19, b2thr -0.12; 0.5 to 1.0
+   collapse every team (at 1.0 clears fall to about 0.2). Panel at 0.25: passes against the reference (worst b2thr -0.17; stall
+   gap 0.2015 to 0.145) but fails against v5 on ref (-0.82 of a level, 14 clears in 2,000 on its unstable step); b2 -0.10, rain
+   -0.08, check +0.01, bench -0.07. No-progress turns per gauntlet rose on heal (4.64 to 7.22) and stayed on stall (4.50 to
+   4.62). The key stays, no version changed. Details: `specs/051-do-nothing-loops/validation-log.md`.
 4. **Proposed next steps**: (a) `kPly2: 2` **ships with R2, not alone (owner, 2026-12-09)**: v5 first appears with the
    position-scoring work; (b) R1, the move-hit record fix; (c) R2, the leaf terms past the horizon, measured on the
    stall and heal teams first, with the failed-move counts as a diagnostic; **decided (owner, 2026-12-09): the reference for measuring
