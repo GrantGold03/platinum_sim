@@ -1,0 +1,96 @@
+
+===== stall: 8198 status-move decisions, 7775 executed
+  Toxic Spikes   {'ok': 1613, 'fail': 58}
+  Protect        {'ok': 1174}
+  Hypnosis       {'ok': 678, 'fail': 2, 'miss': 481}
+  Wish           {'ok': 935, 'fail': 63}
+  Soft-Boiled    {'ok': 744, 'fail': 86}
+  Toxic          {'ok': 634, 'fail': 13, 'miss': 106}
+  Aqua Ring      {'ok': 477, 'fail': 12}
+  Stealth Rock   {'ok': 313, 'fail': 72}
+  Leech Seed     {'ok': 277, 'fail': 9, 'miss': 28}
+  -- 315 failed/immune; per failed move: margin = chosen score - best other option
+  Soft-Boiled: n=86 foeMovedFirst=19 userAt100%=86 chosenScoreLtBestOther=0 ties(|m|<1e-4)=72 margin median=0.0 foeSideHasRocks=37 foeSideHasTspikes=2
+      trainers {'Cynthia': 78, 'Lucian': 8}
+      ex g5 Cynthia T14 Blissey:100 vs Milotic:69/tox spe 89/116 foeSide=['stealthrock'] scores: softboiled=3.456 toxic=3.456 protect=3.456 stealthrock=3.456 sw>Roserade=3.2124 sw>Gardevoir=None sw>Milotic=None sw>Gliscor=None sw>Lucario=2.9123
+      ex g8 Cynthia T14 Blissey:100 vs Garchomp:9 spe 89/150 foeSide=[] scores: softboiled=3.7313 toxic=3.6638 protect=3.7152 stealthrock=3.6326 sw>Lucario=None sw>Roserade=None sw>Gardevoir=3.1747 sw>Gliscor=3.5977
+      ex g17 Cynthia T13 Blissey:100 vs Garchomp:100 spe 89/150 foeSide=[] scores: softboiled=1.4385 toxic=1.4063 protect=1.2467 stealthrock=1.2674 sw>Lucario=1.2832 sw>Gardevoir=None sw>Roserade=None sw>Milotic=1.2005
+      ex g32 Cynthia T8 Blissey:100 vs Milotic:94/tox spe 89/116 foeSide=[] scores: softboiled=2.6204 toxic=2.4766 protect=2.6204 stealthrock=2.6204 sw>Gliscor=None sw>Lucario=None sw>Roserade=2.1131 sw>Gardevoir=2.1879 sw>Milotic=None
+  Stealth Rock: n=72 foeMovedFirst=45 userAt100%=0 chosenScoreLtBestOther=0 ties(|m|<1e-4)=0 margin median=0.3775 foeSideHasRocks=72 foeSideHasTspikes=3
+      trainers {'Cynthia': 54, 'Lucian': 18}
+      ex g22 Cynthia T44 Blissey:32 vs Togekiss:52 spe 89/119 foeSide=['stealthrock'] scores: toxic=0.9476 stealthrock=1.3787 sw>Gliscor=None sw>Gardevoir=0.6778 sw>Roserade=0.6796
+      ex g22 Cynthia T45 Blissey:25 vs Togekiss:52 spe 89/119 foeSide=['stealthrock'] scores: toxic=0.7507 stealthrock=1.1201 sw>Gliscor=None sw>Gardevoir=0.6075 sw>Roserade=0.6093
+      ex g22 Cynthia T46 Blissey:18 vs Togekiss:52 spe 89/119 foeSide=['stealthrock'] scores: toxic=0.5934 stealthrock=0.8169 sw>Gliscor=None sw>Gardevoir=0.5398 sw>Roserade=0.5416
+      ex g56 Lucian T53 Blissey:16 vs Bronzong:31 spe 89/61 foeSide=['stealthrock'] scores: stealthrock=0
+  Wish: n=63 foeMovedFirst=6 userAt100%=8 chosenScoreLtBestOther=0 ties(|m|<1e-4)=63 margin median=0.0 foeSideHasRocks=13 foeSideHasTspikes=2
+      trainers {'Cynthia': 45, 'Lucian': 17, 'Flint': 1}
+      ex g20 Cynthia T15 Gardevoir:60 vs Togekiss:100/slp spe 122/119 foeSide=[] scores: wish=3.6338 hypnosis=3.6338 dreameater=3.6338 psychic=3.5948 sw>Blissey=2.7902 sw>Lucario=None sw>Gliscor=None sw>Roserade=3.2037
+      ex g28 Cynthia T13 Gardevoir:60 vs Togekiss:100/slp spe 122/119 foeSide=[] scores: wish=4.4314 hypnosis=4.4314 dreameater=4.4314 psychic=4.3923 sw>Blissey=None sw>Roserade=None sw>Lucario=4.1327 sw>Milotic=None sw>Gliscor=3.9457
+      ex g42 Cynthia T22 Gardevoir:100 vs Togekiss:16/slp spe 122/119 foeSide=[] scores: wish=5.3321 hypnosis=5.3321 dreameater=5.3321 psychic=5.3321 sw>Gliscor=5.2769 sw>Blissey=None sw>Roserade=5.0325 sw>Milotic=None sw>Lucario=None
+      ex g43 Lucian T15 Gardevoir:24 vs Alakazam:33/slp spe 122/156 foeSide=[] scores: wish=3.4482 hypnosis=3.4482 dreameater=3.4482 psychic=3.1944 sw>Blissey=None sw>Roserade=None sw>Gliscor=None sw>Milotic=3.2786 sw>Lucario=2.8182
+  Toxic Spikes: n=58 foeMovedFirst=0 userAt100%=57 chosenScoreLtBestOther=0 ties(|m|<1e-4)=13 margin median=1.72135 foeSideHasRocks=12 foeSideHasTspikes=58
+      trainers {'Bertha': 46, 'Lucian': 12}
+      ex g11 Bertha T9 Roserade:94 vs Hippowdon:100/tox spe 134/69 foeSide=['toxicspikes'] scores: leechseed=89.0957 toxicspikes=98.0828 gigadrain=43.1787 sludgebomb=88.8363 sw>Blissey=None sw>Gliscor=5.8546 sw>Milotic=None sw>Gardevoir=55.7352 sw>Lucario=None
+      ex g28 Bertha T7 Roserade:100 vs Hippowdon:100/tox spe 134/69 foeSide=['toxicspikes'] scores: leechseed=89.3382 toxicspikes=98.4616 gigadrain=43.4278 sludgebomb=89.1267 sw>Blissey=None sw>Gliscor=6.1669 sw>Milotic=98.4459 sw>Gardevoir=None sw>Lucario=None
+      ex g47 Bertha T7 Roserade:100 vs Hippowdon:100/tox spe 134/69 foeSide=['toxicspikes'] scores: leechseed=89.3407 toxicspikes=98.2563 gigadrain=43.3882 sludgebomb=89.087 sw>Blissey=None sw>Gliscor=6.1471 sw>Milotic=None sw>Gardevoir=56.0148 sw>Lucario=None
+      ex g52 Bertha T7 Roserade:100 vs Hippowdon:100/tox spe 134/69 foeSide=['toxicspikes'] scores: leechseed=89.2894 toxicspikes=98.4221 gigadrain=43.3882 sludgebomb=89.087 sw>Blissey=None sw>Gliscor=6.1314 sw>Milotic=None sw>Gardevoir=56.0339 sw>Lucario=None
+  Toxic: n=13 foeMovedFirst=7 userAt100%=7 chosenScoreLtBestOther=0 ties(|m|<1e-4)=9 margin median=0.0 foeSideHasRocks=6 foeSideHasTspikes=0
+      trainers {'Cynthia': 13}
+      ex g213 Cynthia T7 Blissey:100 vs Milotic:94/tox spe 89/116 foeSide=[] scores: softboiled=0.9532 toxic=1.0969 protect=1.025 stealthrock=1.0969 sw>Gliscor=None sw>Roserade=0.3744 sw>Gardevoir=0.6354 sw>Lucario=None
+      ex g228 Cynthia T14 Blissey:100 vs Milotic:94/tox spe 89/116 foeSide=[] scores: softboiled=2.8979 toxic=2.9697 protect=2.8979 stealthrock=2.9697 sw>Gliscor=None sw>Roserade=2.5034 sw>Gardevoir=2.5998 sw>Lucario=None
+      ex g292 Cynthia T38 Blissey:6 vs Spiritomb:38/tox spe 89/138 foeSide=['stealthrock'] scores: toxic=-0.8143 sw>Gliscor=None sw>Roserade=-2.1384 sw>Gardevoir=None sw>Milotic=-1.777
+      ex g292 Cynthia T39 Blissey:6 vs Spiritomb:27/tox spe 89/138 foeSide=['stealthrock'] scores: toxic=-2.1053 sw>Gliscor=None sw>Roserade=-2.4275 sw>Gardevoir=None sw>Milotic=-2.5109
+  Aqua Ring: n=12 foeMovedFirst=3 userAt100%=0 chosenScoreLtBestOther=0 ties(|m|<1e-4)=0 margin median=0.0216 foeSideHasRocks=2 foeSideHasTspikes=0
+      trainers {'Cynthia': 8, 'Flint': 4}
+      ex g61 Cynthia T16 Milotic:91 vs Milotic:14 spe 123/116 foeSide=[] scores: aquaring=4.3647 icebeam=4.2559 aquatail=4.3552 sw>Blissey=None sw>Gliscor=None sw>Roserade=4.2131 sw>Gardevoir=3.9613
+      ex g106 Cynthia T14 Milotic:77 vs Togekiss:8/frz spe 123/119 foeSide=[] scores: aquaring=3.4871 icebeam=3.4655 aquatail=3.4618 sw>Blissey=None sw>Gliscor=3.3401 sw>Roserade=None sw>Gardevoir=3.3797 sw>Lucario=None
+      ex g106 Cynthia T15 Milotic:82 vs Togekiss:8/frz spe 123/119 foeSide=[] scores: aquaring=3.5456 icebeam=3.524 aquatail=3.5203 sw>Blissey=None sw>Gliscor=3.3987 sw>Roserade=None sw>Gardevoir=3.4383 sw>Lucario=None
+      ex g205 Cynthia T8 Milotic:84 vs Togekiss:9/frz spe 123/119 foeSide=[] scores: aquaring=2.1869 icebeam=2.1863 aquatail=2.1803 sw>Blissey=None sw>Gliscor=2.0604 sw>Roserade=None sw>Gardevoir=2.0921 sw>Lucario=None
+  Leech Seed: n=9 foeMovedFirst=2 userAt100%=2 chosenScoreLtBestOther=0 ties(|m|<1e-4)=7 margin median=0.0 foeSideHasRocks=0 foeSideHasTspikes=0
+      trainers {'Cynthia': 9}
+      ex g72 Cynthia T32 Roserade:63 vs Togekiss:34/slp spe 134/119 foeSide=[] scores: leechseed=-0.3477 toxicspikes=-0.3477 gigadrain=-0.3477 sludgebomb=-0.5136 sw>Gardevoir=-0.7158
+      ex g388 Cynthia T24 Roserade:31 vs Garchomp:16 spe 136/150 foeSide=[] scores: leechseed=-1.8596 toxicspikes=-1.8596 gigadrain=-1.9982 sludgebomb=-2.1367
+      ex g450 Cynthia T19 Roserade:100 vs Lucario:88 spe 136/131 foeSide=[] scores: leechseed=-0.8068 toxicspikes=-0.8068 gigadrain=-0.8786 sludgebomb=-0.8068 sw>Gardevoir=-1.2778 sw>Lucario=-1.6591
+      ex g450 Cynthia T22 Roserade:47 vs Lucario:13 spe 136/131 foeSide=[] scores: leechseed=-0.6349 toxicspikes=-0.6349 gigadrain=-0.6349 sludgebomb=-0.6349 sw>Gardevoir=-1.0357 sw>Lucario=-1.9302
+  Hypnosis: n=2 foeMovedFirst=0 userAt100%=0 chosenScoreLtBestOther=0 ties(|m|<1e-4)=2 margin median=0.0 foeSideHasRocks=1 foeSideHasTspikes=0
+      trainers {'Cynthia': 2}
+      ex g433 Cynthia T53 Gardevoir:46 vs Togekiss:36/slp spe 122/119 foeSide=['stealthrock'] scores: hypnosis=0.7165 dreameater=0.7165 psychic=0.4327 sw>Lucario=0.5199
+      ex g531 Cynthia T28 Gardevoir:27 vs Spiritomb:35/slp spe 122/69 foeSide=[] scores: wish=1.8016 hypnosis=1.8016 dreameater=1.8016 psychic=1.8016 sw>Lucario=1.7623 sw>Roserade=1.7037
+
+===== heal: 8593 status-move decisions, 8365 executed
+  Recover        {'ok': 4090, 'fail': 15}
+  Toxic          {'ok': 1509, 'fail': 27, 'miss': 285}
+  Wish           {'ok': 1370, 'fail': 131}
+  Sing           {'ok': 439, 'fail': 19, 'miss': 373}
+  Leech Seed     {'ok': 91, 'fail': 7, 'miss': 9}
+  -- 199 failed/immune; per failed move: margin = chosen score - best other option
+  Wish: n=131 foeMovedFirst=122 userAt100%=0 chosenScoreLtBestOther=0 ties(|m|<1e-4)=1 margin median=0.0533 foeSideHasRocks=0 foeSideHasTspikes=0
+      trainers {'Lucian': 129, 'Flint': 1, 'Cynthia': 1}
+      ex g17 Lucian T8 Gardevoir:30 vs Alakazam:53 spe 118/156 foeSide=[] scores: psychic=2.8502 thunderbolt=2.8502 magicalleaf=2.8502 wish=2.9441 sw>Blissey=2.4312 sw>Gliscor=2.589 sw>Roserade=None sw>Milotic=None sw>Lucario=None
+      ex g17 Lucian T10 Gardevoir:32 vs Alakazam:53 spe 118/156 foeSide=[] scores: psychic=2.8726 thunderbolt=2.8726 magicalleaf=2.8726 wish=2.9666 sw>Blissey=2.4552 sw>Gliscor=2.613 sw>Roserade=None sw>Milotic=None sw>Lucario=None
+      ex g17 Lucian T12 Gardevoir:34 vs Alakazam:53 spe 118/156 foeSide=[] scores: psychic=2.8895 thunderbolt=2.8895 magicalleaf=2.8895 wish=2.9834 sw>Blissey=2.4732 sw>Gliscor=2.6309 sw>Roserade=None sw>Milotic=None sw>Lucario=None
+      ex g17 Lucian T14 Gardevoir:35 vs Alakazam:53 spe 118/156 foeSide=[] scores: psychic=2.9007 thunderbolt=2.9007 magicalleaf=2.9007 wish=2.9946 sw>Blissey=2.4851 sw>Gliscor=2.6429 sw>Roserade=None sw>Milotic=None sw>Lucario=None
+  Toxic: n=27 foeMovedFirst=1 userAt100%=0 chosenScoreLtBestOther=0 ties(|m|<1e-4)=0 margin median=0.0677 foeSideHasRocks=0 foeSideHasTspikes=0
+      trainers {'Cynthia': 23, 'Lucian': 4}
+      ex g52 Cynthia T12 Milotic:50 vs Milotic:71/tox spe 123/116 foeSide=[] scores: hydropump=3.3943 icebeam=3.5237 recover=3.6548 toxic=3.8293 sw>Blissey=3.3318 sw>Gliscor=None sw>Roserade=None sw>Gardevoir=3.3318 sw>Lucario=None
+      ex g72 Cynthia T14 Milotic:35 vs Milotic:71/tox spe 123/116 foeSide=[] scores: icebeam=4.4324 recover=4.5881 toxic=4.6399 sw>Blissey=None sw>Gliscor=None sw>Roserade=4.3292 sw>Gardevoir=4.2674 sw>Lucario=None
+      ex g73 Cynthia T11 Milotic:47 vs Milotic:71/tox spe 123/116 foeSide=[] scores: hydropump=4.9468 icebeam=5.0976 recover=5.2992 toxic=5.3572 sw>Gliscor=None sw>Blissey=None sw>Roserade=4.8596 sw>Gardevoir=4.8596 sw>Lucario=None
+      ex g115 Cynthia T18 Milotic:46 vs Milotic:71/tox spe 123/116 foeSide=[] scores: hydropump=4.6139 icebeam=4.8363 recover=5.0429 toxic=5.0912 sw>Blissey=None sw>Gliscor=None sw>Roserade=4.5936 sw>Gardevoir=4.5936 sw>Lucario=None
+  Sing: n=19 foeMovedFirst=0 userAt100%=4 chosenScoreLtBestOther=0 ties(|m|<1e-4)=3 margin median=0.0149 foeSideHasRocks=0 foeSideHasTspikes=0
+      trainers {'Cynthia': 10, 'Lucian': 9}
+      ex g35 Cynthia T12 Blissey:66 vs Roserade:6/slp spe 88/126 foeSide=[] scores: icebeam=2.3517 fireblast=2.3541 dreameater=2.3622 sing=2.4149 sw>Gliscor=None sw>Milotic=None sw>Roserade=None sw>Gardevoir=2.1379 sw>Lucario=1.8859
+      ex g132 Lucian T15 Blissey:54 vs Espeon:4/frz spe 88/142 foeSide=[] scores: icebeam=1.7178 fireblast=1.7183 dreameater=1.7474 sing=1.7538 sw>Roserade=None sw>Gliscor=None sw>Gardevoir=1.6508 sw>Lucario=1.2842
+      ex g132 Lucian T16 Blissey:54 vs Espeon:4/frz spe 88/142 foeSide=[] scores: icebeam=1.7178 fireblast=1.7183 dreameater=1.7474 sing=1.7538 sw>Roserade=None sw>Gliscor=None sw>Gardevoir=1.6508 sw>Lucario=1.2842
+      ex g132 Lucian T17 Blissey:54 vs Espeon:4/frz spe 88/142 foeSide=[] scores: icebeam=1.7178 fireblast=1.7183 dreameater=1.7474 sing=1.7538 sw>Roserade=None sw>Gliscor=None sw>Gardevoir=1.6508 sw>Lucario=1.2842
+  Recover: n=15 foeMovedFirst=13 userAt100%=15 chosenScoreLtBestOther=0 ties(|m|<1e-4)=2 margin median=0.1755 foeSideHasRocks=0 foeSideHasTspikes=0
+      trainers {'Cynthia': 12, 'Lucian': 2, 'Flint': 1}
+      ex g20 Cynthia T8 Milotic:100 vs Roserade:100 spe 123/126 foeSide=[] scores: hydropump=1.2701 icebeam=1.6274 recover=1.6581 toxic=1.0321 sw>Blissey=None sw>Gliscor=1.5378 sw>Roserade=None sw>Gardevoir=1.5793 sw>Lucario=None
+      ex g92 Cynthia T12 Milotic:100 vs Garchomp:68 spe 121/150 foeSide=[] scores: recover=2.4837 toxic=2.2685 sw>Roserade=None sw>Blissey=1.9804 sw>Gardevoir=None sw>Lucario=1.5121
+      ex g99 Cynthia T12 Milotic:100 vs Garchomp:100 spe 121/150 foeSide=[] scores: hydropump=0.4194 icebeam=0.6097 recover=0.8142 toxic=0.3449 sw>Blissey=-0.0526 sw>Gardevoir=None sw>Roserade=None sw>Gliscor=None sw>Lucario=-0.3554
+      ex g126 Flint T16 Milotic:100 vs Rapidash:7/tox spe 121/132 foeSide=[] scores: hydropump=5.1913 icebeam=5.1913 recover=5.3671 toxic=5.1913 sw>Blissey=5.0641 sw>Roserade=None sw>Gliscor=None sw>Gardevoir=5.1191 sw>Lucario=None
+  Leech Seed: n=7 foeMovedFirst=0 userAt100%=0 chosenScoreLtBestOther=0 ties(|m|<1e-4)=0 margin median=0.0655 foeSideHasRocks=0 foeSideHasTspikes=0
+      trainers {'Cynthia': 7}
+      ex g53 Cynthia T20 Roserade:28 vs Garchomp:27 spe 132/150 foeSide=[] scores: grassknot=101.7795 gigadrain=102.0297 sludgebomb=101.9134 leechseed=102.2578 sw>Lucario=101.7795
+      ex g198 Cynthia T15 Roserade:76 vs Milotic:63 spe 132/116 foeSide=[] scores: grassknot=4.8706 gigadrain=2.8567 sludgebomb=3.4056 leechseed=5.0632 sw>Milotic=None sw>Blissey=None sw>Gliscor=None sw>Gardevoir=4.7519 sw>Lucario=4.7906
+      ex g256 Cynthia T10 Roserade:77 vs Milotic:88 spe 132/116 foeSide=[] scores: grassknot=3.3753 gigadrain=3.7654 sludgebomb=3.5678 leechseed=4.5273 sw>Blissey=4.3024 sw>Gardevoir=None sw>Gliscor=None sw>Milotic=None sw>Lucario=4.2433
+      ex g256 Cynthia T11 Roserade:96 vs Milotic:75 spe 132/116 foeSide=[] scores: grassknot=4.0105 gigadrain=3.9454 sludgebomb=4.3455 leechseed=5.0555 sw>Blissey=4.6223 sw>Gardevoir=None sw>Gliscor=None sw>Milotic=None sw>Lucario=4.99

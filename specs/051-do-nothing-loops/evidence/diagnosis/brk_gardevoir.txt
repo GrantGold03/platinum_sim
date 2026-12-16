@@ -1,0 +1,22 @@
+T7 chose move 4; root me 126/167 foe 76/144; leaf(root)=2.955
+opp prediction: 1.00:move/energyball
+ psychic q=2.858
+    opp move/energyball p=0.033 -> me 88/167 foe 152/152 leaf1=3.405 v2=3.738
+    opp move/energyball p=0.494 -> me 88/167 foe 30/144 leaf1=2.355 v2=2.839
+    opp move/energyball p=0.030 -> me 80/167 foe 152/152 leaf1=3.357 v2=3.606
+    opp move/energyball p=0.443 -> me 80/167 foe 30/144 leaf1=2.307 v2=2.804
+ thunderbolt q=2.858
+    opp move/energyball p=0.033 -> me 88/167 foe 152/152 leaf1=3.405 v2=3.640
+    opp move/energyball p=0.247 -> me 88/167 foe 14/144 leaf1=2.355 v2=2.839
+    opp move/energyball p=0.247 -> me 88/167 foe 8/144 leaf1=2.355 v2=2.839
+    opp move/energyball p=0.030 -> me 80/167 foe 152/152 leaf1=3.357 v2=3.714
+    opp move/energyball p=0.222 -> me 80/167 foe 14/144 leaf1=2.307 v2=2.804
+    opp move/energyball p=0.222 -> me 80/167 foe 8/144 leaf1=2.307 v2=2.804
+ magicalleaf q=2.858
+    opp move/energyball p=0.033 -> me 88/167 foe 152/152 leaf1=3.405 v2=3.640
+    opp move/energyball p=0.494 -> me 88/167 foe 35/144 leaf1=2.355 v2=2.839
+    opp move/energyball p=0.030 -> me 80/167 foe 152/152 leaf1=3.357 v2=3.714
+    opp move/energyball p=0.443 -> me 80/167 foe 35/144 leaf1=2.307 v2=2.804
+ wish q=2.942
+    opp move/energyball p=0.527 -> me 88/167 foe 76/144 leaf1=3.201 v2=2.974
+    opp move/energyball p=0.473 -> me 80/167 foe 76/144 leaf1=3.177 v2=2.907

@@ -1,0 +1,58 @@
+T9 chose move 2; root me 153/163 foe 189/189 tox; leaf(root)=5.495
+opp prediction: 0.25:move/yawn 0.25:move/stoneedge 0.50:move/earthquake
+ leechseed q=89.096
+    opp move/yawn p=0.225 -> me 163/163 foe 155/189 tox leaf1=5.733 v2=106.517
+    opp move/yawn p=0.025 -> me 143/163 foe 178/189 tox leaf1=5.305 v2=106.030
+    opp move/stoneedge p=0.045 -> me 163/163 foe 155/189 tox leaf1=5.983 v2=106.835
+    opp move/stoneedge p=0.089 -> me 113/163 foe 155/189 tox leaf1=5.793 v2=106.765
+    opp move/stoneedge p=0.091 -> me 93/163 foe 155/189 tox leaf1=5.670 v2=106.694
+    opp move/stoneedge p=0.005 -> me 143/163 foe 178/189 tox leaf1=5.555 v2=106.265
+    opp move/stoneedge p=0.010 -> me 84/163 foe 178/189 tox leaf1=5.193 v2=106.265
+    opp move/stoneedge p=0.010 -> me 64/163 foe 178/189 tox leaf1=5.071 v2=106.510
+    opp move/earthquake p=0.028 -> me 147/175 foe 178/189 tox leaf1=4.743 v2=105.550
+    opp move/earthquake p=0.211 -> me 85/163 foe 155/189 tox leaf1=5.621 v2=106.694
+    opp move/earthquake p=0.211 -> me 76/163 foe 155/189 tox leaf1=5.566 v2=106.694
+    opp move/earthquake p=0.003 -> me 147/175 foe 178/189 tox leaf1=4.489 v2=4.776
+    opp move/earthquake p=0.023 -> me 56/163 foe 178/189 tox leaf1=5.022 v2=106.490
+    opp move/earthquake p=0.023 -> me 47/163 foe 178/189 tox leaf1=4.966 v2=106.323
+ toxicspikes q=98.083
+    opp move/yawn p=0.250 -> me 143/163 foe 178/189 tox leaf1=5.305 v2=106.030
+    opp move/stoneedge p=0.050 -> me 143/163 foe 178/189 tox leaf1=5.555 v2=106.547
+    opp move/stoneedge p=0.098 -> me 84/163 foe 178/189 tox leaf1=5.193 v2=106.265
+    opp move/stoneedge p=0.102 -> me 64/163 foe 178/189 tox leaf1=5.071 v2=106.510
+    opp move/earthquake p=0.031 -> me 147/175 foe 178/189 tox leaf1=4.489 v2=4.776
+    opp move/earthquake p=0.234 -> me 56/163 foe 178/189 tox leaf1=5.022 v2=106.368
+    opp move/earthquake p=0.234 -> me 47/163 foe 178/189 tox leaf1=4.966 v2=106.451
+ gigadrain q=43.179
+    opp move/yawn p=0.016 -> me 153/163 foe 0/189 tox leaf1=106.828 v2=106.828
+    opp move/yawn p=0.117 -> me 153/163 foe 23/189 tox leaf1=106.517 v2=12.402
+    opp move/yawn p=0.117 -> me 153/163 foe 9/189 tox leaf1=106.517 v2=12.402
+    opp move/stoneedge p=0.016 -> me 153/163 foe 0/189 tox leaf1=106.828 v2=106.828
+    opp move/stoneedge p=0.023 -> me 153/163 foe 23/189 tox leaf1=106.767 v2=12.652
+    opp move/stoneedge p=0.046 -> me 94/163 foe 23/189 tox leaf1=106.405 v2=12.652
+    opp move/stoneedge p=0.048 -> me 74/163 foe 23/189 tox leaf1=106.282 v2=12.652
+    opp move/stoneedge p=0.023 -> me 153/163 foe 9/189 tox leaf1=106.767 v2=12.652
+    opp move/stoneedge p=0.046 -> me 94/163 foe 9/189 tox leaf1=106.405 v2=12.652
+    opp move/stoneedge p=0.048 -> me 74/163 foe 9/189 tox leaf1=106.282 v2=12.652
+    opp move/earthquake p=0.031 -> me 153/163 foe 0/189 tox leaf1=106.828 v2=106.828
+    opp move/earthquake p=0.015 -> me 147/175 foe 23/189 tox leaf1=105.640 v2=4.845
+    opp move/earthquake p=0.110 -> me 66/163 foe 23/189 tox leaf1=106.233 v2=12.652
+    opp move/earthquake p=0.110 -> me 57/163 foe 23/189 tox leaf1=106.178 v2=12.635
+    opp move/earthquake p=0.015 -> me 147/175 foe 9/189 tox leaf1=105.640 v2=4.845
+    opp move/earthquake p=0.110 -> me 66/163 foe 9/189 tox leaf1=106.233 v2=12.652
+    opp move/earthquake p=0.110 -> me 57/163 foe 9/189 tox leaf1=106.178 v2=12.635
+ sludgebomb q=88.836
+    opp move/yawn p=0.132 -> me 143/163 foe 120/189 tox leaf1=5.612 v2=106.578
+    opp move/yawn p=0.118 -> me 143/163 foe 107/189 tox leaf1=5.681 v2=106.578
+    opp move/stoneedge p=0.026 -> me 143/163 foe 120/189 tox leaf1=5.862 v2=106.828
+    opp move/stoneedge p=0.052 -> me 84/163 foe 120/189 tox leaf1=5.500 v2=106.822
+    opp move/stoneedge p=0.054 -> me 64/163 foe 120/189 tox leaf1=5.378 v2=106.699
+    opp move/stoneedge p=0.024 -> me 143/163 foe 107/189 tox leaf1=5.931 v2=106.828
+    opp move/stoneedge p=0.047 -> me 84/163 foe 107/189 tox leaf1=5.569 v2=106.761
+    opp move/stoneedge p=0.048 -> me 64/163 foe 107/189 tox leaf1=5.446 v2=106.638
+    opp move/earthquake p=0.016 -> me 147/175 foe 120/189 tox leaf1=4.796 v2=105.478
+    opp move/earthquake p=0.124 -> me 56/163 foe 120/189 tox leaf1=5.328 v2=106.650
+    opp move/earthquake p=0.124 -> me 47/163 foe 120/189 tox leaf1=5.273 v2=106.595
+    opp move/earthquake p=0.015 -> me 147/175 foe 107/189 tox leaf1=4.865 v2=105.500
+    opp move/earthquake p=0.111 -> me 56/163 foe 107/189 tox leaf1=5.397 v2=106.589
+    opp move/earthquake p=0.111 -> me 47/163 foe 107/189 tox leaf1=5.342 v2=106.534

@@ -1,0 +1,18 @@
+heal g17 lucian T7: Gardevoir vs Alakazam
+  wFR=0.1: pick wish | psychic=2.858 thunderbolt=2.858 magicalleaf=2.858 wish=2.942 switch 2=2.786 switch 3=2.719 switch 4=- switch 5=- switch 6=-
+  wFR=0.25: pick psychic | psychic=2.839 thunderbolt=2.839 magicalleaf=2.839 wish=2.792 switch 2=2.636 switch 3=2.428 switch 4=- switch 5=- switch 6=-
+  wFR=0.5: pick psychic | psychic=2.808 thunderbolt=2.808 magicalleaf=2.808 wish=2.585 switch 2=2.386 switch 3=1.944 switch 4=- switch 5=- switch 6=-
+  wFR=0.75: pick psychic | psychic=2.776 thunderbolt=2.776 magicalleaf=2.776 wish=2.551 switch 2=2.261 switch 3=1.667 switch 4=- switch 5=- switch 6=-
+  wFR=1: pick psychic | psychic=2.745 thunderbolt=2.745 magicalleaf=2.745 wish=2.517 switch 2=2.230 switch 3=1.612 switch 4=- switch 5=- switch 6=-
+stall g22 cynthia T44: Blissey vs Togekiss
+  wFR=0.1: pick stealthrock | toxic=0.948 stealthrock=1.379 switch 3=- switch 5=0.678 switch 6=0.680
+  wFR=0.25: pick stealthrock | toxic=0.604 stealthrock=0.929 switch 3=- switch 5=0.228 switch 6=0.230
+  wFR=0.5: pick stealthrock | toxic=0.031 stealthrock=0.179 switch 3=- switch 5=-0.522 switch 6=-0.520
+  wFR=0.75: pick toxic | toxic=-0.542 stealthrock=-0.571 switch 3=- switch 5=-1.244 switch 6=-1.187
+  wFR=1: pick toxic | toxic=-1.116 stealthrock=-1.321 switch 3=- switch 5=-1.847 switch 6=-1.789
+stall g11 bertha T9: Roserade vs Hippowdon
+  wFR=0.1: pick toxicspikes | leechseed=89.096 toxicspikes=98.083 gigadrain=43.179 sludgebomb=88.836 switch 2=- switch 3=5.855 switch 4=- switch 5=55.735 switch 6=-
+  wFR=0.25: pick toxicspikes | leechseed=89.044 toxicspikes=98.058 gigadrain=43.179 sludgebomb=88.784 switch 2=- switch 3=5.555 switch 4=- switch 5=55.652 switch 6=-
+  wFR=0.5: pick toxicspikes | leechseed=88.957 toxicspikes=98.018 gigadrain=43.179 sludgebomb=88.696 switch 2=- switch 3=5.055 switch 4=- switch 5=55.515 switch 6=-
+  wFR=0.75: pick toxicspikes | leechseed=88.871 toxicspikes=97.977 gigadrain=43.179 sludgebomb=88.608 switch 2=- switch 3=4.555 switch 4=- switch 5=55.377 switch 6=-
+  wFR=1: pick toxicspikes | leechseed=88.784 toxicspikes=97.937 gigadrain=43.179 sludgebomb=88.520 switch 2=- switch 3=4.247 switch 4=- switch 5=55.239 switch 6=-
