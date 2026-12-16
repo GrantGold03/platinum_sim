@@ -46,9 +46,20 @@ down, and in the game the stall usually ends with the player's Pokemon losing an
 
 **This feature:**
 1. adds a standard **no-progress count** to every candidate's diagnostics, so loops are measured and not only failed moves;
-2. adds a knob (off by default) that makes the search stop preferring no-progress actions over actions that make progress;
-3. judges it on the full panel against `expectimax2-v5` under the owner's rule (2026-12-14): no R0 panel team loses more than
-   0.5 of a level, and the stall gap narrows.
+2. adds two knobs (off by default) that make the search stop preferring no-progress actions over actions that make progress;
+3. judges the chosen one on the full panel under the owner's rule (2026-12-14), against both `expectimax2-v5` and the reference:
+   no R0 panel team loses more than 0.5 of a level in either comparison, and the stall gap narrows.
+
+## Clarifications
+
+### Session 2026-12-16
+
+- Q: How should the fix stop the player choosing "do nothing" when attacking would make progress? → A: build both a stall
+  budget (A) and a progress tie-break (B) as knobs; the grid picks by FR-009 (stall and heal pick, b2thr screens) (FR-004,
+  FR-008).
+- Q: Which player should a fix be measured against for the half-level rule? → A: both; against `expectimax2-v5` (the fix's own
+  effect) and against the reference `expectimax2-v4?kPly2=2` (the total, as the owner wrote the rule); it passes only if both
+  pass (FR-009, FR-010).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -84,7 +95,8 @@ no longer picks the action that changes nothing.
 
 **Why this priority**: this is the fix itself.
 
-**Independent Test**: hand-built positions and the diagnosis positions, scored with the knob on and off.
+**Independent Test**: hand-built positions and the diagnosis positions, scored with the knob on and off. "The knob" here means
+each of the two knobs (A and B), tested separately.
 
 **Acceptance Scenarios**:
 
@@ -111,11 +123,11 @@ The owner sees the chosen setting on all eight R0 teams in levels, with the no-p
 
 **Acceptance Scenarios**:
 
-1. **Given** the grid (if the knob has a strength to tune), **When** played at 2,000 paired gauntlets per team on the grid teams,
+1. **Given** the grid (both knobs, A and B, at their stated strengths), **When** played at 2,000 paired gauntlets per team on the grid teams,
    **Then** the report gives each setting's change in levels with its interval, the no-progress counts and the speed, and the
    setting is chosen by the pre-stated rule (FR-009).
-2. **Given** the chosen setting, **When** played on all eight teams against `expectimax2-v5`, **Then** the report gives each team's
-   change in levels with its interval, the stall gap, the no-progress counts before and after, and the speed cost.
+2. **Given** the chosen setting, **When** played on all eight teams, **Then** the report gives each team's change in levels with its
+   interval against `expectimax2-v5` and against the reference, the stall gap, the no-progress counts before and after, and the speed cost.
 3. **Given** the result, **Then** the validation log states whether the setting meets the rule, and if not, which teams fail.
 
 ---
@@ -148,25 +160,31 @@ The owner sees the chosen setting on all eight R0 teams in levels, with the no-p
   change it with a reason) and MUST record the trainer, the two actives and the player's actions in it.
 - **FR-002**: The diagnostics MUST also keep today's failed-move count, and MUST count "-immune" results with the failures.
 - **FR-003**: The counts MUST be standard output for every candidate in the panel report (stretches per gauntlet, turns in them,
-  top matchups), and MUST be computable from existing cached logs without replaying.
-- **FR-004**: The model MUST offer a knob (off by default, a candidate key) that makes the search stop preferring an action
-  whose modelled effect makes no progress over an available action that does. The method is chosen in research from the score
-  breakdown of the diagnosis positions; candidates are named in the Assumptions.
-- **FR-005**: With the knob off, every score MUST be byte-identical to today's. v1, v2, v4 and v5 MUST be unchanged, and every
+  top matchups), computed from the game logs the panel run already produces, with no extra replay. Cached sides from before this
+  feature keep counts only (no logs), so their no-progress counts come from one replay on the same seeds.
+- **FR-004**: The model MUST offer two knobs (each off by default, each a candidate key) that make the search stop preferring an
+  action whose modelled effect makes no progress over an available action that does (clarify Q1):
+  - **Stall budget (A):** a no-progress line loses value according to how long the player could keep it up (the PP or HP it
+    costs), so a loop that must end soon is not scored as if it could last.
+  - **Progress tie-break (B):** at the decision, when the top-scored action makes no progress and an action that makes progress
+    scores within a margin of it, the progress action is chosen.
+  The exact form of each is fixed in research from the score breakdown of the diagnosis positions.
+- **FR-005**: With both knobs off, every score MUST be byte-identical to today's. v1, v2, v4 and v5 MUST be unchanged, and every
   replay fixture, digest and determinism test MUST pass unchanged.
 - **FR-006**: The knob MUST NOT change the state the search continues from, and MUST NOT advance the battle's or the real AI's
   random streams.
 - **FR-007**: The knob MUST NOT change the choice in a position where no action makes progress (the indifferent ties and the
   no-attacking-option case).
-- **FR-008**: If the knob has a strength to tune, the grid MUST be stated before the run, played against `expectimax2-v5` at
-  2,000 paired gauntlets on stall and heal (where the loops are) and on b2thr (the switch-loop screen).
+- **FR-008**: The grid MUST hold both knobs (A and B), each at the strengths stated before the run, played against
+  `expectimax2-v5` at 2,000 paired gauntlets on stall and heal (where the loops are) and on b2thr (the switch-loop screen).
 - **FR-009**: The setting MUST be chosen by this rule: among settings where no grid team's interval lower end is below -0.5 of a
-  level, the highest stall change in levels wins; ties within 0.05 of a level go to the weaker setting. If none qualifies, the
+  level, against `expectimax2-v5` and against the reference alike (clarify Q2), the highest stall change in levels against v5 wins; ties within 0.05 of a level go to the weaker setting. If none qualifies, the
   knob stays off and the finding is logged.
-- **FR-010**: The chosen setting MUST be measured on all eight R0 teams against `expectimax2-v5` at 2,000 paired gauntlets on R0
-  seeds, converted to levels with `runs/050-evidence/steps.json` (050's `levels.py` conversion), and the validation log MUST
-  state the verdict under the rule (no team loses more than 0.5 of a level; the stall gap narrows).
-- **FR-011**: The README and the retune doc MUST describe the knob, the count, the result and its cost.
+- **FR-010**: The chosen setting MUST be measured on all eight R0 teams at 2,000 paired gauntlets on R0 seeds, paired against
+  `expectimax2-v5` and against the reference `expectimax2-v4?kPly2=2` (whose sides are cached from 047), converted to levels with
+  `runs/050-evidence/steps.json` (050's `levels.py` conversion). The validation log MUST state the verdict: it passes only if
+  no team loses more than 0.5 of a level in either comparison and the stall gap narrows (clarify Q2).
+- **FR-011**: The README and the retune doc MUST describe the knobs, the count, the result and its cost.
 - **FR-012**: This feature MUST NOT register a new named player or change any default policy; how a passing setting lands is the
   owner's decision.
 
@@ -176,7 +194,7 @@ The owner sees the chosen setting on all eight R0 teams in levels, with the no-p
   attributes: gauntlet, trainer, the two actives, length, the player's actions.
 - **Progress**: a change on the opposing side (HP lost, status, lowered stat, hazard on its side, member lost), or a change the
   player's own move makes for the better on its side.
-- **The knob**: off, or a setting (and a strength, if the method has one); off in v1, v2, v4 and v5.
+- **The knobs**: the stall budget (A) and the progress tie-break (B), each off or a strength; off in v1, v2, v4 and v5.
 - **Comparison base**: `expectimax2-v5`; R0 panel and seeds as in 047 and 050; step table `runs/050-evidence/steps.json`.
 
 ## Success Criteria *(mandatory)*
@@ -185,12 +203,12 @@ The owner sees the chosen setting on all eight R0 teams in levels, with the no-p
 
 - **SC-001**: The count gives the stated result on each hand-built log of US1, and on v5's heal side the Gardevoir-Alakazam loop
   is among the top matchups.
-- **SC-002**: Each US2 scenario shows the stated result on its position; with the knob off the scores equal today's exactly.
-- **SC-003**: With the knob off, the Node suite passes with all digests unchanged; v5 on 200 R0 seeds of b2 and stall gives 0
+- **SC-002**: Each US2 scenario shows the stated result on its position; with both knobs off the scores equal today's exactly.
+- **SC-003**: With both knobs off, the Node suite passes with all digests unchanged; v5 on 200 R0 seeds of b2 and stall gives 0
   discordant pairs against `main`.
 - **SC-004**: On stall and heal, the chosen setting reduces no-progress turns per gauntlet against v5 (both reported with their
   counts).
-- **SC-005**: The panel verdict is stated: every team's change in levels with its interval, the stall gap before and after, and
+- **SC-005**: The panel verdict is stated: every team's change in levels with its interval in both comparisons, the stall gap before and after, and
   pass or fail under the rule.
 - **SC-006**: The speed cost on the panel is measured and stated.
 - **SC-007**: Both gates pass: Node inside `sim/`, and the full pytest.
@@ -199,15 +217,15 @@ The owner sees the chosen setting on all eight R0 teams in levels, with the no-p
 
 - **Expected size.** The failing moves alone bound stall's gain at about 0.3 of a level; the broader loops may add some. A small
   or null result is a valid outcome and is recorded as such (as 048 and 049 were).
-- **Method candidates** (research decides, from the score breakdown): (a) a stall budget: a no-progress action's value is
-  discounted because the loop can only last as long as the PP or HP it costs; (b) a root rule: when the best-scored action makes
-  no progress and an action that does is within a margin, take the progress action; (c) a leaf term that values the opposing
-  side's losses more against the player's survival. Each is a knob, off by default.
-- **v5 as the base.** The judging base is `expectimax2-v5`, the registered retuned player (050), not the reference; the owner's
-  rule is stated against the reference, and 050 showed v5 within it, so the comparison against v5 is the stricter test of the
-  change itself. The reference comparison is reported too.
+- **Methods** (clarify Q1): the stall budget (A) and the progress tie-break (B) are both built; the grid chooses. A leaf term that
+  values the opposing side's losses more (C) was not chosen: it is the broadest and, by 049's lesson, the likeliest to break
+  winning pivots.
+- **Two comparisons** (clarify Q2): against `expectimax2-v5` (the fix's own effect; v5 is the base it is built on) and against
+  the reference (the owner's rule as written, so losses cannot add up across features). The reference's 2,000-gauntlet sides are
+  cached from 047 and are reused if an identity check shows the reference plays the same under this feature's code; otherwise
+  they are rerun (about 3 minutes per team).
 - **The count reads logs.** It is computed from the game's logs, so it is the same for every player and needs no model.
-- **Cost.** All local, no paid compute. Grid: about 3 teams × 3 settings × 2,000 gauntlets, about 1 h. Panel: 8 teams × 2,000,
+- **Cost.** All local, no paid compute. Grid: about 3 teams × (2 knobs × about 3 strengths) × 2,000 gauntlets, about 2 h. Panel: 8 teams × 2,000,
   about 40 min. Gates: about 2 h.
 - **Out of scope:** own flinch odds and second-ply switches (later R3 parts); the 047 / 049 revisit (after this feature); changing
   the default player (R5).
