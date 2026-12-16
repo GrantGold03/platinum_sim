@@ -76,11 +76,11 @@ during a run; gating commands never piped; times from `date`, Eastern; every ste
 ## Phase 6: Polish
 
 - [X] T013 [P] README: the `wFR` key in the candidate-key list, 051's result and cost, test counts after the gates (FR-011)
-- [ ] T014 [P] `docs/v4-retune-research.md` §2 C and §7: the cause (Full Restores), the result, and that the no-progress count is
+- [X] T014 [P] `docs/v4-retune-research.md` §2 C and §7: the cause (Full Restores), the result, and that the no-progress count is
   standard output (FR-011); FUTURE-FEATURES and RUN-STATE: 051's result and next (the 047 / 049 revisit)
-- [ ] T015 Gates, alone: Node inside `sim/` (`npm test`), then the full `uv run pytest` (about 2 h); log both outputs' summary
+- [X] T015 Gates, alone: Node inside `sim/` (`npm test`), then the full `uv run pytest` (about 2 h); log both outputs' summary
   lines
-- [ ] T016 Commit per phase and push; after both gates pass, merge `051-do-nothing-loops` into `main` and push
+- [X] T016 Commit per phase and push; after both gates pass, merge `051-do-nothing-loops` into `main` and push
 
 ## Dependencies
 

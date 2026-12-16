@@ -83,3 +83,9 @@ Scripts and outputs: `evidence/diagnosis/`; details in `research.md` R0 to R2.
   elsewhere (not traced).
 - **Speed:** within ±8% of v5 per team (the key changes a constant).
 - **Outcome:** recorded as failed; the `wFR` key stays, no version's value changes (FR-012), as with 048 and 049.
+
+## Gates (2026-12-16)
+
+- Node inside `sim/` (`npm test`, 1:40 to 1:42 PM EST): 595 tests, 595 pass, 0 fail, exit 0.
+- Full pytest (`uv run pytest -q`, 1:42 to 3:31 PM EST): 819 passed, 4 xfailed, 1 warning in 6,526.77 s (1:48:46), exit 0
+  (811 at 050 plus the 8 count tests).
