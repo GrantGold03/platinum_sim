@@ -41,13 +41,21 @@ down, and in the game the stall usually ends with the player's Pokemon losing an
   heal about 0.2. The real effect is likely smaller: long, hard battles produce both failed moves and losses.
 - **What the failure count misses.** Loops whose moves succeed but achieve nothing (the working half of the Wish loop, Protect, 049's
   Rotom/Weavile switch loop against Lucian's Alakazam on b2thr) do not show as failures. This feature defines a measure for them.
-- **Not yet explained:** in the Gardevoir position its three attacks score exactly the same as each other. The first research step
-  is a score breakdown of that position.
+- **The cause (research R1, the same day, score breakdowns; `research.md`):** the trainer's **Full Restores**. The leaf, and the
+  trainer AI the second ply samples, heal a trainer's Pokemon to full when it falls under 25% or is statused and the trainer has a
+  Full Restore; the leaf counts the spent Full Restore at only `wFR` = 0.1 (the 2026-10 fit).
+  - Gardevoir's three attacks tie because each takes Alakazam (76/144) under 36 HP, and Lucian then Full Restores it; Wish keeps
+    Gardevoir's HP and so scores higher. At `wFR` 0.25 the attack wins.
+  - Blissey's Toxic on Togekiss makes Cynthia Full Restore it (full HP, status cured); the failing Stealth Rock scores higher. At
+    `wFR` 0.75 Toxic wins.
+  - Roserade's third Toxic Spikes on Bertha's last Pokemon, Hippowdon, waits for poison to put it in one-hit range instead of
+    leaving it low enough to Full Restore. That stall is reasonable play, and no `wFR` up to 1.0 changes it.
 
 **This feature:**
 1. adds a standard **no-progress count** to every candidate's diagnostics, so loops are measured and not only failed moves;
-2. adds two knobs (off by default) that make the search stop preferring no-progress actions over actions that make progress;
-3. judges the chosen one on the full panel under the owner's rule (2026-12-14), against both `expectimax2-v5` and the reference:
+2. makes the Full Restore weight `wFR` settable per candidate, and tunes it so that forcing a trainer to spend a Full Restore
+   counts as the progress it is (clarify Q3; today's 0.1 stays the default, so v1, v2, v4 and v5 are unchanged);
+3. judges the chosen weight on the full panel under the owner's rule (2026-12-14), against both `expectimax2-v5` and the reference:
    no R0 panel team loses more than 0.5 of a level in either comparison, and the stall gap narrows.
 
 ## Clarifications
@@ -60,6 +68,9 @@ down, and in the game the stall usually ends with the player's Pokemon losing an
 - Q: Which player should a fix be measured against for the half-level rule? → A: both; against `expectimax2-v5` (the fix's own
   effect) and against the reference `expectimax2-v4?kPly2=2` (the total, as the owner wrote the rule); it passes only if both
   pass (FR-009, FR-010).
+- Q (after research R1 found the cause): with the loops caused by the Full Restore weight, how should 051 proceed? → A: tune the
+  Full Restore weight (`wFR`) as one candidate key and drop the stall budget (A) and the progress tie-break (B); this replaces
+  the first answer (FR-004, FR-008, FR-009).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -90,30 +101,29 @@ answer.
 
 ### User Story 2 - The search stops preferring no-progress actions (Priority: P1)
 
-With the knob on, in a position where an action that makes progress is available and the loop cannot go on for ever, the search
-no longer picks the action that changes nothing.
+With a higher Full Restore weight, in a position where hitting or statusing the foe makes the trainer spend a Full Restore, the
+search counts that as progress and no longer picks the action that changes nothing.
 
 **Why this priority**: this is the fix itself.
 
-**Independent Test**: hand-built positions and the diagnosis positions, scored with the knob on and off. "The knob" here means
-each of the two knobs (A and B), tested separately.
+**Independent Test**: the diagnosis positions and hand-built positions, scored at today's weight (0.1) and at higher weights.
 
 **Acceptance Scenarios**:
 
 1. **Given** the Gardevoir position (Gardevoir at about 30% with a pending Wish against Lucian's Alakazam at 76/144, which
-   outspeeds it), **When** scored with the knob on, **Then** the search picks an attack over the failing Wish, and the scores are
-   logged with the breakdown that explains the knob-off tie among the attacks.
-2. **Given** stall's Blissey against Cynthia's Togekiss with Stealth Rock already up and Toxic available, **When** scored with the
-   knob on, **Then** the search does not pick Stealth Rock.
-3. **Given** a position where every action changes nothing (the indifferent ties), **When** scored with the knob on, **Then** the
-   choice is any of the tied actions, and the knob does not create a preference that is not there.
-4. **Given** a stalling line that does make progress (the foe takes Toxic or Leech Seed damage, or a hazard will hurt its
-   switch-ins), **When** scored with the knob on, **Then** it is not penalised as no-progress.
-5. **Given** the knob off, **When** any position is scored, **Then** the score is byte-identical to today's.
+   outspeeds it), **When** scored at `wFR` 0.25 or more, **Then** the search picks an attack over Wish; at 0.1 it picks Wish, and the
+   breakdown shows the three attacks tie because each leaves Alakazam in Full Restore range.
+2. **Given** stall's Blissey against Cynthia's Togekiss with Stealth Rock already up and Toxic available, **When** scored at `wFR` 0.75 or more, **Then** the search picks Toxic, not Stealth Rock.
+3. **Given** Roserade against Bertha's last Pokemon, Hippowdon (poisoned, full HP), **When** scored at every grid weight, **Then**
+   the choice and scores are logged (no fixed answer: the stall there is reasonable play).
+4. **Given** a hand-built leaf where the trainer has one Full Restore and its active falls under 25%, **When** scored at weight w,
+   **Then** the leaf equals today's leaf with the Full Restore term at w (that is, it changes by exactly -(w - 0.1) times the
+   count of usable Full Restores).
+5. **Given** no `wFR` key in the candidate name, **When** any position is scored, **Then** the score is byte-identical to today's.
 
 ---
 
-### User Story 3 - The knob is tuned, then judged on the full panel against v5 (Priority: P1)
+### User Story 3 - The weight is tuned, then judged on the full panel against v5 (Priority: P1)
 
 The owner sees the chosen setting on all eight R0 teams in levels, with the no-progress counts, and the verdict under the rule.
 
@@ -123,7 +133,7 @@ The owner sees the chosen setting on all eight R0 teams in levels, with the no-p
 
 **Acceptance Scenarios**:
 
-1. **Given** the grid (both knobs, A and B, at their stated strengths), **When** played at 2,000 paired gauntlets per team on the grid teams,
+1. **Given** the grid of Full Restore weights, **When** played at 2,000 paired gauntlets per team on the grid teams,
    **Then** the report gives each setting's change in levels with its interval, the no-progress counts and the speed, and the
    setting is chosen by the pre-stated rule (FR-009).
 2. **Given** the chosen setting, **When** played on all eight teams, **Then** the report gives each team's change in levels with its
@@ -134,7 +144,8 @@ The owner sees the chosen setting on all eight R0 teams in levels, with the no-p
 
 ### Edge Cases
 
-- **Indifferent ties** (no action does anything): the knob must not invent a preference; any tied action is acceptable.
+- **Indifferent ties** (no action does anything): any tied action is acceptable; the weight does not separate them, as none of
+  them makes the trainer spend a Full Restore.
 - **Stalling that makes progress** (Toxic, Leech Seed, weather or hazard damage, the foe burning PP on a move that cannot hurt):
   not a no-progress action. Only the opposing side's state counts as progress (its HP, status, stat stages, hazards on its side,
   members left), plus the player's own state where the move itself changes it for the better (a needed heal, a boost).
@@ -142,13 +153,15 @@ The owner sees the chosen setting on all eight R0 teams in levels, with the no-p
   or one undone by the hit it waits for every turn, is the loop case.
 - **Waiting out a foe's turn-limited effect** (Reflect, a screen, weather, a sleeping foe) can be the right play; the count
   reports it, and the fix judges it only through the clear rate, not by rule.
-- **The player has no move that makes progress** (all attacks ineffective, Struggle): then no-progress is the best there is, and
-  the knob must leave the choice unchanged.
+- **Playing around Full Restore range is good play** (owner, 2026-12-16): the model keeps predicting the trainer's Full
+  Restore, so a line that KOs from above 25% (or leaves the foe above it) still beats one that hands the trainer a heal. The
+  weight only values the Full Restore once one is spent. Roserade's wait on Hippowdon is the check (US2 scenario 3).
+- **No Full Restores left:** the weight has no effect on that trainer's battle.
 - **The trainer AI's own stalling** (its heals, Protect) is not the player's no-progress; the count is about the player's
   choices.
-- **Switch loops** (049's Rotom/Weavile pivot against Alakazam): 049 found that loop wins on b2thr; the knob must not break
+- **Switch loops** (049's Rotom/Weavile pivot against Alakazam): 049 found that loop wins on b2thr; the weight must not break
   winning pivots. b2thr is a loss screen for exactly this.
-- **Determinism:** the knob must not advance any random stream; the search stays deterministic.
+- **Determinism:** the weight must not advance any random stream; the search stays deterministic.
 
 ## Requirements *(mandatory)*
 
@@ -156,45 +169,44 @@ The owner sees the chosen setting on all eight R0 teams in levels, with the no-p
 
 - **FR-001**: The diagnostics MUST count, per gauntlet side, **no-progress stretches**: runs of consecutive turns, with the
   trainer's active the same Pokemon, in which the opposing side makes no loss of HP, gets no new status, no lowered stat stage,
-  no new hazard on its side and no member lost. A stretch MUST be at least the minimum length (default 3 turns; research may
+  no new hazard on its side, no member lost and no item spent (a
+  trainer's Full Restore counts as progress, clarify Q3). A stretch MUST be at least the minimum length (default 3 turns; research may
   change it with a reason) and MUST record the trainer, the two actives and the player's actions in it.
 - **FR-002**: The diagnostics MUST also keep today's failed-move count, and MUST count "-immune" results with the failures.
 - **FR-003**: The counts MUST be standard output for every candidate in the panel report (stretches per gauntlet, turns in them,
   top matchups), computed from the game logs the panel run already produces, with no extra replay. Cached sides from before this
   feature keep counts only (no logs), so their no-progress counts come from one replay on the same seeds.
-- **FR-004**: The model MUST offer two knobs (each off by default, each a candidate key) that make the search stop preferring an
-  action whose modelled effect makes no progress over an available action that does (clarify Q1):
-  - **Stall budget (A):** a no-progress line loses value according to how long the player could keep it up (the PP or HP it
-    costs), so a loop that must end soon is not scored as if it could last.
-  - **Progress tie-break (B):** at the decision, when the top-scored action makes no progress and an action that makes progress
-    scores within a margin of it, the progress action is chosen.
-  The exact form of each is fixed in research from the score breakdown of the diagnosis positions.
-- **FR-005**: With both knobs off, every score MUST be byte-identical to today's. v1, v2, v4 and v5 MUST be unchanged, and every
+- **FR-004**: The Full Restore weight `wFR` (the leaf's value per usable trainer Full Restore) MUST be settable as a candidate key,
+  so a candidate can value forcing a Full Restore more than today (clarify Q3). No other part of the leaf or the search changes.
+- **FR-005**: Without the key, every score MUST be byte-identical to today's. v1, v2, v4 and v5 MUST be unchanged, and every
   replay fixture, digest and determinism test MUST pass unchanged.
-- **FR-006**: The knob MUST NOT change the state the search continues from, and MUST NOT advance the battle's or the real AI's
+- **FR-006**: The key MUST NOT change the state the search continues from, and MUST NOT advance the battle's or the real AI's
   random streams.
-- **FR-007**: The knob MUST NOT change the choice in a position where no action makes progress (the indifferent ties and the
-  no-attacking-option case).
-- **FR-008**: The grid MUST hold both knobs (A and B), each at the strengths stated before the run, played against
-  `expectimax2-v5` at 2,000 paired gauntlets on stall and heal (where the loops are) and on b2thr (the switch-loop screen).
+- **FR-007**: The key's accepted values MUST be bounded (0 to 2, in steps of 0.05), and an invalid value MUST be rejected as other
+  candidate keys are.
+- **FR-008**: The grid MUST be `wFR` in {0.25, 0.5, 0.75, 1.0} on top of `expectimax2-v5`'s options, played at 2,000 paired
+  gauntlets against `expectimax2-v5` and against the reference on stall and heal (where the loops are) and on b2thr (the screen:
+  the weight changes every position's score, and 049 showed a leaf change can break winning play there).
 - **FR-009**: The setting MUST be chosen by this rule: among settings where no grid team's interval lower end is below -0.5 of a
-  level, against `expectimax2-v5` and against the reference alike (clarify Q2), the highest stall change in levels against v5 wins; ties within 0.05 of a level go to the weaker setting. If none qualifies, the
-  knob stays off and the finding is logged.
+  level, against `expectimax2-v5` and against the reference alike (clarify Q2), the highest stall change in levels against v5 wins; ties within 0.05 of a level go to the weight nearest 0.1. If none qualifies, the
+  weight stays 0.1 and the finding is logged.
 - **FR-010**: The chosen setting MUST be measured on all eight R0 teams at 2,000 paired gauntlets on R0 seeds, paired against
   `expectimax2-v5` and against the reference `expectimax2-v4?kPly2=2` (whose sides are cached from 047), converted to levels with
   `runs/050-evidence/steps.json` (050's `levels.py` conversion). The validation log MUST state the verdict: it passes only if
   no team loses more than 0.5 of a level in either comparison and the stall gap narrows (clarify Q2).
-- **FR-011**: The README and the retune doc MUST describe the knobs, the count, the result and its cost.
-- **FR-012**: This feature MUST NOT register a new named player or change any default policy; how a passing setting lands is the
-  owner's decision.
+- **FR-011**: The README and the retune doc MUST describe the Full Restore key, the count, the result and its cost.
+- **FR-012**: This feature MUST NOT register a new named player or change any default policy or any version's `wFR`; how a passing
+  weight lands is the owner's decision.
 
 ### Key Entities
 
 - **No-progress stretch**: a run of consecutive turns with the trainer's active unchanged and nothing lost on the opposing side;
   attributes: gauntlet, trainer, the two actives, length, the player's actions.
-- **Progress**: a change on the opposing side (HP lost, status, lowered stat, hazard on its side, member lost), or a change the
+- **Progress**: a change on the opposing side (HP lost, status, lowered stat, hazard on its side, member lost, a Full Restore
+  or other item spent), or a change the
   player's own move makes for the better on its side.
-- **The knobs**: the stall budget (A) and the progress tie-break (B), each off or a strength; off in v1, v2, v4 and v5.
+- **Full Restore weight `wFR`**: the leaf's value per usable trainer Full Restore; 0.1 in v2, v4 and v5 (v1 has none); now a
+  candidate key.
 - **Comparison base**: `expectimax2-v5`; R0 panel and seeds as in 047 and 050; step table `runs/050-evidence/steps.json`.
 
 ## Success Criteria *(mandatory)*
@@ -203,8 +215,8 @@ The owner sees the chosen setting on all eight R0 teams in levels, with the no-p
 
 - **SC-001**: The count gives the stated result on each hand-built log of US1, and on v5's heal side the Gardevoir-Alakazam loop
   is among the top matchups.
-- **SC-002**: Each US2 scenario shows the stated result on its position; with both knobs off the scores equal today's exactly.
-- **SC-003**: With both knobs off, the Node suite passes with all digests unchanged; v5 on 200 R0 seeds of b2 and stall gives 0
+- **SC-002**: Each US2 scenario shows the stated result on its position; without the key the scores equal today's exactly.
+- **SC-003**: Without the key, the Node suite passes with all digests unchanged; v5 on 200 R0 seeds of b2 and stall gives 0
   discordant pairs against `main`.
 - **SC-004**: On stall and heal, the chosen setting reduces no-progress turns per gauntlet against v5 (both reported with their
   counts).
@@ -217,15 +229,15 @@ The owner sees the chosen setting on all eight R0 teams in levels, with the no-p
 
 - **Expected size.** The failing moves alone bound stall's gain at about 0.3 of a level; the broader loops may add some. A small
   or null result is a valid outcome and is recorded as such (as 048 and 049 were).
-- **Methods** (clarify Q1): the stall budget (A) and the progress tie-break (B) are both built; the grid chooses. A leaf term that
-  values the opposing side's losses more (C) was not chosen: it is the broadest and, by 049's lesson, the likeliest to break
-  winning pivots.
+- **Method** (clarify Q3, replacing Q1): the Full Restore weight is the cause found in research, so it is the one setting tuned.
+  The stall budget and the tie-break were dropped: the budget would help only the Wish loop, and the tie-break would need a margin
+  of about 0.4 to flip the Blissey case. A weight change touches every position, so b2thr is the screen.
 - **Two comparisons** (clarify Q2): against `expectimax2-v5` (the fix's own effect; v5 is the base it is built on) and against
   the reference (the owner's rule as written, so losses cannot add up across features). The reference's 2,000-gauntlet sides are
   cached from 047 and are reused if an identity check shows the reference plays the same under this feature's code; otherwise
   they are rerun (about 3 minutes per team).
 - **The count reads logs.** It is computed from the game's logs, so it is the same for every player and needs no model.
-- **Cost.** All local, no paid compute. Grid: about 3 teams × (2 knobs × about 3 strengths) × 2,000 gauntlets, about 2 h. Panel: 8 teams × 2,000,
+- **Cost.** All local, no paid compute. Grid: 3 teams × 4 weights × 2,000 gauntlets, plus v5's and the reference's sides on those teams, about 1 h. Panel: 8 teams × 2,000,
   about 40 min. Gates: about 2 h.
 - **Out of scope:** own flinch odds and second-ply switches (later R3 parts); the 047 / 049 revisit (after this feature); changing
   the default player (R5).
