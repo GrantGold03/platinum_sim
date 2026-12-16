@@ -38,7 +38,7 @@ during a run; gating commands never piped; times from `date`, Eastern; every ste
 **Goal**: `wFR` settable per candidate (FR-004 to FR-007); without it, nothing changes.
 **Independent test**: key parsing, identity at 0.1, and the diagnosis positions' flips.
 
-- [ ] T005 [P] [US2] Write `sim/test/wfr_key.test.mjs`: (a) `playerPolicyFor` accepts `wFR=0`, `0.25`, `1`, `1.0`, `2` and
+- [X] T005 [P] [US2] Write `sim/test/wfr_key.test.mjs`: (a) `playerPolicyFor` accepts `wFR=0`, `0.25`, `1`, `1.0`, `2` and
   rejects `-0.1`, `2.05`, `0.33`, `abc`, empty and a repeated key with `invalid_policy` (contract); (b) the v5 candidate name with
   `&wFR=0.1` plays two full gauntlets (heal seeds from R0, `log: 'full'`) identical to `expectimax2-v5`, with a control that
   `&wFR=1` differs in at least one decision; (c) the Gardevoir position (heal R0 seed 17, Lucian turn 7) scores Wish highest at
@@ -47,12 +47,12 @@ during a run; gating commands never piped; times from `date`, Eastern; every ste
   weight (US2 scenario 3, logged). Seeds come from `deriveSeed("v5-r0|<team>", i, 0)` (`sim/seeds.mjs`). The heal and
   stall worker teams are not under `sim/` (R0's teams are in the gitignored `runs/v5-r0/teams/`), so T005 first writes them to a
   fixture `sim/test/wfr_positions.json` (the R0 `team_requests` output for heal and stall, data only). Run red.
-- [ ] T006 [US2] Add `wFR` to `CANDIDATE_KEYS` in `sim/gauntlet.mjs` (matchW's parser shape: `^\d(\.\d{1,2})?$`, ≤ 2, multiple
+- [X] T006 [US2] Add `wFR` to `CANDIDATE_KEYS` in `sim/gauntlet.mjs` (matchW's parser shape: `^\d(\.\d{1,2})?$`, ≤ 2, multiple
   of 0.05; comment `// 051: the leaf's value per usable trainer Full Restore (v5 retune R3)`); T005 green
-- [ ] T007 [US2] US2 scenario 4 (hand-built leaf): in `sim/test/wfr_key.test.mjs`, a leaf with one usable Full Restore scored
+- [X] T007 [US2] US2 scenario 4 (hand-built leaf): in `sim/test/wfr_key.test.mjs`, a leaf with one usable Full Restore scored
   at w and at 0.1 differs by exactly -(w - 0.1) × the count of usable Full Restores (`_internal.leafValue` on a root state with
   `horizon` 0)
-- [ ] T008 [US2] Node suite inside `sim/` (`npm test`), alone: all pass, digests unchanged (SC-003 first half); log the count
+- [X] T008 [US2] Node suite inside `sim/` (`npm test`), alone: all pass, digests unchanged (SC-003 first half); log the count
 
 ## Phase 5: User Story 3 - Grid, choice, panel and verdict (Priority: P1)
 
