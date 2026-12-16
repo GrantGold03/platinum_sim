@@ -6,7 +6,7 @@
 - **Next: R3's do-nothing-moves fix**, a new Spec Kit feature (051), judged by the restated rule against `expectimax2-v5`
   (no panel team loses more than 0.5 of a level; the stall gap narrows). Start with `/speckit-specify`; first a short read-only
   diagnosis of which do-nothing moves the player picks (R0's failed-move counts, `runs/v5-r0/report.md`).
-- **Open owner questions (raised 2026-12-15, no decision yet):** under the restated rule 047's H = 4 and 049's matchW ≤ 0.5 pass on
+- **Decided 2026-12-16 (owner): revisit 047's H = 4 and 049's matchW ≤ 0.5 after 051.** (Raised 2026-12-15:) under the restated rule 047's H = 4 and 049's matchW ≤ 0.5 pass on
   the teams their grids measured (never run on the full panel; matchW is about 4 times slower). Revisit or not is the owner's call.
 
 **Done 2026-12-15 (050):**
