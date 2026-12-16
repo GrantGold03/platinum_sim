@@ -1219,7 +1219,8 @@ Measured run times:
   had hidden a weakness in how the two-turn leaf values switching tempo. The fix is kept for v5 (owner); the position-scoring work
   (R2) or the search-shape work (R3) must win the loss back before v5 ships. v4 is unaffected (knob off). After 047's horizon
   (H = 1) the rain loss is no longer supported (-1.5 points against the reference, p 0.12). Instead, the threshold team (b2thr)
-  shows a supported 2.3-point loss (p 0.03), which R3 must address before v5 ships.
+  shows a supported 2.3-point loss (p 0.03). Under the owner's rule in levels (050, 2026-12-14) that loss is 0.054 of a level,
+  within the rule, and v5 is registered by name; v4 stays the default until the retune's adopt step.
 - **Battle style is Shift by default since 2026-11-04 (feature 023).** Platinum's default is Shift (after the
   trainer's Pokemon faints and yours does not, the trainer's next Pokemon is named and you may switch for free before
   it enters). `--battle-style set` keeps Showdown's behaviour as the reference; every result made before 2026-11-04

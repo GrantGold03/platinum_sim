@@ -1,4 +1,4 @@
-# START HERE (updated 2026-12-16 3:31 PM EST; 051 merged; nothing running)
+# START HERE (updated 2026-12-16 4:40 PM EST; nightly save; 051 merged; nothing running)
 
 **State.** `main` is checked out, in sync with origin; 051 merged (the merge commit follows this edit). Nothing is running.
 - **Resume checks:** `git status -sb` shows `main...origin/main`; `pgrep -a -x node; pgrep -a pytest` is empty.
@@ -23,6 +23,8 @@
 
 **Where things live:** `specs/051-do-nothing-loops/validation-log.md`, `evidence/` (grid, panel, diagnosis); caches
 `runs/051-evidence/sides/` (code hash of 051; v5 and the reference for all 8 teams, with `noprog`).
+Scratchpad copies: `runs/051-evidence/scratchpad-2026-12-16/` (diagnosis scripts, seed files, gate logs, job outputs;
+`SHA256SUMS` verified against the originals).
 
 **Working rules (unchanged):**
 - **Spec Kit:** for every change; clarify and analyze are never skipped; apply analyze fixes without asking.
