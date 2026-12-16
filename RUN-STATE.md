@@ -7,7 +7,7 @@
   (no panel team loses more than 0.5 of a level; the stall gap narrows). Start with `/speckit-specify`; first a short read-only
   diagnosis of which do-nothing moves the player picks (R0's failed-move counts, `runs/v5-r0/report.md`).
 - **Decided 2026-12-16 (owner): revisit 047's H = 4 and 049's matchW ≤ 0.5 after 051.** (Raised 2026-12-15:) under the restated rule 047's H = 4 and 049's matchW ≤ 0.5 pass on
-  the teams their grids measured (never run on the full panel; matchW is about 4 times slower). Revisit or not is the owner's call.
+  the teams their grids measured (never run on the full panel; matchW is about 4 times slower). Run them on the full panel against v5 then.
 
 **Done 2026-12-15 (050):**
 - **Points per level** (the reference one level lower, 2,000 paired gauntlets, R0 seeds): b2thr 42.35 (R0: 44.8), rain 30.80,
