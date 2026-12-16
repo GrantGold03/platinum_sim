@@ -1,31 +1,28 @@
-# START HERE (updated 2026-12-15 4:47 PM EST; nightly save; nothing running; 050 merged)
+# START HERE (updated 2026-12-16 3:33 PM EST; 051 merged; nothing running)
 
-**State.** `main` is checked out, in sync with origin; 050 merged as 814beba (then this save's doc commit). Nothing is running.
-- **Resume checks:** `git status -sb` shows `main...origin/main`; `git log --oneline -1` shows this save;
-  `pgrep -a -x node; pgrep -a pytest` is empty.
-- **Next: R3's do-nothing-moves fix**, a new Spec Kit feature (051), judged by the restated rule against `expectimax2-v5`
-  (no panel team loses more than 0.5 of a level; the stall gap narrows). Start with `/speckit-specify`; first a short read-only
-  diagnosis of which do-nothing moves the player picks (R0's failed-move counts, `runs/v5-r0/report.md`).
-- **Decided 2026-12-16 (owner): revisit 047's H = 4 and 049's matchW ≤ 0.5 after 051.** (Raised 2026-12-15:) under the restated rule 047's H = 4 and 049's matchW ≤ 0.5 pass on
-  the teams their grids measured (never run on the full panel; matchW is about 4 times slower). Run them on the full panel against v5 then.
+**State.** `main` is checked out, in sync with origin; 051 merged (the merge commit follows this edit). Nothing is running.
+- **Resume checks:** `git status -sb` shows `main...origin/main`; `pgrep -a -x node; pgrep -a pytest` is empty.
+- **Next (owner, 2026-12-16): revisit 047's H = 4 and 049's matchW ≤ 0.5 on the full 8-team panel**, judged by the rule in levels
+  against v5 and against the reference (051's clarify Q2: both must pass). A new Spec Kit feature (052). `fr051.py` is the model
+  for the runner (R0's `run_side` with `SIDES` redirected, the identity check against 047's caches, 050's `change()`, the
+  `noprog` count); H = 4 is `expectimax2-v4?kPly2=2&hitClear=1&horizon=4`, matchW is `...&horizon=1&matchW=<w>` (about 4 times
+  slower).
 
-**Done 2026-12-15 (050):**
-- **Points per level** (the reference one level lower, 2,000 paired gauntlets, R0 seeds): b2thr 42.35 (R0: 44.8), rain 30.80,
-  b2 15.35, heal 14.95, check 9.35, bench 4.35, stall 4.00 (measured one level UP: stall's Gardevoir's Hypnosis is illegal at 59),
-  ref 0.85 (interval includes 0: ref's conversion is unstable, so a 0.43-point loss there counts as half a level).
-- **v5 passes**: worst team bench -0.057 of a level, b2thr -0.054; stall gap 0.2015 → 0.1705.
-- **`expectimax2-v5` registered** (`V5_OPTS = V4_OPTS + kPly2 2 + hitClear + horizon 1 + seedName 'expectimax2-v4'`): equal to the
-  candidate and to 047's cached sides (0 discordant on b2 and stall). The default stays `expectimax2-v4` until R5.
-- **Gates**: Node 589; pytest 811 passed, 4 xfailed in 1 h 53 min.
+**Done 2026-12-16 (051, R3 do-nothing moves): failed, recorded.**
+- **Diagnosis:** v5 picks a failing move for 4% of stall's and 2.4% of heal's status moves, always as its top choice. Score
+  breakdowns: the loops turn on the **trainer's Full Restores** (hitting into Full Restore range, or a status, gets healed; the
+  spent Full Restore counts `wFR` 0.1). Roserade's wait on Bertha's Hippowdon is good play (it KOs from outside the range).
+- **Owner decisions:** Q2 judge against v5 AND the reference; Q3 (after the research) tune `wFR` instead of a stall budget or a
+  tie-break; playing around Full Restore range is good play.
+- **Result:** `wFR` 0.25 chosen by the grid (0.5 to 1.0 collapse every team). Panel: stall +0.65 of a level, but the reference
+  team -0.82 against v5 (14 clears in 2,000 on its 0.85-point step); passes against the reference. No-progress turns not reduced
+  on stall or heal. The `wFR` key stays; no version changed.
+- **New standard output:** every side's counts carry `noprog` (stretches of 3+ turns with nothing lost on the trainer's side) and
+  `-immune` with failed moves (`specs/051-do-nothing-loops/scripts/noprog.py`, `fr051.py`).
+- **Gates:** Node 595; pytest 819 passed, 4 xfailed in 1 h 49 min.
 
-**Where things live:**
-- `specs/050-v5-register/validation-log.md`, `evidence/levels-report.md` (v5 verdict and 046 to 049 in levels), `scripts/levels.py`
-  (`calibrate`, `judge`, `identity`; `judge` reruns in seconds from the caches).
-- Caches: `runs/050-evidence/` (m1-sides, ident-sides, teams, steps.json, levels-report.*).
-- Scratchpad copies: `runs/050-evidence/scratchpad-2026-12-15/` (gate logs, job outputs; `SHA256SUMS` verified) and
-  `scratchpad-2026-12-14/`.
-- Judging a new knob under the rule: run it on the 8-team panel against the reference (as 047's panel), then convert with
-  `runs/050-evidence/steps.json` (levels.py's `change()` / `setting_verdict()`).
+**Where things live:** `specs/051-do-nothing-loops/validation-log.md`, `evidence/` (grid, panel, diagnosis); caches
+`runs/051-evidence/sides/` (code hash of 051; v5 and the reference for all 8 teams, with `noprog`).
 
 **Working rules (unchanged):**
 - **Spec Kit:** for every change; clarify and analyze are never skipped; apply analyze fixes without asking.
@@ -34,14 +31,13 @@
 - **Times:** read them from `date`, in Eastern.
 - **Staging:** stage only the files meant; never the owner's untracked `.specify/assessments/`, `.specify/extensions*`,
   `.claude/skills/speckit-assess-*`, `held_items.md`, or the deleted `.claude/scheduled_tasks.lock`.
-- **Commits and merges:** push every code commit. Merge to `main` after both gates (Node inside `sim/`, then the full pytest of
-  about 2 h). Feature branches in the main checkout.
+- **Commits and merges:** push every code commit. Merge to `main` after both gates. Feature branches in the main checkout.
 
 **Traps learned:**
-- A team may be illegal one level lower (a move learned at exactly its level): the calibration falls back to one level up.
-- Teams near 100% clear (ref) have tiny steps; their level conversions are unstable.
-- Candidate names seed from `expectimax2-v4`; a registered retuned name needs `seedName` to play the same games.
-- A static matchup term in the leaf breaks switch pivots that exploit immunities (049).
+- The leaf's Full Restore count follows the trainer AI's slot rule (`frUsable`), so a KO can raise it; high `wFR` collapses play.
+- Teams near 100% clear (ref) have tiny steps; one comparison there can fail the rule on 14 clears in 2,000.
+- Any `sim/` change changes the code hash: R0 side caches miss and rerun (about 3 min per side); compare to 047's caches.
+- A team may be illegal one level lower; candidate names seed from `expectimax2-v4`.
 
 ## Previous START HERE (2026-12-15 1:48 PM EST, then 2026-12-14 5:52 PM EST)
 
