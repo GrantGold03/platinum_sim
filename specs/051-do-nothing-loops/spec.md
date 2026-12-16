@@ -118,7 +118,7 @@ search counts that as progress and no longer picks the action that changes nothi
    the choice and scores are logged (no fixed answer: the stall there is reasonable play).
 4. **Given** a hand-built leaf where the trainer has one Full Restore and its active falls under 25%, **When** scored at weight w,
    **Then** the leaf equals today's leaf with the Full Restore term at w (that is, it changes by exactly -(w - 0.1) times the
-   count of usable Full Restores).
+   count of usable Full Restores the leaf keeps after its assumed heal of the active).
 5. **Given** no `wFR` key in the candidate name, **When** any position is scored, **Then** the score is byte-identical to today's.
 
 ---
@@ -174,8 +174,8 @@ The owner sees the chosen setting on all eight R0 teams in levels, with the no-p
   change it with a reason) and MUST record the trainer, the two actives and the player's actions in it.
 - **FR-002**: The diagnostics MUST also keep today's failed-move count, and MUST count "-immune" results with the failures.
 - **FR-003**: The counts MUST be standard output for every candidate in the panel report (stretches per gauntlet, turns in them,
-  top matchups), computed from the game logs the panel run already produces, with no extra replay. Cached sides from before this
-  feature keep counts only (no logs), so their no-progress counts come from one replay on the same seeds.
+  top matchups), computed from the game logs the panel run already produces, with no extra replay. Sides cached before this feature
+  keep counts only (no logs); this feature's code change reruns them anyway (research R5).
 - **FR-004**: The Full Restore weight `wFR` (the leaf's value per usable trainer Full Restore) MUST be settable as a candidate key,
   so a candidate can value forcing a Full Restore more than today (clarify Q3). No other part of the leaf or the search changes.
 - **FR-005**: Without the key, every score MUST be byte-identical to today's. v1, v2, v4 and v5 MUST be unchanged, and every
@@ -216,8 +216,8 @@ The owner sees the chosen setting on all eight R0 teams in levels, with the no-p
 - **SC-001**: The count gives the stated result on each hand-built log of US1, and on v5's heal side the Gardevoir-Alakazam loop
   is among the top matchups.
 - **SC-002**: Each US2 scenario shows the stated result on its position; without the key the scores equal today's exactly.
-- **SC-003**: Without the key, the Node suite passes with all digests unchanged; v5 on 200 R0 seeds of b2 and stall gives 0
-  discordant pairs against `main`.
+- **SC-003**: Without the key, the Node suite passes with all digests unchanged; v5 and the reference, rerun under
+  this feature's code, equal 047's cached sides gauntlet for gauntlet on every team they are run on (research R5).
 - **SC-004**: On stall and heal, the chosen setting reduces no-progress turns per gauntlet against v5 (both reported with their
   counts).
 - **SC-005**: The panel verdict is stated: every team's change in levels with its interval in both comparisons, the stall gap before and after, and
