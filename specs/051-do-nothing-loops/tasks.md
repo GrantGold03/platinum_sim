@@ -7,7 +7,7 @@ during a run; gating commands never piped; times from `date`, Eastern; every ste
 
 ## Phase 1: Setup
 
-- [ ] T001 Create `specs/051-do-nothing-loops/validation-log.md` with the R0 to R2 diagnosis summary (times, controls, results,
+- [X] T001 Create `specs/051-do-nothing-loops/validation-log.md` with the R0 to R2 diagnosis summary (times, controls, results,
   pointers to `evidence/diagnosis/`) and the clarify decisions (Q2; Q3 replacing Q1)
 
 ## Phase 2: Foundational
@@ -19,15 +19,15 @@ during a run; gating commands never piped; times from `date`, Eastern; every ste
 **Goal**: every side's counts carry `noprog` (FR-001 to FR-003) and `failed` includes `-immune` (FR-002).
 **Independent test**: the hand-built logs give their stated stretches.
 
-- [ ] T002 [P] [US1] Write `tests/unit/test_noprog_count.py` (loads `specs/051-do-nothing-loops/scripts/noprog.py` by path, as
+- [X] T002 [P] [US1] Write `tests/unit/test_noprog_count.py` (loads `specs/051-do-nothing-loops/scripts/noprog.py` by path, as
   `tests/unit/test_paired_policies.py` does): a 5-turn Wish loop log gives one stretch of 5 with the trainer and both actives;
   a log with poison `-damage` on `p2a` every turn gives none; a switch loop (player `switch` lines, trainer active unchanged, no
   `p2a` damage) gives one stretch; a 2-turn pause gives none (min length 3); a `-heal|p2a|...|[from] item: Full Restore` turn
   breaks a stretch; a `p2a` switch ends one; duplicated `|split|` lines do not double-count; the output is deterministic.
   Run it red (no module yet).
-- [ ] T003 [US1] Write `specs/051-do-nothing-loops/scripts/noprog.py`: `stretches(lines, min_len=3)` and `reduce_side(logs,
+- [X] T003 [US1] Write `specs/051-do-nothing-loops/scripts/noprog.py`: `stretches(lines, min_len=3)` and `reduce_side(logs,
   trainers)` per research R4 and the contract; T002 green
-- [ ] T004 [US1] Write `specs/051-do-nothing-loops/scripts/fr051.py` part 1: imports `r0_baseline` (as `levels.py` does), sets
+- [X] T004 [US1] Write `specs/051-do-nothing-loops/scripts/fr051.py` part 1: imports `r0_baseline` (as `levels.py` does), sets
   `R0.SIDES = runs/051-evidence/sides`, wraps `R0.reduce_logs` so each side's `counts` also gets `noprog` (from `noprog.py`) and
   `failed` counts `-immune` too; the trainer per battle from the gauntlet result; mode `count-check`: v5 on heal's first 200
   seeds (scratch cache folder, no report) printing the top matchups, with Gardevoir vs Alakazam (Lucian) expected among them
