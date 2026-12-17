@@ -75,3 +75,29 @@ Control: the bases were reused (hash `sha256:d136a6b8...`). Speed is 3.06 to 3.6
   - b2thr's no-progress turns fall from 8.63 to 1.33: the term breaks the Rotom/Weavile switch loop (049's finding), and b2thr
     loses 6.7 points; its losses at Lucian rise from 93 to 219.
   - It is about 4 times slower.
+
+## T007 matchW 0.1 panel (2026-12-17, 12:39:48 to 1:58:25 PM EST; `runs/052-evidence/panel-mw0.1.md`)
+
+Control: the bases were reused (same hash). Speed is 3.28 to 3.70 gauntlets per second against v5's 11.0 to 13.9, about 3.6 to
+3.9 times slower: the term is on.
+
+| team | vs v5 (levels, 95%) | vs reference (levels, 95%) | no-progress turns per gauntlet (v5) | failed moves (v5) |
+|---|---|---|---|---|
+| b2thr | −0.151 [−0.203, −0.099] | −0.205 | 1.16 (8.63) | 8 (6) |
+| b2 | +0.016 | +0.026 | 0.46 (0.50) | 3 (1) |
+| check | +0.112 [−0.020, +0.244] | +0.187 | 0.71 (0.76) | 1 (1) |
+| stall | +0.325 [−0.246, +0.896] | +1.275 [+0.621, +1.929] | 4.51 (4.50) | 742 (670) |
+| heal | −0.087 [−0.232, +0.058] | −0.017 | 5.39 (4.64) | 1,053 (454) |
+| rain | +0.062 [+0.006, +0.117] | +0.013 | 0.73 (0.88) | 7 (7) |
+| ref | −0.471 [−1.200, +0.258] | +0.412 | 1.97 (1.68) | 56 (58) |
+| bench | +0.080 | +0.023 | 1.78 (1.64) | 209 (258) |
+
+- **Against v5: PASS.** The worst team is ref at −0.471 (under the limit on the point estimate as well). The stall gap narrows
+  from 0.1705 to 0.168.
+- **Against the reference: PASS.** The worst team is b2thr at −0.205, and the stall gap narrows from 0.2015 to 0.168.
+- **Overall: PASS.**
+- **Notes:**
+  - The gap narrows by only 0.0025 against v5: stall and check both gain (+1.3 and +1.05 points). Stall's gain against v5 is not
+    supported (interval [−0.25, +0.90] of a level).
+  - b2thr's losses at Lucian rise from 93 to 260 (the switch loop again; no-progress turns 8.63 to 1.16).
+  - It is about 3.7 times slower.

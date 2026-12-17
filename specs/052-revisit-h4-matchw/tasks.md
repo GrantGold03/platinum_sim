@@ -47,7 +47,7 @@
 
 - [X] T006 [US2] Run `rev052.py panel --cand mw0.25`, alone, and record it in the validation log, with its speed against v5's
   (expected 3.5 to 4 times slower: the control that the term is on, research R3).
-- [ ] T007 [US2] Run `rev052.py panel --cand mw0.1`, alone, and record it as in T006.
+- [X] T007 [US2] Run `rev052.py panel --cand mw0.1`, alone, and record it as in T006.
 - [ ] T008 [US2] Run `rev052.py panel --cand mw0.5`, alone, and record it as in T006.
 - [ ] T009 [US2] Run `rev052.py summary`, and record the passing list and the best (FR-006) in the validation log.
 
