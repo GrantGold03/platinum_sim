@@ -213,6 +213,24 @@ failed Recovers, 23 failed Sings. v2 (no 040 to 042 model) on the stall team: 73
    gap 0.2015 to 0.145) but fails against v5 on ref (-0.82 of a level, 14 clears in 2,000 on its unstable step); b2 -0.10, rain
    -0.08, check +0.01, bench -0.07. No-progress turns per gauntlet rose on heal (4.64 to 7.22) and stayed on stall (4.50 to
    4.62). The key stays, no version changed. Details: `specs/051-do-nothing-loops/validation-log.md`.
+10. **The revisit of H = 4 and matchW ≤ 0.5 (052, 2026-12-17): no code change.**
+    - **Setup:** each setting ran on top of v5's options on all eight R0 teams, 2,000 paired gauntlets each, against v5 and
+      against the reference. It must pass both. The ref team fails only on a supported loss (its interval's upper end below
+      −0.5; clarify Q1).
+    - **Controls:** the bases were reused (same code hash), and H = 4 equals 047's sides on stall, heal and rain.
+    - **H = 4: FAIL** against v5 on heal (−0.552 [−0.722, −0.381]); stall +2.75 levels; the stall gap goes from 0.1705 to 0.047;
+      the other teams are within −0.15. It passes against the reference (heal −0.482). No-progress turns fall on stall
+      (4.50 to 3.31) and heal (4.64 to 2.62). It runs at about 0.87 times v5's speed.
+    - **matchW 0.1: PASS.** The worst team is ref, −0.471 against v5 (not supported). Stall +0.33 levels, not supported. The gap
+      goes from 0.1705 to 0.168.
+    - **matchW 0.25: PASS.** The worst team is check, −0.385. Stall +0.10 levels. The gap goes from 0.1705 to 0.1305, mostly
+      through check's loss.
+    - **Both passing weights:** b2thr loses about 0.15 levels, with losses at Lucian 93 to 260 and to 219 (049's switch loop),
+      and they run about 3.8 times slower.
+    - **matchW 0.5: FAIL** (check −1.70, heal −0.65). Its gap "narrows" to 0.0135 only because check collapses: the gap part
+      of the rule can be met by making check worse.
+    - **Best by FR-006:** matchW 0.1. Nothing is registered (FR-008).
+    - Details: `specs/052-revisit-h4-matchw/validation-log.md`.
 4. **Proposed next steps**: (a) `kPly2: 2` **ships with R2, not alone (owner, 2026-12-09)**: v5 first appears with the
    position-scoring work; (b) R1, the move-hit record fix; (c) R2, the leaf terms past the horizon, measured on the
    stall and heal teams first, with the failed-move counts as a diagnostic; **decided (owner, 2026-12-09): the reference for measuring

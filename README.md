@@ -116,6 +116,17 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
     so it fails the rule against v5 (it passes against the reference). It did not reduce no-progress turns on stall or heal, and
     weights of 0.5 and up collapse every team. A no-progress count (stretches of 3+ turns with nothing lost on the trainer's
     side) is now standard diagnostic output. Details: `specs/051-do-nothing-loops/validation-log.md`.
+  - **Revisit of H = 4 and matchW on all eight teams (feature 052, no code change): no clear winner.** The panel compared each
+    setting against `expectimax2-v5` and the reference. The ref team counts only when a loss is supported, because its
+    0.85-point step is unstable.
+    - **H = 4** (`expectimax2-v4?kPly2=2&hitClear=1&horizon=4`): stall +2.75 levels against v5, and the stall gap goes from 0.17
+      to 0.05. It **fails** on heal at −0.552 of a level against v5; it passes against the reference.
+    - **matchW 0.1 and 0.25** (`...&horizon=1&matchW=w`): **pass** the rule.
+      - The stall gains (+0.33 and +0.10 levels) are not supported.
+      - b2thr loses 0.15 levels: the matchup term breaks the winning switch loop against Lucian's Alakazam again.
+      - Both run about 3.8 times slower.
+    - **matchW 0.5 fails** (check −1.70 levels, heal −0.65).
+    - Nothing is registered; the decision is the owner's. Details: `specs/052-revisit-h4-matchw/validation-log.md`.
   On the T056 benchmark team (2,000 paired runs, rerun 2026-10-08) v2 cleared 1,706, v1 1,020 and
   greedy 298.
 - **Legality** (checked by an independent validator on every output):

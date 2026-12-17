@@ -55,7 +55,7 @@
 
 - [X] T010 [US3] Copy `runs/052-evidence/*.md` and `*.json` (not the sides) and the run outputs into
   `specs/052-revisit-h4-matchw/evidence/`.
-- [ ] T011 [US3] Update `README.md`, `docs/v4-retune-research.md` (§7 next steps, the 047 and 049 notes) and
+- [X] T011 [US3] Update `README.md`, `docs/v4-retune-research.md` (§7 next steps, the 047 and 049 notes) and
   `docs/FUTURE-FEATURES.md` with each verdict, the gains and losses in levels, and the speed (FR-007). No player is registered
   (FR-008).
 
