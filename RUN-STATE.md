@@ -1,6 +1,6 @@
-# START HERE (updated 2026-12-17 5:21 PM EST; 052 merged; nothing running)
+# START HERE (updated 2026-12-17 5:33 PM EST; nightly save; 052 merged; nothing running)
 
-**State.** `main` is checked out, in sync with origin; 052 merged (the merge commit follows this edit). Nothing is running.
+**State.** `main` is checked out, in sync with origin; 052 merged (ed1bb59). Nothing is running.
 - **Resume checks:** `git status -sb` shows `main...origin/main`; `pgrep -a -x node; pgrep -a pytest` is empty.
 - **Next: the owner's decision on 052's result** (asked 2026-12-17, not yet answered):
   - adopt matchW 0.1 (passes, but no supported stall gain, about 3.8 times slower, re-breaks b2thr's switch loop);
@@ -21,6 +21,8 @@
 - **Gates:** Node 595; pytest 828 passed, 4 xfailed in 1 h 55 min.
 - **Where things live:** `specs/052-revisit-h4-matchw/validation-log.md`, `evidence/` (panels, summary, run outputs, gate logs);
   runner `scripts/rev052.py`; sides in `runs/052-evidence/sides/`.
+  Scratchpad copies: `runs/052-evidence/scratchpad-2026-12-17/` (run outputs, gate logs, background job outputs;
+  `SHA256SUMS` verified against the originals).
 
 **Working rules (unchanged):**
 - **Spec Kit:** for every change; clarify and analyze are never skipped; apply analyze fixes without asking.
