@@ -140,3 +140,11 @@ Control: the bases were reused (same hash). Speed is 2.78 to 3.55 gauntlets per 
   - The pass is under the rule as written; whether to adopt is the owner's decision (FR-008).
 - **H = 4** is the only candidate with a large, supported stall gain (+2.75 levels against v5). It fails by 0.052 of a level on
   heal against v5, and it passes against the reference.
+
+## T012 to T014 gates (2026-12-17)
+
+- **T012:** `git diff main --stat -- sim/ src/` is empty. Control: the same command on `README.md` shows its 11 lines.
+- **T013, Node (inside `sim/`, alone, 3:23 to 3:25 PM EST):** tests 595, pass 595, fail 0, exit 0
+  (`evidence/node052_gate.txt`).
+- **T014, full pytest (alone, 3:25 to 5:20 PM EST):** **828 passed, 4 xfailed, 1 warning in 6,876.19 s (1:54:36)**, exit 0
+  (`evidence/pytest052_gate.txt`). That is 051's 819 plus the 9 verdict tests.

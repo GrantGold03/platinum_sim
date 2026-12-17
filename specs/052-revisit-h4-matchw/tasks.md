@@ -61,10 +61,10 @@
 
 ## Phase 6: Polish and gates
 
-- [ ] T012 Confirm `git diff main --stat -- sim/ src/` is empty (FR-002, SC-005).
-- [ ] T013 Node gate: `npm test` inside `sim/`, alone. Record the count.
-- [ ] T014 Full pytest gate, alone. Record the counts and time.
-- [ ] T015 Update RUN-STATE.md, commit, push, and merge to `main` after both gates.
+- [X] T012 Confirm `git diff main --stat -- sim/ src/` is empty (FR-002, SC-005).
+- [X] T013 Node gate: `npm test` inside `sim/`, alone. Record the count.
+- [X] T014 Full pytest gate, alone. Record the counts and time.
+- [X] T015 Update RUN-STATE.md, commit, push, and merge to `main` after both gates.
 
 ## Dependencies
 

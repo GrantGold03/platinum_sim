@@ -1,4 +1,45 @@
-# START HERE (updated 2026-12-16 4:40 PM EST; nightly save; 051 merged; nothing running)
+# START HERE (updated 2026-12-17 5:21 PM EST; 052 merged; nothing running)
+
+**State.** `main` is checked out, in sync with origin; 052 merged (the merge commit follows this edit). Nothing is running.
+- **Resume checks:** `git status -sb` shows `main...origin/main`; `pgrep -a -x node; pgrep -a pytest` is empty.
+- **Next: the owner's decision on 052's result** (asked 2026-12-17, not yet answered):
+  - adopt matchW 0.1 (passes, but no supported stall gain, about 3.8 times slower, re-breaks b2thr's switch loop);
+  - go after H = 4's heal loss (H = 4: stall +2.75 levels against v5, fails on heal by 0.052 of a level);
+  - or move on to R3's remaining parts (own flinch odds, second-ply switches).
+  Also flagged: the gap rule can be met by making check worse (matchW 0.5 "narrows" the gap to 0.0135 while check loses 1.70 levels).
+
+**Done 2026-12-17 (052, revisit H = 4 and matchW ≤ 0.5 on the full panel, no code change):**
+- **Owner decisions:** clarify Q1, the ref team fails only on a supported loss (interval upper end below −0.5 of a level);
+  Q2, matchW weights 0.1, 0.25 and 0.5.
+- **Controls:** the bases were reused from 051 (same code hash); H = 4 equals 047's sides on stall, heal and rain.
+- **Verdicts** (against v5 / against the reference):
+  - H = 4 FAIL (heal −0.552 / passes);
+  - matchW 0.1 PASS (worst ref −0.471, b2thr −0.205);
+  - matchW 0.25 PASS (worst check −0.385 / −0.310);
+  - matchW 0.5 FAIL (check −1.70, heal −0.65).
+  Best by FR-006: matchW 0.1. Nothing registered.
+- **Gates:** Node 595; pytest 828 passed, 4 xfailed in 1 h 55 min.
+- **Where things live:** `specs/052-revisit-h4-matchw/validation-log.md`, `evidence/` (panels, summary, run outputs, gate logs);
+  runner `scripts/rev052.py`; sides in `runs/052-evidence/sides/`.
+
+**Working rules (unchanged):**
+- **Spec Kit:** for every change; clarify and analyze are never skipped; apply analyze fixes without asking.
+- **Running:** measurements and suites run alone (`pgrep` empty first). No edits to `sim/` or tracked docs during a run. Never pipe
+  a gating command. Wait on background jobs through run_in_background.
+- **Times:** read them from `date`, in Eastern.
+- **Staging:** stage only the files meant; never the owner's untracked `.specify/assessments/`, `.specify/extensions*`,
+  `.claude/skills/speckit-assess-*`, `held_items.md`, or the deleted `.claude/scheduled_tasks.lock`.
+- **Commits and merges:** push every code commit. Merge to `main` after both gates. Feature branches in the main checkout.
+
+**Traps learned:**
+- The leaf's Full Restore count follows the trainer AI's slot rule (`frUsable`), so a KO can raise it; high `wFR` collapses play.
+- Teams near 100% clear (ref) have tiny steps; one comparison there can fail the rule on 14 clears in 2,000. Since 052 the ref
+  team fails only on a supported loss (clarify Q1); 050's `setting_verdict` is unchanged.
+- The stall gap can narrow because check gets worse (052, matchW 0.5); read check's change next to the gap.
+- Any `sim/` change changes the code hash: R0 side caches miss and rerun (about 3 min per side); compare to 047's caches.
+- A team may be illegal one level lower; candidate names seed from `expectimax2-v4`.
+
+## Previous START HERE (2026-12-16 4:40 PM EST)
 
 **State.** `main` is checked out, in sync with origin; 051 merged (the merge commit follows this edit). Nothing is running.
 - **Resume checks:** `git status -sb` shows `main...origin/main`; `pgrep -a -x node; pgrep -a pytest` is empty.
@@ -25,21 +66,6 @@
 `runs/051-evidence/sides/` (code hash of 051; v5 and the reference for all 8 teams, with `noprog`).
 Scratchpad copies: `runs/051-evidence/scratchpad-2026-12-16/` (diagnosis scripts, seed files, gate logs, job outputs;
 `SHA256SUMS` verified against the originals).
-
-**Working rules (unchanged):**
-- **Spec Kit:** for every change; clarify and analyze are never skipped; apply analyze fixes without asking.
-- **Running:** measurements and suites run alone (`pgrep` empty first). No edits to `sim/` or tracked docs during a run. Never pipe
-  a gating command. Wait on background jobs through run_in_background.
-- **Times:** read them from `date`, in Eastern.
-- **Staging:** stage only the files meant; never the owner's untracked `.specify/assessments/`, `.specify/extensions*`,
-  `.claude/skills/speckit-assess-*`, `held_items.md`, or the deleted `.claude/scheduled_tasks.lock`.
-- **Commits and merges:** push every code commit. Merge to `main` after both gates. Feature branches in the main checkout.
-
-**Traps learned:**
-- The leaf's Full Restore count follows the trainer AI's slot rule (`frUsable`), so a KO can raise it; high `wFR` collapses play.
-- Teams near 100% clear (ref) have tiny steps; one comparison there can fail the rule on 14 clears in 2,000.
-- Any `sim/` change changes the code hash: R0 side caches miss and rerun (about 3 min per side); compare to 047's caches.
-- A team may be illegal one level lower; candidate names seed from `expectimax2-v4`.
 
 ## Previous START HERE (2026-12-15 1:48 PM EST, then 2026-12-14 5:52 PM EST)
 
