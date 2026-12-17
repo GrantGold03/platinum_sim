@@ -1,0 +1,1087 @@
+{
+ "cand": "h4",
+ "policy": "expectimax2-v4?kPly2=2&hitClear=1&horizon=4",
+ "rows": [
+  {
+   "w": "h4",
+   "team": "b2thr",
+   "vs_v5": {
+    "team": "b2thr",
+    "base": 0.7775,
+    "cand": 0.774,
+    "change": -0.0035,
+    "change_ci95": [
+     -0.0185,
+     0.0115
+    ],
+    "step": 0.4235,
+    "levels": -0.008,
+    "levels_ci95": [
+     -0.044,
+     0.027
+    ],
+    "fails": false,
+    "approx": false
+   },
+   "vs_ref": {
+    "team": "b2thr",
+    "base": 0.8005,
+    "cand": 0.774,
+    "change": -0.0265,
+    "change_ci95": [
+     -0.0476,
+     -0.0054
+    ],
+    "step": 0.4235,
+    "levels": -0.063,
+    "levels_ci95": [
+     -0.112,
+     -0.013
+    ],
+    "fails": false,
+    "approx": false
+   },
+   "noprog": {
+    "stretches_per_g": 0.932,
+    "turns_per_g": 8.396,
+    "failed": 11
+   },
+   "noprog_v5": {
+    "stretches_per_g": 0.958,
+    "turns_per_g": 8.626,
+    "failed": 6
+   },
+   "speed": 11.337,
+   "speed_v5": 12.421,
+   "top": [
+    [
+     "lucian",
+     "ROTOM",
+     "ALAKAZAM",
+     1126,
+     12731
+    ],
+    [
+     "lucian",
+     "GARCHOMP",
+     "ALAKAZAM",
+     174,
+     1928
+    ],
+    [
+     "aaron",
+     "GARCHOMP",
+     "DRAPION",
+     279,
+     990
+    ],
+    [
+     "lucian",
+     "STARAPTOR",
+     "ALAKAZAM",
+     27,
+     185
+    ],
+    [
+     "aaron",
+     "STARAPTOR",
+     "DRAPION",
+     43,
+     177
+    ]
+   ],
+   "top_v5": [
+    [
+     "lucian",
+     "ROTOM",
+     "ALAKAZAM",
+     1148,
+     13017
+    ],
+    [
+     "lucian",
+     "GARCHOMP",
+     "ALAKAZAM",
+     179,
+     2026
+    ],
+    [
+     "aaron",
+     "GARCHOMP",
+     "DRAPION",
+     278,
+     987
+    ],
+    [
+     "lucian",
+     "STARAPTOR",
+     "ALAKAZAM",
+     37,
+     223
+    ],
+    [
+     "aaron",
+     "STARAPTOR",
+     "DRAPION",
+     42,
+     170
+    ]
+   ],
+   "lucian": [
+    82,
+    93,
+    66
+   ]
+  },
+  {
+   "w": "h4",
+   "team": "b2",
+   "vs_v5": {
+    "team": "b2",
+    "base": 0.95,
+    "cand": 0.9455,
+    "change": -0.0045,
+    "change_ci95": [
+     -0.0122,
+     0.0032
+    ],
+    "step": 0.1535,
+    "levels": -0.029,
+    "levels_ci95": [
+     -0.079,
+     0.021
+    ],
+    "fails": false,
+    "approx": false
+   },
+   "vs_ref": {
+    "team": "b2",
+    "base": 0.9485,
+    "cand": 0.9455,
+    "change": -0.003,
+    "change_ci95": [
+     -0.0136,
+     0.0076
+    ],
+    "step": 0.1535,
+    "levels": -0.02,
+    "levels_ci95": [
+     -0.089,
+     0.05
+    ],
+    "fails": false,
+    "approx": false
+   },
+   "noprog": {
+    "stretches_per_g": 0.151,
+    "turns_per_g": 0.528,
+    "failed": 10
+   },
+   "noprog_v5": {
+    "stretches_per_g": 0.143,
+    "turns_per_g": 0.5,
+    "failed": 1
+   },
+   "speed": 13.061,
+   "speed_v5": 13.649,
+   "top": [
+    [
+     "aaron",
+     "GARCHOMP",
+     "DRAPION",
+     134,
+     457
+    ],
+    [
+     "aaron",
+     "GARCHOMP",
+     "YANMEGA",
+     37,
+     149
+    ],
+    [
+     "aaron",
+     "INFERNAPE",
+     "SCIZOR",
+     32,
+     119
+    ],
+    [
+     "lucian",
+     "STARAPTOR",
+     "ALAKAZAM",
+     19,
+     66
+    ],
+    [
+     "aaron",
+     "STARAPTOR",
+     "DRAPION",
+     18,
+     61
+    ]
+   ],
+   "top_v5": [
+    [
+     "aaron",
+     "GARCHOMP",
+     "DRAPION",
+     134,
+     457
+    ],
+    [
+     "aaron",
+     "GARCHOMP",
+     "YANMEGA",
+     37,
+     149
+    ],
+    [
+     "aaron",
+     "INFERNAPE",
+     "SCIZOR",
+     32,
+     119
+    ],
+    [
+     "aaron",
+     "STARAPTOR",
+     "DRAPION",
+     18,
+     61
+    ],
+    [
+     "lucian",
+     "STARAPTOR",
+     "ALAKAZAM",
+     18,
+     59
+    ]
+   ],
+   "lucian": [
+    40,
+    38,
+    29
+   ]
+  },
+  {
+   "w": "h4",
+   "team": "check",
+   "vs_v5": {
+    "team": "check",
+    "base": 0.942,
+    "cand": 0.9285,
+    "change": -0.0135,
+    "change_ci95": [
+     -0.0267,
+     -0.0003
+    ],
+    "step": 0.0935,
+    "levels": -0.144,
+    "levels_ci95": [
+     -0.285,
+     -0.003
+    ],
+    "fails": false,
+    "approx": false
+   },
+   "vs_ref": {
+    "team": "check",
+    "base": 0.935,
+    "cand": 0.9285,
+    "change": -0.0065,
+    "change_ci95": [
+     -0.0211,
+     0.0081
+    ],
+    "step": 0.0935,
+    "levels": -0.07,
+    "levels_ci95": [
+     -0.225,
+     0.086
+    ],
+    "fails": false,
+    "approx": false
+   },
+   "noprog": {
+    "stretches_per_g": 0.266,
+    "turns_per_g": 0.954,
+    "failed": 0
+   },
+   "noprog_v5": {
+    "stretches_per_g": 0.206,
+    "turns_per_g": 0.758,
+    "failed": 1
+   },
+   "speed": 11.993,
+   "speed_v5": 13.304,
+   "top": [
+    [
+     "aaron",
+     "ROSERADE",
+     "YANMEGA",
+     92,
+     314
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "GARCHOMP",
+     56,
+     232
+    ],
+    [
+     "cynthia",
+     "GLISCOR",
+     "GARCHOMP",
+     58,
+     220
+    ],
+    [
+     "cynthia",
+     "GARDEVOIR",
+     "GARCHOMP",
+     43,
+     177
+    ],
+    [
+     "aaron",
+     "GLISCOR",
+     "DRAPION",
+     20,
+     94
+    ]
+   ],
+   "top_v5": [
+    [
+     "aaron",
+     "ROSERADE",
+     "YANMEGA",
+     92,
+     314
+    ],
+    [
+     "cynthia",
+     "GLISCOR",
+     "GARCHOMP",
+     54,
+     236
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "GARCHOMP",
+     47,
+     179
+    ],
+    [
+     "cynthia",
+     "GARDEVOIR",
+     "GARCHOMP",
+     32,
+     132
+    ],
+    [
+     "aaron",
+     "GLISCOR",
+     "DRAPION",
+     20,
+     94
+    ]
+   ],
+   "lucian": [
+    6,
+    7,
+    6
+   ]
+  },
+  {
+   "w": "h4",
+   "team": "stall",
+   "vs_v5": {
+    "team": "stall",
+    "base": 0.7715,
+    "cand": 0.8815,
+    "change": 0.11,
+    "change_ci95": [
+     0.0867,
+     0.1333
+    ],
+    "step": 0.04,
+    "levels": 2.75,
+    "levels_ci95": [
+     2.167,
+     3.333
+    ],
+    "fails": false,
+    "approx": true
+   },
+   "vs_ref": {
+    "team": "stall",
+    "base": 0.7335,
+    "cand": 0.8815,
+    "change": 0.148,
+    "change_ci95": [
+     0.1239,
+     0.1721
+    ],
+    "step": 0.04,
+    "levels": 3.7,
+    "levels_ci95": [
+     3.097,
+     4.303
+    ],
+    "fails": false,
+    "approx": true
+   },
+   "noprog": {
+    "stretches_per_g": 0.756,
+    "turns_per_g": 3.312,
+    "failed": 6061
+   },
+   "noprog_v5": {
+    "stretches_per_g": 0.881,
+    "turns_per_g": 4.499,
+    "failed": 670
+   },
+   "speed": 9.077,
+   "speed_v5": 11.013,
+   "top": [
+    [
+     "lucian",
+     "ROSERADE",
+     "ESPEON",
+     334,
+     1381
+    ],
+    [
+     "cynthia",
+     "GLISCOR",
+     "GARCHOMP",
+     191,
+     912
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "GARCHOMP",
+     161,
+     818
+    ],
+    [
+     "lucian",
+     "MILOTIC",
+     "ESPEON",
+     137,
+     498
+    ],
+    [
+     "cynthia",
+     "BLISSEY",
+     "GARCHOMP",
+     74,
+     345
+    ]
+   ],
+   "top_v5": [
+    [
+     "cynthia",
+     "GLISCOR",
+     "GARCHOMP",
+     421,
+     2386
+    ],
+    [
+     "cynthia",
+     "BLISSEY",
+     "GARCHOMP",
+     186,
+     1053
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "GARCHOMP",
+     132,
+     781
+    ],
+    [
+     "cynthia",
+     "BLISSEY",
+     "TOGEKISS",
+     38,
+     645
+    ],
+    [
+     "cynthia",
+     "ROSERADE",
+     "SPIRITOMB",
+     141,
+     450
+    ]
+   ],
+   "lucian": [
+    30,
+    22,
+    15
+   ]
+  },
+  {
+   "w": "h4",
+   "team": "heal",
+   "vs_v5": {
+    "team": "heal",
+    "base": 0.8195,
+    "cand": 0.737,
+    "change": -0.0825,
+    "change_ci95": [
+     -0.108,
+     -0.057
+    ],
+    "step": 0.1495,
+    "levels": -0.552,
+    "levels_ci95": [
+     -0.722,
+     -0.381
+    ],
+    "fails": true,
+    "approx": false
+   },
+   "vs_ref": {
+    "team": "heal",
+    "base": 0.809,
+    "cand": 0.737,
+    "change": -0.072,
+    "change_ci95": [
+     -0.0977,
+     -0.0463
+    ],
+    "step": 0.1495,
+    "levels": -0.482,
+    "levels_ci95": [
+     -0.653,
+     -0.31
+    ],
+    "fails": false,
+    "approx": false
+   },
+   "noprog": {
+    "stretches_per_g": 0.678,
+    "turns_per_g": 2.617,
+    "failed": 1951
+   },
+   "noprog_v5": {
+    "stretches_per_g": 1.045,
+    "turns_per_g": 4.638,
+    "failed": 454
+   },
+   "speed": 9.338,
+   "speed_v5": 11.888,
+   "top": [
+    [
+     "cynthia",
+     "GLISCOR",
+     "GARCHOMP",
+     144,
+     619
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "GARCHOMP",
+     136,
+     520
+    ],
+    [
+     "lucian",
+     "GLISCOR",
+     "ALAKAZAM",
+     120,
+     426
+    ],
+    [
+     "aaron",
+     "GLISCOR",
+     "VESPIQUEN",
+     100,
+     412
+    ],
+    [
+     "cynthia",
+     "GARDEVOIR",
+     "GARCHOMP",
+     83,
+     299
+    ]
+   ],
+   "top_v5": [
+    [
+     "cynthia",
+     "MILOTIC",
+     "GARCHOMP",
+     334,
+     1592
+    ],
+    [
+     "lucian",
+     "MILOTIC",
+     "ESPEON",
+     328,
+     1533
+    ],
+    [
+     "lucian",
+     "GARDEVOIR",
+     "ALAKAZAM",
+     183,
+     985
+    ],
+    [
+     "cynthia",
+     "GLISCOR",
+     "GARCHOMP",
+     183,
+     795
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "TOGEKISS",
+     138,
+     583
+    ]
+   ],
+   "lucian": [
+    21,
+    7,
+    9
+   ]
+  },
+  {
+   "w": "h4",
+   "team": "rain",
+   "vs_v5": {
+    "team": "rain",
+    "base": 0.856,
+    "cand": 0.852,
+    "change": -0.004,
+    "change_ci95": [
+     -0.014,
+     0.006
+    ],
+    "step": 0.308,
+    "levels": -0.013,
+    "levels_ci95": [
+     -0.045,
+     0.019
+    ],
+    "fails": false,
+    "approx": false
+   },
+   "vs_ref": {
+    "team": "rain",
+    "base": 0.871,
+    "cand": 0.852,
+    "change": -0.019,
+    "change_ci95": [
+     -0.0376,
+     -0.0004
+    ],
+    "step": 0.308,
+    "levels": -0.062,
+    "levels_ci95": [
+     -0.122,
+     -0.001
+    ],
+    "fails": false,
+    "approx": false
+   },
+   "noprog": {
+    "stretches_per_g": 0.247,
+    "turns_per_g": 0.865,
+    "failed": 7
+   },
+   "noprog_v5": {
+    "stretches_per_g": 0.253,
+    "turns_per_g": 0.878,
+    "failed": 7
+   },
+   "speed": 12.187,
+   "speed_v5": 13.839,
+   "top": [
+    [
+     "aaron",
+     "GARCHOMP",
+     "DRAPION",
+     113,
+     367
+    ],
+    [
+     "aaron",
+     "INFERNAPE",
+     "SCIZOR",
+     93,
+     353
+    ],
+    [
+     "aaron",
+     "STARAPTOR",
+     "DRAPION",
+     38,
+     152
+    ],
+    [
+     "cynthia",
+     "ROTOM",
+     "TOGEKISS",
+     45,
+     145
+    ],
+    [
+     "aaron",
+     "GARCHOMP",
+     "YANMEGA",
+     34,
+     113
+    ]
+   ],
+   "top_v5": [
+    [
+     "aaron",
+     "GARCHOMP",
+     "DRAPION",
+     113,
+     367
+    ],
+    [
+     "aaron",
+     "INFERNAPE",
+     "SCIZOR",
+     95,
+     360
+    ],
+    [
+     "cynthia",
+     "ROTOM",
+     "TOGEKISS",
+     52,
+     170
+    ],
+    [
+     "aaron",
+     "STARAPTOR",
+     "DRAPION",
+     37,
+     149
+    ],
+    [
+     "aaron",
+     "GARCHOMP",
+     "YANMEGA",
+     34,
+     113
+    ]
+   ],
+   "lucian": [
+    80,
+    73,
+    51
+   ]
+  },
+  {
+   "w": "h4",
+   "team": "ref",
+   "vs_v5": {
+    "team": "ref",
+    "base": 0.99,
+    "cand": 0.985,
+    "change": -0.005,
+    "change_ci95": [
+     -0.0094,
+     -0.0006
+    ],
+    "step": 0.0085,
+    "levels": -0.588,
+    "levels_ci95": [
+     -1.103,
+     -0.073
+    ],
+    "fails": true,
+    "approx": false
+   },
+   "vs_ref": {
+    "team": "ref",
+    "base": 0.9825,
+    "cand": 0.985,
+    "change": 0.0025,
+    "change_ci95": [
+     -0.0045,
+     0.0095
+    ],
+    "step": 0.0085,
+    "levels": 0.294,
+    "levels_ci95": [
+     -0.529,
+     1.118
+    ],
+    "fails": false,
+    "approx": true
+   },
+   "noprog": {
+    "stretches_per_g": 0.615,
+    "turns_per_g": 2.478,
+    "failed": 65
+   },
+   "noprog_v5": {
+    "stretches_per_g": 0.429,
+    "turns_per_g": 1.676,
+    "failed": 58
+   },
+   "speed": 11.759,
+   "speed_v5": 13.854,
+   "top": [
+    [
+     "bertha",
+     "INFERNAPE",
+     "WHISCASH",
+     506,
+     2106
+    ],
+    [
+     "cynthia",
+     "LUXRAY",
+     "TOGEKISS",
+     174,
+     571
+    ],
+    [
+     "aaron",
+     "STARAPTOR",
+     "YANMEGA",
+     148,
+     475
+    ],
+    [
+     "cynthia",
+     "GYARADOS",
+     "MILOTIC",
+     85,
+     438
+    ],
+    [
+     "cynthia",
+     "GARDEVOIR",
+     "MILOTIC",
+     60,
+     349
+    ]
+   ],
+   "top_v5": [
+    [
+     "bertha",
+     "INFERNAPE",
+     "WHISCASH",
+     171,
+     702
+    ],
+    [
+     "cynthia",
+     "LUXRAY",
+     "TOGEKISS",
+     172,
+     562
+    ],
+    [
+     "aaron",
+     "STARAPTOR",
+     "YANMEGA",
+     148,
+     475
+    ],
+    [
+     "cynthia",
+     "GYARADOS",
+     "MILOTIC",
+     83,
+     419
+    ],
+    [
+     "cynthia",
+     "GARDEVOIR",
+     "MILOTIC",
+     58,
+     336
+    ]
+   ],
+   "lucian": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "w": "h4",
+   "team": "bench",
+   "vs_v5": {
+    "team": "bench",
+    "base": 0.9545,
+    "cand": 0.949,
+    "change": -0.0055,
+    "change_ci95": [
+     -0.0126,
+     0.0016
+    ],
+    "step": 0.0435,
+    "levels": -0.126,
+    "levels_ci95": [
+     -0.29,
+     0.038
+    ],
+    "fails": false,
+    "approx": false
+   },
+   "vs_ref": {
+    "team": "bench",
+    "base": 0.957,
+    "cand": 0.949,
+    "change": -0.008,
+    "change_ci95": [
+     -0.0168,
+     0.0008
+    ],
+    "step": 0.0435,
+    "levels": -0.184,
+    "levels_ci95": [
+     -0.385,
+     0.017
+    ],
+    "fails": false,
+    "approx": false
+   },
+   "noprog": {
+    "stretches_per_g": 0.416,
+    "turns_per_g": 1.653,
+    "failed": 273
+   },
+   "noprog_v5": {
+    "stretches_per_g": 0.419,
+    "turns_per_g": 1.638,
+    "failed": 258
+   },
+   "speed": 11.317,
+   "speed_v5": 13.127,
+   "top": [
+    [
+     "aaron",
+     "GYARADOS",
+     "YANMEGA",
+     171,
+     588
+    ],
+    [
+     "cynthia",
+     "ALAKAZAM",
+     "MILOTIC",
+     100,
+     505
+    ],
+    [
+     "flint",
+     "GYARADOS",
+     "RAPIDASH",
+     145,
+     457
+    ],
+    [
+     "cynthia",
+     "ALAKAZAM",
+     "GARCHOMP",
+     82,
+     428
+    ],
+    [
+     "cynthia",
+     "STARAPTOR",
+     "GARCHOMP",
+     57,
+     231
+    ]
+   ],
+   "top_v5": [
+    [
+     "aaron",
+     "GYARADOS",
+     "YANMEGA",
+     171,
+     588
+    ],
+    [
+     "cynthia",
+     "ALAKAZAM",
+     "MILOTIC",
+     103,
+     521
+    ],
+    [
+     "flint",
+     "GYARADOS",
+     "RAPIDASH",
+     147,
+     465
+    ],
+    [
+     "cynthia",
+     "ALAKAZAM",
+     "GARCHOMP",
+     82,
+     406
+    ],
+    [
+     "cynthia",
+     "STARAPTOR",
+     "GARCHOMP",
+     55,
+     219
+    ]
+   ],
+   "lucian": [
+    2,
+    1,
+    1
+   ]
+  }
+ ],
+ "verdicts": {
+  "v5": {
+   "fails": [
+    "heal"
+   ],
+   "worst_team": "ref",
+   "worst_levels": -0.588,
+   "gap_base": 0.1705,
+   "gap_cand": 0.047,
+   "gap_narrows": true,
+   "passes": false,
+   "complete": true
+  },
+  "ref": {
+   "fails": [],
+   "worst_team": "heal",
+   "worst_levels": -0.482,
+   "gap_base": 0.2015,
+   "gap_cand": 0.047,
+   "gap_narrows": true,
+   "passes": true,
+   "complete": true
+  }
+ },
+ "passes": false,
+ "controls": [
+  "bases reused (hash sha256:d136a6b80406e885f2ad46fcb179c2dc8c9413edd42d7109444177bf1bc04efb)",
+  "control ok: h4 on stall equals 047 (1763/2000)",
+  "control ok: h4 on heal equals 047 (1474/2000)",
+  "control ok: h4 on rain equals 047 (1704/2000)"
+ ],
+ "start": "2026-12-17 10:52:32 AM EST",
+ "end": "2026-12-17 11:17:17 AM EST"
+}

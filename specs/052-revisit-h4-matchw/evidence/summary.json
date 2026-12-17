@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "cand": "h4",
+   "policy": "expectimax2-v4?kPly2=2&hitClear=1&horizon=4",
+   "passes": false,
+   "stall_v5": 2.75,
+   "verdicts": {
+    "v5": {
+     "fails": [
+      "heal"
+     ],
+     "worst_team": "ref",
+     "worst_levels": -0.588,
+     "gap_base": 0.1705,
+     "gap_cand": 0.047,
+     "gap_narrows": true,
+     "passes": false,
+     "complete": true
+    },
+    "ref": {
+     "fails": [],
+     "worst_team": "heal",
+     "worst_levels": -0.482,
+     "gap_base": 0.2015,
+     "gap_cand": 0.047,
+     "gap_narrows": true,
+     "passes": true,
+     "complete": true
+    }
+   },
+   "speed_mean": 11.259,
+   "speed_v5_mean": 12.887
+  },
+  {
+   "cand": "mw0.1",
+   "policy": "expectimax2-v4?kPly2=2&hitClear=1&horizon=1&matchW=0.1",
+   "passes": true,
+   "stall_v5": 0.325,
+   "verdicts": {
+    "v5": {
+     "fails": [],
+     "worst_team": "ref",
+     "worst_levels": -0.471,
+     "gap_base": 0.1705,
+     "gap_cand": 0.168,
+     "gap_narrows": true,
+     "passes": true,
+     "complete": true
+    },
+    "ref": {
+     "fails": [],
+     "worst_team": "b2thr",
+     "worst_levels": -0.205,
+     "gap_base": 0.2015,
+     "gap_cand": 0.168,
+     "gap_narrows": true,
+     "passes": true,
+     "complete": true
+    }
+   },
+   "speed_mean": 3.425,
+   "speed_v5_mean": 12.887
+  },
+  {
+   "cand": "mw0.25",
+   "policy": "expectimax2-v4?kPly2=2&hitClear=1&horizon=1&matchW=0.25",
+   "passes": true,
+   "stall_v5": 0.1,
+   "verdicts": {
+    "v5": {
+     "fails": [],
+     "worst_team": "check",
+     "worst_levels": -0.385,
+     "gap_base": 0.1705,
+     "gap_cand": 0.1305,
+     "gap_narrows": true,
+     "passes": true,
+     "complete": true
+    },
+    "ref": {
+     "fails": [],
+     "worst_team": "check",
+     "worst_levels": -0.31,
+     "gap_base": 0.2015,
+     "gap_cand": 0.1305,
+     "gap_narrows": true,
+     "passes": true,
+     "complete": true
+    }
+   },
+   "speed_mean": 3.299,
+   "speed_v5_mean": 12.887
+  },
+  {
+   "cand": "mw0.5",
+   "policy": "expectimax2-v4?kPly2=2&hitClear=1&horizon=1&matchW=0.5",
+   "passes": false,
+   "stall_v5": -0.05,
+   "verdicts": {
+    "v5": {
+     "fails": [
+      "check",
+      "heal"
+     ],
+     "worst_team": "check",
+     "worst_levels": -1.701,
+     "gap_base": 0.1705,
+     "gap_cand": 0.0135,
+     "gap_narrows": true,
+     "passes": false,
+     "complete": true
+    },
+    "ref": {
+     "fails": [
+      "check",
+      "heal"
+     ],
+     "worst_team": "check",
+     "worst_levels": -1.626,
+     "gap_base": 0.2015,
+     "gap_cand": 0.0135,
+     "gap_narrows": true,
+     "passes": false,
+     "complete": true
+    }
+   },
+   "speed_mean": 3.235,
+   "speed_v5_mean": 12.887
+  }
+ ],
+ "passing": [
+  "mw0.1",
+  "mw0.25"
+ ],
+ "best": "mw0.1",
+ "end": "2026-12-17 3:22:32 PM EST"
+}

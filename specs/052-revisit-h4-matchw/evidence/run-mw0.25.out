@@ -1,0 +1,23 @@
+r0: 052 panel mw0.25 (expectimax2-v4?kPly2=2&hitClear=1&horizon=1&matchW=0.25): start 2026-12-17 11:17:36 AM EST; pool 16, sim_code_hash sha256:d136a6b80406e885f2ad46fcb179c2dc8c9413edd42d7109444177bf1bc04efb
+bases reused (hash sha256:d136a6b80406e885f2ad46fcb179c2dc8c9413edd42d7109444177bf1bc04efb)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=1&matchW=0.25 on b2thr: 1422/2000 cleared, 640 s (3.12/s)
+b2thr: vs v5 0.7110 vs 0.7775: -0.157 [-0.215, -0.099]; vs ref 0.7110 vs 0.8005: -0.211 [-0.268, -0.154]; noprog {'stretches_per_g': 0.338, 'turns_per_g': 1.331, 'failed': 12} (v5 {'stretches_per_g': 0.958, 'turns_per_g': 8.626, 'failed': 6}); speed 3.125 (v5 12.421)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=1&matchW=0.25 on b2: 1907/2000 cleared, 573 s (3.49/s)
+b2: vs v5 0.9535 vs 0.9500: +0.023 [-0.049, +0.095] ~; vs ref 0.9535 vs 0.9485: +0.033 [-0.041, +0.106] ~; noprog {'stretches_per_g': 0.123, 'turns_per_g': 0.429, 'failed': 3} (v5 {'stretches_per_g': 0.143, 'turns_per_g': 0.5, 'failed': 1}); speed 3.487 (v5 13.649)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=1&matchW=0.25 on check: 1812/2000 cleared, 653 s (3.06/s)
+check: vs v5 0.9060 vs 0.9420: -0.385 [-0.560, -0.210]; vs ref 0.9060 vs 0.9350: -0.310 [-0.489, -0.132]; noprog {'stretches_per_g': 0.301, 'turns_per_g': 1.095, 'failed': 17} (v5 {'stretches_per_g': 0.206, 'turns_per_g': 0.758, 'failed': 1}); speed 3.064 (v5 13.304)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=1&matchW=0.25 on stall: 1551/2000 cleared, 586 s (3.41/s)
+stall: vs v5 0.7755 vs 0.7715: +0.100 [-0.519, +0.719] ~; vs ref 0.7755 vs 0.7335: +1.050 [+0.381, +1.719] ~; noprog {'stretches_per_g': 1.0, 'turns_per_g': 5.196, 'failed': 1142} (v5 {'stretches_per_g': 0.881, 'turns_per_g': 4.499, 'failed': 670}); speed 3.412 (v5 11.013)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=1&matchW=0.25 on heal: 1569/2000 cleared, 652 s (3.07/s)
+heal: vs v5 0.7845 vs 0.8195: -0.234 [-0.398, -0.071]; vs ref 0.7845 vs 0.8090: -0.164 [-0.324, -0.003]; noprog {'stretches_per_g': 1.878, 'turns_per_g': 10.597, 'failed': 2273} (v5 {'stretches_per_g': 1.045, 'turns_per_g': 4.638, 'failed': 454}); speed 3.066 (v5 11.888)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=1&matchW=0.25 on rain: 1751/2000 cleared, 615 s (3.25/s)
+rain: vs v5 0.8755 vs 0.8560: +0.063 [+0.003, +0.124] ~; vs ref 0.8755 vs 0.8710: +0.015 [-0.046, +0.075] ~; noprog {'stretches_per_g': 0.195, 'turns_per_g': 0.712, 'failed': 3} (v5 {'stretches_per_g': 0.253, 'turns_per_g': 0.878, 'failed': 7}); speed 3.251 (v5 13.839)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=1&matchW=0.25 on ref: 1975/2000 cleared, 547 s (3.66/s)
+ref: vs v5 0.9875 vs 0.9900: -0.294 [-1.032, +0.444]; vs ref 0.9875 vs 0.9825: +0.588 [-0.274, +1.451] ~; noprog {'stretches_per_g': 0.755, 'turns_per_g': 2.982, 'failed': 40} (v5 {'stretches_per_g': 0.429, 'turns_per_g': 1.676, 'failed': 58}); speed 3.656 (v5 13.854)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=1&matchW=0.25 on bench: 1933/2000 cleared, 601 s (3.33/s)
+bench: vs v5 0.9665 vs 0.9545: +0.276 [+0.006, +0.546] ~; vs ref 0.9665 vs 0.9570: +0.218 [-0.051, +0.488] ~; noprog {'stretches_per_g': 0.483, 'turns_per_g': 2.002, 'failed': 174} (v5 {'stretches_per_g': 0.419, 'turns_per_g': 1.638, 'failed': 258}); speed 3.329 (v5 13.127)
+r0: 052 panel mw0.25: end 2026-12-17 12:39:24 PM EST
+- **Against v5:** worst check -0.385 of a level; failing teams: none; stall gap 0.1705 -> 0.1305 (narrows: True); passes: True
+- **Against the reference:** worst check -0.310 of a level; failing teams: none; stall gap 0.2015 -> 0.1305 (narrows: True); passes: True 
+overall PASS
+exit 0

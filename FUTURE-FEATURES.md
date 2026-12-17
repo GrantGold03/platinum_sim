@@ -72,7 +72,11 @@ Together, v4 is about 1.26x faster, and decisions are byte-identical. Both start
   0.1705) and is registered as `expectimax2-v5`, a named player (v4 stays the default until R5). Under the new rule 047's H = 4
   and 049's matchW ≤ 0.5 would pass on their grid teams. **051 done 2026-12-16: failed** (the do-nothing loops come from the
   trainer's Full Restores; the weight `wFR` 0.25 gains stall +0.65 of a level but fails against v5 on the reference team, and
-  higher weights collapse). **Next (owner, 2026-12-16): revisit 047's H = 4 and 049's matchW ≤ 0.5 on the full panel against v5.**
+  higher weights collapse). **052 done 2026-12-17** (the full-panel revisit, against v5 and the reference; the ref team
+  fails only on a supported loss): H = 4 fails against v5 on heal by 0.052 of a level (stall +2.75 levels); matchW 0.1 and
+  0.25 pass but with no supported stall gain, about 3.8 times slower, and b2thr's switch loop broken again; 0.5 fails (check
+  -1.70). **Next: the owner's decision on 052's result** (adopt matchW 0.1, pursue H = 4's heal loss, or move on to R3's
+  remaining parts).
 - **Killed 2026-12-09: metamon as a replacement player** (assessment `.specify/assessments/metamon/`): too slow for the
   optimizer, trained on level-100 human OU rather than the League, blind to the League's parties, outside the decomp. A value network
   trained on platsim's own gauntlet data stays a possible method-C fallback for R2, only if method A leaves the stall gap open.
