@@ -38,7 +38,7 @@
 
 **Independent test**: `panel-h4.md` has all eight teams in both comparisons, the three controls pass, and the verdict is stated.
 
-- [ ] T005 [US1] Run `rev052.py panel --cand h4`, alone, with its output in the scratchpad. Record the start and end times
+- [X] T005 [US1] Run `rev052.py panel --cand h4`, alone, with its output in the scratchpad. Record the start and end times
   (Eastern), the controls, the table and the verdict in the validation log.
 
 ## Phase 4: User Story 2, matchW 0.1, 0.25 and 0.5 on all eight teams (P1)
