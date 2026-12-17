@@ -101,3 +101,42 @@ Control: the bases were reused (same hash). Speed is 3.28 to 3.70 gauntlets per 
     supported (interval [−0.25, +0.90] of a level).
   - b2thr's losses at Lucian rise from 93 to 260 (the switch loop again; no-progress turns 8.63 to 1.16).
   - It is about 3.7 times slower.
+
+## T008 matchW 0.5 panel (2026-12-17, 1:58:44 to 3:22:23 PM EST; `runs/052-evidence/panel-mw0.5.md`)
+
+Control: the bases were reused (same hash). Speed is 2.78 to 3.55 gauntlets per second, 3.7 to 4.8 times slower than v5.
+
+| team | vs v5 (levels, 95%) | vs reference (levels, 95%) | no-progress turns per gauntlet (v5) | failed moves (v5) |
+|---|---|---|---|---|
+| b2thr | −0.171 | −0.226 | 1.22 (8.63) | 23 (6) |
+| b2 | −0.078 | −0.068 | 0.48 (0.50) | 7 (1) |
+| check | **−1.701 [−1.919, −1.482]** | **−1.626** | 2.48 (0.76) | 159 (1) |
+| stall | −0.050 [−0.694, +0.594] | +0.900 | 7.83 (4.50) | 2,755 (670) |
+| heal | **−0.652 [−0.825, −0.479]** | **−0.582** | 17.24 (4.64) | 5,003 (454) |
+| rain | +0.021 | −0.028 | 0.62 (0.88) | 9 (7) |
+| ref | −0.824 [−1.654, +0.007] (not supported) | +0.059 | 4.70 (1.68) | 40 (58) |
+| bench | +0.368 | +0.310 | 2.10 (1.64) | 57 (258) |
+
+- **Overall: FAIL** on check and heal, in both comparisons.
+- The stall gap "narrows" from 0.1705 to 0.0135, but only because check collapses (0.9420 to 0.7830). That shows the gap rule
+  can be met by making check worse: worth the owner's attention.
+- b2thr's losses at Lucian are 199 (v5 93).
+
+## T009 summary (2026-12-17, 3:22 PM EST; `runs/052-evidence/summary.md`)
+
+| candidate | verdict | stall vs v5 (levels) | worst vs v5 | worst vs reference | failing teams (v5 / ref) | gauntlets/s, mean (v5) |
+|---|---|---|---|---|---|---|
+| h4 | FAIL | +2.750 | ref −0.588 | heal −0.482 | heal / − | 11.26 (12.89) |
+| mw0.1 | PASS | +0.325 | ref −0.471 | b2thr −0.205 | − / − | 3.42 (12.89) |
+| mw0.25 | PASS | +0.100 | check −0.385 | check −0.310 | − / − | 3.30 (12.89) |
+| mw0.5 | FAIL | −0.050 | check −1.701 | check −1.626 | check, heal / check, heal | 3.23 (12.89) |
+
+- **Passing:** mw0.1 and mw0.25. **Best (FR-006, R5): mw0.1.**
+- **What the pass means:**
+  - Neither passing weight has a supported stall gain against v5: both intervals include 0.
+  - Against v5, mw0.1 narrows the stall gap by 0.0025 and mw0.25 by 0.04, the latter mostly through check's loss.
+  - Both cost about 3.8 times v5's run time.
+  - Both re-break b2thr's switch loop against Lucian's Alakazam (losses there 93 to 260 and 219).
+  - The pass is under the rule as written; whether to adopt is the owner's decision (FR-008).
+- **H = 4** is the only candidate with a large, supported stall gain (+2.75 levels against v5). It fails by 0.052 of a level on
+  heal against v5, and it passes against the reference.

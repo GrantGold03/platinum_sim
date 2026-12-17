@@ -48,12 +48,12 @@
 - [X] T006 [US2] Run `rev052.py panel --cand mw0.25`, alone, and record it in the validation log, with its speed against v5's
   (expected 3.5 to 4 times slower: the control that the term is on, research R3).
 - [X] T007 [US2] Run `rev052.py panel --cand mw0.1`, alone, and record it as in T006.
-- [ ] T008 [US2] Run `rev052.py panel --cand mw0.5`, alone, and record it as in T006.
-- [ ] T009 [US2] Run `rev052.py summary`, and record the passing list and the best (FR-006) in the validation log.
+- [X] T008 [US2] Run `rev052.py panel --cand mw0.5`, alone, and record it as in T006.
+- [X] T009 [US2] Run `rev052.py summary`, and record the passing list and the best (FR-006) in the validation log.
 
 ## Phase 5: User Story 3, the record (P2)
 
-- [ ] T010 [US3] Copy `runs/052-evidence/*.md` and `*.json` (not the sides) and the run outputs into
+- [X] T010 [US3] Copy `runs/052-evidence/*.md` and `*.json` (not the sides) and the run outputs into
   `specs/052-revisit-h4-matchw/evidence/`.
 - [ ] T011 [US3] Update `README.md`, `docs/v4-retune-research.md` (§7 next steps, the 047 and 049 notes) and
   `docs/FUTURE-FEATURES.md` with each verdict, the gains and losses in levels, and the speed (FR-007). No player is registered
