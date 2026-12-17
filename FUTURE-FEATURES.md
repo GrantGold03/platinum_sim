@@ -70,7 +70,7 @@ Together, v4 is about 1.26x faster, and decisions are byte-identical. Both start
   loses more than 0.5 of a level against the reference; the stall gap narrows). **050 done 2026-12-15**: each panel
   team's points per level measured; v5 = reference + 046 + H = 1 passes (worst team -0.057 of a level; stall gap 0.2015 to
   0.1705) and is registered as `expectimax2-v5`, a named player (v4 stays the default until R5). Under the new rule 047's H = 4
-  and 049's matchW ≤ 0.5 would pass on their grid teams. **051 done 2026-12-16: failed** (the do-nothing loops come from the
+  and 049's matchW ≤ 0.5 would pass on their grid teams (052 ran both on the full panel, below). **051 done 2026-12-16: failed** (the do-nothing loops come from the
   trainer's Full Restores; the weight `wFR` 0.25 gains stall +0.65 of a level but fails against v5 on the reference team, and
   higher weights collapse). **052 done 2026-12-17** (the full-panel revisit, against v5 and the reference; the ref team
   fails only on a supported loss): H = 4 fails against v5 on heal by 0.052 of a level (stall +2.75 levels); matchW 0.1 and

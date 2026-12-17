@@ -203,7 +203,8 @@ failed Recovers, 23 failed Sings. v2 (no 040 to 042 model) on the stall team: 73
    +0.95 (approximate); stall gap 0.2015 to 0.1705: **passes**. Registered as `expectimax2-v5` (a named player; v4 stays the
    default until R5), seeded from `expectimax2-v4` so it equals the candidate (0 discordant, and equal to 047's cached sides).
    Restated history: 047's H = 4 (heal -0.45 of a level) and 049's matchW ≤ 0.5 (b2thr -0.16 to -0.20) would pass on the teams
-   their grids measured; neither ran on the full panel. Details: `specs/050-v5-register/validation-log.md`.
+   their grids measured; neither had run on the full panel then (052 ran both, item 10: H = 4 fails against v5 on heal, and
+   matchW 0.1 and 0.25 pass). Details: `specs/050-v5-register/validation-log.md`.
 9. **R3, do-nothing moves (051, 2026-12-16): failed.** Diagnosis (v5, 1,000 R0 gauntlets each of stall and heal): 4% and 2.4% of
    status moves fail, always as the search's top choice. Score breakdowns: Gardevoir's Wish loop against Lucian's Alakazam,
    Blissey's second Stealth Rock against Cynthia's Togekiss and Roserade's third Toxic Spikes against Bertha's Hippowdon all turn
