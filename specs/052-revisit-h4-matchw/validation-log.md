@@ -48,3 +48,30 @@ Controls:
 - No-progress turns fall on stall (4.50 to 3.31) and heal (4.64 to 2.62), while failed moves rise (mostly forced: 047's
   correction).
 - Speed is 0.67 to 0.96 times v5's.
+
+## T006 matchW 0.25 panel (2026-12-17, 11:17:36 AM to 12:39:24 PM EST; `runs/052-evidence/panel-mw0.25.md`)
+
+Control: the bases were reused (hash `sha256:d136a6b8...`). Speed is 3.06 to 3.66 gauntlets per second against v5's 11.0 to
+13.9, so 3.4 to 4.0 times slower: the term is on (research R3).
+
+| team | vs v5 (levels, 95%) | vs reference (levels, 95%) | no-progress turns per gauntlet (v5) | lost at Lucian (cand / v5 / ref) |
+|---|---|---|---|---|
+| b2thr | −0.157 [−0.215, −0.099] | −0.211 | 1.33 (8.63) | 219 / 93 / 66 |
+| b2 | +0.023 | +0.033 | 0.43 (0.50) | |
+| check | −0.385 [−0.560, −0.210] | −0.310 | 1.10 (0.76) | |
+| stall | +0.100 [−0.519, +0.719] | +1.050 [+0.381, +1.719] | 5.20 (4.50) | |
+| heal | −0.234 [−0.398, −0.071] | −0.164 | 10.60 (4.64) | |
+| rain | +0.063 [+0.003, +0.124] | +0.015 | 0.71 (0.88) | |
+| ref | −0.294 [−1.032, +0.444] | +0.588 | 2.98 (1.68) | |
+| bench | +0.276 [+0.006, +0.546] | +0.218 | 2.00 (1.64) | |
+
+- **Against v5: PASS.** The worst team is check at −0.385, and the stall gap narrows from 0.1705 to 0.1305.
+- **Against the reference: PASS.** The worst team is check at −0.310, and the stall gap narrows from 0.2015 to 0.1305.
+- **Overall: PASS** under FR-006.
+- **Caveats for the owner** (recorded, not part of the rule):
+  - **The gap narrows mostly because check loses.** Check drops 3.6 points (0.9420 to 0.9060), while stall gains only
+    0.4 points against v5 (+0.10 of a level, interval [−0.52, +0.72]: no supported gain).
+  - Heal's no-progress turns more than double (4.64 to 10.60 per gauntlet).
+  - b2thr's no-progress turns fall from 8.63 to 1.33: the term breaks the Rotom/Weavile switch loop (049's finding), and b2thr
+    loses 6.7 points; its losses at Lucian rise from 93 to 219.
+  - It is about 4 times slower.
