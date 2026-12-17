@@ -69,7 +69,7 @@ against the reference, with the stall gap, the no-progress counts, the failed-mo
 **Acceptance Scenarios**:
 
 1. **Given** H = 4 on stall, heal and rain, **When** played under this feature's code, **Then** the clears equal 047's H = 4
-   grid sides gauntlet for gauntlet where those are cached, or the difference is explained (positive control).
+   grid sides gauntlet for gauntlet (positive control); a mismatch stops the run until the difference is explained.
 2. **Given** H = 4 on all eight teams, **When** paired with v5 and with the reference, **Then** the report gives each team's change
    in levels with its 95% interval, both stall gaps, and pass or fail under the rule.
 
@@ -141,7 +141,8 @@ The validation log, README and retune doc state which settings pass, by how much
 - **FR-006**: A candidate passes only if no team loses more than 0.5 of a level against v5 and against the reference, and the
   stall gap narrows against both (051's clarify Q2). A team loses more than 0.5 of a level when its point estimate is below
   −0.5, except the ref team, which fails only if the upper end of its 95% interval is below −0.5 of a level (a supported loss;
-  clarify Q1). The ref team's point estimate and interval are reported either way. If more than one candidate passes, the report names the one with the largest stall gain in levels against v5, and also
+  clarify Q1). The ref team's point estimate and interval are reported either way. If more than one candidate passes, the report names the one with the largest stall gain in levels against v5 (ties within
+  0.05 of a level go to the faster candidate), and also
   lists every passing candidate.
 - **FR-007**: The validation log, README and retune doc MUST record each candidate's verdict, its gains and losses in levels, and
   its speed cost.
@@ -163,7 +164,7 @@ The validation log, README and retune doc state which settings pass, by how much
 - **SC-001**: Every candidate has a verdict on all eight teams in both comparisons, with each team's change in levels and its
   interval.
 - **SC-002**: The positive control holds. The reused v5 and reference sides carry the current code hash, and H = 4's sides on
-  stall, heal and rain equal 047's cached grid sides gauntlet for gauntlet, or the difference is explained.
+  stall, heal and rain equal 047's cached grid sides gauntlet for gauntlet.
 - **SC-003**: The stall gap before and after is stated for every candidate.
 - **SC-004**: The speed cost of every candidate is stated.
 - **SC-005**: No file under `sim/` changes. If none does, the Node suite and the full pytest still pass before the merge.
