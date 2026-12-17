@@ -6,13 +6,13 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Confirm the inputs exist: v5's and the reference's 2,000-gauntlet sides for all 8 teams in `runs/051-evidence/sides/`,
+- [X] T001 Confirm the inputs exist: v5's and the reference's 2,000-gauntlet sides for all 8 teams in `runs/051-evidence/sides/`,
   047's H = 4 sides for stall, heal and rain in `runs/047-evidence/sides/`, and `runs/050-evidence/steps.json`. Record the
   check in `specs/052-revisit-h4-matchw/validation-log.md`.
 
 ## Phase 2: Foundational (the runner and the verdict)
 
-- [ ] T002 Write `tests/unit/test_rev052_verdict.py`, loading `specs/052-revisit-h4-matchw/scripts/rev052.py` by path, with
+- [X] T002 Write `tests/unit/test_rev052_verdict.py`, loading `specs/052-revisit-h4-matchw/scripts/rev052.py` by path, with
   hand-built 050-style rows. Cases:
   - a non-ref team at −0.51 levels fails;
   - at −0.49 it passes;
@@ -22,7 +22,7 @@
   - the candidate passes only if both comparisons pass;
   - `best()` picks the largest stall gain against v5, with ties within 0.05 going to the faster candidate (R5), and returns
     none when nothing passes.
-- [ ] T003 Write `specs/052-revisit-h4-matchw/scripts/rev052.py` to contracts/report.md:
+- [X] T003 Write `specs/052-revisit-h4-matchw/scripts/rev052.py` to contracts/report.md:
   - load 051's `fr051.py` (its `R0.reduce_logs` patch) and 050's `levels.py` by path;
   - `CANDS` (data-model);
   - `bases()` reuses 051's sides when the hash matches and otherwise reruns them into `runs/052-evidence/sides/` and requires
@@ -32,7 +32,7 @@
   - `panel --cand` writes `panel-<cand>.md/json`, with the Lucian column;
   - `summary` writes `summary.md/json`;
   - `assert_idle` runs first.
-- [ ] T004 Run `uv run pytest tests/unit/test_rev052_verdict.py -q`, and paste the result into the validation log.
+- [X] T004 Run `uv run pytest tests/unit/test_rev052_verdict.py -q`, and paste the result into the validation log.
 
 ## Phase 3: User Story 1, H = 4 on all eight teams (P1)
 
