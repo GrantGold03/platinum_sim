@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,6 +31,6 @@
 
 ## Notes
 
-- Two markers (FR-001 matchW weights; FR-006 the ref team's step) go to `/speckit-clarify`.
+- Both markers resolved by clarify 2026-12-17 (Q1 the ref team, Q2 the matchW weights).
 - As in 047 to 051, policy names, cache paths and the step table are named because they are the owner's units of judgement,
   not implementation choices.

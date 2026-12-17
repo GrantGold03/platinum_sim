@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-17
 
-**Status**: Draft
+**Status**: Clarified
 
 **Input**: owner, 2026-12-16: "Let's revisit the 2 settings after 51." 2026-12-17: "go ahead". The two settings are 047's leaf
 horizon H = 4 and 049's matchup weight `matchW` ≤ 0.5. Both were rejected under the old rule (any supported loss on a grid team),
@@ -45,6 +45,15 @@ That is unverified: the old numbers are against a different base and cover three
 1. plays each candidate on all eight R0 teams at 2,000 paired gauntlets, on top of v5's options;
 2. converts the results to levels against `expectimax2-v5` and against the reference `expectimax2-v4?kPly2=2`, with the
    no-progress count, and states the verdict for each candidate under the rule.
+
+## Clarifications
+
+### Session 2026-12-17
+
+- Q: How should the ref team (step 0.85 points per level, interval including 0) count in the pass/fail rule? → A: supported
+  loss only: on ref a candidate fails only if the upper end of the 95% interval of its change is below −0.5 of a level; the
+  other seven teams keep the point-estimate rule (FR-006).
+- Q: Which matchW weights run on all eight teams? → A: 0.1, 0.25 and 0.5, 049's set (FR-001).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -102,8 +111,8 @@ The validation log, README and retune doc state which settings pass, by how much
 ### Edge Cases
 
 - **The ref team's step is 0.85 points per level**, and its interval includes 0 (050). A loss of 0.43 points (about 9 clears in
-  2,000) is "half a level" there, so the ref team can fail any candidate on noise alone. 051 failed only on it. How the rule
-  treats the ref team is a clarify question.
+  2,000) is "half a level" there, so the ref team can fail any candidate on noise alone. 051 failed only on it. In 052 the ref
+  team fails a candidate only on a supported loss (clarify Q1, FR-006).
 - **Stall's step is measured one level up** (stall is illegal one level lower), so its 4.0 points per level is an approximation.
 - **H = 4 raises failed moves** (stall 454 → 5,853 per 2,000 in 047). Most are forced (stall's Blissey has no attack). They are
   reported, not judged.
@@ -117,8 +126,7 @@ The validation log, README and retune doc state which settings pass, by how much
 ### Functional Requirements
 
 - **FR-001**: The candidates MUST be `expectimax2-v4?kPly2=2&hitClear=1&horizon=4` (H = 4) and
-  `expectimax2-v4?kPly2=2&hitClear=1&horizon=1&matchW=<w>` for w in the weight set [NEEDS CLARIFICATION: which matchW weights:
-  0.1, 0.25 and 0.5 (049's set), or fewer to save time?].
+  `expectimax2-v4?kPly2=2&hitClear=1&horizon=1&matchW=<w>` for w in {0.1, 0.25, 0.5} (clarify Q2).
 - **FR-002**: This feature MUST NOT change `sim/`, any player, any default or any version. If a code change turns out to be
   needed, it goes through its own Spec Kit change, and the caches are rerun and checked (FR-004).
 - **FR-003**: Every candidate MUST be played on all eight R0 teams (b2thr, b2, check, stall, heal, rain, ref, bench) at 2,000
@@ -131,8 +139,9 @@ The validation log, README and retune doc state which settings pass, by how much
   stall gap (check rate minus stall rate) before and after, the no-progress counts (051's `noprog`), the failed moves, the b2thr
   losses at Lucian and the speed in gauntlets per second.
 - **FR-006**: A candidate passes only if no team loses more than 0.5 of a level against v5 and against the reference, and the
-  stall gap narrows against both (051's clarify Q2). [NEEDS CLARIFICATION: how the ref team's 0.85-point step counts in the
-  rule.] If more than one candidate passes, the report names the one with the largest stall gain in levels against v5, and also
+  stall gap narrows against both (051's clarify Q2). A team loses more than 0.5 of a level when its point estimate is below
+  −0.5, except the ref team, which fails only if the upper end of its 95% interval is below −0.5 of a level (a supported loss;
+  clarify Q1). The ref team's point estimate and interval are reported either way. If more than one candidate passes, the report names the one with the largest stall gain in levels against v5, and also
   lists every passing candidate.
 - **FR-007**: The validation log, README and retune doc MUST record each candidate's verdict, its gains and losses in levels, and
   its speed cost.
