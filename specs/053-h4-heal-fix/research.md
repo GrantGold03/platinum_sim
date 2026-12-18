@@ -38,6 +38,10 @@
 
 ## R4. The fix (open until the owner approves; FR-012)
 
+- **Proposal (2026-12-18, awaiting the owner's approval)**: a race-capped horizon, key `hzCap`: the horizon runs
+  min(H, floor(expected turns until either active is KO'd by the other's best attack)) steps, at least 1. Evidence: diag.md
+  section 5 (the over-credit is largest when the damage race is short) and the scratch prototype (fixes T1 and T8; T28 only
+  partly, through the second ply).
 - **Decision**: chosen after Phase A from what the breakdowns show, then written here and approved by the owner.
 - **Bounds**: one candidate key, off by default, on top of H = 4; not 048's two-sided horizon; not a `wFR` or `matchW` weight.
 - **Candidate shapes to test against the diagnosis** (none chosen): a horizon that discounts later steps; a horizon applied only

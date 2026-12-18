@@ -1,0 +1,2060 @@
+{
+ "identity": {
+  "v5": {
+   "equal": 2000,
+   "first_mismatch": null,
+   "seed_mismatch": 0
+  },
+  "h4": {
+   "equal": 2000,
+   "first_mismatch": null,
+   "seed_mismatch": 0
+  }
+ },
+ "classes": {
+  "v5only": 428,
+  "both": 1211,
+  "h4only": 263,
+  "neither": 98
+ },
+ "lost_at": {
+  "v5only": {
+   "v5": {},
+   "h4": {
+    "cynthia": 409,
+    "lucian": 19
+   }
+  },
+  "h4only": {
+   "v5": {
+    "cynthia": 256,
+    "lucian": 6,
+    "aaron": 1
+   },
+   "h4": {}
+  }
+ },
+ "div_v5only": {
+  "n": 428,
+  "by_trainer": {
+   "lucian": 296,
+   "flint": 98,
+   "aaron": 34
+  },
+  "by_actives": {
+   "lucian|Roserade|Mr. Mime": 161,
+   "lucian|Milotic|Espeon": 97,
+   "flint|Milotic|Infernape": 45,
+   "lucian|Blissey|Espeon": 27,
+   "flint|Milotic|Rapidash": 22,
+   "aaron|Lucario|Vespiquen": 10,
+   "aaron|Milotic|Vespiquen": 9,
+   "flint|Milotic|Houndoom": 8,
+   "lucian|Gardevoir|Mr. Mime": 6,
+   "flint|Gliscor|Houndoom": 5,
+   "flint|Gardevoir|Infernape": 5,
+   "aaron|Gliscor|Drapion": 4,
+   "flint|Gliscor|Infernape": 4,
+   "lucian|Gliscor|Espeon": 3,
+   "flint|Milotic|Magmortar": 3,
+   "aaron|Gliscor|Vespiquen": 3,
+   "aaron|Blissey|Scizor": 3,
+   "aaron|Milotic|Yanmega": 3,
+   "flint|Milotic|Flareon": 2,
+   "flint|Gardevoir|Rapidash": 2,
+   "flint|Gliscor|Rapidash": 1,
+   "aaron|Milotic|Drapion": 1,
+   "lucian|Gliscor|Mr. Mime": 1,
+   "aaron|Roserade|Vespiquen": 1,
+   "lucian|Milotic|Alakazam": 1
+  },
+  "by_kinds": {
+   "attack -> switch": 128,
+   "attack -> attack": 118,
+   "attack -> status:toxic": 88,
+   "status:sing -> switch": 23,
+   "switch -> attack": 16,
+   "attack -> status:leechseed": 15,
+   "switch -> status:leechseed": 15,
+   "forced-switch -> forced-switch": 7,
+   "status:recover -> status:toxic": 5,
+   "attack -> status:recover": 5,
+   "switch -> switch": 3,
+   "switch -> status:toxic": 2,
+   "status:wish -> attack": 1,
+   "status:recover -> switch": 1,
+   "switch -> status:recover": 1
+  },
+  "examples": [
+   {
+    "g": 0,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 2",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 2,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 2",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 5,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 2",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 7,
+    "trainer": "flint",
+    "turn": 3,
+    "me": {
+     "sp": "Milotic",
+     "hp": 61,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Houndoom",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:toxic"
+    }
+   },
+   {
+    "g": 8,
+    "trainer": "flint",
+    "turn": 7,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Rapidash",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:toxic"
+    }
+   },
+   {
+    "g": 16,
+    "trainer": "lucian",
+    "turn": 3,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 22,
+    "trainer": "lucian",
+    "turn": 3,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 2",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 26,
+    "trainer": "lucian",
+    "turn": 3,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 27,
+    "trainer": "lucian",
+    "turn": 3,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 30,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 2",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 34,
+    "trainer": "flint",
+    "turn": 7,
+    "me": {
+     "sp": "Gliscor",
+     "hp": 40,
+     "st": "brn"
+    },
+    "foe": {
+     "sp": "Rapidash",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 3",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:toxic"
+    }
+   },
+   {
+    "g": 45,
+    "trainer": "lucian",
+    "turn": 5,
+    "me": {
+     "sp": "Gardevoir",
+     "hp": 96,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 75,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 4",
+     "kind": "status:wish"
+    },
+    "h4": {
+     "choice": "move 3",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 52,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 3",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 1",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 55,
+    "trainer": "lucian",
+    "turn": 7,
+    "me": {
+     "sp": "Blissey",
+     "hp": 72,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 68,
+     "st": "slp"
+    },
+    "v5": {
+     "choice": "move 3",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 63,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 2",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 69,
+    "trainer": "lucian",
+    "turn": 2,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 76,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 3",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 1",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 82,
+    "trainer": "aaron",
+    "turn": 6,
+    "me": {
+     "sp": "Milotic",
+     "hp": 60,
+     "st": "psn"
+    },
+    "foe": {
+     "sp": "Drapion",
+     "hp": 27,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 3",
+     "kind": "status:recover"
+    },
+    "h4": {
+     "choice": "switch 6",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 90,
+    "trainer": "lucian",
+    "turn": 4,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 88,
+     "st": ""
+    },
+    "v5": {
+     "choice": "switch 3",
+     "kind": "switch"
+    },
+    "h4": {
+     "choice": "switch 5",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 108,
+    "trainer": "lucian",
+    "turn": 3,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 31,
+     "st": ""
+    },
+    "v5": {
+     "choice": "switch 3",
+     "kind": "switch"
+    },
+    "h4": {
+     "choice": "move 3",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 110,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:leechseed"
+    }
+   },
+   {
+    "g": 116,
+    "trainer": "flint",
+    "turn": 8,
+    "me": {
+     "sp": "Milotic",
+     "hp": 80,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Rapidash",
+     "hp": 91,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 2",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:toxic"
+    }
+   },
+   {
+    "g": 120,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 2",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 122,
+    "trainer": "lucian",
+    "turn": 2,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 129,
+    "trainer": "flint",
+    "turn": 7,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Rapidash",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:toxic"
+    }
+   },
+   {
+    "g": 131,
+    "trainer": "flint",
+    "turn": 9,
+    "me": {
+     "sp": "Milotic",
+     "hp": 79,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Rapidash",
+     "hp": 90,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:toxic"
+    }
+   },
+   {
+    "g": 140,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 2",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 146,
+    "trainer": "flint",
+    "turn": 8,
+    "me": {
+     "sp": "Milotic",
+     "hp": 79,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Infernape",
+     "hp": 18,
+     "st": "tox"
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:toxic"
+    }
+   },
+   {
+    "g": 148,
+    "trainer": "flint",
+    "turn": 6,
+    "me": {
+     "sp": "Milotic",
+     "hp": 69,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Infernape",
+     "hp": 17,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:toxic"
+    }
+   },
+   {
+    "g": 150,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 2",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 158,
+    "trainer": "flint",
+    "turn": 7,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Rapidash",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:toxic"
+    }
+   },
+   {
+    "g": 159,
+    "trainer": "flint",
+    "turn": 7,
+    "me": {
+     "sp": "Milotic",
+     "hp": 55,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Rapidash",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 3",
+     "kind": "status:recover"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:toxic"
+    }
+   },
+   {
+    "g": 160,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 2",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 163,
+    "trainer": "lucian",
+    "turn": 2,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 63,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 3",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:leechseed"
+    }
+   },
+   {
+    "g": 174,
+    "trainer": "lucian",
+    "turn": 3,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 175,
+    "trainer": "flint",
+    "turn": 6,
+    "me": {
+     "sp": "Milotic",
+     "hp": 56,
+     "st": "brn"
+    },
+    "foe": {
+     "sp": "Infernape",
+     "hp": 40,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 3",
+     "kind": "status:recover"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:toxic"
+    }
+   },
+   {
+    "g": 177,
+    "trainer": "lucian",
+    "turn": 3,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 180,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:leechseed"
+    }
+   },
+   {
+    "g": 183,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 3",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 1",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 186,
+    "trainer": "lucian",
+    "turn": 8,
+    "me": {
+     "sp": "Blissey",
+     "hp": 66,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 67,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 4",
+     "kind": "status:sing"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   }
+  ]
+ },
+ "div_h4only": {
+  "n": 263,
+  "by_trainer": {
+   "lucian": 191,
+   "flint": 48,
+   "aaron": 24
+  },
+  "by_actives": {
+   "lucian|Roserade|Mr. Mime": 93,
+   "lucian|Milotic|Espeon": 61,
+   "flint|Milotic|Infernape": 27,
+   "lucian|Blissey|Espeon": 23,
+   "flint|Milotic|Rapidash": 11,
+   "aaron|Milotic|Vespiquen": 10,
+   "lucian|Gliscor|Espeon": 7,
+   "flint|Gliscor|Houndoom": 5,
+   "lucian|Gliscor|Mr. Mime": 3,
+   "aaron|Lucario|Vespiquen": 3,
+   "aaron|Roserade|Yanmega": 3,
+   "flint|Milotic|Houndoom": 3,
+   "lucian|Gardevoir|Mr. Mime": 3,
+   "aaron|Blissey|Scizor": 2,
+   "aaron|Gliscor|Drapion": 2,
+   "aaron|Gliscor|Vespiquen": 2,
+   "lucian|Milotic|Gallade": 1,
+   "flint|Gliscor|Infernape": 1,
+   "aaron|Milotic|Yanmega": 1,
+   "flint|Milotic|Flareon": 1,
+   "aaron|Milotic|Drapion": 1
+  },
+  "by_kinds": {
+   "attack -> switch": 79,
+   "attack -> attack": 67,
+   "attack -> status:toxic": 47,
+   "status:sing -> switch": 23,
+   "switch -> attack": 16,
+   "attack -> status:leechseed": 15,
+   "status:recover -> status:toxic": 8,
+   "switch -> status:leechseed": 4,
+   "forced-switch -> forced-switch": 2,
+   "switch -> status:recover": 1,
+   "status:toxic -> switch": 1
+  },
+  "examples": [
+   {
+    "g": 9,
+    "trainer": "lucian",
+    "turn": 5,
+    "me": {
+     "sp": "Blissey",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 4",
+     "kind": "status:sing"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 17,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 2",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 24,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 3",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 1",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 33,
+    "trainer": "lucian",
+    "turn": 3,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 35,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 2",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 38,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 3",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 1",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 40,
+    "trainer": "flint",
+    "turn": 11,
+    "me": {
+     "sp": "Milotic",
+     "hp": 86,
+     "st": "par"
+    },
+    "foe": {
+     "sp": "Rapidash",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:toxic"
+    }
+   },
+   {
+    "g": 53,
+    "trainer": "lucian",
+    "turn": 3,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 2",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 56,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 3",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 1",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 58,
+    "trainer": "lucian",
+    "turn": 4,
+    "me": {
+     "sp": "Gliscor",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 75,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 5",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 59,
+    "trainer": "flint",
+    "turn": 6,
+    "me": {
+     "sp": "Milotic",
+     "hp": 67,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Infernape",
+     "hp": 39,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 3",
+     "kind": "status:recover"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:toxic"
+    }
+   },
+   {
+    "g": 62,
+    "trainer": "aaron",
+    "turn": 12,
+    "me": {
+     "sp": "Lucario",
+     "hp": 96,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Vespiquen",
+     "hp": 77,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 2",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 5",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 70,
+    "trainer": "lucian",
+    "turn": 4,
+    "me": {
+     "sp": "Blissey",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 4",
+     "kind": "status:sing"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 75,
+    "trainer": "lucian",
+    "turn": 4,
+    "me": {
+     "sp": "Blissey",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 4",
+     "kind": "status:sing"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 93,
+    "trainer": "lucian",
+    "turn": 3,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 96,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 2",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 99,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 2",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 102,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 3",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 1",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 123,
+    "trainer": "lucian",
+    "turn": 3,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 130,
+    "trainer": "flint",
+    "turn": 6,
+    "me": {
+     "sp": "Milotic",
+     "hp": 67,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Infernape",
+     "hp": 37,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 3",
+     "kind": "status:recover"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:toxic"
+    }
+   },
+   {
+    "g": 133,
+    "trainer": "flint",
+    "turn": 8,
+    "me": {
+     "sp": "Milotic",
+     "hp": 79,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Infernape",
+     "hp": 18,
+     "st": "tox"
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:toxic"
+    }
+   },
+   {
+    "g": 138,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 2",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 142,
+    "trainer": "lucian",
+    "turn": 3,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 2",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 151,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 2",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 153,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 2",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 157,
+    "trainer": "lucian",
+    "turn": 3,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 170,
+    "trainer": "lucian",
+    "turn": 3,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:toxic"
+    }
+   },
+   {
+    "g": 185,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "switch 3",
+     "kind": "switch"
+    },
+    "h4": {
+     "choice": "move 2",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 188,
+    "trainer": "flint",
+    "turn": 6,
+    "me": {
+     "sp": "Milotic",
+     "hp": 59,
+     "st": "brn"
+    },
+    "foe": {
+     "sp": "Infernape",
+     "hp": 17,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:toxic"
+    }
+   },
+   {
+    "g": 193,
+    "trainer": "flint",
+    "turn": 8,
+    "me": {
+     "sp": "Milotic",
+     "hp": 69,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Rapidash",
+     "hp": 78,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:toxic"
+    }
+   },
+   {
+    "g": 197,
+    "trainer": "lucian",
+    "turn": 3,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 207,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 3",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 1",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 208,
+    "trainer": "lucian",
+    "turn": 3,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 214,
+    "trainer": "lucian",
+    "turn": 3,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 223,
+    "trainer": "aaron",
+    "turn": 2,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Yanmega",
+     "hp": 4,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 3",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:leechseed"
+    }
+   },
+   {
+    "g": 224,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 3",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 1",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 230,
+    "trainer": "lucian",
+    "turn": 3,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Espeon",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "switch 4",
+     "kind": "switch"
+    }
+   },
+   {
+    "g": 233,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 2",
+     "kind": "attack"
+    }
+   },
+   {
+    "g": 239,
+    "trainer": "flint",
+    "turn": 10,
+    "me": {
+     "sp": "Milotic",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Rapidash",
+     "hp": 80,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 1",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 4",
+     "kind": "status:toxic"
+    }
+   },
+   {
+    "g": 250,
+    "trainer": "lucian",
+    "turn": 1,
+    "me": {
+     "sp": "Roserade",
+     "hp": 100,
+     "st": ""
+    },
+    "foe": {
+     "sp": "Mr. Mime",
+     "hp": 100,
+     "st": ""
+    },
+    "v5": {
+     "choice": "move 3",
+     "kind": "attack"
+    },
+    "h4": {
+     "choice": "move 1",
+     "kind": "attack"
+    }
+   }
+  ]
+ },
+ "lost_battle_v5only_h4": {
+  "kinds": {
+   "attack": 7082,
+   "switch": 2286,
+   "forced-switch": 2140,
+   "status:recover": 1842,
+   "status:toxic": 919,
+   "status:leechseed": 900,
+   "status:sing": 464,
+   "status:wish": 141
+  },
+  "failed": {
+   "dreameater": 135,
+   "leechseed": 52,
+   "toxic": 13,
+   "sing": 9,
+   "sludgebomb": 9,
+   "recover": 7,
+   "wish": 6,
+   "earthquake": 2
+  },
+  "missed": {
+   "sing": 216,
+   "toxic": 164,
+   "leechseed": 102,
+   "fireblast": 34,
+   "icefang": 27,
+   "stoneedge": 23,
+   "hydropump": 17
+  }
+ },
+ "lost_battle_h4only_v5": {
+  "kinds": {
+   "attack": 4597,
+   "forced-switch": 1315,
+   "status:recover": 687,
+   "switch": 679,
+   "status:toxic": 330,
+   "status:sing": 120,
+   "status:leechseed": 65,
+   "status:wish": 26
+  },
+  "failed": {
+   "toxic": 9,
+   "sing": 8,
+   "recover": 6,
+   "leechseed": 4,
+   "earthquake": 1,
+   "wish": 1,
+   "dreameater": 1
+  },
+  "missed": {
+   "toxic": 56,
+   "sing": 54,
+   "icefang": 23,
+   "hydropump": 20,
+   "fireblast": 17,
+   "leechseed": 5,
+   "stoneedge": 3
+  }
+ },
+ "cynthia_kinds": {
+  "v5": {
+   "attack": 26020,
+   "status:recover": 4758,
+   "switch": 3432,
+   "forced-switch": 2676,
+   "status:toxic": 2493,
+   "status:sing": 381,
+   "status:leechseed": 176,
+   "status:wish": 102
+  },
+  "h4": {
+   "attack": 27239,
+   "status:recover": 10380,
+   "switch": 8747,
+   "forced-switch": 4956,
+   "status:toxic": 4629,
+   "status:leechseed": 3980,
+   "status:sing": 1781,
+   "status:wish": 572
+  }
+ }
+}

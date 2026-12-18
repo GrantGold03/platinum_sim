@@ -16,12 +16,12 @@ while it runs; gating commands are never piped.
 
 ## Phase 1: Setup
 
-- [ ] T001 Create `runs/053-evidence/diag/` and `specs/053-h4-heal-fix/evidence/`; confirm `pgrep -a -x node; pgrep -a pytest`
+- [X] T001 Create `runs/053-evidence/diag/` and `specs/053-h4-heal-fix/evidence/`; confirm `pgrep -a -x node; pgrep -a pytest`
   is empty and both cached heal sides exist (quickstart prerequisites); confirm their `sim_code_hash` equals the current pool hash
 
 ## Phase 2: Foundational
 
-- [ ] T002 Write the request file for heal's R0 gauntlets (team requests, 2,000 seeds from `derive_seed("v5-r0|heal", i, 0)`,
+- [X] T002 Write the request file for heal's R0 gauntlets (team requests, 2,000 seeds from `derive_seed("v5-r0|heal", i, 0)`,
   opponent) to `runs/053-evidence/diag/heal_reqs.json`, as 051's `prep.py`, inside `specs/053-h4-heal-fix/scripts/diag053.py`
   (mode `prep`)
 
@@ -30,23 +30,23 @@ while it runs; gating commands are never piped.
 **Goal**: the diagnosis report (contracts/report.md, sections 1 to 6).
 **Independent test**: replay clears equal the cached sides 2000/2000 for both players; pairing passes its planted-difference check.
 
-- [ ] T003 [US1] Write `specs/053-h4-heal-fix/scripts/diag053.mjs` mode `replay <player> <g0> <g1> <out>`: wrap
+- [X] T003 [US1] Write `specs/053-h4-heal-fix/scripts/diag053.mjs` mode `replay <player> <g0> <g1> <out>`: wrap
   `PLAYER_POLICIES` for `expectimax2-v5` or `expectimax2-v4?kPly2=2&hitClear=1&horizon=4`, run `runGauntlet` per gauntlet with
   `log: 'full'`, write one JSON line per decision with the data-model fields (`player, g, battle, trainer, turn, me, foe, choice,
   kind, move, failed, missed`) and one line per gauntlet with `cleared` and `lost_at`; `failed` from `-fail`/`-immune` right after
   the move (051's definition, so counts match the sides' `failed`), `missed` from `-miss`
-- [ ] T004 [US1] Add mode `replay` to `specs/053-h4-heal-fix/scripts/diag053.py`: run T003 for both players in 16 parallel
+- [X] T004 [US1] Add mode `replay` to `specs/053-h4-heal-fix/scripts/diag053.py`: run T003 for both players in 16 parallel
   workers over gauntlets 0..1999 into `runs/053-evidence/diag/`, outputs to the scratchpad, waited on in the background
-- [ ] T005 [US1] Add to `diag053.py` a pure `first_divergence(a, b)` over two per-battle decision lists, and
+- [X] T005 [US1] Add to `diag053.py` a pure `first_divergence(a, b)` over two per-battle decision lists, and
   `tests/unit/test_diag053_pairing.py`: identical lists give none; a planted change at index k gives k; a shorter list gives its
   end
-- [ ] T006 [US1] Run the replay (T004); then `diag053.py report` checks identity of `cleared` against both cached sides
+- [X] T006 [US1] Run the replay (T004); then `diag053.py report` checks identity of `cleared` against both cached sides
   (stop on the first mismatch) and writes sections 1 to 4 of `runs/053-evidence/diag.md/json` (discordant counts, first
   divergences by trainer × actives × kind pair for `v5only` and `h4only`, kind totals in lost battles, failed moves by id)
-- [ ] T007 [US1] Add mode `breakdown <g> <trainer> <turn>` to `diag053.mjs`: at that position score every root option under
+- [X] T007 [US1] Add mode `breakdown <g> <trainer> <turn>` to `diag053.mjs`: at that position score every root option under
   `V5_OPTS` and under `{...V5_OPTS, horizon: 4}`, and per opponent reply print the leaf value at H = 1 and H = 4 with the
   residual credit of each horizon step (as 051's `brk.mjs`)
-- [ ] T008 [US1] Run T007 on at least three positions of the leading kind from T006; write section 5 and a proposed fix
+- [X] T008 [US1] Run T007 on at least three positions of the leading kind from T006; write section 5 and a proposed fix
   (section 6) into `diag.md`; record R4's proposal in `specs/053-h4-heal-fix/research.md`; copy the report to `evidence/`;
   commit and push
 - [ ] T009 [US1] **STOP (FR-012)**: show the owner the diagnosis and the proposed fix; wait for approval or direction. The proposal must respect FR-004 (one key on top of H = 4; not 048's two-sided

@@ -1,0 +1,18 @@
+v5 reach 1988 lost 349 mean cynthia turns 18.8
+h4 reach 1976 lost 502 mean cynthia turns 29.0
+('Roserade', 'Milotic') 1381 -> 5124 | v5 {'attack': 1101, 'switch': 107, 'status:leechseed': 89, 'forced-switch': 84} | h4 {'attack': 2725, 'status:leechseed': 1433, 'switch': 841, 'forced-switch': 125}
+('Roserade', 'Spiritomb') 3843 -> 6904 | v5 {'attack': 3843} | h4 {'attack': 3470, 'status:leechseed': 2230, 'switch': 1088, 'forced-switch': 116}
+('Blissey', 'Spiritomb') 0 -> 2950 | v5 {} | h4 {'attack': 1310, 'status:sing': 1192, 'switch': 448}
+('Milotic', 'Spiritomb') 0 -> 2531 | v5 {} | h4 {'status:recover': 1406, 'attack': 759, 'switch': 305, 'status:toxic': 58, 'forced-switch': 3}
+('Milotic', 'Togekiss') 8846 -> 11014 | v5 {'attack': 4092, 'status:recover': 2598, 'status:toxic': 1977, 'switch': 168, 'forced-switch': 11} | h4 {'status:recover': 6697, 'status:toxic': 2477, 'attack': 1653, 'switch': 155, 'forced-switch': 32}
+('Gliscor', 'Garchomp') 3536 -> 4977 | v5 {'attack': 2624, 'forced-switch': 519, 'switch': 393} | h4 {'attack': 3695, 'forced-switch': 884, 'switch': 398}
+('Gardevoir', 'Garchomp') 1578 -> 2593 | v5 {'attack': 970, 'forced-switch': 390, 'switch': 192, 'status:wish': 26} | h4 {'attack': 1286, 'switch': 643, 'forced-switch': 542, 'status:wish': 122}
+('Roserade', 'Garchomp') 777 -> 1677 | v5 {'attack': 362, 'forced-switch': 291, 'status:leechseed': 67, 'switch': 57} | h4 {'attack': 630, 'forced-switch': 478, 'switch': 351, 'status:leechseed': 218}
+('Milotic', 'Garchomp') 4635 -> 5515 | v5 {'attack': 2130, 'switch': 953, 'status:recover': 885, 'forced-switch': 612, 'status:toxic': 55} | h4 {'status:toxic': 1766, 'forced-switch': 1446, 'status:recover': 1352, 'attack': 545, 'switch': 406}
+('Lucario', 'Roserade') 177 -> 1031 | v5 {'attack': 103, 'switch': 71, 'forced-switch': 3} | h4 {'attack': 763, 'switch': 249, 'forced-switch': 19}
+('Gardevoir', 'Milotic') 112 -> 943 | v5 {'attack': 59, 'status:wish': 32, 'switch': 20, 'forced-switch': 1} | h4 {'attack': 383, 'status:wish': 280, 'switch': 270, 'forced-switch': 10}
+('Gliscor', 'Spiritomb') 0 -> 610 | v5 {} | h4 {'switch': 359, 'attack': 250, 'forced-switch': 1}
+('Blissey', 'Milotic') 119 -> 714 | v5 {'status:sing': 55, 'switch': 49, 'attack': 15} | h4 {'status:sing': 318, 'switch': 207, 'attack': 184, 'forced-switch': 5}
+('Roserade', 'Lucario') 131 -> 574 | v5 {'attack': 68, 'forced-switch': 32, 'status:leechseed': 18, 'switch': 13} | h4 {'switch': 278, 'attack': 143, 'status:leechseed': 93, 'forced-switch': 60}
+v5 foe active at last decision of lost cynthia battles {'Garchomp': 299, 'Lucario': 46, 'Roserade': 4}
+h4 foe active at last decision of lost cynthia battles {'Garchomp': 379, 'Lucario': 85, 'Milotic': 16, 'Roserade': 12, 'Togekiss': 9, 'Spiritomb': 1}
