@@ -65,11 +65,11 @@ while it runs; gating commands are never piped.
   (`rollHorizon`: with `opts.hzCap` set, steps = min(H, max(1, floor(t) + k)), t = min over the two actives of target HP ÷ the
   attacker's best expected damage × accuracy, Infinity if neither can damage; no attack applied inside the horizon), off by
   default; `node --test sim/test/hzcap_key.test.mjs` passes
-- [ ] T012 [US2] Write `specs/053-h4-heal-fix/scripts/fix053.py` from 052's `rev052.py`: mode `identity` reruns v5, the
+- [X] T012 [US2] Write `specs/053-h4-heal-fix/scripts/fix053.py` from 052's `rev052.py`: mode `identity` reruns v5, the
   reference and H = 4 on the teams compared and requires equality with the cached sides; modes `grid` and `panel`; reuses
   `verdict()`, `team_fails()`, `overall()`; the report gives per team the clear rates, levels with 95% intervals against both bases, the stall gap, check's change,
   the no-progress and failed-move counts and gauntlets per second (FR-007), plus an H = 4 column and lines comparing heal's change with H = 4's −0.552 and stall's with +2.75 (SC-004)
-- [ ] T013 [US2] Write `tests/unit/test_fix053_pick.py` and the pure `pick(grid)` in `fix053.py`: "among values with heal change
+- [X] T013 [US2] Write `tests/unit/test_fix053_pick.py` and the pure `pick(grid)` in `fix053.py`: "among values with heal change
   against v5 above −0.5 of a level, the largest stall gain against v5; if none clears −0.5, the best heal change"; cases for
   both branches and a tie
 - [ ] T014 [US2] Run `fix053.py identity` alone: v5 and the reference on all eight teams and H = 4 on all eight (24 sides, about
