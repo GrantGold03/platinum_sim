@@ -1,0 +1,202 @@
+{
+ "identity": {
+  "v5": {
+   "equal": 2000,
+   "first_mismatch": null,
+   "seed_mismatch": 0
+  },
+  "h4": {
+   "equal": 2000,
+   "first_mismatch": null,
+   "seed_mismatch": 0
+  }
+ },
+ "classes": {
+  "v5only": 428,
+  "both": 1211,
+  "h4only": 263,
+  "neither": 98
+ },
+ "lost_at": {
+  "v5only": {
+   "v5": {},
+   "h4": {
+    "cynthia": 409,
+    "lucian": 19
+   }
+  },
+  "h4only": {
+   "v5": {
+    "cynthia": 256,
+    "lucian": 6,
+    "aaron": 1
+   },
+   "h4": {}
+  }
+ },
+ "lost_battle_v5only_h4": {
+  "kinds": {
+   "attack": 7082,
+   "switch": 2286,
+   "forced-switch": 2140,
+   "status:recover": 1842,
+   "status:toxic": 919,
+   "status:leechseed": 900,
+   "status:sing": 464,
+   "status:wish": 141
+  },
+  "failed": {
+   "dreameater": 135,
+   "leechseed": 52,
+   "toxic": 13,
+   "sing": 9,
+   "sludgebomb": 9,
+   "recover": 7,
+   "wish": 6,
+   "earthquake": 2
+  },
+  "missed": {
+   "sing": 216,
+   "toxic": 164,
+   "leechseed": 102,
+   "fireblast": 34,
+   "icefang": 27,
+   "stoneedge": 23,
+   "hydropump": 17
+  }
+ },
+ "lost_battle_h4only_v5": {
+  "kinds": {
+   "attack": 4597,
+   "forced-switch": 1315,
+   "status:recover": 687,
+   "switch": 679,
+   "status:toxic": 330,
+   "status:sing": 120,
+   "status:leechseed": 65,
+   "status:wish": 26
+  },
+  "failed": {
+   "toxic": 9,
+   "sing": 8,
+   "recover": 6,
+   "leechseed": 4,
+   "earthquake": 1,
+   "wish": 1,
+   "dreameater": 1
+  },
+  "missed": {
+   "toxic": 56,
+   "sing": 54,
+   "icefang": 23,
+   "hydropump": 20,
+   "fireblast": 17,
+   "leechseed": 5,
+   "stoneedge": 3
+  }
+ },
+ "cynthia_kinds": {
+  "v5": {
+   "attack": 26020,
+   "status:recover": 4758,
+   "switch": 3432,
+   "forced-switch": 2676,
+   "status:toxic": 2493,
+   "status:sing": 381,
+   "status:leechseed": 176,
+   "status:wish": 102
+  },
+  "h4": {
+   "attack": 27239,
+   "status:recover": 10380,
+   "switch": 8747,
+   "forced-switch": 4956,
+   "status:toxic": 4629,
+   "status:leechseed": 3980,
+   "status:sing": 1781,
+   "status:wish": 572
+  }
+ }
+}
+v5only 428 {"lucian": 296, "flint": 98, "aaron": 34} 
+ kinds {
+"attack -> switch": 128,
+"attack -> attack": 118,
+"attack -> status:toxic": 88,
+"status:sing -> switch": 23,
+"switch -> attack": 16,
+"attack -> status:leechseed": 15,
+"switch -> status:leechseed": 15,
+"forced-switch -> forced-switch": 7,
+"status:recover -> status:toxic": 5,
+"attack -> status:recover": 5,
+"switch -> switch": 3,
+"switch -> status:toxic": 2,
+"status:wish -> attack": 1,
+"status:recover -> switch": 1,
+"switch -> status:recover": 1
+} 
+ actives {
+"lucian|Roserade|Mr. Mime": 161,
+"lucian|Milotic|Espeon": 97,
+"flint|Milotic|Infernape": 45,
+"lucian|Blissey|Espeon": 27,
+"flint|Milotic|Rapidash": 22,
+"aaron|Lucario|Vespiquen": 10,
+"aaron|Milotic|Vespiquen": 9,
+"flint|Milotic|Houndoom": 8,
+"lucian|Gardevoir|Mr. Mime": 6,
+"flint|Gliscor|Houndoom": 5,
+"flint|Gardevoir|Infernape": 5,
+"aaron|Gliscor|Drapion": 4,
+"flint|Gliscor|Infernape": 4,
+"lucian|Gliscor|Espeon": 3,
+"flint|Milotic|Magmortar": 3,
+"aaron|Gliscor|Vespiquen": 3,
+"aaron|Blissey|Scizor": 3,
+"aaron|Milotic|Yanmega": 3,
+"flint|Milotic|Flareon": 2,
+"flint|Gardevoir|Rapidash": 2,
+"flint|Gliscor|Rapidash": 1,
+"aaron|Milotic|Drapion": 1,
+"lucian|Gliscor|Mr. Mime": 1,
+"aaron|Roserade|Vespiquen": 1,
+"lucian|Milotic|Alakazam": 1
+}
+h4only 263 {"lucian": 191, "flint": 48, "aaron": 24} 
+ kinds {
+"attack -> switch": 79,
+"attack -> attack": 67,
+"attack -> status:toxic": 47,
+"status:sing -> switch": 23,
+"switch -> attack": 16,
+"attack -> status:leechseed": 15,
+"status:recover -> status:toxic": 8,
+"switch -> status:leechseed": 4,
+"forced-switch -> forced-switch": 2,
+"switch -> status:recover": 1,
+"status:toxic -> switch": 1
+} 
+ actives {
+"lucian|Roserade|Mr. Mime": 93,
+"lucian|Milotic|Espeon": 61,
+"flint|Milotic|Infernape": 27,
+"lucian|Blissey|Espeon": 23,
+"flint|Milotic|Rapidash": 11,
+"aaron|Milotic|Vespiquen": 10,
+"lucian|Gliscor|Espeon": 7,
+"flint|Gliscor|Houndoom": 5,
+"lucian|Gliscor|Mr. Mime": 3,
+"aaron|Lucario|Vespiquen": 3,
+"aaron|Roserade|Yanmega": 3,
+"flint|Milotic|Houndoom": 3,
+"lucian|Gardevoir|Mr. Mime": 3,
+"aaron|Blissey|Scizor": 2,
+"aaron|Gliscor|Drapion": 2,
+"aaron|Gliscor|Vespiquen": 2,
+"lucian|Milotic|Gallade": 1,
+"flint|Gliscor|Infernape": 1,
+"aaron|Milotic|Yanmega": 1,
+"flint|Milotic|Flareon": 1,
+"aaron|Milotic|Drapion": 1
+}

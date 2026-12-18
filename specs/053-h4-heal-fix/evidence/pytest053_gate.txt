@@ -1,0 +1,55 @@
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 25%]
+........................................................................ [ 34%]
+........................................................................ [ 42%]
+........................................................................ [ 51%]
+........................................................................ [ 60%]
+........................................................................ [ 68%]
+........................................................................ [ 77%]
+........................................................................ [ 85%]
+..........xx.x..x....................................................... [ 94%]
+................................................                         [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/grant/Desktop/platinum_sim/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================= battle split =================================
+261 battle worker starts; 32 marked tests reached it; under-marked 0, started outside a test 0, over-marked 0
+  tests/integration/test_ability_screen.py::test_real_screen_quick_preset: own start
+  tests/integration/test_ability_screen.py::test_screen_is_deterministic: fixture tests/integration/test_ability_screen.py::pool
+  tests/integration/test_bench.py::test_bench_no_single_reports_pool_only: own start
+  tests/integration/test_bench.py::test_bench_single_and_pool_agree_on_one_gauntlet: own start
+  tests/integration/test_champion_topup.py::test_cap_hit_is_reported: fixture tests/integration/test_champion_topup.py::pool
+  tests/integration/test_champion_topup.py::test_counts_meet_rule_on_real_run: own start
+  tests/integration/test_champion_topup.py::test_deterministic_for_fixed_seed: own start
+  tests/integration/test_champion_topup.py::test_missing_state_before_is_an_error: fixture tests/integration/test_champion_topup.py::pool
+  tests/integration/test_champion_topup.py::test_quick_preset_uses_count_rule_only: fixture tests/integration/test_champion_topup.py::pool
+  tests/integration/test_champion_topup.py::test_zero_reach_runs_no_topup: fixture tests/integration/test_champion_topup.py::pool
+  tests/integration/test_divergences.py::test_worker_hello_reports_ledger_version: own start
+  tests/integration/test_evaluate.py::test_determinism_fast: own start
+  tests/integration/test_evaluate.py::test_v7_reference_team_2000_runs: own start
+  tests/integration/test_evaluate_adaptive.py::test_adaptive_sampling_switches_is_deterministic_and_equals_full_at_floor_1: own start
+  tests/integration/test_evaluate_shift.py::test_default_is_shift_and_the_set_flag_names_set: own start
+  tests/integration/test_evaluate_shift.py::test_shift_is_deterministic_across_worker_counts_and_named_in_the_report: own start
+  tests/integration/test_final_levels.py::test_exp_items_variant: own start
+  tests/integration/test_final_levels.py::test_final_exp_match_worker: fixture tests/integration/test_final_levels.py::runs
+  tests/integration/test_final_levels.py::test_final_levels_match_worker: own start
+  tests/integration/test_final_levels.py::test_positive_control_payout_ordering: fixture tests/integration/test_final_levels.py::runs
+  tests/integration/test_final_levels.py::test_positive_control_trainer_factor: fixture tests/integration/test_final_levels.py::runs
+  tests/integration/test_optimize_adaptive.py::test_quick_optimize_with_adaptive_confirmation_is_deterministic_and_records_the_mix: own start
+  tests/integration/test_optimize_small.py::test_optimize_quick_deterministic_and_legal: own start
+  tests/integration/test_policy_strength.py::test_expectimax2_beats_greedy_paired: own start
+  tests/integration/test_policy_strength.py::test_expectimax2_v2_not_worse_than_greedy_on_reversal_team: own start
+  tests/integration/test_pool.py::test_64_gauntlets_on_4_workers_match_single_worker: own start
+  tests/integration/test_pool.py::test_hello_mismatch_decomp_raises: own start
+  tests/integration/test_pool.py::test_hello_mismatch_raises: own start
+  tests/integration/test_pool.py::test_killed_worker_is_restarted_and_its_request_completes: own start
+  tests/integration/test_pool.py::test_real_pool_exposes_sim_code_hash: own start
+  tests/integration/test_web_process_determinism.py::test_child_process_matches_in_process: own start
+  tests/integration/test_worker.py::test_worker_hello_and_gauntlet: own start
+836 passed, 4 xfailed, 1 warning in 6707.42s (1:51:47)
+exit 0
+Fri Dec 18 03:26:43 PM EST 2026

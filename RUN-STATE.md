@@ -1,4 +1,32 @@
-# START HERE (updated 2026-12-17 5:31 PM EST; nightly save; 052 merged; nothing running)
+# START HERE (updated 2026-12-18 3:27 PM EST; 053 merged; nothing running)
+
+**State.** `main` checked out, in sync with origin; 053 merged. Gates: Node 599 pass; pytest 836 passed, 4 xfailed (1 h 52 min).
+- **Resume checks:** `git status -sb` shows `main...origin/main`; `pgrep -a -x node; pgrep -a pytest` is empty.
+- **Next: the owner's decision on 053** (register `expectimax2-v4?kPly2=2&hitClear=1&horizon=4&hzCap=0` as a
+  named player or a v5 revision, or work on check's loss first), or R3's remaining parts.
+
+**Done 2026-12-18 (053, fix H = 4's heal loss):**
+- **Owner decisions:** fix H = 4's heal loss; grid pick = most stall among heal above −0.5; stop after the diagnosis; the
+  race-capped horizon approved with a grid (after a plain-language explanation of the diagnosis).
+- **Diagnosis:** H = 4 loses at Cynthia; its four-turn horizon credits residuals (Leech Seed, Toxic, healing) for turns in which
+  nobody attacks. `specs/053-h4-heal-fix/evidence/diag.md`.
+- **Fix:** key `hzCap=k` (horizon ≤ floor(turns to the first KO) + k, at least 1). Identity: 24 sides rerun equal under the new
+  hash `sha256:713d3b92...`.
+- **Grid:** k = 0 picked (stall +1.34, heal −0.22); k = 1 dips (047's H = 2 effect); k = 2 heal −0.60.
+- **Panel (k = 0): PASS** against v5 and the reference. Heal −0.224, stall +1.34, gap 0.1705 → 0.0775; check −0.422 (supported,
+  near the limit, two fifths of the gap's narrowing), bench −0.161; speed about 0.6 of v5's.
+- **Where things live:** `specs/053-h4-heal-fix/validation-log.md`, `evidence/`; runner `scripts/fix053.py`, diagnosis
+  `scripts/diag053.{mjs,py}`; sides in `runs/053-evidence/sides/` (the new hash; 051's and 052's sides are now stale by hash).
+
+**Working rules (unchanged):** as in the previous START HERE below.
+
+**Traps learned:**
+- The first differing decision in a gauntlet is a poor diagnostic: players part ways early and later battles differ by chance;
+  read the battle where the losses are.
+- Horizon lengths are not monotone: a two-step horizon loses on stall and heal (047's H = 2, 053's k = 1).
+- After any `sim/` change, base sides must be rerun under the new hash (about 67 minutes for 24 sides).
+
+## Previous START HERE (updated 2026-12-17 5:31 PM EST; nightly save; 052 merged; nothing running)
 
 **State.** `main` is checked out, in sync with origin; 052 merged (ed1bb59). Nothing is running.
 - **Resume checks:** `git status -sb` shows `main...origin/main`; `pgrep -a -x node; pgrep -a pytest` is empty.

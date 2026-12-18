@@ -232,6 +232,20 @@ failed Recovers, 23 failed Sings. v2 (no 040 to 042 model) on the stall team: 73
       of the rule can be met by making check worse.
     - **Best by FR-006:** matchW 0.1. Nothing is registered (FR-008).
     - Details: `specs/052-revisit-h4-matchw/validation-log.md`.
+11. **Fix H = 4's heal loss (053, 2026-12-18): the race-capped horizon passes.**
+    - **Diagnosis** (read-only; heal's 2,000 R0 gauntlets replayed, equal to the cached sides): H = 4's extra losses are at
+      Cynthia (net 165 gauntlets). It plays her slowly (battles 18.8 → 29.0 turns; Leech Seed 176 → 3,980, Recover and Toxic
+      doubled, switches 2.5 times). Score breakdowns: a residual (seed, poison, healing) gets four horizon turns of credit in
+      which nobody attacks, a direct hit gets none, though the foe would KO within about two turns (Roserade's Leech Seed over
+      Grass Knot against Spiritomb; Milotic's Toxic over Ice Beam against Garchomp).
+    - **Fix:** `hzCap=k`, the horizon runs min(H, max(1, floor(t) + k)) steps, t the expected turns to the first KO. No attack
+      inside the horizon (not 048). Off by default; H = 4 without it is unchanged (log hashes; 24 sides rerun equal).
+    - **Grid** (stall, heal against v5): k = 0 +1.34 / −0.22; k = 1 +0.09 / −0.74; k = 2 +2.30 / −0.60. Picked k = 0 (the only
+      heal above −0.5). k = 1's dip matches 047's H = 2 loss.
+    - **Panel (`...&horizon=4&hzCap=0`): PASS** against v5 (worst check −0.422; gap 0.1705 → 0.0775) and the reference (worst
+      check −0.348). Check's supported loss is about two fifths of the gap's narrowing; bench −0.16 (supported); speed about
+      0.6 times v5's. Nothing registered (FR-009).
+    - Details: `specs/053-h4-heal-fix/validation-log.md`.
 4. **Proposed next steps**: (a) `kPly2: 2` **ships with R2, not alone (owner, 2026-12-09)**: v5 first appears with the
    position-scoring work; (b) R1, the move-hit record fix; (c) R2, the leaf terms past the horizon, measured on the
    stall and heal teams first, with the failed-move counts as a diagnostic; **decided (owner, 2026-12-09): the reference for measuring

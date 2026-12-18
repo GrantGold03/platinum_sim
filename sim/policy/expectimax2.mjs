@@ -180,6 +180,11 @@
 //   The leaf horizon (047, knob `horizon` 0..8; 0 in v1/v2/v4, v5 retune R2): with H > 0, each leaf scores the position after H
 //   more end-of-turn steps with no moves (Toxic's growth, poison, burn, seeds, roots, rings, Leftovers, a pending Wish, weather
 //   damage and countdown, screens running out), by the model's own endOfTurn.
+//   The race-capped horizon (053, knob `hzCap` k in {0, 1, 2}; absent in v1/v2/v4/v5): with it set, the horizon runs
+//   min(H, max(1, floor(t) + k)) steps, t the expected turns until either active is knocked out by the other's best attack
+//   (expected damage x accuracy, as 049's race reads it). No attack is applied inside the horizon (not 048); attacks only bound
+//   how many residual turns are credited (053 diagnosis: H = 4 credits four free turns of Leech Seed, Toxic and healing while
+//   the foe could KO within two).
 //   The move-hit record (046, knob `hitClear`; off in v1/v2/v4, part of v5): with the knob on, a battler's record is cleared at
 //   the end of every action it takes, as the game's ClearFlags does at MoveEnd (battle_controller_player.c:3986, :4389); off,
 //   only after a landed hit, a switch-in, a flinch and the AI's Full Restore, as before.
@@ -1679,7 +1684,15 @@ function rollHorizon(X, S) {
     const two = X.opts.horizonAttack === true; // 048: each step also has both actives' attacks
     const playerFirst = two ? speedInfo(X, S).pFirst >= 0.5 : false;
     S = cloneState(S);
-    for (let i = 0; i < H && !terminal(S); i++) {
+    let steps = H;
+    if (X.opts.hzCap != null) { // 053: no more steps than the damage race lasts, at least 1
+      const a = activeOf(S, 0), o = activeOf(S, 1);
+      if (a && a.hp > 0 && o && o.hp > 0) {
+        const t = Math.min(koTurns(X, S, a, o), koTurns(X, S, o, a));
+        if (Number.isFinite(t)) steps = Math.max(1, Math.min(H, Math.floor(t) + X.opts.hzCap));
+      }
+    }
+    for (let i = 0; i < steps && !terminal(S); i++) {
       if (two) horizonAttacks(X, S, playerFirst);
       if (!terminal(S)) endOfTurn(X, S);
     }
@@ -1759,6 +1772,18 @@ function matchupScore(X, S, m) {
 
 // 049 (factored out of matchupScore, unchanged): the damage race of our `mm` against their `foe` on state T, each side's best
 // expected damage fraction per turn over the other's remaining HP fraction (floored at 0.05), dealt minus taken.
+// 053: expected turns until u knocks t out with its best damaging move (expected damage x accuracy, PP left); Infinity if none.
+function koTurns(X, T, u, t) {
+  let bst = 0;
+  staticInfo(X, u).moves.forEach((mv, i) => {
+    if (!mv.rec || !(u.pp[i] > 0) || mv.rec.category === 'CLASS_STATUS') return;
+    const outs = damageOutcomes(X, T, u, t, mv.rec);
+    if (!outs) return;
+    bst = Math.max(bst, outs.reduce((s, o) => s + o.p * o.dmg, 0) * hitChance(X, T, u, t, mv.rec));
+  });
+  return bst > 0 ? t.hp / bst : Infinity;
+}
+
 function race(X, T, mm, foe) {
   const best = (u, t) => {
     let bst = 0;

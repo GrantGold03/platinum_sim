@@ -1,0 +1,22 @@
+r0: 053 grid: start 2026-12-18 12:32:43 PM EST; pool 16, sim_code_hash sha256:713d3b920fd3c3fabb00bb0b979a58031bb7d3d598ee103bc279099a4fe2e9d6
+r0: cache hit stall__expectimax2-v4_kPly2_2_hitClear_1_horizon_1__2000.json
+r0: cache hit stall__expectimax2-v4_kPly2_2__2000.json
+r0: cache hit stall__expectimax2-v4_kPly2_2_hitClear_1_horizon_4__2000.json
+r0: cache hit heal__expectimax2-v4_kPly2_2_hitClear_1_horizon_1__2000.json
+r0: cache hit heal__expectimax2-v4_kPly2_2__2000.json
+r0: cache hit heal__expectimax2-v4_kPly2_2_hitClear_1_horizon_4__2000.json
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4&hzCap=0 on stall: 1650/2000 cleared, 318 s (6.29/s)
+k=0 stall: vs v5 0.8250 vs 0.7715: +1.337 [+0.719, +1.956] ~; speed 6.289 (v5 11.688)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4&hzCap=0 on heal: 1572/2000 cleared, 307 s (6.51/s)
+k=0 heal: vs v5 0.7860 vs 0.8195: -0.224 [-0.370, -0.079]; speed 6.51 (v5 11.04)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4&hzCap=1 on stall: 1550/2000 cleared, 316 s (6.32/s)
+k=1 stall: vs v5 0.7750 vs 0.7715: +0.087 [-0.551, +0.726] ~; speed 6.321 (v5 11.688)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4&hzCap=1 on heal: 1417/2000 cleared, 298 s (6.71/s)
+k=1 heal: vs v5 0.7085 vs 0.8195: -0.742 [-0.914, -0.571]; speed 6.712 (v5 11.04)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4&hzCap=2 on stall: 1727/2000 cleared, 327 s (6.11/s)
+k=2 stall: vs v5 0.8635 vs 0.7715: +2.300 [+1.710, +2.890] ~; speed 6.11 (v5 11.688)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4&hzCap=2 on heal: 1460/2000 cleared, 319 s (6.27/s)
+k=2 heal: vs v5 0.7300 vs 0.8195: -0.599 [-0.767, -0.430]; speed 6.268 (v5 11.04)
+r0: 053 grid: end 2026-12-18 1:04:50 PM EST
+pick k = 0
+exit=0
