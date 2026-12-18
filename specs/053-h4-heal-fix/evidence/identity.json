@@ -1,0 +1,31 @@
+{
+ "sim_code_hash": "sha256:713d3b920fd3c3fabb00bb0b979a58031bb7d3d598ee103bc279099a4fe2e9d6",
+ "controls": [
+  "identity ok: v5 on b2thr (1555/2000) equals the cached side",
+  "identity ok: reference on b2thr (1601/2000) equals the cached side",
+  "identity ok: H = 4 on b2thr (1548/2000) equals the cached side",
+  "identity ok: v5 on b2 (1900/2000) equals the cached side",
+  "identity ok: reference on b2 (1897/2000) equals the cached side",
+  "identity ok: H = 4 on b2 (1891/2000) equals the cached side",
+  "identity ok: v5 on check (1884/2000) equals the cached side",
+  "identity ok: reference on check (1870/2000) equals the cached side",
+  "identity ok: H = 4 on check (1857/2000) equals the cached side",
+  "identity ok: v5 on stall (1543/2000) equals the cached side",
+  "identity ok: reference on stall (1467/2000) equals the cached side",
+  "identity ok: H = 4 on stall (1763/2000) equals the cached side",
+  "identity ok: v5 on heal (1639/2000) equals the cached side",
+  "identity ok: reference on heal (1618/2000) equals the cached side",
+  "identity ok: H = 4 on heal (1474/2000) equals the cached side",
+  "identity ok: v5 on rain (1712/2000) equals the cached side",
+  "identity ok: reference on rain (1742/2000) equals the cached side",
+  "identity ok: H = 4 on rain (1704/2000) equals the cached side",
+  "identity ok: v5 on ref (1980/2000) equals the cached side",
+  "identity ok: reference on ref (1965/2000) equals the cached side",
+  "identity ok: H = 4 on ref (1970/2000) equals the cached side",
+  "identity ok: v5 on bench (1909/2000) equals the cached side",
+  "identity ok: reference on bench (1914/2000) equals the cached side",
+  "identity ok: H = 4 on bench (1898/2000) equals the cached side"
+ ],
+ "start": "2026-12-18 11:25:24 AM EST",
+ "end": "2026-12-18 12:32:36 PM EST"
+}

@@ -75,8 +75,11 @@ Together, v4 is about 1.26x faster, and decisions are byte-identical. Both start
   higher weights collapse). **052 done 2026-12-17** (the full-panel revisit, against v5 and the reference; the ref team
   fails only on a supported loss): H = 4 fails against v5 on heal by 0.052 of a level (stall +2.75 levels); matchW 0.1 and
   0.25 pass but with no supported stall gain, about 3.8 times slower, and b2thr's switch loop broken again; 0.5 fails (check
-  -1.70). **Next: the owner's decision on 052's result** (adopt matchW 0.1, pursue H = 4's heal loss, or move on to R3's
-  remaining parts).
+  -1.70). **053 done 2026-12-18** (the owner chose to fix H = 4's heal loss): the race-capped horizon `hzCap=0` (H = 4,
+  but no more steps than the expected turns until either active is KO'd, at least 1) **passes** on all eight teams against v5
+  and the reference: heal -0.224, stall +1.34 levels, gap 0.1705 to 0.0775; check -0.42 (supported, near the limit, and about
+  two fifths of the gap's narrowing), about 0.6 times v5's speed. **Next: the owner's decision on 053's result** (register it
+  as a named player or a v5 revision, or work on check's loss first), or R3's remaining parts.
 - **Killed 2026-12-09: metamon as a replacement player** (assessment `.specify/assessments/metamon/`): too slow for the
   optimizer, trained on level-100 human OU rather than the League, blind to the League's parties, outside the decomp. A value network
   trained on platsim's own gauntlet data stays a possible method-C fallback for R2, only if method A leaves the stall gap open.

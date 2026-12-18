@@ -1,0 +1,777 @@
+{
+ "grid": {
+  "0": {
+   "stall": 1.337,
+   "heal": -0.224
+  },
+  "1": {
+   "stall": 0.087,
+   "heal": -0.742
+  },
+  "2": {
+   "stall": 2.3,
+   "heal": -0.599
+  }
+ },
+ "pick": 0,
+ "rows": [
+  {
+   "w": "k=0",
+   "team": "stall",
+   "vs_v5": {
+    "team": "stall",
+    "base": 0.7715,
+    "cand": 0.825,
+    "change": 0.0535,
+    "change_ci95": [
+     0.0288,
+     0.0782
+    ],
+    "step": 0.04,
+    "levels": 1.337,
+    "levels_ci95": [
+     0.719,
+     1.956
+    ],
+    "fails": false,
+    "approx": true
+   },
+   "vs_ref": {
+    "team": "stall",
+    "base": 0.7335,
+    "cand": 0.825,
+    "change": 0.0915,
+    "change_ci95": [
+     0.0659,
+     0.1171
+    ],
+    "step": 0.04,
+    "levels": 2.288,
+    "levels_ci95": [
+     1.648,
+     2.927
+    ],
+    "fails": false,
+    "approx": true
+   },
+   "noprog": {
+    "stretches_per_g": 0.744,
+    "turns_per_g": 3.276,
+    "failed": 2382
+   },
+   "noprog_v5": {
+    "stretches_per_g": 0.881,
+    "turns_per_g": 4.499,
+    "failed": 670
+   },
+   "speed": 6.289,
+   "speed_v5": 11.688,
+   "top": [
+    [
+     "cynthia",
+     "GLISCOR",
+     "GARCHOMP",
+     312,
+     1624
+    ],
+    [
+     "cynthia",
+     "BLISSEY",
+     "GARCHOMP",
+     177,
+     872
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "GARCHOMP",
+     126,
+     691
+    ],
+    [
+     "lucian",
+     "MILOTIC",
+     "ESPEON",
+     153,
+     564
+    ],
+    [
+     "cynthia",
+     "ROSERADE",
+     "SPIRITOMB",
+     140,
+     452
+    ]
+   ],
+   "top_v5": [
+    [
+     "cynthia",
+     "GLISCOR",
+     "GARCHOMP",
+     421,
+     2386
+    ],
+    [
+     "cynthia",
+     "BLISSEY",
+     "GARCHOMP",
+     186,
+     1053
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "GARCHOMP",
+     132,
+     781
+    ],
+    [
+     "cynthia",
+     "BLISSEY",
+     "TOGEKISS",
+     38,
+     645
+    ],
+    [
+     "cynthia",
+     "ROSERADE",
+     "SPIRITOMB",
+     141,
+     450
+    ]
+   ]
+  },
+  {
+   "w": "k=0",
+   "team": "heal",
+   "vs_v5": {
+    "team": "heal",
+    "base": 0.8195,
+    "cand": 0.786,
+    "change": -0.0335,
+    "change_ci95": [
+     -0.0553,
+     -0.0117
+    ],
+    "step": 0.1495,
+    "levels": -0.224,
+    "levels_ci95": [
+     -0.37,
+     -0.079
+    ],
+    "fails": false,
+    "approx": false
+   },
+   "vs_ref": {
+    "team": "heal",
+    "base": 0.809,
+    "cand": 0.786,
+    "change": -0.023,
+    "change_ci95": [
+     -0.0473,
+     0.0013
+    ],
+    "step": 0.1495,
+    "levels": -0.154,
+    "levels_ci95": [
+     -0.316,
+     0.009
+    ],
+    "fails": false,
+    "approx": false
+   },
+   "noprog": {
+    "stretches_per_g": 1.043,
+    "turns_per_g": 4.462,
+    "failed": 1211
+   },
+   "noprog_v5": {
+    "stretches_per_g": 1.045,
+    "turns_per_g": 4.638,
+    "failed": 454
+   },
+   "speed": 6.51,
+   "speed_v5": 11.04,
+   "top": [
+    [
+     "lucian",
+     "MILOTIC",
+     "ESPEON",
+     330,
+     1533
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "LUCARIO",
+     220,
+     981
+    ],
+    [
+     "cynthia",
+     "GLISCOR",
+     "GARCHOMP",
+     187,
+     802
+    ],
+    [
+     "lucian",
+     "GARDEVOIR",
+     "ALAKAZAM",
+     140,
+     792
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "GARCHOMP",
+     183,
+     716
+    ]
+   ],
+   "top_v5": [
+    [
+     "cynthia",
+     "MILOTIC",
+     "GARCHOMP",
+     334,
+     1592
+    ],
+    [
+     "lucian",
+     "MILOTIC",
+     "ESPEON",
+     328,
+     1533
+    ],
+    [
+     "lucian",
+     "GARDEVOIR",
+     "ALAKAZAM",
+     183,
+     985
+    ],
+    [
+     "cynthia",
+     "GLISCOR",
+     "GARCHOMP",
+     183,
+     795
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "TOGEKISS",
+     138,
+     583
+    ]
+   ]
+  },
+  {
+   "w": "k=1",
+   "team": "stall",
+   "vs_v5": {
+    "team": "stall",
+    "base": 0.7715,
+    "cand": 0.775,
+    "change": 0.0035,
+    "change_ci95": [
+     -0.022,
+     0.029
+    ],
+    "step": 0.04,
+    "levels": 0.087,
+    "levels_ci95": [
+     -0.551,
+     0.726
+    ],
+    "fails": false,
+    "approx": true
+   },
+   "vs_ref": {
+    "team": "stall",
+    "base": 0.7335,
+    "cand": 0.775,
+    "change": 0.0415,
+    "change_ci95": [
+     0.015,
+     0.068
+    ],
+    "step": 0.04,
+    "levels": 1.038,
+    "levels_ci95": [
+     0.374,
+     1.701
+    ],
+    "fails": false,
+    "approx": true
+   },
+   "noprog": {
+    "stretches_per_g": 0.895,
+    "turns_per_g": 4.054,
+    "failed": 2439
+   },
+   "noprog_v5": {
+    "stretches_per_g": 0.881,
+    "turns_per_g": 4.499,
+    "failed": 670
+   },
+   "speed": 6.321,
+   "speed_v5": 11.688,
+   "top": [
+    [
+     "cynthia",
+     "GLISCOR",
+     "GARCHOMP",
+     393,
+     2130
+    ],
+    [
+     "cynthia",
+     "BLISSEY",
+     "GARCHOMP",
+     209,
+     1057
+    ],
+    [
+     "lucian",
+     "MILOTIC",
+     "ESPEON",
+     134,
+     518
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "GARCHOMP",
+     84,
+     475
+    ],
+    [
+     "lucian",
+     "GARDEVOIR",
+     "ALAKAZAM",
+     117,
+     451
+    ]
+   ],
+   "top_v5": [
+    [
+     "cynthia",
+     "GLISCOR",
+     "GARCHOMP",
+     421,
+     2386
+    ],
+    [
+     "cynthia",
+     "BLISSEY",
+     "GARCHOMP",
+     186,
+     1053
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "GARCHOMP",
+     132,
+     781
+    ],
+    [
+     "cynthia",
+     "BLISSEY",
+     "TOGEKISS",
+     38,
+     645
+    ],
+    [
+     "cynthia",
+     "ROSERADE",
+     "SPIRITOMB",
+     141,
+     450
+    ]
+   ]
+  },
+  {
+   "w": "k=1",
+   "team": "heal",
+   "vs_v5": {
+    "team": "heal",
+    "base": 0.8195,
+    "cand": 0.7085,
+    "change": -0.111,
+    "change_ci95": [
+     -0.1367,
+     -0.0853
+    ],
+    "step": 0.1495,
+    "levels": -0.742,
+    "levels_ci95": [
+     -0.914,
+     -0.571
+    ],
+    "fails": true,
+    "approx": false
+   },
+   "vs_ref": {
+    "team": "heal",
+    "base": 0.809,
+    "cand": 0.7085,
+    "change": -0.1005,
+    "change_ci95": [
+     -0.1267,
+     -0.0743
+    ],
+    "step": 0.1495,
+    "levels": -0.672,
+    "levels_ci95": [
+     -0.847,
+     -0.497
+    ],
+    "fails": true,
+    "approx": false
+   },
+   "noprog": {
+    "stretches_per_g": 0.756,
+    "turns_per_g": 3.066,
+    "failed": 877
+   },
+   "noprog_v5": {
+    "stretches_per_g": 1.045,
+    "turns_per_g": 4.638,
+    "failed": 454
+   },
+   "speed": 6.712,
+   "speed_v5": 11.04,
+   "top": [
+    [
+     "cynthia",
+     "GLISCOR",
+     "GARCHOMP",
+     235,
+     990
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "LUCARIO",
+     183,
+     813
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "GARCHOMP",
+     162,
+     750
+    ],
+    [
+     "cynthia",
+     "GARDEVOIR",
+     "GARCHOMP",
+     133,
+     459
+    ],
+    [
+     "aaron",
+     "GLISCOR",
+     "VESPIQUEN",
+     97,
+     396
+    ]
+   ],
+   "top_v5": [
+    [
+     "cynthia",
+     "MILOTIC",
+     "GARCHOMP",
+     334,
+     1592
+    ],
+    [
+     "lucian",
+     "MILOTIC",
+     "ESPEON",
+     328,
+     1533
+    ],
+    [
+     "lucian",
+     "GARDEVOIR",
+     "ALAKAZAM",
+     183,
+     985
+    ],
+    [
+     "cynthia",
+     "GLISCOR",
+     "GARCHOMP",
+     183,
+     795
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "TOGEKISS",
+     138,
+     583
+    ]
+   ]
+  },
+  {
+   "w": "k=2",
+   "team": "stall",
+   "vs_v5": {
+    "team": "stall",
+    "base": 0.7715,
+    "cand": 0.8635,
+    "change": 0.092,
+    "change_ci95": [
+     0.0684,
+     0.1156
+    ],
+    "step": 0.04,
+    "levels": 2.3,
+    "levels_ci95": [
+     1.71,
+     2.89
+    ],
+    "fails": false,
+    "approx": true
+   },
+   "vs_ref": {
+    "team": "stall",
+    "base": 0.7335,
+    "cand": 0.8635,
+    "change": 0.13,
+    "change_ci95": [
+     0.1057,
+     0.1543
+    ],
+    "step": 0.04,
+    "levels": 3.25,
+    "levels_ci95": [
+     2.643,
+     3.857
+    ],
+    "fails": false,
+    "approx": true
+   },
+   "noprog": {
+    "stretches_per_g": 0.683,
+    "turns_per_g": 2.999,
+    "failed": 4378
+   },
+   "noprog_v5": {
+    "stretches_per_g": 0.881,
+    "turns_per_g": 4.499,
+    "failed": 670
+   },
+   "speed": 6.11,
+   "speed_v5": 11.688,
+   "top": [
+    [
+     "cynthia",
+     "MILOTIC",
+     "GARCHOMP",
+     198,
+     1034
+    ],
+    [
+     "cynthia",
+     "GLISCOR",
+     "GARCHOMP",
+     213,
+     1014
+    ],
+    [
+     "lucian",
+     "MILOTIC",
+     "ESPEON",
+     150,
+     571
+    ],
+    [
+     "lucian",
+     "GARDEVOIR",
+     "ALAKAZAM",
+     107,
+     408
+    ],
+    [
+     "cynthia",
+     "GARDEVOIR",
+     "GARCHOMP",
+     52,
+     263
+    ]
+   ],
+   "top_v5": [
+    [
+     "cynthia",
+     "GLISCOR",
+     "GARCHOMP",
+     421,
+     2386
+    ],
+    [
+     "cynthia",
+     "BLISSEY",
+     "GARCHOMP",
+     186,
+     1053
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "GARCHOMP",
+     132,
+     781
+    ],
+    [
+     "cynthia",
+     "BLISSEY",
+     "TOGEKISS",
+     38,
+     645
+    ],
+    [
+     "cynthia",
+     "ROSERADE",
+     "SPIRITOMB",
+     141,
+     450
+    ]
+   ]
+  },
+  {
+   "w": "k=2",
+   "team": "heal",
+   "vs_v5": {
+    "team": "heal",
+    "base": 0.8195,
+    "cand": 0.73,
+    "change": -0.0895,
+    "change_ci95": [
+     -0.1147,
+     -0.0643
+    ],
+    "step": 0.1495,
+    "levels": -0.599,
+    "levels_ci95": [
+     -0.767,
+     -0.43
+    ],
+    "fails": true,
+    "approx": false
+   },
+   "vs_ref": {
+    "team": "heal",
+    "base": 0.809,
+    "cand": 0.73,
+    "change": -0.079,
+    "change_ci95": [
+     -0.1047,
+     -0.0533
+    ],
+    "step": 0.1495,
+    "levels": -0.528,
+    "levels_ci95": [
+     -0.701,
+     -0.356
+    ],
+    "fails": true,
+    "approx": false
+   },
+   "noprog": {
+    "stretches_per_g": 0.713,
+    "turns_per_g": 2.804,
+    "failed": 2282
+   },
+   "noprog_v5": {
+    "stretches_per_g": 1.045,
+    "turns_per_g": 4.638,
+    "failed": 454
+   },
+   "speed": 6.268,
+   "speed_v5": 11.04,
+   "top": [
+    [
+     "cynthia",
+     "GLISCOR",
+     "GARCHOMP",
+     194,
+     842
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "GARCHOMP",
+     121,
+     480
+    ],
+    [
+     "cynthia",
+     "GARDEVOIR",
+     "GARCHOMP",
+     121,
+     429
+    ],
+    [
+     "aaron",
+     "GLISCOR",
+     "VESPIQUEN",
+     85,
+     346
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "LUCARIO",
+     75,
+     302
+    ]
+   ],
+   "top_v5": [
+    [
+     "cynthia",
+     "MILOTIC",
+     "GARCHOMP",
+     334,
+     1592
+    ],
+    [
+     "lucian",
+     "MILOTIC",
+     "ESPEON",
+     328,
+     1533
+    ],
+    [
+     "lucian",
+     "GARDEVOIR",
+     "ALAKAZAM",
+     183,
+     985
+    ],
+    [
+     "cynthia",
+     "GLISCOR",
+     "GARCHOMP",
+     183,
+     795
+    ],
+    [
+     "cynthia",
+     "MILOTIC",
+     "TOGEKISS",
+     138,
+     583
+    ]
+   ]
+  }
+ ],
+ "start": "2026-12-18 12:32:43 PM EST",
+ "end": "2026-12-18 1:04:51 PM EST"
+}

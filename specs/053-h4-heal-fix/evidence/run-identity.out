@@ -1,0 +1,52 @@
+r0: 053 identity: start 2026-12-18 11:25:24 AM EST; pool 16, sim_code_hash sha256:713d3b920fd3c3fabb00bb0b979a58031bb7d3d598ee103bc279099a4fe2e9d6
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=1 on b2thr: 1555/2000 cleared, 173 s (11.58/s)
+r0: expectimax2-v4?kPly2=2 on b2thr: 1601/2000 cleared, 159 s (12.56/s)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4 on b2thr: 1548/2000 cleared, 172 s (11.60/s)
+identity ok: v5 on b2thr (1555/2000) equals the cached side
+identity ok: reference on b2thr (1601/2000) equals the cached side
+identity ok: H = 4 on b2thr (1548/2000) equals the cached side
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=1 on b2: 1900/2000 cleared, 147 s (13.59/s)
+r0: expectimax2-v4?kPly2=2 on b2: 1897/2000 cleared, 137 s (14.62/s)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4 on b2: 1891/2000 cleared, 155 s (12.86/s)
+identity ok: v5 on b2 (1900/2000) equals the cached side
+identity ok: reference on b2 (1897/2000) equals the cached side
+identity ok: H = 4 on b2 (1891/2000) equals the cached side
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=1 on check: 1884/2000 cleared, 152 s (13.13/s)
+r0: expectimax2-v4?kPly2=2 on check: 1870/2000 cleared, 142 s (14.08/s)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4 on check: 1857/2000 cleared, 163 s (12.26/s)
+identity ok: v5 on check (1884/2000) equals the cached side
+identity ok: reference on check (1870/2000) equals the cached side
+identity ok: H = 4 on check (1857/2000) equals the cached side
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=1 on stall: 1543/2000 cleared, 171 s (11.69/s)
+r0: expectimax2-v4?kPly2=2 on stall: 1467/2000 cleared, 152 s (13.14/s)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4 on stall: 1763/2000 cleared, 222 s (9.03/s)
+identity ok: v5 on stall (1543/2000) equals the cached side
+identity ok: reference on stall (1467/2000) equals the cached side
+identity ok: H = 4 on stall (1763/2000) equals the cached side
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=1 on heal: 1639/2000 cleared, 181 s (11.04/s)
+r0: expectimax2-v4?kPly2=2 on heal: 1618/2000 cleared, 164 s (12.20/s)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4 on heal: 1474/2000 cleared, 222 s (9.00/s)
+identity ok: v5 on heal (1639/2000) equals the cached side
+identity ok: reference on heal (1618/2000) equals the cached side
+identity ok: H = 4 on heal (1474/2000) equals the cached side
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=1 on rain: 1712/2000 cleared, 164 s (12.21/s)
+r0: expectimax2-v4?kPly2=2 on rain: 1742/2000 cleared, 151 s (13.27/s)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4 on rain: 1704/2000 cleared, 171 s (11.70/s)
+identity ok: v5 on rain (1712/2000) equals the cached side
+identity ok: reference on rain (1742/2000) equals the cached side
+identity ok: H = 4 on rain (1704/2000) equals the cached side
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=1 on ref: 1980/2000 cleared, 162 s (12.34/s)
+r0: expectimax2-v4?kPly2=2 on ref: 1965/2000 cleared, 150 s (13.35/s)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4 on ref: 1970/2000 cleared, 173 s (11.53/s)
+identity ok: v5 on ref (1980/2000) equals the cached side
+identity ok: reference on ref (1965/2000) equals the cached side
+identity ok: H = 4 on ref (1970/2000) equals the cached side
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=1 on bench: 1909/2000 cleared, 170 s (11.73/s)
+r0: expectimax2-v4?kPly2=2 on bench: 1914/2000 cleared, 157 s (12.72/s)
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4 on bench: 1898/2000 cleared, 179 s (11.19/s)
+identity ok: v5 on bench (1909/2000) equals the cached side
+identity ok: reference on bench (1914/2000) equals the cached side
+identity ok: H = 4 on bench (1898/2000) equals the cached side
+r0: 053 identity: end 2026-12-18 12:32:35 PM EST
+identity: 24 sides equal
+exit=0

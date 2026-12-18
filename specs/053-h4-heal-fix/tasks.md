@@ -72,17 +72,17 @@ while it runs; gating commands are never piped.
 - [X] T013 [US2] Write `tests/unit/test_fix053_pick.py` and the pure `pick(grid)` in `fix053.py`: "among values with heal change
   against v5 above −0.5 of a level, the largest stall gain against v5; if none clears −0.5, the best heal change"; cases for
   both branches and a tie
-- [ ] T014 [US2] Run `fix053.py identity` alone: v5 and the reference on all eight teams and H = 4 on all eight (24 sides, about
+- [X] T014 [US2] Run `fix053.py identity` alone: v5 and the reference on all eight teams and H = 4 on all eight (24 sides, about
   3 minutes each) under the new code hash, each equal to its cached side gauntlet for gauntlet; stop on any mismatch
-- [ ] T015 [US2] Run `fix053.py grid`: `...horizon=4&hzCap=k` for k = 0, 1, 2 on stall and heal, 2,000 each, against v5; pick by T013
-- [ ] T016 [US2] Run `fix053.py panel` for the chosen candidate on all eight teams; write `runs/053-evidence/panel.md/json`;
+- [X] T015 [US2] Run `fix053.py grid`: `...horizon=4&hzCap=k` for k = 0, 1, 2 on stall and heal, 2,000 each, against v5; pick by T013
+- [X] T016 [US2] Run `fix053.py panel` for the chosen candidate on all eight teams; write `runs/053-evidence/panel.md/json`;
   copy to `evidence/`
 
 ## Phase 5: User Story 3 - record for the owner (P2)
 
-- [ ] T017 [US3] Write `specs/053-h4-heal-fix/validation-log.md`: diagnosis, fix, identity, grid, panel, verdict, speed; no
+- [X] T017 [US3] Write `specs/053-h4-heal-fix/validation-log.md`: diagnosis, fix, identity, grid, panel, verdict, speed; no
   player is registered and no default changes (FR-009)
-- [ ] T018 [P] [US3] Update `README.md`, `docs/v4-retune-research.md` (item 11), `docs/FUTURE-FEATURES.md`, `RUN-STATE.md`
+- [X] T018 [P] [US3] Update `README.md`, `docs/v4-retune-research.md` (item 11), `docs/FUTURE-FEATURES.md`, `RUN-STATE.md`
 
 ## Phase 6: Polish and gates
 

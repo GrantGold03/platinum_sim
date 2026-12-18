@@ -127,6 +127,15 @@ Full spec: [`specs/001-champion-team-optimizer/`](specs/001-champion-team-optimi
       - Both run about 3.8 times slower.
     - **matchW 0.5 fails** (check −1.70 levels, heal −0.65).
     - Nothing is registered; the decision is the owner's. Details: `specs/052-revisit-h4-matchw/validation-log.md`.
+  - **H = 4 with a race-capped horizon (feature 053): passes the rule.** A diagnosis of heal's losses found H = 4 loses to
+    Cynthia: its four-turn horizon credits Leech Seed, Toxic and healing for turns in which nobody attacks, though the foe would
+    KO within about two. The new candidate key `hzCap=k` runs the horizon for no more than the expected turns until either
+    active is knocked out (plus k, at least 1). With `hzCap=0`
+    (`expectimax2-v4?kPly2=2&hitClear=1&horizon=4&hzCap=0`), against v5: heal −0.224 levels (H = 4 alone −0.552), stall
+    +1.34 (H = 4 alone +2.75), the stall gap 0.17 to 0.08; it also passes against the reference.
+    - Check loses a supported 0.42 of a level, close to the limit, and bench 0.16; part of the gap's narrowing is check's loss.
+    - It runs at about 0.6 times v5's speed.
+    - Nothing is registered; the decision is the owner's. Details: `specs/053-h4-heal-fix/validation-log.md`.
   On the T056 benchmark team (2,000 paired runs, rerun 2026-10-08) v2 cleared 1,706, v1 1,020 and
   greedy 298.
 - **Legality** (checked by an independent validator on every output):

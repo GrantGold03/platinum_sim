@@ -1,0 +1,48 @@
+r0: 053 panel k=0 (expectimax2-v4?kPly2=2&hitClear=1&horizon=4&hzCap=0): start 2026-12-18 1:05:07 PM EST; pool 16, sim_code_hash sha256:713d3b920fd3c3fabb00bb0b979a58031bb7d3d598ee103bc279099a4fe2e9d6
+r0: cache hit b2thr__expectimax2-v4_kPly2_2_hitClear_1_horizon_1__2000.json
+r0: cache hit b2thr__expectimax2-v4_kPly2_2__2000.json
+r0: cache hit b2thr__expectimax2-v4_kPly2_2_hitClear_1_horizon_4__2000.json
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4&hzCap=0 on b2thr: 1561/2000 cleared, 257 s (7.80/s)
+b2thr: vs v5 0.7805 vs 0.7775: +0.007 [-0.022, +0.036] ~ (H = 4 -0.008); vs ref 0.7805 vs 0.8005: -0.047 [-0.095, +0.000]; noprog {'stretches_per_g': 0.956, 'turns_per_g': 8.584, 'failed': 5} (v5 {'stretches_per_g': 0.958, 'turns_per_g': 8.626, 'failed': 6}); speed 7.795 (v5 11.58)
+r0: cache hit b2__expectimax2-v4_kPly2_2_hitClear_1_horizon_1__2000.json
+r0: cache hit b2__expectimax2-v4_kPly2_2__2000.json
+r0: cache hit b2__expectimax2-v4_kPly2_2_hitClear_1_horizon_4__2000.json
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4&hzCap=0 on b2: 1896/2000 cleared, 234 s (8.55/s)
+b2: vs v5 0.9480 vs 0.9500: -0.013 [-0.049, +0.023] (H = 4 -0.029); vs ref 0.9480 vs 0.9485: -0.003 [-0.069, +0.062]; noprog {'stretches_per_g': 0.15, 'turns_per_g': 0.523, 'failed': 1} (v5 {'stretches_per_g': 0.143, 'turns_per_g': 0.5, 'failed': 1}); speed 8.553 (v5 13.595)
+r0: cache hit check__expectimax2-v4_kPly2_2_hitClear_1_horizon_1__2000.json
+r0: cache hit check__expectimax2-v4_kPly2_2__2000.json
+r0: cache hit check__expectimax2-v4_kPly2_2_hitClear_1_horizon_4__2000.json
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4&hzCap=0 on check: 1805/2000 cleared, 281 s (7.11/s)
+check: vs v5 0.9025 vs 0.9420: -0.422 [-0.545, -0.300] (H = 4 -0.144); vs ref 0.9025 vs 0.9350: -0.348 [-0.495, -0.200]; noprog {'stretches_per_g': 0.283, 'turns_per_g': 1.028, 'failed': 1} (v5 {'stretches_per_g': 0.206, 'turns_per_g': 0.758, 'failed': 1}); speed 7.106 (v5 13.134)
+r0: cache hit stall__expectimax2-v4_kPly2_2_hitClear_1_horizon_1__2000.json
+r0: cache hit stall__expectimax2-v4_kPly2_2__2000.json
+r0: cache hit stall__expectimax2-v4_kPly2_2_hitClear_1_horizon_4__2000.json
+r0: cache hit stall__expectimax2-v4_kPly2_2_hitClear_1_horizon_4_hzCap_0__2000.json
+stall: vs v5 0.8250 vs 0.7715: +1.337 [+0.719, +1.956] ~ (H = 4 +2.750); vs ref 0.8250 vs 0.7335: +2.288 [+1.648, +2.927] ~; noprog {'stretches_per_g': 0.744, 'turns_per_g': 3.276, 'failed': 2382} (v5 {'stretches_per_g': 0.881, 'turns_per_g': 4.499, 'failed': 670}); speed 6.289 (v5 11.688)
+r0: cache hit heal__expectimax2-v4_kPly2_2_hitClear_1_horizon_1__2000.json
+r0: cache hit heal__expectimax2-v4_kPly2_2__2000.json
+r0: cache hit heal__expectimax2-v4_kPly2_2_hitClear_1_horizon_4__2000.json
+r0: cache hit heal__expectimax2-v4_kPly2_2_hitClear_1_horizon_4_hzCap_0__2000.json
+heal: vs v5 0.7860 vs 0.8195: -0.224 [-0.370, -0.079] (H = 4 -0.552); vs ref 0.7860 vs 0.8090: -0.154 [-0.316, +0.009]; noprog {'stretches_per_g': 1.043, 'turns_per_g': 4.462, 'failed': 1211} (v5 {'stretches_per_g': 1.045, 'turns_per_g': 4.638, 'failed': 454}); speed 6.51 (v5 11.04)
+r0: cache hit rain__expectimax2-v4_kPly2_2_hitClear_1_horizon_1__2000.json
+r0: cache hit rain__expectimax2-v4_kPly2_2__2000.json
+r0: cache hit rain__expectimax2-v4_kPly2_2_hitClear_1_horizon_4__2000.json
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4&hzCap=0 on rain: 1707/2000 cleared, 241 s (8.31/s)
+rain: vs v5 0.8535 vs 0.8560: -0.008 [-0.037, +0.021] (H = 4 -0.013); vs ref 0.8535 vs 0.8710: -0.057 [-0.117, +0.003]; noprog {'stretches_per_g': 0.251, 'turns_per_g': 0.873, 'failed': 7} (v5 {'stretches_per_g': 0.253, 'turns_per_g': 0.878, 'failed': 7}); speed 8.307 (v5 12.21)
+r0: cache hit ref__expectimax2-v4_kPly2_2_hitClear_1_horizon_1__2000.json
+r0: cache hit ref__expectimax2-v4_kPly2_2__2000.json
+r0: cache hit ref__expectimax2-v4_kPly2_2_hitClear_1_horizon_4__2000.json
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4&hzCap=0 on ref: 1978/2000 cleared, 253 s (7.89/s)
+ref: vs v5 0.9890 vs 0.9900: -0.118 [-0.400, +0.165] (H = 4 -0.588); vs ref 0.9890 vs 0.9825: +0.765 [-0.008, +1.538] ~; noprog {'stretches_per_g': 0.607, 'turns_per_g': 2.424, 'failed': 60} (v5 {'stretches_per_g': 0.429, 'turns_per_g': 1.676, 'failed': 58}); speed 7.89 (v5 12.336)
+r0: cache hit bench__expectimax2-v4_kPly2_2_hitClear_1_horizon_1__2000.json
+r0: cache hit bench__expectimax2-v4_kPly2_2__2000.json
+r0: cache hit bench__expectimax2-v4_kPly2_2_hitClear_1_horizon_4__2000.json
+r0: expectimax2-v4?kPly2=2&hitClear=1&horizon=4&hzCap=0 on bench: 1895/2000 cleared, 257 s (7.80/s)
+bench: vs v5 0.9475 vs 0.9545: -0.161 [-0.310, -0.012] (H = 4 -0.126); vs ref 0.9475 vs 0.9570: -0.218 [-0.413, -0.023]; noprog {'stretches_per_g': 0.42, 'turns_per_g': 1.653, 'failed': 271} (v5 {'stretches_per_g': 0.419, 'turns_per_g': 1.638, 'failed': 258}); speed 7.797 (v5 11.734)
+r0: 053 panel: end 2026-12-18 1:31:09 PM EST
+- heal against v5: -0.224 (H = 4 alone -0.552); stall: +1.337 (H = 4 alone +2.750)
+- check against v5: 0.9025 vs 0.9420: -0.422 [-0.545, -0.300] (H = 4 -0.144); read next to the stall gap (052 trap)
+- **Against v5:** worst check -0.422 of a level; failing teams: none; stall gap 0.1705 -> 0.0775 (narrows: True); passes: True
+- **Against the reference:** worst check -0.348 of a level; failing teams: none; stall gap 0.2015 -> 0.0775 (narrows: True); passes: True 
+overall PASS
+exit=0
