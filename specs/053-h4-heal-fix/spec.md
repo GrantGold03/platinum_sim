@@ -38,6 +38,9 @@ heal, rain and b2thr and is not to be repeated here.
   level, the one with the largest stall gain against v5; if none clears −0.5, the one with the best heal change (FR-005).
 - Q: Should work stop after the diagnosis before the fix is built? → A: always stop: the owner sees the diagnosis and the
   proposed fix before any player code changes (FR-012).
+- Decision after the diagnosis (owner, 2026-12-18): the race-capped horizon is approved, with a grid. Key `hzCap=<k>`, k in
+  {0, 1, 2}: the horizon runs min(H, max(1, floor(t) + k)) steps, t the expected turns until either active is KO'd by the
+  other's best attack (FR-003, FR-005).
 
 ## User Scenarios & Testing *(mandatory)*
 

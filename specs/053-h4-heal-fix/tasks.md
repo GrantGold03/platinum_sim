@@ -8,8 +8,8 @@ description: "Task list for 053, fix H = 4's heal loss"
 
 **Tests**: requested by the spec as positive controls (FR-001, FR-003, SC-002) and by the clarified grid rule (FR-005).
 
-**Two phases with a stop (FR-012)**: Phase 3 (US1) ends at T009, the owner's approval. Phases 4 to 6 are provisional: their
-exact files and the fix's form are filled in from research.md R4 after approval, and tasks.md is updated then.
+**Two phases with a stop (FR-012)**: Phase 3 (US1) ended at T009; the owner approved the race-capped horizon with a grid on
+2026-12-18, and Phases 4 to 6 below are filled in for it (analyze rerun on the changed tasks: one stale line, this one, fixed).
 
 **Every run and suite goes alone (FR-010)**: `pgrep -a -x node; pgrep -a pytest` empty first; no edits to `sim/` or tracked docs
 while it runs; gating commands are never piped.
@@ -49,18 +49,22 @@ while it runs; gating commands are never piped.
 - [X] T008 [US1] Run T007 on at least three positions of the leading kind from T006; write section 5 and a proposed fix
   (section 6) into `diag.md`; record R4's proposal in `specs/053-h4-heal-fix/research.md`; copy the report to `evidence/`;
   commit and push
-- [ ] T009 [US1] **STOP (FR-012)**: show the owner the diagnosis and the proposed fix; wait for approval or direction. The proposal must respect FR-004 (one key on top of H = 4; not 048's two-sided
+- [X] T009 [US1] **STOP (FR-012)**: show the owner the diagnosis and the proposed fix; wait for approval or direction. The proposal must respect FR-004 (one key on top of H = 4; not 048's two-sided
   horizon; not a `wFR` or `matchW` weight). Then
   update tasks.md Phases 4 to 6 with the approved fix's files and rerun analyze on the changed tasks
 
-## Phase 4: User Story 2 - a fixed H = 4 on all eight teams (P1) — provisional, after T009
+## Phase 4: User Story 2 - a fixed H = 4 on all eight teams (P1) — approved 2026-12-18 (`hzCap`, grid k = 0, 1, 2)
 
 **Goal**: the panel report and verdict. **Independent test**: with the key off, reruns equal the cached sides (SC-002).
 
-- [ ] T010 [US2] Write the Node test first, `sim/test/<key>.test.mjs`: the key parses through `CANDIDATE_KEYS`, is absent from
-  V1/V2/V4/V5 option objects, and with it off a fixed position scores identically to H = 4
-- [ ] T011 [US2] Implement the approved key in `sim/policy/expectimax2.mjs` and `sim/gauntlet.mjs` (`CANDIDATE_KEYS`), off by
-  default; `node --test sim/test/` passes
+- [ ] T010 [US2] Write the Node test first, `sim/test/hzcap_key.test.mjs`: `hzCap` parses through `CANDIDATE_KEYS` for 0, 1, 2
+  only; it is absent from V1/V2/V4/V5 option objects; H = 4 without it plays two heal R0 gauntlets exactly as before (identity) and
+  `hzCap=0` plays differently on at least one (control); at diag.md's T1 position (heal R0 gauntlet 0, Cynthia turn 1,
+  H = 4's play) `hzCap=0` scores Leech Seed below Grass Knot and H = 4 without it does not
+- [ ] T011 [US2] Implement `hzCap` in `sim/gauntlet.mjs` (`CANDIDATE_KEYS`: `/^[012]$/`) and `sim/policy/expectimax2.mjs`
+  (`rollHorizon`: with `opts.hzCap` set, steps = min(H, max(1, floor(t) + k)), t = min over the two actives of target HP ÷ the
+  attacker's best expected damage × accuracy, Infinity if neither can damage; no attack applied inside the horizon), off by
+  default; `node --test sim/test/hzcap_key.test.mjs` passes
 - [ ] T012 [US2] Write `specs/053-h4-heal-fix/scripts/fix053.py` from 052's `rev052.py`: mode `identity` reruns v5, the
   reference and H = 4 on the teams compared and requires equality with the cached sides; modes `grid` and `panel`; reuses
   `verdict()`, `team_fails()`, `overall()`; the report gives per team the clear rates, levels with 95% intervals against both bases, the stall gap, check's change,
@@ -70,7 +74,7 @@ while it runs; gating commands are never piped.
   both branches and a tie
 - [ ] T014 [US2] Run `fix053.py identity` alone: v5 and the reference on all eight teams and H = 4 on all eight (24 sides, about
   3 minutes each) under the new code hash, each equal to its cached side gauntlet for gauntlet; stop on any mismatch
-- [ ] T015 [US2] If the fix has a strength, run `fix053.py grid` (at most three values, stall and heal, 2,000 each) and pick by T013
+- [ ] T015 [US2] Run `fix053.py grid`: `...horizon=4&hzCap=k` for k = 0, 1, 2 on stall and heal, 2,000 each, against v5; pick by T013
 - [ ] T016 [US2] Run `fix053.py panel` for the chosen candidate on all eight teams; write `runs/053-evidence/panel.md/json`;
   copy to `evidence/`
 

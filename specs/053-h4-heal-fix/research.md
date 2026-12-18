@@ -38,7 +38,8 @@
 
 ## R4. The fix (open until the owner approves; FR-012)
 
-- **Proposal (2026-12-18, awaiting the owner's approval)**: a race-capped horizon, key `hzCap`: the horizon runs
+- **Approved by the owner 2026-12-18, with a grid** (k = 0, 1, 2 extra steps; "rounded up" was dropped as nearly equal to
+  floor + 1). **Proposal (2026-12-18)**: a race-capped horizon, key `hzCap`: the horizon runs
   min(H, floor(expected turns until either active is KO'd by the other's best attack)) steps, at least 1. Evidence: diag.md
   section 5 (the over-credit is largest when the damage race is short) and the scratch prototype (fixes T1 and T8; T28 only
   partly, through the second ply).
