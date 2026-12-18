@@ -71,4 +71,6 @@ Full report: `evidence/diag.md` (+ `diag.json`, `cynthia-matchups.txt`, `breakdo
 
 ## Gates
 
-(filled after the runs)
+- **Node** (`npm test` in `sim/`, 1:32 to 1:34 PM EST): 599 pass, 0 fail, exit 0 (`evidence/node053_gate.txt`).
+- **pytest** (`uv run pytest -q`, 1:35 to 3:26 PM EST): 836 passed, 4 xfailed, 1 warning in 6,707 s (1 h 52 min), exit 0
+  (`evidence/pytest053_gate.txt`).

@@ -1,8 +1,8 @@
-# START HERE (updated 2026-12-18 1:32 PM EST; 053 on branch, gates running)
+# START HERE (updated 2026-12-18 3:27 PM EST; 053 merged; nothing running)
 
-**State.** Branch `053-h4-heal-fix` checked out and pushed; the gates (Node, then the full pytest) run next, then the merge.
-- **Resume checks:** `git status -sb`; `pgrep -a -x node; pgrep -a pytest` shows only the gate if one is running.
-- **Next after the merge: the owner's decision on 053** (register `expectimax2-v4?kPly2=2&hitClear=1&horizon=4&hzCap=0` as a
+**State.** `main` checked out, in sync with origin; 053 merged. Gates: Node 599 pass; pytest 836 passed, 4 xfailed (1 h 52 min).
+- **Resume checks:** `git status -sb` shows `main...origin/main`; `pgrep -a -x node; pgrep -a pytest` is empty.
+- **Next: the owner's decision on 053** (register `expectimax2-v4?kPly2=2&hitClear=1&horizon=4&hzCap=0` as a
   named player or a v5 revision, or work on check's loss first), or R3's remaining parts.
 
 **Done 2026-12-18 (053, fix H = 4's heal loss):**

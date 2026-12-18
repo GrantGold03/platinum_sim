@@ -86,8 +86,8 @@ while it runs; gating commands are never piped.
 
 ## Phase 6: Polish and gates
 
-- [ ] T019 Node suite alone (`node --test sim/test/`, unpiped, output to `evidence/node053_gate.txt`)
-- [ ] T020 Full pytest alone (unpiped, output to `evidence/pytest053_gate.txt`); then merge to `main` and push
+- [X] T019 Node suite alone (`node --test sim/test/`, unpiped, output to `evidence/node053_gate.txt`)
+- [X] T020 Full pytest alone (unpiped, output to `evidence/pytest053_gate.txt`); then merge to `main` and push
 
 ## Dependencies
 
