@@ -77,6 +77,7 @@ const CANDIDATE_KEYS = {
   horizonAttack: (v) => (v === '0' ? false : v === '1' ? true : undefined), // 048: each horizon step has both actives' attacks (v5 R2b)
   matchW: (v) => (/^\d(\.\d{1,2})?$/.test(v) && +v <= 2 && Math.abs(Math.round(+v * 20) - +v * 20) < 1e-9 ? +v : undefined), // 049: leaf matchup term weight, with the predicted post-KO replacement (v5 R3a)
   wFR: (v) => (/^\d(\.\d{1,2})?$/.test(v) && +v <= 2 && Math.abs(Math.round(+v * 20) - +v * 20) < 1e-9 ? +v : undefined), // 051: the leaf's value per usable trainer Full Restore (v5 retune R3, do-nothing moves)
+  hzCap: (v) => (/^[012]$/.test(v) ? +v : undefined), // 053: race-capped horizon, k extra steps past floor(turns to KO)
   horizon: (v) => (/^\d$/.test(v) && +v <= 8 ? +v : undefined), // 047: end-of-turn steps rolled forward before a leaf is scored (v5 R2)
   flinchAtk: (v) => (/^(0(\.\d+)?|1(\.0+)?)$/.test(v) ? +v : undefined), // 030 diagnosis: weight on the player's own flinch odds
   crn: (v) => (v === '0' ? false : v === '1' ? true : undefined), // 030 diagnosis: common random numbers below the root

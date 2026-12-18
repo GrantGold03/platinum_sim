@@ -57,11 +57,11 @@ while it runs; gating commands are never piped.
 
 **Goal**: the panel report and verdict. **Independent test**: with the key off, reruns equal the cached sides (SC-002).
 
-- [ ] T010 [US2] Write the Node test first, `sim/test/hzcap_key.test.mjs`: `hzCap` parses through `CANDIDATE_KEYS` for 0, 1, 2
+- [X] T010 [US2] Write the Node test first, `sim/test/hzcap_key.test.mjs`: `hzCap` parses through `CANDIDATE_KEYS` for 0, 1, 2
   only; it is absent from V1/V2/V4/V5 option objects; H = 4 without it plays two heal R0 gauntlets exactly as before (identity) and
   `hzCap=0` plays differently on at least one (control); at diag.md's T1 position (heal R0 gauntlet 0, Cynthia turn 1,
   H = 4's play) `hzCap=0` scores Leech Seed below Grass Knot and H = 4 without it does not
-- [ ] T011 [US2] Implement `hzCap` in `sim/gauntlet.mjs` (`CANDIDATE_KEYS`: `/^[012]$/`) and `sim/policy/expectimax2.mjs`
+- [X] T011 [US2] Implement `hzCap` in `sim/gauntlet.mjs` (`CANDIDATE_KEYS`: `/^[012]$/`) and `sim/policy/expectimax2.mjs`
   (`rollHorizon`: with `opts.hzCap` set, steps = min(H, max(1, floor(t) + k)), t = min over the two actives of target HP ÷ the
   attacker's best expected damage × accuracy, Infinity if neither can damage; no attack applied inside the horizon), off by
   default; `node --test sim/test/hzcap_key.test.mjs` passes
