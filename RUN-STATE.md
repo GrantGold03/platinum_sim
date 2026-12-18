@@ -1,4 +1,4 @@
-# START HERE (updated 2026-12-18 3:27 PM EST; 053 merged; nothing running)
+# START HERE (updated 2026-12-18 3:41 PM EST; nightly save; 053 merged; nothing running)
 
 **State.** `main` checked out, in sync with origin; 053 merged. Gates: Node 599 pass; pytest 836 passed, 4 xfailed (1 h 52 min).
 - **Resume checks:** `git status -sb` shows `main...origin/main`; `pgrep -a -x node; pgrep -a pytest` is empty.
@@ -15,6 +15,8 @@
 - **Grid:** k = 0 picked (stall +1.34, heal −0.22); k = 1 dips (047's H = 2 effect); k = 2 heal −0.60.
 - **Panel (k = 0): PASS** against v5 and the reference. Heal −0.224, stall +1.34, gap 0.1705 → 0.0775; check −0.422 (supported,
   near the limit, two fifths of the gap's narrowing), bench −0.161; speed about 0.6 of v5's.
+- **Scratchpad copy:** `runs/053-evidence/scratchpad-2026-12-18/` (gitignored; run outputs, gate logs, background job
+  outputs, the diagnosis scratch scripts; `SHA256SUMS` verified against the originals).
 - **Where things live:** `specs/053-h4-heal-fix/validation-log.md`, `evidence/`; runner `scripts/fix053.py`, diagnosis
   `scripts/diag053.{mjs,py}`; sides in `runs/053-evidence/sides/` (the new hash; 051's and 052's sides are now stale by hash).
 
@@ -30,7 +32,7 @@
 
 **State.** `main` is checked out, in sync with origin; 052 merged (ed1bb59). Nothing is running.
 - **Resume checks:** `git status -sb` shows `main...origin/main`; `pgrep -a -x node; pgrep -a pytest` is empty.
-- **Next: the owner's decision on 052's result** (asked 2026-12-17, not yet answered):
+- **Next: the owner's decision on 052's result** (asked 2026-12-17; answered 2026-12-18: fix H = 4's heal loss, feature 053):
   - adopt matchW 0.1 (passes, but no supported stall gain, about 3.8 times slower, re-breaks b2thr's switch loop);
   - go after H = 4's heal loss (H = 4: stall +2.75 levels against v5, fails on heal by 0.052 of a level);
   - or move on to R3's remaining parts (own flinch odds, second-ply switches).

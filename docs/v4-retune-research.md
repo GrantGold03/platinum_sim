@@ -61,7 +61,8 @@ decisions in 2026-10 (the v2 header). That fit had none of the features above, a
   candidate on this machine (018's ladder: 4 teams x 2,000 pairs in about 12 minutes; 9 to 17 gauntlets/s with stop-on-loss).
   Local, no paid compute.
 - **Candidates without code changes**: `expectimax2-v4?key=value&...` (`CANDIDATE_KEYS`: kRoot, kPly2, beam, floor, flinch,
-  flinchAtk, crn, and every model knob; since 051 also `wFR`, the leaf's Full Restore weight). Leaf changes need new keys (a code
+  flinchAtk, crn, and every model knob; since 051 also `wFR`, the leaf's Full Restore weight;
+  since 053 `hzCap`, the race-capped horizon). Leaf changes need new keys (a code
   change in `sim/`). Since 051 every side also carries a no-progress count (`noprog`) and counts `-immune` with failed moves.
 - **Gates**: replay fixtures pin v1/v2/v4 byte for byte; a changed player must be a **new policy name** or re-record with a reason
   (constitution; section 7: "be a new policy name if not exact").
